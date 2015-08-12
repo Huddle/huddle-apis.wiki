@@ -59,6 +59,7 @@ Content-Type: application/vnd.huddle.data+xml
   <workspace>
     <link rel="self" href="..." />
     <link rel="company" href="..." />
+    <link rel="teams" href="..." />
 
     <name>My Secret Workspace</name>
     <archived>false</archived>
@@ -123,7 +124,8 @@ Content-Type: application/vnd.huddle.data+json
     },{
       "links" : [
         { "rel" : "self", "href" : "..." },
-        { "rel" : "company", "href" : "..." }
+        { "rel" : "company", "href" : "..." },
+        { "rel" : "teams", "href" : "..."}
       ],
       "name" : "My Secret Workspace",
       "archived" : false,

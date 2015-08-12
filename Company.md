@@ -41,6 +41,7 @@ Content-Type: application/xml
   <link rel="managers" href="people/companies/123/managers" />
   <link rel="bulk-delete" href="people/companies/123/bulkdelete" />
   <link rel="published-documents" href="publishing/companies/123" />
+  <link rel="whitelist" href="people/companies/123/whitelist" />
   <name>Huddle</name>
 </company>
 ```
@@ -85,6 +86,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     },{
       "rel" : "published-documents",
       "href" : "publishing/companies/123"
+    },{
+      "rel" : "whitelist",
+      "href" : "people/companies/123/whitelist"
     }],
     "name" : "Huddle"
   }
@@ -128,6 +132,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="managers" href="people/companies/123/managers" />
   <link rel="bulk-delete" href="people/companies/123/bulkdelete" />
   <link rel="published-documents" href="publishing/companies/123" />
+  <link rel="whitelist" href="people/companies/123/whitelist" />
   <name>Huddle</name>
 </company>
 <company>
@@ -139,6 +144,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="managers" href="people/companies/987/managers" />
   <link rel="bulk-delete" href="people/companies/987/bulkdelete" />
   <link rel="published-documents" href="publishing/companies/987" />
+  <link rel="whitelist" href="people/companies/987/whitelist" />
   <name>AnotherCompany</name>
 </company>
 </companies>
@@ -192,7 +198,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       },{
         "rel" : "published-documents",
         "href" : "publishing/companies/123"
-    }],
+      },{
+        "rel" : "whitelist",
+        "href" : "people/companies/123/whitelist"
+      }],
       "name" : "Huddle"
     },{
       "links" : [{
@@ -219,7 +228,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       },{
         "rel" : "published-documents",
         "href" : "publishing/companies/987"
-     }],
+      },{
+        "rel" : "whitelist",
+        "href" : "people/companies/987/whitelist"
+      }],
       "name" : "AnotherCompany"
     }]
   }

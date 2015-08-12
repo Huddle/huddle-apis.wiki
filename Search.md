@@ -134,7 +134,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
         <result> 
             <links rel="self" href="..." />
             <score>100</score>
-            <folder title="something" description="document description">
+            <folder title="something" description="folder description">
                 <links rel="self" href="..." />
                 <links rel="alternate" href="http://my.huddle.net/workspace/469/folders/123" type="text/html" />
                 <actors name="document owner" email="document.owner@huddle.net" rel="owner">
@@ -142,11 +142,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
                		<links rel="avatar" href="https://..." />
                		<links rel="alternate" href="https://..." type="text/html" />
                 </actors>
-                <actors name="document updater" email="document.updater@huddle.net" rel="updated-by">
-			<links rel="self" href="https://..." />
-               		<links rel="avatar" href="https://..." />
-           		<links rel="alternate" href="https://..." type="text/html" />
-		</actors>
 		<updated>Thu, 07 Feb 2013 12:12:58 GMT</updated>
 		<created>Thu, 06 Dec 2012 17:43:40 GMT</created>
 		<workspace title="workspace title">
