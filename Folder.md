@@ -1,0 +1,717 @@
+# Summary #
+
+Folders are used to organise, group, and protect [documents](Document) that are stored in Huddle.
+
+Folders in Huddle are conceptually similar to folders on a hard drive in that folders can contain other folders as well as documents.
+
+[Access controls](BasicConcepts#AccessControlEntries) can be set on a folder to allow different groups of people to read, write, and delete those documents.
+
+|  |
+|:-|
+
+# Status #
+| **Operation** | **Status** |
+|:--------------|:-----------|
+|Retrieving a folder|Live        |
+|Retrieving a root folder|Live        |
+|Retrieving a folder using paging|Live        |
+|Creating a document|Live        |
+|Uploading binary content|Live        |
+|Deleting a folder|Live        |
+|Updating folder title and description|Live        |
+|Creating a subfolder|Live        |
+|Moving a folder|Live        |
+|Sharing a folder|Live        |
+|Copying a folder|Live        |
+
+# Operations #
+
+## Retrieving a folder ##
+
+The top level folder in any workspace is returned as part of a [Workspace](Workspace). You can navigate the folder hierarchy by following the [links](Link) returned in the folder structure.
+
+An `If-Modified-Since` header can be specified in the Request header to indicate that only if there are changes to the Folder resource since the specified time should they be sent.
+
+Additionally, `Last-Modified` is included in the response to indicate the last time the Folder resource was generated.
+
+The root folder element contains a displayName attribute, as well as a title. In most cases, these will be the same; however, if the folder being retrieved is the document library (i.e. root) folder in the workspace, the displayName attribute's value will match the name of the workspace, which is generally more appropriate than "documentlibrary" for display purposes. Please note that this is a read-only property, and including a displayName attribute in any PUT or POST requests will have no effect.
+
+### Example ###
+
+#### Request ####
+```
+GET /files/folders/12345 HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
+```
+
+#### Response ####
+
+This response uses the standard error codes and returns standard response headers.
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
+```
+```
+<folder xmlns="https://schema.huddle.net/2011/02/" itemType="folder" title="My folder" displayName="My folder" description="Folder description">
+  <link rel="self" href="files/folders/12345" />
+  <link rel="collection" href="files/pagedfolders/12345" />
+  <link rel="parent" href="..." />
+  <link rel="delete" href="..." />
+  <link rel="bulk-delete" href="..." />
+  <link rel="bulk-move" href="..." />
+  <link rel="bulk-download" href="..." />
+  <link rel="edit" href="..." />
+  <link rel="move" href="..." />
+  <link rel="create-folder" href="..." />
+  <link rel="create-document" href="..." />
+  <link rel="permissions" href="..." />
+  <link rel="editPermissions" href="..." />
+  <link rel="workspace-summary" href="..." />
+  <link rel="share" href="..." />
+  <link rel="copy" href="..." />
+  <link rel="document-library-settings" href="..." />
+  <actors>
+    <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
+      <link rel="self" href="..." />
+      ... other actor elements...
+    </actor> 
+  </actors> 
+  <folders>
+    <folder title="sub folder" description="my subfolder">
+        <link rel="self" href="..." />
+        ... other folder elements...
+    </folder>
+  </folders>
+  <documents>
+    <document title="document title" description="document description">
+      <link rel="self" href="..." />
+      ... other document elements ...
+    </document>
+  </documents>
+  <created>2007-10-10T09:02:17Z</created>
+  <updated>2007-01-01T00:02:03Z</updated>
+</folder>
+```
+
+### Optional projections ###
+
+When retrieving a Folder, a `projection` query string can be added to the request URL in order to retrieve additional information about the Folder. Currently supported are `permissions`, `ancestry` and `subfolderChildCount`, which are described below.
+
+#### Permissions summary ####
+
+You can retrieve a summary of the folder's permissions by adding the `permissions` projection option as demonstrated below.
+
+```
+GET /files/folders/12345?projection=permissions HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
+```
+
+In addition to the information above, the `<folder>` element will also contain a `<permissionsSummary>` element like so:
+
+```
+<folder xmlns="https://schema.huddle.net/2011/02/" itemType="folder" title="My folder" displayName="My folder" description="Folder description">
+  ... other folder elements ...
+  <permissionsSummary restricted=true>
+    <link rel="self" href="files/folders/12345/permissions" />
+    <actor name="Bob Loblaw" email="bob.loblaw@bobloblawlawblog.com" rel="owner">
+      <link rel="self" href="..." />
+      ... other actor elements ...
+    </actor>
+    <teams>
+      <team title="Team A" type="members">
+        <link rel="self" href="tag:huddle.net,Team:23456" />
+        <permissions>
+           <permission type="Read" />
+           <permission type="Edit" />
+         </permissions>
+       </team>
+       <team title="Workspace Managers" type="managers">
+          <link rel="self" href="tag:huddle.net,Managers:54321" />
+          <permissions>
+            <permission type="Read" />
+            <permission type="Edit" />
+            <permission type="Delete" />
+          </permissions>
+          <members>
+            <actor name="Barry Zuckercorn" email="barry@zuckercorn.com" rel="manager">
+              <link rel="self" href="..." />
+              ... other actor elements ...
+            </actor>
+          </members>
+        </team>
+     </teams>
+  </permissionsSummary>
+</folder>
+```
+
+The information returned includes a list of the teams which have permissions of some kind on the folder and what permissions these are. They do not include a list of members, with the exception of the **Workspace Managers** team. The permissionsSummary element also includes an attribute to indicate whether the folder is restricted to a subset of groups in the workspace or available to any group.
+
+A `self` link is also included as a link to the full [Permissions](Permissions) entity for the folder, which _does_ include the member list for each team.
+
+#### Ancestry ####
+
+You can retrieve the folder's ancestry by adding the `ancestry` projection option as demonstrated below.
+
+```
+GET /files/folders/12345?projection=ancestry HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
+```
+
+In addition to the information above, the `<folder>` element will also contain a `<ancestry>` element like so:
+
+```
+<folder xmlns="https://schema.huddle.net/2011/02/" itemType="folder" title="My folder" displayName="My folder" description="Folder description">
+ ... other folder elements ...
+ <ancestry>
+    <folder title="Parent Folder">
+      <link rel="self" href="..." />
+      <link rel="parent" href="..." />
+    </folder>
+    <folder title="Grandparent Folder">
+      <link rel="self" href="..." />
+      <link rel="parent" href="..." />
+    </folder>
+  </ancestry>
+</folder>
+```
+
+The information returned includes a list of the folders directly above this one in the folder structure, up until the document library. This is an ascending-ordered list, so the first parent will be first, then the grandparent, then the great-grandparent, and so on.
+
+The limit of the amount of ancestors returned for a given folder is 52, so in order to get the full ancestry when there are more than 52 ancestors, one would need to make a request for the ancestry of the 52nd parent, and so on until the root is reached. The root will be identified by having no parent link.
+
+Each folder includes the title (as an attribute) and a link to itself and its parent.
+
+Finally, the root `<ancestry>` element includes a UNIX-style path from the root folder to the current folder.
+
+#### Subfolder child count ####
+
+You can retrieve the subfolders' child count (both folders and files) by adding the `subfolderChildCount` projection as demonstrated below.
+
+```
+GET /files/folders/12345?projection=subfolderChildCount HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
+```
+
+In addition to the information above, the `<folder>` elements will also contain `folderCount` and `documentCount` attributes like so:
+
+```
+<folder itemType="folder" title="My folder" displayName="My folder" description="Folder description">
+  ... other folder elements ...
+  <folders>
+    <folder title="sub folder" description="my subfolder" folderCount="5" documentCount="8">
+        <link rel="self" href="..." />
+        <link rel="collection" href="files/pagedfolders/12345" />
+        ... other folder elements ...
+    </folder>
+  </folders>
+```
+
+The information returned only counts the **immediate** children of the folders and not their subsequent content. If a folder has subfolders which contain documents and folders these will not be included in the tally.
+
+
+---
+
+## Retrieving a root folder ##
+
+This resource allows a user to retrieve the root folder of a workspace. The response is the same as when you issue a GET for a folder ([see above](#Retrieving_a_folder)). The [optional projections](#Optional_projections) described above for retrieving a folder are also valid for retrieving a root folder.
+
+### Example ###
+
+In the example below, we get the root folder for workspace 123.
+
+#### Request ####
+```
+GET /files/workspaces/123/folders/root HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
+```
+```
+<folder>
+  <link rel="self" href="files/folders/456" />
+  <link rel="collection" href="files/pagedfolders/12345" />
+  <link rel="workspace-summary" href="workspaces/123" />
+  <link rel="publications" href="/publishing/workspaces/123/" />
+
+  ...other folder elements...
+
+</folder>
+```
+
+Please note that the above example, issuing a get request to "/files/workspaces/123/folders/root" results in the same response as issuing a get request to "files/folders/456".
+
+
+---
+
+## Retrieving a folder using paging ##
+For folders with a significant number of children the unbounded nature of the Folder resource means that the server may take considerable time to return a response and the size of that response will be large.
+
+If you are dealing with large folders we do not recommend retrieving the folder using the unbounded [Folder](Folder) resource, but instead use a version of that resource that allows you to page through the child items of that folder.
+
+For more information on using a paged approach to retrieving a folder (which is encouraged for large folders) please see [PagedFolder](PagedFolder)
+
+
+
+---
+
+## Creating a document ##
+
+This resource supports creating a new [Document](Document). If the authenticated user has permission to create a new document within a folder, the folder resource will contain a [Link](Link) with a @rel value of _create-document_.
+
+Uploading files via the Huddle API is a two-step process.
+  1. To create a new document, issue a POST request to the [create-document URI](#Link_relations) with an empty [Document](Document).
+  1. Once a document has been created, you may upload content to its upload URI.
+
+For more information on uploading files, see [UploadingDocuments](UploadingDocuments).
+
+### Request ###
+
+#### Example ####
+```
+POST /files/folders/12345/documents HTTP/1.1
+Host: api.huddle.net
+Authorization: OAuth2 fooglybooglynooglybeep
+Content-Type: application/vnd.huddle.data+xml
+```
+```
+<document title="TPS report May 2010" description="relentlessly mundane and enervating." extension=".doc" />
+```
+
+| **Name** | **Description** |
+|:---------|:----------------|
+| @title   | The title of the document. |
+| @description | The description of the document.  |
+| @extension | A extension for the document (optional).  This property is optional but recommended.  This helps us determine useful information about duplicate file names.  See Response for more info. |
+
+### Response ###
+
+If successful, this operation will return a [201 Created](HttpStatusCodes) with a [Location header](ResponseHeaders) pointing to your new [document](Document), and a representation of your new document in the body.
+
+If @extension is supplied and a document with the same title and the same extension already exists within the folder, you will receive a [409 Conflict](HttpStatusCodes). The conflict response contains a reason and a document with a _self_ and a _create-version_ [Link](Link).
+
+If @extension is supplied and more than one document with the same title and the same extension already exists within the folder, you will receive a [422 Unprocessable Entity](HttpStatusCodes).
+
+The new document will advertise an [upload uri](Document#Link_relations) to which you can upload content. For more information see [UploadingDocuments](UploadingDocuments).
+
+#### Success Example ####
+```
+HTTP/1.1 201 Created
+Content-Type: application/vnd.huddle.data+xml
+Location: http://api.huddle.net/documents/83847
+```
+```
+<document xmlns="https://schema.huddle.net/2011/02/" 
+          title="TPS report May 2010" description="relentlessly mundane and enervating.">   
+  <link rel="self" href="..." />
+   
+      ... other document elements ...
+</document>
+```
+
+#### Conflict Example ####
+```
+HTTP/1.1 409 Conflict
+Content-Type: application/vnd.huddle.data+xml
+Location: http://api.huddle.net/documents/83847
+```
+```
+<ErrorResult>
+	<StatusCode>409</StatusCode>
+	<ErrorMessages>
+		<Message>The folder already contains a file with this title</Message>
+	</ErrorMessages>
+	<ErrorCode>Conflict</ErrorCode>
+	<Links>   
+		<link rel="self" href="..." />
+		<link rel="create-version" href="..." />
+	</Links>
+</ErrorResult>
+```
+
+
+---
+
+## Deleting a folder ##
+
+This resource supports deleting a folder. If the authenticated user has permission to delete a folder, the folder resource will contain a [Link](Link) with a @rel value of _delete_. To delete a folder, send a DELETE request to the [delete URI](#Link_relations).
+
+### Request ###
+
+#### Example ####
+```
+DELETE /files/folders/123432 HTTP/1.1
+Host: api.huddle.net
+Authorization: OAuth2 howsaboutacookie
+```
+
+### Response ###
+
+If successful, this method will return an empty response with an OK status code and a [link header](Link#Header) to the parent folder.
+
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```
+HTTP/1.1 200 OK
+Link: </folders/123>;rel="parent"
+```
+
+
+---
+
+## Restoring a folder ##
+
+This resource supports restoring a folder. If the authenticated user can restore a folder, /restore can be appended to the folder resource URI to _restore_ URI. To restore the folder, issue a PUT request to the _restore_ URI.
+
+All documents that were deleted with the folder are also restored.
+
+### Example ###
+
+#### Request ####
+```
+PUT /files/folders/123/restore HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+If successful, this operation will return a 204 No content, with a [link header](Link#Header) giving the location of the restored folder.
+
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```
+HTTP/1.1 204 No Content
+Location: /files/folders/123
+```
+
+
+---
+
+## Updating folder title and description ##
+
+If the authenticated user is authorized to edit a folder, it will advertise a link with a @rel value of _edit_. To update folder metadata submit a PUT request to this URI with the editable fields of the folder. For an overview of editing resource in Huddle see [editing resources](Resources#Editing_Resources).
+
+### Example ###
+
+In this example we update the folder's title and description using the URI advertised in the folder resource.
+
+#### Request ####
+
+```
+PUT /files/folders/123/edit HTTP/1.1
+Host: api.huddle.net
+Content-Type: application/vnd.huddle.data+xml
+Content-Length: 102
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```
+<folder xmlns="http://schema.huddle.net/2011/02/" itemType="folder" title="new title" description="new description" >
+	<link rel="parent" href="..." />
+</folder>
+```
+
+If a folder with the same title already exists within the folder, you will receive a [409 Conflict](HttpStatusCodes).
+
+#### Response ####
+
+If successful, this operation will return a 204 No content, with a [link header](Link#Header) giving the location of the updated folder.
+
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```
+HTTP/1.1 204 No Content
+Link </folders/123>;rel="parent"
+```
+
+
+---
+
+## Creating a subfolder ##
+
+This resource supports creating a new sub folder. To create a new sub-folder, POST an [empty folder](#Syntax) structure to the containing folder's [create-folder URI](#Link_relations). If the sub folder name supplied is already in the parent folder a number will be appended to the end of the folder name e.g. NewFolder(1)
+
+### Request ###
+
+#### Example ####
+
+```
+POST /files/folders/12345 HTTP/1.1
+Host: api.huddle.net
+Authorization: OAuth2 fooglybooglynooglybeep
+Content-Type: application/vnd.huddle.data+xml
+```
+```
+<folder title="My new folder" description="This folder will one day contain awesome things" />
+```
+
+### Response ###
+
+If successful, this response will return a [folder](Folder#Syntax).
+
+If a folder with the same title already exists within the folder, you will receive a [409 Conflict](HttpStatusCodes).
+
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+#### Example ####
+```
+HTTP/1.1 201 Created
+Content-Type: application/vnd.huddle.data+xml
+Location: https://api.huddle.net/folders/988665
+```
+```
+<folder xmlns="https://schema.huddle.net/2011/02/" title="My new folder" displayName="My new folder" description="This folder will one day contain awesome things">
+  <link rel="self" href="/files/folders/988665" />
+  <link rel="collection" href="files/pagedfolders/12345"
+  ... other folder elements ...
+</folder>
+```
+
+
+---
+
+## Moving a folder ##
+
+This resource supports moving a folder to a new location. If the authenticated user can move a folder, the folder resource will advertise a link with a @rel value of _move_. Note that the @href value of the move link is the same as the value for the edit link, since moving an item is in fact an edit operation. To move a folder, PUT a new link to this _move_ uri, with a @rel value of parent, and an @href value pointing to the new parent folder. For an overview of editing resource in Huddle see [editing resources](Resources#Editing_Resources).
+
+### Example ###
+
+In this example, the user wishes to move a folder which has a _self_ uri of `http://api.huddle.net/folders/`**1**, and a _parent_ uri of `http://api.huddle.net/folders/`**2**.
+
+The user wishes to move their folder to a new parent with a _self_ uri of `http://api.huddle.net/folders/`**3**. First, they retrieve the _move_ uri of the folder they wish to move.
+
+#### Request ####
+```
+GET /files/folders/1/edit HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+```
+
+#### Response ####
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
+```
+<folder title="My folder" displayName="My folder" description="">
+  <link rel="parent" href="/files/folders/2" />
+</folder>
+```
+
+The user then updates the parent link in the editable folder resource, setting the @href to the URI of the new parent folder, and PUTs it back to the server.
+
+#### Request ####
+```
+PUT /files/folders/1/edit HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+```
+```
+<folder title="my folder" description="">
+  <link rel="parent" href="/files/folders/3" />
+</folder>
+```
+
+
+#### Response ####
+
+The server responds with a 204 No content, and provides a link header with a @rel value of _parent_ pointing back to the updated folder.
+
+```
+HTTP/1.1 204 No Content
+Content-Type: application/vnd.huddle.data+xml
+Link: </folders/1>;rel="parent"
+```
+
+
+---
+
+## Sharing a folder ##
+
+It is possible to share the folder resource via the share link.
+
+```
+<link rel="share" href="..." />
+```
+
+See [Share](Share).
+
+
+---
+
+## Copying a folder ##
+
+The copy folder resource supports making a copy of a folder. This operation also copies the folder's sub-folders and documents.
+
+In order to copy a folder, the user must have write access to both the source folder and target folder. If any of the folder's sub-folders or documents cannot be copied, they will be silently skipped. The remaining sub-folders and documents will still be copied.
+
+The folder copy will have the same title and description as the original. If a folder with the same title already exists in the target folder, then the copied folder will be re-titled. For example, a copy of the folder "My Folder" would be re-titled "My Folder (1)".
+
+To copy a folder, first [retrieve the folder](Folder#Retrieving_a_folder) to get its _copy_ link, then POST to the folder's copy URI, including a link to the target folder in the body of the request (see Example below). Folders can be copied to the same folder, to another folder in the same workspace, or to a folder in another workspace.
+
+If the copy operation is successful, the copy folder endpoint will return a 201 Created response, along with the URI of the new folder copy in the Location header.
+
+It should be noted that this endpoint copies the top-level folder synchronously, but the folder's sub-folders and documents are copied asynchronously.
+
+### Example ###
+
+In this example, we will copy folder 123 to folder 456.
+
+#### Step 1. Retrieve the folder to get its copy link ####
+
+##### Request #####
+```
+GET .../files/folders/123 HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+##### Response #####
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
+```
+<folder>
+  <link rel="self" href=".../files/folders/123" />
+  <link rel="copy" href=".../files/folders/123/copy" />
+  ... other folder elements ...
+</folder>
+```
+
+#### Step 2. Post to the folder's copy URI ####
+
+##### Request #####
+```
+POST .../folders/123/copy HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```
+<copyFolder>
+  <targetFolder>
+    <link rel="self" href=".../files/folders/456" />  
+  </targetFolder>
+</copyFolder>
+```
+
+##### Response #####
+```
+HTTP/1.1 201 Created
+Content-Type: application/vnd.huddle.data+xml
+Location: .../files/folders/789
+```
+
+### Error Responses ###
+
+|Case|Response|
+|:---|:-------|
+|Folder does not exist|404 Not Found|
+|Folder is deleted|410 Gone|
+|Target folder not provided|400 Bad Request|
+|Target folder does not exist|404 Not Found|
+|Target folder is deleted|410 Gone|
+|User does not have permission to copy folders from the source folder|403 Forbidden|
+|User does not have permission to create folders in the target folder|403 Forbidden|
+
+# Syntax #
+
+## Example ##
+
+```
+<folder xmlns="http://schema.huddle.net/2011/02/" itemType="folder" title="An example folder" displayName="An example folder">
+  <link rel="self" href="/files/folders/988665" />
+  <link rel="collection" href="files/pagedfolders/12345" />
+  <link rel="parent" href="..." />
+  <link rel="delete" href="..." />
+  <link rel="bulk-delete" href="..." />
+  <link rel="bulk-move" href="..." />
+  <link rel="edit" href="..." />  
+  <link rel="create-folder" href="..." />
+  <link rel="create-document" href="..." />
+  <link rel="share" href="..." />
+  <link rel="copy" href="..." />
+  <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
+    <link rel="self" href="..." />
+    ... other actor elements ...
+  </actor>
+  <folders>
+    <folder title="Project ABC" description="Top secret">
+      <link rel="self" href="..." />
+      ... other folder elements ...
+    </folder>
+  </folders>
+  <documents>
+    <document title="Felix and Herbert" description="My pets">
+      <link rel="self" href="..." />  
+      ... other document elements ...
+    </document>
+  </documents>
+  <created>2011-10-10T09:02:17Z</created>
+  <updated>2011-10-10T09:03:17Z</updated>
+</folder>
+```
+
+## Properties ##
+
+| **Name** | **Description** |
+|:---------|:----------------|
+| folders  | A list of folders representing the **immediate child** folders of this folder. There is no provision currently for recursively fetching a folder hierarchy |
+| documents | A list of [documents](Document) representing the documents contained within the folder |
+| ancestry | The set of folders containing this folder, ordered from nearest ancestor to furthest ancestor |
+
+## Link relations ##
+
+| **Name** | **Description** | **Methods** |
+|:---------|:----------------|:------------|
+| self     | The current URI of this folder | GET         |
+| collection | The paged folder variant of this folder | GET         |
+| parent   | The folder which contains this folder | GET         |
+| create-document | The URI for [creating new files](#Create_a_document) in this folder. | POST        |
+| create-folder | The URI for [creating subfolders](#Create_a_subfolder) in this folder. | POST        |
+| changes  | The URI for [the changes](Changes) made to the folder since its creation. | GET         |
+| delete   | If the user has permission to delete this folder, they can do so at this URI | DELETE      |
+| bulk-delete | Allows bulk deletion of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Delete](BulkProcess#Bulk_Delete) for details. | POST        |
+| bulk-move| Allows bulk moves of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Move](BulkProcess#Bulk_Move) for details. | POST        |
+| edit     | If the user can update folder details, they can do so at this URI | PUT         |
+| move     | If the user can move a folder, they can do so at this URI. The URI is the same as the edit URI, but using a distinct link to advertise movability better indicates to the client that this operation is available | PUT         |
+| permissions | Returns the permissions currently in effect for this folder | GET         |
+| cascading-permissions | Setting folder permissions including all subfolders. See [CascadingPermissions](CascadingPermissions). | POST        |
+| workspace | Returns details of the workspace that this folder belongs to | GET         |
+| share    | To share the folder | POST        |
+| copy     | To copy the folder | POST        |
+
+## Schema ##
+
+```
+
+start |= folder
+
+folder = element h:folder { 
+  attribute title {xsd:string},
+  attribute description {xsd:string}?,
+
+  (empty | link + | (
+    link+,
+    actor,
+    element h:folders { folder* },
+    element h:documents { document* },
+    element h:created {xsd:dateTime},
+    element h:updated {xsd:dateTime}
+  ))
+}
+```
