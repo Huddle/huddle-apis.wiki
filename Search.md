@@ -2,11 +2,26 @@
 
 Search for document and folders
 
+* [Status](#status)
+* [Operations](#operations)
+    * [Searching for a document](#searchdocument)
+    * [Searching for a folder](#searchfolder)
+    * [Parameters](#parameters)
+    * [Properties](#properties)
+    * [Link relations](#link relations)
+    * [Schema](#schema)
+* [Query Language](#query language)
+    * [Words](#words)
+    * [Boolean Operators](#boolean operators)
+    * [OR](#or)
+    * [AND](#and)
+    * [Escaping Special Characters](#Escaping Special Characters)
+
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
-|Searching for a document|Beta        |
-|Query Language |Beta        |
+|Searching for a document|Beta|
+|Query Language          |Beta|
 
 # Operations #
 
