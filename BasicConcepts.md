@@ -21,7 +21,8 @@ This documentation uses the following conventions:
   1. **Attribute** names, are prefaced with an @, as in the following quote:
 > > If a document has binary content, it will advertise a [link](Link) with a @rel value of _content_ and a @title value giving the filename of the document.
   1. **URIs** are frequently omitted. Where we have not included a URI, the URI is replaced with an ellipsis ( ... ) as in:
-```
+
+```xml
    <link rel="self" href="..." />
 ```
 
@@ -41,11 +42,11 @@ To support developers in those scenarios, the Huddle API allows method overridin
 
 To override the HTTP method, use POST, and add the name of the method you are using to the URI. The following examples are semantically identical.
 
-```
+```http
 DELETE /some-resource HTTP/1.1
 ```
 
-```
+```http
 POST /some-resource!DELETE HTTP/1.1
 ```
 
@@ -57,7 +58,7 @@ Unless explicitly stated in the documentation for a resource, we will return the
 
 When working with an HTTP service, it is frequently useful to view the HTTP messages that are being sent and received. In particular, if you have a bug report, or a request for help, we would prefer you to include an HTTP request and response pair.
 
-Windows developers can use [Fiddler](http://fiddler2.com) which is the preferred tool at Huddle, and the source of all the HTTP examples given in this documentation.
+Windows developers can use [Fiddler](http://www.telerik.com/fiddler) which is the preferred tool at Huddle, and the source of all the HTTP examples given in this documentation.
 
 Mac users may wish to use [WireShark](http://blogs.msdn.com/b/ddietric/archive/2009/06/08/http-debugging-for-silverlight-developers-mac-os-x-edition.aspx) or [Charles](http://www.charlesproxy.com/).
 
