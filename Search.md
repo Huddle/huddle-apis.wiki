@@ -1,9 +1,6 @@
 # Summary #
 
-It is possible for a user to search for documents
-
-|  |
-|:-|
+Search for document and folders
 
 # Status #
 | **Operation** | **Status** |
@@ -21,7 +18,7 @@ When searching for a document the response will be an array of results, each wit
 
 #### Request ####
 
-```
+```http
 GET /files/search/documents?query=something&workspaceids=1,2,3 HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -29,7 +26,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response ####
 
-```
+```xml
 <search>
     <link rel="self" href="..." />
     <results>
@@ -55,7 +52,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 ### Pagination ###
 
-```
+```http
 GET /files/search/documents?query=something&workspaceids=1,2,3&page=2&pagesize=10 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -68,7 +65,7 @@ The `workspaceids` parameter is optional. If you do not provide it search will r
 Although optional, we strongly encourage you to provide a list of workspaces to search within.
 
 
-```
+```http
 GET /files/search/documents?query=something&workspaceids=1,3 HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -119,7 +116,7 @@ When searching for folders the response will be an array of results, each with a
 
 #### Request ####
 
-```
+```http
 GET /files/search/folders?query=something&workspaceid=1&from=2015-05-31T19%3A00%3A17%2B00%3A00 HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -127,7 +124,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response ####
 
-```
+```xml
 <search>
     <link rel="self" href="..." />
     <results>
