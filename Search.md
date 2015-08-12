@@ -91,7 +91,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ## Schema ##
 
 ```
-
 start = results
 
 results = element h:results {
@@ -105,7 +104,6 @@ result = element h:result {
   element h:summary{ xsd:string },
   element h:document{}
 }
-
 ```
 
 ## Searching for folders ##
