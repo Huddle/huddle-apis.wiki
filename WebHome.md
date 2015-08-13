@@ -34,8 +34,8 @@ Any Resource Identifier that identifies a "href-template" will also define varia
 
 |Resource Template Parameter|Parameter Description|
 |:--------------------------|:--------------------|
-|http://api.huddle.net/param/query_string|Query string for Search APIs|
-|http://api.huddle.net/param/workspace_id|Numerical Workspace Id|
+|http://api.huddle.net/param/query-string|Query string for Search APIs|
+|http://api.huddle.net/param/workspace-id|Numerical Workspace Id|
 
 More Parameters are defined on the [API "Home Document"](https://code.google.com/p/huddle-apis-dev/wiki/Home)
 
@@ -51,18 +51,18 @@ Content-Type: application/json-home
 {
   "resources": {
     "http://api.huddle.net/rel/dashboard": {
-      "href": "/myhuddle/"
+      "href": "..."
     },
     "http://api.huddle.net/rel/searchpage": {
-      "href-template": "/myhuddle/searchresults/{query_string}",
+      "href-template": ".../{query-string}",
       "href-vars": {
-        "query_string": "http://api.huddle.net/param/query_string"
+        "query_string": "http://api.huddle.net/param/query-string"
       }
     },
     "http://api.huddle.net/rel/workspacepage": {
-      "href-template": "/workspace/{workspace_id}/",
+      "href-template": ".../{workspace-id}/",
       "href-vars": {
-        "workspace_id": "http://api.huddle.net/param/workspace_id"
+        "workspace-id": "http://api.huddle.net/param/workspace-id"
       }
     }
   }

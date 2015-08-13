@@ -14,7 +14,7 @@
     * [Push Update Notifications](UpdateNotifications)
     * [What-If Header](WhatIfHeader)
     * [Web Home Document](WebHome)
-    * [Home Document](Home)
+    * [API Home Document](ApiHome)
   * [Resources](Resources)
     * [Actor](Actor)
     * [Approvals](Approvals)
