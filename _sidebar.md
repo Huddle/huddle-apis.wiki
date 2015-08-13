@@ -13,7 +13,7 @@
     * [Rate Limiting](RateLimiting)
     * [Push Update Notifications](UpdateNotifications)
     * [What-If Header](WhatIfHeader)
-    * [Website Home Document](WebHome)
+    * [Website Home Document](HomeWeb)
     * [API Home Document](ApiHome)
   * [Resources](Resources)
     * [Actor](Actor)
