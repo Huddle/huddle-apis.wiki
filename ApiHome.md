@@ -38,50 +38,46 @@ Any Resource Identifier that identifies a "href-template" will also define varia
 More Parameters are defined on the [Web "Home Document"](https://code.google.com/p/huddle-apis-dev/wiki/WebHome)
 
 ```
-GET /home HTTP/1.1
-Host: https://api.huddle.{TLD}
-Accept: application/json
-```
-
-```
 GET / HTTP/1.1
-Accept: application/json-home
+Accept: application/json
 Authorisation: OAuth Bearer frooty/mcnooty
+```
 
+```
 HTTP/1.1 200 OK
 Content-Type: application/json-home
 Host: https://api.huddle.{TLD}
 {
   "resources": {
     "http://api.huddle.net/rel/user-link": {
-      "href": "/users/12596384"
+      "href": "..."
     },
     "http://api.huddle.net/rel/user": {
-      "href-template": "/users/{user-id}/",
+      "href-template": ".../{user-id}/",
       "href-vars": {
         "user-id": "http://api.huddle.net/param/user-id"
       }
     },
     "http://api.huddle.net/rel/workspace": {
-      "href-template": "/workspace/{workspace-id}/",
+      "href-template": ".../{workspace-id}/",
       "href-vars": {
         "workspace-id": "http://api.huddle.net/param/workspace-id"
       }
     },
     "http://api.huddle.net/rel/people/workspaces": {
-      "href-template": "/people/workspaces/{workspace-id}",
+      "href-template": ".../{workspace-id}",
       "href-vars": {
         "workspace-id": "http://api.huddle.net/param/workspace-id"
       }
     },
     "http://api.huddle.net/rel/search/files": {
-      "href": "/files/search/documents/{query-string}",
+      "href": ".../{query-string}",
       "href-vars": {
         "query-string": "http://api.huddle.net/param/query-string"
       }
     },
     "http://api.huddle.net/rel/search/folders": {
-      "href": "/files/search/folders/{query-string}",
+      "href": ".../{query-string}",
       "href-vars": {
         "query-string": "http://api.huddle.net/param/query-string"
       }
