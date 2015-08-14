@@ -56,7 +56,7 @@ Content-Type: application/json-home
     "http://api.huddle.net/rel/searchpage": {
       "href-template": ".../{query-string}",
       "href-vars": {
-        "query_string": "http://api.huddle.net/param/query-string"
+        "query-string": "http://api.huddle.net/param/query-string"
       }
     },
     "http://api.huddle.net/rel/workspacepage": {
