@@ -78,6 +78,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   <link rel="copy" href="..." />
   <link rel="audittrail" href="..." />
   <link rel="printed" href="..." />
+  <link rel="viewed" href="..." />
   <link rel="make-offline" href="..." />
   <link rel="publish" href="..." />
   <link rel="publications" href="..." />
@@ -569,6 +570,7 @@ For details on document previews, see [Previews](Previews).
   <link rel="copy" href="..." />
   <link rel="audittrail" href="..." />
   <link rel="printed" href="..." />
+  <link rel="viewed" href="..." />
   <link rel="make-offline" href="..." />
   <link rel="publish" href="..." />
   <link rel="publications" href="..." />
@@ -690,6 +692,7 @@ For details on document previews, see [Previews](Previews).
 | audittrail | To get a list of changes made to the document. | GET         |
 | printed  | To add a "Printed" change to a document's audit trail. | POST        |
 | make-offline | To make this document available or unavailable in the current user's offline items collection, POST or DELETE respectively. Note that this link will only be shown if the account that the document belongs to has offline items functionality enabled | POST, DELETE |
+| viewed  | To add a "Viewed" change to a document's audit trail. | POST        |
 
 
 ## Schema ##

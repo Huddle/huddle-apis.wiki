@@ -138,58 +138,9 @@ Content-Length: 0
 Location: .../files/change-sets/document/123/3
 ```
 
-### Opened ###
-
-Document opening can be invoked on a disconnected client at a time other than download. For example, a disconnected client could download a lot of content ahead of time (implicit / automatic download) and thereafter a user could consume the Content.
-
-Therefore we should provide clients with the ability to specify document opened changes outside of the regular API entries.
-
-If the authenticated user is authorized to view a document, the [Document](Document) resource will advertise a link with a @rel value of _opened_. POSTing to this URI will add a change of type DocumentOpened to the document's [AuditTrail](AuditTrail).
-
-If the POST operation is successful, the endpoint will return a 201 Created response, along with the URI of the new change in the Location header.
-
-### Example ###
-
-#### Step 1. Retrieve the document to get its _opened_ link ####
-
-##### Request #####
-```
-GET .../files/documents/123  HTTP/1.1
-Accept: application/vnd.huddle.data+xml
-```
-
-##### Response #####
-```
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml
-```
-```
-<document title="My Document">
-  <link rel="self" href=".../files/documents/123" />
-  <link rel="opened" href=".../files/documents/123/audittrail/opened" />
-  ... other document elements ...
-</document>
-```
-
-#### Step 2. Post to the document's opened URI ####
-
-##### Request #####
-```
-POST .../files/documents/123/audittrail/opened  HTTP/1.1
-Content-Length: 0
-```
-
-##### Response #####
-```
-HTTP/1.1 201 Created
-Content-Length: 0
-Location: .../files/change-sets/document/123/3
-```
-
-
 ### Viewed ###
 
-Similarly to opening, a Document may be viewed on a disconnected client at a time other than download. For example, a disconnected client could download a lot of content ahead of time (implicit / automatic download) and thereafter a user could View the Content.
+Similarly to Printing, a Document may be viewed on a disconnected client at a time other than download. For example, a disconnected client could download a lot of content ahead of time (implicit / automatic download) and thereafter a user could View the Content.
 
 Therefore we should provide clients with the ability to specify document viewed changes outside of the regular API entries.
 
@@ -199,7 +150,7 @@ If the POST operation is successful, the endpoint will return a 201 Created resp
 
 ### Example ###
 
-#### Step 1. Retrieve the document to get its _viewed_ link ####
+#### Step 1. Retrieve the document to get its _"viewed"_ link ####
 
 ##### Request #####
 ```
@@ -215,7 +166,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 <document title="My Document">
   <link rel="self" href=".../files/documents/123" />
-  <link rel="viewed" href=".../files/documents/123/audittrail/viewed" />
+  <link rel="viewed" href=".../files/documents/123/versions/456/audittrail/viewed" />
   ... other document elements ...
 </document>
 ```
@@ -224,7 +175,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ##### Request #####
 ```
-POST .../files/documents/123/audittrail/viewed HTTP/1.1
+POST .../files/documents/123/versions/456/audittrail/viewed HTTP/1.1
 Content-Length: 0
 ```
 
