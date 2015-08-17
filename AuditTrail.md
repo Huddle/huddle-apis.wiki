@@ -2,8 +2,6 @@
 
 The AuditTrail resource represents a collection of changes made to a specific [document](Document) resource.
 
-|  |
-|:-|
 
 # Status #
 | **Operation** | **Status** |
@@ -35,7 +33,7 @@ Accept: application/vnd.huddle.data+xml
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <changes xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <link rel="self" href=".../files/documents/123/audittrail" />
   <change>
@@ -53,6 +51,7 @@ Content-Type: application/vnd.huddle.data+xml
     <createdDate>2013-05-08T13:52:29</createdDate>
     <versionNumber>1</versionNumber>
     <description>30</description>
+    <clientId>my.huddle</clientId>
   </change>
   <change>
     <link rel="self" href=".../files/change-sets/document/123/2" />
@@ -67,6 +66,7 @@ Content-Type: application/vnd.huddle.data+xml
     </actor>
     <createdDate>2013-05-07T10:21:03</createdDate>
     <versionNumber>1</versionNumber>
+    <clientId>my.huddle</clientId>
   </change>
   <change>
     <link rel="self" href=".../files/change-sets/document/123/1" />
@@ -80,6 +80,7 @@ Content-Type: application/vnd.huddle.data+xml
       <link rel="alternate" href=".../user/bjones" type="text/html" />
     </actor>
     <createdDate>2013-05-07T10:20:03</createdDate>
+    <clientId>my.huddle</clientId>
   </change>
 </changes>
 ```
@@ -115,7 +116,7 @@ Accept: application/vnd.huddle.data+xml
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <document title="My Document">
   <link rel="self" href=".../files/documents/123" />
   <link rel="printed" href=".../files/documents/123/audittrail/printed" />
@@ -163,7 +164,7 @@ Accept: application/vnd.huddle.data+xml
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <document title="My Document">
   <link rel="self" href=".../files/documents/123" />
   <link rel="viewed" href=".../files/documents/123/versions/456/audittrail/viewed" />
@@ -191,7 +192,7 @@ Location: .../files/change-sets/document/123/3
 # Syntax #
 
 ## Example ##
-```
+```xml
 <changes xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <link rel="self" href=".../files/documents/123/audittrail" />
   <change>
@@ -209,6 +210,7 @@ Location: .../files/change-sets/document/123/3
     <createdDate>2013-05-08T13:52:29</createdDate>
     <versionNumber>1</versionNumber>
     <description>30</description>
+    <clientId>my.huddle</clientId>
   </change>
   <change>
     <link rel="self" href=".../files/change-sets/document/123/2" />
@@ -223,6 +225,7 @@ Location: .../files/change-sets/document/123/3
     </actor>
     <createdDate>2013-05-07T10:21:03</createdDate>
     <versionNumber>1</versionNumber>
+    <clientId>my.huddle</clientId>
   </change>
   <change>
     <link rel="self" href=".../files/change-sets/document/123/1" />
@@ -236,6 +239,7 @@ Location: .../files/change-sets/document/123/3
       <link rel="alternate" href=".../user/bjones" type="text/html" />
     </actor>
     <createdDate>2013-05-07T10:20:03</createdDate>
+    <clientId>my.huddle</clientId>
   </change>
 </changes>
 ```
