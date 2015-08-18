@@ -2,7 +2,8 @@
 
 # Introduction #
 
-This document proposes a "home document" format for Huddle API Entry Points. This will represent a **new** Entry point for the Huddle API. The API will return links to a number of endpoints for Host of Huddle functioanlity, described using the [proposed json-home specification](http://tools.ietf.org/html/draft-nottingham-json-home-00)
+This document proposes a "home document" format for Huddle API Entry Points. 
+The API will return links to a number of endpoints for a host of Huddle functionality, described using the [proposed json-home specification](http://tools.ietf.org/html/draft-nottingham-json-home-00)
 
 The current [API Entry point](https://code.google.com/p/huddle-apis-dev/wiki/RootUri) is limited in that only a single link can be returned in the Location hearer. This focument is intended to provide an extendable method of specifying Entry points to various Huddle APIs.
 
@@ -31,7 +32,6 @@ Any Resource Identifier that identifies a "href-template" will also define varia
 
 |Resource Template Parameter|Parameter Description|
 |:--------------------------|:--------------------|
-|http://api.huddle.net/param/user-id|Numerical User Id    |
 |http://api.huddle.net/param/query-string|Query string for Search APIs|
 |http://api.huddle.net/param/workspace-id|Numerical Workspace Id|
 
@@ -40,7 +40,6 @@ More Parameters are defined on the [Web "Home Document"](https://code.google.com
 ```
 GET / HTTP/1.1
 Accept: application/json
-Authorisation: OAuth Bearer frooty/mcnooty
 ```
 
 ```
@@ -49,21 +48,6 @@ Content-Type: application/json-home
 Host: https://api.huddle.{TLD}
 {
   "resources": {
-    "http://api.huddle.net/rel/user-link": {
-      "href": "..."
-    },
-    "http://api.huddle.net/rel/user": {
-      "href-template": ".../{user-id}/",
-      "href-vars": {
-        "user-id": "http://api.huddle.net/param/user-id"
-      }
-    },
-    "http://api.huddle.net/rel/workspace": {
-      "href-template": ".../{workspace-id}/",
-      "href-vars": {
-        "workspace-id": "http://api.huddle.net/param/workspace-id"
-      }
-    },
     "http://api.huddle.net/rel/people/workspaces": {
       "href-template": ".../{workspace-id}",
       "href-vars": {
