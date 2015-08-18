@@ -118,6 +118,11 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   </publication>
   <approval>
      <status>Complete</status>
+     <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
+        <link rel="self" href="..." />
+        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="alternate" href="..." type="text/html" />
+     </actor> 
   </approval>
 </document>
 ```
@@ -666,7 +671,7 @@ For details on document previews, see [Previews](Previews).
 | views    | How many times the document content has been viewed. |
 | assignment | If the authenticated user has a document approval assignment for the latest version of the document, an assignment element will be present. See the [DocumentApprovals](DocumentApprovals) resource for more information |
 | publications scope | none = not published | public = published on the internet  |
-| approval | The approval for the document if applicable.  This currently only contains the approval status. |
+| approval | The approval for the document if applicable.  This currently only contains the approval status and requester. |
 
 ## Link relations ##
 

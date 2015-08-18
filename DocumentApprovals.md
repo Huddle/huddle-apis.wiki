@@ -45,6 +45,12 @@ Content-Type: application/vnd.huddle.data+xml
   
   <status>Open</status>
   <dueDate>2007-10-10T09:02:17Z</dueDate>  
+  
+  <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>  
 
   <assignments>
     <assignment>
@@ -111,6 +117,12 @@ Content-Type: application/vnd.huddle.data+xml
   
   <status>Open</status>
   <dueDate>2012-10-10T09:02:17Z</dueDate>  
+  
+  <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>  
 
   <assignments>
     <assignment>
@@ -180,6 +192,12 @@ Content-Type: application/vnd.huddle.data+xml
   
   <status>Open</status>
   <dueDate>2007-10-10T09:02:17Z</dueDate>  
+
+  <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>  
 
   <assignments>
     <assignment>
@@ -282,6 +300,12 @@ Content-Type: application/vnd.huddle.data+xml
   <status>Open</status>
   <dueDate>2012-10-10T09:02:17Z</dueDate>  
 
+  <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>  
+
   <assignments>
     <assignment>
       <link rel="self" href="..." />     
@@ -369,6 +393,12 @@ Content-Location : http://api.huddle.net/....
   <status>Open</status>
   <dueDate>2007-10-10T09:02:17Z</dueDate>  
 
+  <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>  
+
   <assignments>
     <assignment>
       <link rel="self" href="..." />     
@@ -418,6 +448,12 @@ Content-Location : http://api.huddle.net/....
   <status>Open</status>
   <dueDate>2007-10-10T09:02:17Z</dueDate>  
 
+  <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>  
+
   <assignments>
     <assignment>
       <link rel="self" href="..." />
@@ -457,6 +493,12 @@ Content-Location : http://api.huddle.net/....
   <link rel="approvalrequest" href="documents/123/approvals/request" />
 
   <status>Open</status>
+
+  <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>  
 
   <assignments>
     <assignment>
@@ -499,6 +541,12 @@ Content-Location : http://api.huddle.net/....
   <status>Open</status>
   <dueDate>2007-10-10T09:02:17Z</dueDate>  
 
+  <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>  
+
   <assignments>
     <assignment>
       <link rel="self" href="..." />
@@ -534,6 +582,7 @@ Content-Location : http://api.huddle.net/....
 |:---------|:----------------|
 | status (for the documentApproval element) | Present if the document has approval assignments. Value of 'Open' if there are still outstanding assignments, or 'Complete' if all approvals are complete |
 | dueDate  | Present if the document has approval assignments that require a completion date.  |
+| actor  | The actor will be of rel "requester".  This field will not be present if the approval was created before 2015-Sept.  |
 | assignment| An assignment represents a document approval request for one assignee. |
 | status (for the assignment element) | Value of 'Open' if assignee has yet to approve the [Document](Document) resource, or 'Complete' if assignee has approved the document |
 | completed | Present if the assigment status is in 'Complete' state. The date at which the assignee approved the document |
@@ -556,7 +605,8 @@ start = documentApprovals
 
 documentApprovals= element h:documentApprovals{
   link+,
-  element h:status? {"Complete"|"Open"}, 
+  element h:status? {"Complete"|"Open"},
+  actor, 
   element h:dueDate? {xsd:dateTime},
   element h:assignments{assignment*}
 }
