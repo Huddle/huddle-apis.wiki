@@ -119,7 +119,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```xml
 <document title="My Document">
   <link rel="self" href=".../files/documents/123" />
-  <link rel="printed" href=".../files/documents/123/audittrail/printed" />
+  <link rel="printed" href=".../files/documents/123/versions/456/audittrail/printed" />
   ... other document elements ...
 </document>
 ```
@@ -128,7 +128,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ##### Request #####
 ```
-POST .../files/documents/123/audittrail/printed  HTTP/1.1
+POST .../files/documents/123/versions/456/audittrail/printed  HTTP/1.1
 Content-Length: 0
 ```
 
