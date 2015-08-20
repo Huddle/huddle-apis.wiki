@@ -94,6 +94,26 @@ If conversion to the requested MIME type is not supported for your document, the
 
 Specifying a MIME type equal to that of the originally uploaded document is equivalent to specifying no MIME type at all (it will return the original content).
 
+### Example: retrieving the supported MIME types ###
+ 
+#### Request ####
+```http
+HEAD .../content HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Accept: application/pdf
+```
+
+#### Response ####
+
+```http
+HTTP/1.1 200 OK 
+Content-Type: application/pdf
+Content-Length: 198
+Content-Disposition: attachment; filename="filename.pdf"
+Supported-Accept: application/msword, text/plain, application/pdf
+Vary: Accept
+```
+
 ### Example: Content already generated ###
 Here, the client requests an `application/pdf` version of a document, for which a PDF conversion has already been carried out (perhaps by a previous user). The content is returned directly.
 
@@ -111,7 +131,7 @@ Client                            Server
 ```
 
 #### Request ####
-```
+```http
 GET .../content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/pdf
@@ -119,7 +139,7 @@ Accept: application/pdf
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 200 OK 
 Content-Type: application/pdf
 Content-Length: 198
@@ -175,7 +195,7 @@ Client                            Server
 ```
 
 #### Request ####
-```
+```http
 GET .../content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/pdf
@@ -183,7 +203,7 @@ Accept: application/pdf
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 202 Accepted 
 Location: .../conversion/fab4e9cd-d977-45f3-9aac-9efd8bcaa41f
 Supported-Accept: application/msword, text/plain, application/pdf
@@ -193,7 +213,7 @@ Vary: Accept
 Now the client follows the link in the `Location` header and learns that the conversion is still in progress:
 
 #### Request ####
-```
+```http
 GET .../conversion/fab4e9cd-d977-45f3-9aac-9efd8bcaa41f HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/json
@@ -201,7 +221,7 @@ Accept: application/json
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
@@ -217,7 +237,7 @@ Content-Type: application/json
 On the second poll, the conversion has completed:
 
 #### Request ####
-```
+```http
 GET .../conversion/fab4e9cd-d977-45f3-9aac-9efd8bcaa41f HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/json
@@ -225,7 +245,7 @@ Accept: application/json
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 303 See Other
 Location: .../content
 Content-Type: application/json
@@ -242,7 +262,7 @@ Content-Type: application/json
 Now the client can follow the redirect with the desired `Accept` header to re-issue the original request and get the content.
 
 #### Request ####
-```
+```http
 GET .../content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/pdf
@@ -250,7 +270,7 @@ Accept: application/pdf
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 200 OK 
 Content-Type: application/pdf
 Content-Length: 198
@@ -267,7 +287,7 @@ Vary: Accept
 Here the client sets the `Accept` header to a MIME type which is not one of the MIME types listed in the `Supported-Accept` header (in other words, conversion to that format is not supported for this document). The server responds with a 406 Not Acceptable, and the `Supported-Accept` header details the MIME types which are supported for that document.
 
 #### Request ####
-```
+```http
 GET .../content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: video/mp4
@@ -275,7 +295,7 @@ Accept: video/mp4
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 406 Not Acceptable
 Supported-Accept: application/msword, text/plain, application/pdf
 Vary: Accept
@@ -287,7 +307,7 @@ Vary: Accept
 While polling the progress endpoint, the client learns that the conversion process has failed due to an error. Retrying the conversion for this document _may_ result in success.
 
 #### Request ####
-```
+```http
 GET .../conversion/fab4e9cd-d977-45f3-9aac-9efd8bcaa41f HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/json
@@ -295,7 +315,7 @@ Accept: application/json
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
 
