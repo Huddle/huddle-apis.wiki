@@ -5,7 +5,7 @@
 This document proposes a "home document" format for Huddle API Entry Points. 
 The API will return links to a number of endpoints for a host of Huddle functionality, described using the [proposed json-home specification](http://tools.ietf.org/html/draft-nottingham-json-home-00)
 
-The current [API Entry point](https://code.google.com/p/huddle-apis-dev/wiki/RootUri) is limited in that only a single link can be returned in the Location hearer. This focument is intended to provide an extendable method of specifying Entry points to various Huddle APIs.
+The current [API Entry point](https://code.google.com/p/huddle-apis-dev/wiki/RootUri) is limited in that only a single link can be returned in the Location hearer. This document is intended to provide an extendable method of specifying Entry points to various Huddle APIs.
 
 ## Authorisation ##
 The Huddle API Home document requires authentication.
@@ -17,9 +17,6 @@ Each identifier is universal (regardless of {TLD} instance) within the Huddle En
 
 |Resource Identifier|Web Link Description|
 |:------------------|:-------------------|
-|http://api.huddle.net/rel/user-link|[Huddle User API](https://code.google.com/p/huddle-apis-dev/wiki/User) link|
-|http://api.huddle.net/rel/user|[Huddle User API](https://code.google.com/p/huddle-apis-dev/wiki/User) link template|
-|http://api.huddle.net/rel/workspace|[Huddle Workspace API](https://code.google.com/p/huddle-apis-dev/wiki/Workspace) link template|
 |http://api.huddle.net/rel/people/workspaces|[Huddle People Workspace API](https://code.google.com/p/huddle-apis-dev/wiki/Workspaces) link template|
 |http://api.huddle.net/rel/search/files|[Huddle Search Files API](https://code.google.com/p/huddle-apis-dev/wiki/Search) link template|
 |http://api.huddle.net/rel/search/folders|[Huddle Search Folders API](https://code.google.com/p/huddle-apis-dev/wiki/Search) link template|
