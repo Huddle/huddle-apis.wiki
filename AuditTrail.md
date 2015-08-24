@@ -2,7 +2,6 @@
 
 The AuditTrail resource represents a collection of changes made to a specific [document](Document) resource.
 
-
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|

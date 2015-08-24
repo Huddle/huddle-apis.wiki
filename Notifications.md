@@ -2,9 +2,6 @@
 
 Notifications are alerts of changes to content in Huddle. These include such events as new comments being added to a Document a user has created, requests for approval, and Documents that an author chose to share with other users.
 
-|  |
-|:-|
-
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
