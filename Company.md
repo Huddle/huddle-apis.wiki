@@ -84,10 +84,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       "href" : "people/companies/123/bulkdelete"
     },
     {
-      "rel" : "whitelist",
-      "href" : "people/companies/123/whitelist"
-    },
-    {
       "rel" : "published-documents",
       "href" : "publishing/companies/123"
     }],
