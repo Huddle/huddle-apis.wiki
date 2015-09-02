@@ -99,3 +99,4 @@ Content-Type: application/vnd.huddle.data+json
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
 |Not a Company Manager|403 Forbidden|
+|Whitelist not found for company|404 Not found|
