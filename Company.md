@@ -86,7 +86,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     {
       "rel" : "whitelist",
       "href" : "people/companies/123/whitelist"
-    }],
+    },
     {
       "rel" : "published-documents",
       "href" : "publishing/companies/123"
