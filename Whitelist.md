@@ -94,9 +94,16 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
+### Link relations ###
+|Name|Description|Methods|
+|self|The current URI of this company whitelist|GET|
+|parent|The URI of the company|GET|
+|edit|The URI to update the whitelist|PUT|
+
 ### Other Responses ###
 |Case|Response|
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
 |Not a Company Manager|403 Forbidden|
 |Whitelist not found for company|404 Not found|
+|POST, DELETE, PUT used|405 method not allowed|
