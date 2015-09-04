@@ -116,7 +116,7 @@ X-Allow-Invalid-Recipients: true
 
 | **Name** | **Description** |
 |:---------|:----------------|
-| message  | An optional message to attach to the share which the recipients will see. |
+| message  | An optional message to attach to the share which the recipients will see. Max length is 5000 characters. |
 
 ## Link relations ##
 
@@ -128,6 +128,8 @@ X-Allow-Invalid-Recipients: true
 If successful the request will return a 202 ACCEPTED.
 
 If the resource could not be shared with any of the recipients, the share will not take place and the response will return a 400 BAD REQUEST with a list of the recipients with whom the resource could not be shared.
+
+If the message is longer than 5000 characters then the share will not take place and the response will return a 400 BAD REQUEST.
 
 You will receive a link header to the share information resource.
 
