@@ -36,13 +36,35 @@ Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-```
+##### XML
+
+```xml
 <share>
     <link rel="recipient" href="..." />
     <link rel="recipient" href="..." />
     <link rel="recipient" href="..." />
     <message>Hey, take a look at this exhilarating TPS report!</message>
 </share>
+```
+
+##### JSON
+
+```json
+{
+    "recipients" : [
+        {
+            "rel" : "recipient",
+            "href" : "..."
+        },{
+            "rel" : "recipient",
+            "href" : "..."
+        },{
+            "rel" : "recipient",
+            "href" : "..."
+        }
+    ],
+    "message" : "Hey, take a look at this exhilarating TPS report!"
+}
 ```
 
 #### Request (without a message) ####
@@ -53,7 +75,8 @@ Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-```
+##### XML
+```xml
 <share>
     <link rel="recipient" href="..." />
     <link rel="recipient" href="..." />
@@ -61,7 +84,25 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 </share>
 ```
 
-#### Request (without a message, and optional header) ####
+##### JSON
+```json
+{
+    "recipients" : [
+        {
+            "rel" : "recipient",
+            "href" : "..."
+        },{
+            "rel" : "recipient",
+            "href" : "..."
+        },{
+            "rel" : "recipient",
+            "href" : "..."
+        }
+    ]
+}
+```
+
+#### Request (optional header) ####
 
 ```
 POST /documents/123/share HTTP/1.1
@@ -70,13 +111,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 X-Allow-Invalid-Recipients: true
 ```
 
-```
-<share>
-    <link rel="recipient" href="..." />
-    <link rel="recipient" href="..." />
-    <link rel="recipient" href="..." />
-</share>
-```
 
 ### Properties ###
 
