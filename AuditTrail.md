@@ -272,5 +272,6 @@ change = element h:change {
   element h:correlationId? {xsd:string}
   element h:versionNumber? {xsc:number}
   element h:description? {xsc:string}
+  element h:clientId? {xsc:string}
 }
 ```

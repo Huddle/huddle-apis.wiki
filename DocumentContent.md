@@ -39,6 +39,7 @@ Content-Length: 198
 Content-Disposition: attachment; filename="filename.txt"
 Supported-Accept: text/plain, application/pdf
 Vary: Accept
+x-download-reason: file-preview
 
 Hello - this is the content of your text file. You uploaded it to Huddle to keep it safe and 
 secure, but now it has been used in an API example by a bad developer and so everybody can see it. Oh no!
@@ -53,6 +54,21 @@ secure, but now it has been used in an API example by a bad developer and so eve
 | Content-Disposition | The filename of the file you are downloading |
 | Supported-Accept | A comma-separated list of MIME types to which your document may be converted. (This may differ between documents.) |
 | Vary     | Used to indicate that different `Accept` headers may provoke different responses |
+| x-download-reason     | Used to decribe the reason for download.  This value is then stored in the description field of the download activity entry |
+
+Note, only the following download reasons are supported;
+
+| Download reason code | Description |
+|:---------------------|:------------|
+| "unspecified" | Reason not known|
+| "other/{freetext reason}"| Other download reason (note, reason has max length of 100 chars)|
+| "file-preview"  | Download to preview file  |
+| "open-file-other-app"  | Download to open in another app  |
+| "offline-file"  | Automatic download for offline files  |
+| "offline-file-preview"  | Automatic download for offline files (preview)  |
+| "suggested-file-preview"  | Automatic download for suggested files |
+
+If x-download-reason is specified, but not one of the support values, a 400 Bad Request will be returned.
 
 ## Getting the content of a document in a different format ##
 
