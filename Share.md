@@ -2,13 +2,10 @@
 
 It is possible for a user to share a resource with a set of specified recipients.
 
-|  |
-|:-|
-
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
-|Sharing a resource|Beta        |
+|Sharing a resource|Live        |
 
 # Resources that support Sharing #
   * [Document](http://code.google.com/p/huddle-apis-dev/wiki/Document#Sharing_a_Document)
