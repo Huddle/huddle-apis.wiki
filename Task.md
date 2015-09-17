@@ -2,13 +2,6 @@
 
 Tasks represent work items to be completed by an arbitary set of assignees.
 
-## Beta warning ##
-
-The calendar APIs are in Beta and differ in format to the other APIs documented here, documentation about how to use the calendar APIs can be found at the CalendarApi page.
-
-|  |
-|:-|
-
 # Operations #
 
 ## Create a task ##

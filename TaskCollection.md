@@ -10,13 +10,6 @@ Apart from the convenient creation and deletion of the tasks within a collection
 
 Please note that when creating task collection, it's not possible to specify a due date: tasks created as part of a collection necessarily have no due date at the time of creation (though due dates may be added to tasks individually once they've been created).
 
-## Beta warning ##
-
-The calendar APIs are in Beta and differ in format to the other APIs documented here, documentation about how to use the calendar APIs can be found at the CalendarApi page.
-
-|  |
-|:-|
-
 # Operations #
 
 ## Create a task collection ##
