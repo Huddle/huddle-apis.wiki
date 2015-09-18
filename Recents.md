@@ -56,6 +56,7 @@ Last-Modified: Thu, 14 Oct 2014 11:11:11 GMT
   <recentitem type="Document">
     <link rel="delete" href="..." />
     <link rel="self" href="..." />
+    <link rel="alternate" href="..." />
     <title="A recent file document 1 title">
     <contenttype>text/plain</contenttype>
     <workspacetitle>"The parent workspace for document 1" />
@@ -65,6 +66,7 @@ Last-Modified: Thu, 14 Oct 2014 11:11:11 GMT
   <recentitem type="document">
     <link rel="delete" href="..." />
     <link rel="self" href="..." />
+    <link rel="alternate" href="..." />
     <title="A recent file document 2 title">
     <contenttype>text/plain</contenttype>
     <workspacetitle>"The parent workspace for document 2" />
@@ -111,6 +113,10 @@ Last-Modified: Thu, 14 Oct 2014 11:11:11 GMT
         {
           "rel": "self",
           "href": "..."
+        },
+        {
+          "rel": "alternate",
+          "href": "..."
         }
       ],
       "title": "A recent file document 1 title",
@@ -128,6 +134,10 @@ Last-Modified: Thu, 14 Oct 2014 11:11:11 GMT
         },
         {
           "rel": "self",
+          "href": "..."
+        },
+        {
+          "rel": "alternate",
           "href": "..."
         }
       ],
