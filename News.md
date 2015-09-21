@@ -38,23 +38,34 @@ GET https://{host}/v1/json/whats-new
 
 This call gets the news for the authenticated user
 ### Example Response ###
-```
-{"Data": 
-   [{"DateAdded":{"Day":7,"Hour":10,"Minute":52,"Month":8,"Year":2008},
-   "Description":"test", 
-   "DisplayName":"Test User for Whats new Ip Restriction test",
-   "TargetId":382720, 
-   "TargetText":"I should appear in tests", 
-   "TargetType":"Whiteboard",
-   "UpdatedItemDataType": "whiteboard",
-   "Uri":null, 
-   "UserId":382694,
-   "UserAvatar":"...", 
-   "VersionNumber":1, 
-   "WorkspaceId":382713, 
-   "WorkspaceTitle":"Open workspace" }], 
-"Error":null,"
-Success":true}
+```json
+{
+    "Data": [
+        {
+            "DateAdded": {
+                "Day": 7,
+                "Hour": 10,
+                "Minute": 52,
+                "Month": 8,
+                "Year": 2008
+            },
+            "Description": "test",
+            "DisplayName": "Test User for Whats new Ip Restriction test",
+            "TargetId": 382720,
+            "TargetText": "I should appear in tests",
+            "TargetType": "Whiteboard",
+            "UpdatedItemDataType": "whiteboard",
+            "Uri": null,
+            "UserId": 382694,
+            "UserAvatar": "...",
+            "VersionNumber": 1,
+            "WorkspaceId": 382713,
+            "WorkspaceTitle": "Open workspace"
+        }
+    ],
+    "Error": null,
+    "Success": true
+}
 ```
 # Error Codes #
 400: The id provided could not be recognised
