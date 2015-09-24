@@ -23,7 +23,7 @@ The API is hosted on its own website 'member'
 #### Request ####
 
 ```
-GET /members/autocomplete?q=isi&hits=10
+GET /members/companies/{companyId}/autocomplete?q=isi&hits=10
 Accept: application/vnd.huddle.data+xml (or+json)
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
