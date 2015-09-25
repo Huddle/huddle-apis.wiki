@@ -37,7 +37,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
 ```
 <membersAutocomplete>
     <link rel="self" href="..." />
@@ -48,6 +51,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
         </actor>
     </members>
 </membersAutocomplete>
+```
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
 ```
 ```
 {
