@@ -76,5 +76,15 @@ Content-Type: application/json
 
 401: Authentication Error
 
+### TargetTypes
+Comment
+Document
+Task
+User
 
+### Operation Types
+Create
+Update
+Delete
+Restore
 
