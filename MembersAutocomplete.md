@@ -16,6 +16,14 @@ The Members Autocomplete API provides a list of Members filtered by a query. It 
 
 When autocompleting Members, the response will contain an array of Members that match the query across the start of firstname, lastname or email. Members are filtered by the Companies of which the authenticated Identity is a Member. Actor is an abbreviated Member resource.
 
+The company id in the request does not alter the query or results however it will return a 403 if the id passed in is in a list of disabled companies defined in the website's web config. 
+For example if a user belongs to companies 1,2 and company 2 is disabled. 
+
+|Request|Result|
+|/members/companies/1/autocomplete?q=bob|Returns a search result over members within companies 1 and 2|
+|/members/companies/2/autocomplete?q=bob|Returns a 403 response|
+|/members/companies/3/autocomplete?q=bob|Returns a search result over members within companies 1 and 2|
+
 The API is hosted on its own website 'member'
 
 ### Example ###
@@ -82,3 +90,4 @@ Note: Unlike elsewhere in the API, the Actor links do not currently include self
 |Hits more than 20|400 Bad request|
 |POST, DELETE, PUT used|405 Method not allowed|
 |Elastic Search is unavailable|503 Service unavailable|
+|company id is in the list of disabled companies|403|
