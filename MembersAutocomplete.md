@@ -5,6 +5,11 @@ The Members Autocomplete API provides a list of Members filtered by a query. It 
 |  |
 |:-|
 
+# Configuration Notes #
+The list of disabled companies are added in the app settings of the web config. The company ids need to be comma seperated without any spaces, otherwise the website will fail to start up correctly. 
+
+Example:   <add key="DisabledCompanies" value="1,2,3"/>
+
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
