@@ -18,7 +18,7 @@ If a document has multiple versions the content link will point to the content o
 
 A 204 HTTP No Content response will be returned from this endpoint in the case where the document has no binary content.
 
-The endpoint accepts an optional query string argument, wasGetImplicit,  to signify the download is implicit, i.e. the associated user did not expressly choose to download the content. For example - the client application is caching / pre-fetching ahead of explicit use. If not specified, the flag will be assumed false. When set the flag ensures a different Activity entry is logged - `DocumentDownloadedImplicit` rather than `DocumentDownloaded`.
+
 
 ### Example ###
 
@@ -39,6 +39,7 @@ Content-Length: 198
 Content-Disposition: attachment; filename="filename.txt"
 Supported-Accept: text/plain, application/pdf
 Vary: Accept
+x-download-reason: file-preview
 
 Hello - this is the content of your text file. You uploaded it to Huddle to keep it safe and 
 secure, but now it has been used in an API example by a bad developer and so everybody can see it. Oh no!
@@ -53,30 +54,21 @@ secure, but now it has been used in an API example by a bad developer and so eve
 | Content-Disposition | The filename of the file you are downloading |
 | Supported-Accept | A comma-separated list of MIME types to which your document may be converted. (This may differ between documents.) |
 | Vary     | Used to indicate that different `Accept` headers may provoke different responses |
+| x-download-reason     | Used to decribe the reason for download.  This value is then stored in the description field of the download activity entry |
 
-### Example - get content to cache for future use ###
+Note, only the following download reasons are supported;
 
-In this example we request the content of a document as before, however now with the optional parameter, wasGetImplicit set to true. All other details remain as before.
+| Download reason code | Description |
+|:---------------------|:------------|
+| "unspecified" | Reason not known|
+| "other/{freetext reason}"| Other download reason (note, reason has max length of 100 chars)|
+| "file-preview"  | Download to preview file  |
+| "open-file-other-app"  | Download to open in another app  |
+| "offline-file"  | Automatic download for offline files  |
+| "offline-file-preview"  | Automatic download for offline files (preview)  |
+| "suggested-file-preview"  | Automatic download for suggested files |
 
-#### Request ####
-```
-GET .../files/documents/123/content?wasGetImplicit=true HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-
-#### Response ####
-```
-HTTP/1.1 200 OK 
-Content-Type: text/plain
-Content-Length: 198
-Content-Disposition: attachment; filename="filename.txt"
-Supported-Accept: text/plain, application/pdf
-Vary: Accept
-
-Hello - this is the content of your text file. You uploaded it to Huddle to keep it safe and 
-secure, but now it has been used in an API example by a bad developer and so everybody can see it. Oh no!
-```
-
+If x-download-reason is specified, but not one of the support values, a 400 Bad Request will be returned.
 
 ## Getting the content of a document in a different format ##
 
@@ -88,7 +80,7 @@ Supported MIME types for a given document will be indicated by a `Supported-Acce
 
 If there already exists a converted copy of the document with the correct format, the binary content of that copy will be immediately returned in the response to the GET request, with a 200 OK status code.
 
-If the document doesn't have a version with the MIME type specified by the `Accept` header, one will need to be generated. The response to your GET request will have a _202 Accepted_ status code and a `Location` header containing a link at which you can monitor the generation process. When the converted document has been generated, the progress endpoint will return a _303 See Other_ status code and a `Location` header containing the content download URI for your document. Issuing a GET to that endpoint with your original Accept header will return the content. If the conversion fails, the progress endpoint will return a _500 Internal Server Error_; the response body will contain an error message describing the failure.
+If the document doesn't have a version with the MIME type specified by the `Accept` header, one will need to be generated. The response to your GET request will have a _202 Accepted_ status code and a `Location` header containing a link at which you can monitor the generation process. When the converted document has been generated, the progress endpoint will return a _200 OK_ status code and a a link containing the content download URI for your document. Issuing a GET to that endpoint with your original Accept header will return the content. If the conversion fails, the progress endpoint will return a _500 Internal Server Error_; the response body will contain an error message describing the failure.
 
 If conversion to the requested MIME type is not supported for your document, the `content` response will contain a _406 Not Acceptable_ status code, along with a list of MIME types that are supported for that document.
 
@@ -179,8 +171,8 @@ Client                            Server
   | ------------------------------> |
   |                                 |
   | <------------------------------ |
-  |          303 See Other          |
-  |    Location: .../content/...    |
+  |          200 Accepted           |
+  |    Link: .../content/...        |
   |      (conversion complete)      |
   |                                 |
   |                                 |
@@ -205,7 +197,7 @@ Accept: application/pdf
 
 ```http
 HTTP/1.1 202 Accepted 
-Location: .../conversion/fab4e9cd-d977-45f3-9aac-9efd8bcaa41f
+Location: .../versions/235253235/conversion/application%2Fpdf
 Supported-Accept: application/msword, text/plain, application/pdf
 Vary: Accept
 ```
@@ -214,7 +206,7 @@ Now the client follows the link in the `Location` header and learns that the con
 
 #### Request ####
 ```http
-GET .../conversion/fab4e9cd-d977-45f3-9aac-9efd8bcaa41f HTTP/1.1
+GET .../versions/235253235/conversion/application%2Fpdf HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/json
 ```
@@ -228,7 +220,7 @@ Content-Type: application/json
 {
     "status": "InProgress",
     "links": [
-        {"rel": "self", "href": ".../conversion/fab4e9cd-d977-45f3-9aac-9efd8bcaa41f"},
+        {"rel": "self", "href": ".../versions/235253235/conversion/application%2Fpdf"},
         {"rel": "content":, "href": ".../content"}
     ]
 }
@@ -238,7 +230,7 @@ On the second poll, the conversion has completed:
 
 #### Request ####
 ```http
-GET .../conversion/fab4e9cd-d977-45f3-9aac-9efd8bcaa41f HTTP/1.1
+GET .../versions/235253235/conversion/application%2Fpdf HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/json
 ```
@@ -246,14 +238,13 @@ Accept: application/json
 #### Response ####
 
 ```http
-HTTP/1.1 303 See Other
-Location: .../content
+HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
     "status": "Complete",
     "links": [
-        {"rel": "self", "href": ".../conversion/fab4e9cd-d977-45f3-9aac-9efd8bcaa41f"},
+        {"rel": "self", "href": ".../versions/235253235/conversion/application%2Fpdf"},
         {"rel": "content":, "href": ".../content"}
     ]
 }
@@ -308,7 +299,7 @@ While polling the progress endpoint, the client learns that the conversion proce
 
 #### Request ####
 ```http
-GET .../conversion/fab4e9cd-d977-45f3-9aac-9efd8bcaa41f HTTP/1.1
+GET .../versions/235253235/conversion/application%2Fpdf HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/json
 ```
@@ -318,13 +309,4 @@ Accept: application/json
 ```http
 HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
-
-{
-    "status": "Failed",
-    "links": [
-        {"rel": "self", "href": ".../conversion/fab4e9cd-d977-45f3-9aac-9efd8bcaa41f"},
-        {"rel": "content":, "href": ".../content"}
-    ],
-    "error": "Conversion failed"
-}
 ```

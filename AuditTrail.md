@@ -32,7 +32,7 @@ Accept: application/vnd.huddle.data+xml
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <changes xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <link rel="self" href=".../files/documents/123/audittrail" />
   <change>
@@ -50,6 +50,7 @@ Content-Type: application/vnd.huddle.data+xml
     <createdDate>2013-05-08T13:52:29</createdDate>
     <versionNumber>1</versionNumber>
     <description>30</description>
+    <clientId>my.huddle</clientId>
   </change>
   <change>
     <link rel="self" href=".../files/change-sets/document/123/2" />
@@ -64,6 +65,7 @@ Content-Type: application/vnd.huddle.data+xml
     </actor>
     <createdDate>2013-05-07T10:21:03</createdDate>
     <versionNumber>1</versionNumber>
+    <clientId>my.huddle</clientId>
   </change>
   <change>
     <link rel="self" href=".../files/change-sets/document/123/1" />
@@ -77,6 +79,7 @@ Content-Type: application/vnd.huddle.data+xml
       <link rel="alternate" href=".../user/bjones" type="text/html" />
     </actor>
     <createdDate>2013-05-07T10:20:03</createdDate>
+    <clientId>my.huddle</clientId>
   </change>
 </changes>
 ```
@@ -112,10 +115,10 @@ Accept: application/vnd.huddle.data+xml
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <document title="My Document">
   <link rel="self" href=".../files/documents/123" />
-  <link rel="printed" href=".../files/documents/123/audittrail/printed" />
+  <link rel="printed" href=".../files/documents/123/versions/456/audittrail/printed" />
   ... other document elements ...
 </document>
 ```
@@ -124,7 +127,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ##### Request #####
 ```
-POST .../files/documents/123/audittrail/printed  HTTP/1.1
+POST .../files/documents/123/versions/456/audittrail/printed  HTTP/1.1
 Content-Length: 0
 ```
 
@@ -137,7 +140,7 @@ Location: .../files/change-sets/document/123/3
 
 ### Viewed ###
 
-Similarly to opening, a Document may be viewed on a disconnected client at a time other than download. For example, a disconnected client could download a lot of content ahead of time (implicit / automatic download) and thereafter a user could View the Content.
+Similarly to Printing, a Document may be viewed on a disconnected client at a time other than download. For example, a disconnected client could download a lot of content ahead of time (implicit / automatic download) and thereafter a user could View the Content.
 
 Therefore we should provide clients with the ability to specify document viewed changes outside of the regular API entries.
 
@@ -147,7 +150,7 @@ If the POST operation is successful, the endpoint will return a 201 Created resp
 
 ### Example ###
 
-#### Step 1. Retrieve the document to get its _viewed_ link ####
+#### Step 1. Retrieve the document to get its _"viewed"_ link ####
 
 ##### Request #####
 ```
@@ -160,10 +163,10 @@ Accept: application/vnd.huddle.data+xml
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <document title="My Document">
   <link rel="self" href=".../files/documents/123" />
-  <link rel="viewed" href=".../files/documents/123/audittrail/viewed" />
+  <link rel="viewed" href=".../files/documents/123/versions/456/audittrail/viewed" />
   ... other document elements ...
 </document>
 ```
@@ -172,7 +175,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ##### Request #####
 ```
-POST .../files/documents/123/audittrail/viewed HTTP/1.1
+POST .../files/documents/123/versions/456/audittrail/viewed HTTP/1.1
 Content-Length: 0
 ```
 
@@ -188,7 +191,7 @@ Location: .../files/change-sets/document/123/3
 # Syntax #
 
 ## Example ##
-```
+```xml
 <changes xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <link rel="self" href=".../files/documents/123/audittrail" />
   <change>
@@ -206,6 +209,7 @@ Location: .../files/change-sets/document/123/3
     <createdDate>2013-05-08T13:52:29</createdDate>
     <versionNumber>1</versionNumber>
     <description>30</description>
+    <clientId>my.huddle</clientId>
   </change>
   <change>
     <link rel="self" href=".../files/change-sets/document/123/2" />
@@ -220,6 +224,7 @@ Location: .../files/change-sets/document/123/3
     </actor>
     <createdDate>2013-05-07T10:21:03</createdDate>
     <versionNumber>1</versionNumber>
+    <clientId>my.huddle</clientId>
   </change>
   <change>
     <link rel="self" href=".../files/change-sets/document/123/1" />
@@ -233,6 +238,7 @@ Location: .../files/change-sets/document/123/3
       <link rel="alternate" href=".../user/bjones" type="text/html" />
     </actor>
     <createdDate>2013-05-07T10:20:03</createdDate>
+    <clientId>my.huddle</clientId>
   </change>
 </changes>
 ```
@@ -266,5 +272,6 @@ change = element h:change {
   element h:correlationId? {xsd:string}
   element h:versionNumber? {xsc:number}
   element h:description? {xsc:string}
+  element h:clientId? {xsc:string}
 }
 ```

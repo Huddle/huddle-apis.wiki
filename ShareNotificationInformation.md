@@ -2,9 +2,6 @@
 
 This endpoint tells you which users were involved in a share action.  See [document share](Document#Sharing_a_document) and [folder share](Folder#Sharing_a_folder).
 
-|  |
-|:-|
-
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|

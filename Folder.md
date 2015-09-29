@@ -6,9 +6,6 @@ Folders in Huddle are conceptually similar to folders on a hard drive in that fo
 
 [Access controls](BasicConcepts#AccessControlEntries) can be set on a folder to allow different groups of people to read, write, and delete those documents.
 
-|  |
-|:-|
-
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
@@ -78,8 +75,8 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
     <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
       <link rel="self" href="..." />
       ... other actor elements...
-    </actor> 
-  </actors> 
+    </actor>
+  </actors>
   <folders>
     <folder title="sub folder" description="my subfolder">
         <link rel="self" href="..." />
@@ -94,6 +91,9 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
   </documents>
   <created>2007-10-10T09:02:17Z</created>
   <updated>2007-01-01T00:02:03Z</updated>
+  <workspace title="My workspace">
+    <link rel="self" href="..." />
+  </workspace>
 </folder>
 ```
 
@@ -279,6 +279,8 @@ Uploading files via the Huddle API is a two-step process.
   1. To create a new document, issue a POST request to the [create-document URI](#Link_relations) with an empty [Document](Document).
   1. Once a document has been created, you may upload content to its upload URI.
 
+The initial POST request must include the mime type and the size in bytes of the document content in the `X-Upload-Content-Type` and `X-Upload-Content-Length`, respectively.
+
 For more information on uploading files, see [UploadingDocuments](UploadingDocuments).
 
 ### Request ###
@@ -289,6 +291,8 @@ POST /files/folders/12345/documents HTTP/1.1
 Host: api.huddle.net
 Authorization: OAuth2 fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
+X-Upload-Content-Type: application/msword
+X-Upload-Content-Length: 54126
 ```
 ```
 <document title="TPS report May 2010" description="relentlessly mundane and enervating." extension=".doc" />
@@ -317,10 +321,10 @@ Content-Type: application/vnd.huddle.data+xml
 Location: http://api.huddle.net/documents/83847
 ```
 ```
-<document xmlns="https://schema.huddle.net/2011/02/" 
+<document xmlns="https://schema.huddle.net/2011/02/"
           title="TPS report May 2010" description="relentlessly mundane and enervating.">   
   <link rel="self" href="..." />
-   
+
       ... other document elements ...
 </document>
 ```
@@ -701,7 +705,7 @@ Location: .../files/folders/789
 
 start |= folder
 
-folder = element h:folder { 
+folder = element h:folder {
   attribute title {xsd:string},
   attribute description {xsd:string}?,
 

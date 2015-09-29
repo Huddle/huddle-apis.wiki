@@ -18,10 +18,11 @@ Search for document and folders
     * [Escaping Special Characters](#Escaping Special Characters)
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Searching for a document|Beta|
-|Query Language          |Beta|
+| **Operation** | **Status**    |
+|:--------------|:--------------|
+|Searching for a document| Beta |
+|Searching for a folder  | Beta |
+|Query Language          | Beta |
 
 # Operations #
 
@@ -61,8 +62,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | **Name** | **Description** | **Methods** | **Optional** |
 |:---------|:----------------|:------------|:-------------|
 | query    | The term to search for (truncates to 150 characters) | GET         | No           |
-| page     | The page of results to return. Default: 1 | GET         | Yes          |
-| pagesize | Number of elements to return per page, between 10 - 100. Default: 10 | GET         | Yes          |
+| pagesize | The maximum number of elements to return, between 1 - 100. Default: 100 | GET         | Yes          |
 | workspaceids | A comma separated lists of workspace ids | GET         | Yes          |
 
 ### Pagination ###
@@ -98,10 +98,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The current URI of this search. | GET         |
-| next     | The URI of the next set of search results ordered from most to least relevant. | GET         |
-| prev     | The URI of the previous set of search results ordered from most to least relevant. | GET         |
-| first    | The URI of the most relevant set of search results. | GET         |
-| last     | The URI of the least relevant set of search results. | GET         |
 
 ## Schema ##
 
@@ -167,6 +163,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | **Name** | **Description** | **Methods** | **Optional** |
 |:---------|:----------------|:------------|:-------------|
 | query    | The term to search for (truncates to 150 characters) | GET         | No           |
+| pagesize | The maximum number of elements to return, between 1 - 100. Default: 100 | GET         | Yes          |
 | workspaceids | A comma separated lists of workspace ids | GET         | Yes          |
 | from     | The date to start the search from in encoded ISO 8601 format | GET         | Yes          |
 

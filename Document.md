@@ -4,8 +4,6 @@ Documents represent files stored within Huddle, such as spreadsheets or images. 
 
 Documents have a locking mechanism which prevents others from modifying them. See [lock](Lock).
 
-|  |
-|:-|
 
 # Status #
 | **Operation** | **Status** |
@@ -78,6 +76,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   <link rel="copy" href="..." />
   <link rel="audittrail" href="..." />
   <link rel="printed" href="..." />
+  <link rel="viewed" href="..." />
   <link rel="make-offline" href="..." />
   <link rel="publish" href="..." />
   <link rel="publications" href="..." />
@@ -117,6 +116,11 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   </publication>
   <approval>
      <status>Complete</status>
+     <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
+        <link rel="self" href="..." />
+        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="alternate" href="..." type="text/html" />
+     </actor>
   </approval>
 </document>
 ```
@@ -271,6 +275,7 @@ This resource supports creating a new version of a document.
 If the authenticated user can create a new version, the document resource will advertise a link with a @rel value of _create-version_.
 
 To create a new version POST to the _create-version_ URI with either an empty body or a document version representation (see example below). The document version consists of optional title and description attributes. Note that if these attributes are omitted, the previous version's title and description values are used.
+The initial POST request must include the mime type and the size in bytes of the document content in the `X-Upload-Content-Type` and `X-Upload-Content-Length`, respectively.
 
 If the document is locked by someone else, then this operation will fail with a [409 Conflict](HttpStatusCodes) response that contains information about the [lock](Lock).
 
@@ -285,6 +290,8 @@ POST .../files/documents/12345/version HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Content-Length: 102
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
+X-Upload-Content-Type: application/msword
+X-Upload-Content-Length: 54126
 ```
 ```
 <documentVersion xmlns="http://schema.huddle.net/2011/02/" title="document title" description="document description" versionNote="document note" extension=".doc" />
@@ -548,7 +555,7 @@ For details on document previews, see [Previews](Previews).
 #### A document ####
 ```
 <document xmlns="http://schema.huddle.net/2011/02/" itemType="Document" title="TPS report May 2010" description="relentlessly mundane and enervating.">
-  
+
   <link rel="self" href="..." />
   <link rel="parent" href="..." title="..."/>
   <link rel="edit" href="..." />
@@ -569,6 +576,7 @@ For details on document previews, see [Previews](Previews).
   <link rel="copy" href="..." />
   <link rel="audittrail" href="..." />
   <link rel="printed" href="..." />
+  <link rel="viewed" href="..." />
   <link rel="make-offline" href="..." />
   <link rel="publish" href="..." />
   <link rel="publications" href="..." />
@@ -576,7 +584,7 @@ For details on document previews, see [Previews](Previews).
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
-  </actor> 
+  </actor>
   <actor name="Barry Potter" email="barry.potter@example.com" rel="updated-by">
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
@@ -637,7 +645,7 @@ For details on document previews, see [Previews](Previews).
 ```
 <document itemType="Document" title="My Document">
   <link rel="self" href="..." />
-  ... other document elements ... 
+  ... other document elements ...
   <lock>
     <link rel="self" href="..." />
     <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
@@ -664,7 +672,7 @@ For details on document previews, see [Previews](Previews).
 | views    | How many times the document content has been viewed. |
 | assignment | If the authenticated user has a document approval assignment for the latest version of the document, an assignment element will be present. See the [DocumentApprovals](DocumentApprovals) resource for more information |
 | publications scope | none = not published | public = published on the internet  |
-| approval | The approval for the document if applicable.  This currently only contains the approval status. |
+| approval | The approval for the document if applicable.  This currently only contains the approval status and requester. |
 
 ## Link relations ##
 
@@ -690,6 +698,7 @@ For details on document previews, see [Previews](Previews).
 | audittrail | To get a list of changes made to the document. | GET         |
 | printed  | To add a "Printed" change to a document's audit trail. | POST        |
 | make-offline | To make this document available or unavailable in the current user's offline items collection, POST or DELETE respectively. Note that this link will only be shown if the account that the document belongs to has offline items functionality enabled | POST, DELETE |
+| viewed  | To add a "Viewed" change to a document's audit trail. | POST        |
 
 
 ## Schema ##
@@ -702,7 +711,7 @@ document = element h:document {
   attribute itemType {xsd:string},
   attribute title {xsd:string},
   attribute description {xsd:string}?,
-  
+
   (empty | link + |
 	(
 	  link+,
