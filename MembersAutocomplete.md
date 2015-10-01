@@ -91,4 +91,3 @@ Note: Unlike elsewhere in the API, the Actor links do not currently include self
 |Hits more than 20|400 Bad request|
 |POST, DELETE, PUT used|405 Method not allowed|
 |Elastic Search is unavailable|503 Service unavailable|
-|company id is in the list of disabled companies|403|
