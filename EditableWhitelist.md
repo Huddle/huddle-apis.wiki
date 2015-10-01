@@ -29,9 +29,9 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ```
 <whitelist>
-  <enabled>true<enabled>
+  <enabled>true</enabled>
   <entries>
-    <entry>@huddle.net<entry>
+    <entry>@huddle.net</entry>
     <entry>dom@yahoo.com</entry>
   </entries>
   <workspaces>
@@ -94,9 +94,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```
 <whitelist>
-  <enabled>true<enabled>
+  <enabled>true</enabled>
   <entries>
-    <entry>@huddle.net<entry>
+    <entry>@huddle.net</entry>
     <entry>dom@yahoo.com</entry>
   </entries>
   <workspaces>
