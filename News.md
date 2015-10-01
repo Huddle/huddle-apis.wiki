@@ -74,18 +74,18 @@ Content-Type: application/json
 ```
 
 ### Response Data
-*`Action order:`File Added|File Updated|User Joined WS|Task Added|Task Updated|Comment added to Doc
+* `Action order:`File Added|File Updated|User Joined WS|Task Added|Task Updated|Comment added to Doc
 
 *`Types`
 * Description: null|null|null|null|null|null|comment text
-*TargetType: Document|Document|User|Task|Task|Comment
-*UserId: UserId|UserId|null|UserId|UserId|UserId
-*TargetId: TargetId|TargetId|UserId|TargetId|TargetId|TargetId
-*TargetTitle: TargetTitle|TargetTitle|Username|TargetTitle|TargetTitle|TargetTitle
-*OpType: Create|Update|null|Create|Update|Create
-*Date: Date|Date|Date|Date|Date|Date
-*WSId: WSId|WSId|WSId|WSId|WSId|WSId 
-*WSTitle: WSTitle|WSTitle|WSTitle|WSTitle|WSTitle|WSTitle|
+* TargetType: Document|Document|User|Task|Task|Comment
+* UserId: UserId|UserId|null|UserId|UserId|UserId
+* TargetId: TargetId|TargetId|UserId|TargetId|TargetId|TargetId
+* TargetTitle: TargetTitle|TargetTitle|Username|TargetTitle|TargetTitle|TargetTitle
+* OpType: Create|Update|null|Create|Update|Create
+* Date: Date|Date|Date|Date|Date|Date
+* WSId: WSId|WSId|WSId|WSId|WSId|WSId 
+* WSTitle: WSTitle|WSTitle|WSTitle|WSTitle|WSTitle|WSTitle|
 
 ### Error Codes
 
