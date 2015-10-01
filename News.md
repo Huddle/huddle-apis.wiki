@@ -75,14 +75,23 @@ Content-Type: application/json
 
 ### Response Data
 ...........|File Added|File Updated|User Joined WS|Task Added|Task Updated|Comment added to Doc|
+
 Description|
+
 TargetType |
+
 UserId     |
+
 TargetId   |
+
 TargetTitle|
+
 OpType     |
+
 Date       |
+
 WSId       |
+
 WSTitle    |
 
 ### Error Codes
