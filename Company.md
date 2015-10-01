@@ -41,6 +41,7 @@ Content-Type: application/xml
   <link rel="managers" href="people/companies/123/managers" />
   <link rel="bulk-delete" href="people/companies/123/bulkdelete" />
   <link rel="published-documents" href="publishing/companies/123" />
+  <link rel="memberautocomplete" href="members/companies/123/autocomplete" />
   <link rel="whitelist" href="people/companies/123/whitelist" />
   <name>Huddle</name>
 </company>
