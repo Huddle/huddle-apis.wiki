@@ -159,7 +159,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 #### Response ####
 
 ```
-HTTP/1.1 400 Bad Response
+HTTP/1.1 400 Bad Request
 Content-Type: application/vnd.huddle.data+json
 ```
 ```
