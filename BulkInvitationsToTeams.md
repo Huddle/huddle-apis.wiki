@@ -164,27 +164,39 @@ Content-Type: application/vnd.huddle.data+json
 ```
 ```
 <error>
+  <link
+    rel="manager"
+    href="..." />
   <emails>
     <email>
         <value>invalid.email</value>
+        <reason>Invalid</reason>
     </email>
     <email>
         <value>nonwhitelisted@huddle.com</value>
-        <whitelisted>false</whitelisted>
+        <reason>NotInWhitelist</reason>
     </email>
   </emails>
 </error>
 ```
 ```
 {
+  "links":
+  [
+   {
+    "rel": "manager"
+    "href": "..."
+   }
+  ],
   "emails":
   [
     {
       "value": "invalid.email"
+      "reason": "Invalid"
     },
     {
       "value": "nonwhitelisted@huddle.com",
-      "whitelisted": false
+      "reason": "NotInWhitelist"
     }
   ]
 }
