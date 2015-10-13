@@ -165,7 +165,7 @@ Content-Type: application/vnd.huddle.data+json
 ```
 <error>
   <link
-    rel="manager"
+    rel="companyManager"
     href="..." />
   <emails>
     <email>
@@ -184,7 +184,7 @@ Content-Type: application/vnd.huddle.data+json
   "links":
   [
    {
-    "rel": "manager"
+    "rel": "companyManager"
     "href": "..."
    }
   ],
