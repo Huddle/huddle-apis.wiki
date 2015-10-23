@@ -37,7 +37,7 @@ The root folder element contains a displayName attribute, as well as a title. In
 ### Example ###
 
 #### Request ####
-```
+```http
 GET /files/folders/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -48,12 +48,12 @@ If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 
 This response uses the standard error codes and returns standard response headers.
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
-```
+```xml
 <folder xmlns="https://schema.huddle.net/2011/02/" itemType="folder" title="My folder" displayName="My folder" description="Folder description">
   <link rel="self" href="files/folders/12345" />
   <link rel="collection" href="files/pagedfolders/12345" />
@@ -106,7 +106,7 @@ When retrieving a Folder, a `projection` query string can be added to the reques
 
 You can retrieve a summary of the folder's permissions by adding the `permissions` projection option as demonstrated below.
 
-```
+```http
 GET /files/folders/12345?projection=permissions HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -115,7 +115,7 @@ If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 
 In addition to the information above, the `<folder>` element will also contain a `<permissionsSummary>` element like so:
 
-```
+```xml
 <folder xmlns="https://schema.huddle.net/2011/02/" itemType="folder" title="My folder" displayName="My folder" description="Folder description">
   ... other folder elements ...
   <permissionsSummary restricted=true>
@@ -159,7 +159,7 @@ A `self` link is also included as a link to the full [Permissions](Permissions) 
 
 You can retrieve the folder's ancestry by adding the `ancestry` projection option as demonstrated below.
 
-```
+```http
 GET /files/folders/12345?projection=ancestry HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -168,7 +168,7 @@ If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 
 In addition to the information above, the `<folder>` element will also contain a `<ancestry>` element like so:
 
-```
+```xml
 <folder xmlns="https://schema.huddle.net/2011/02/" itemType="folder" title="My folder" displayName="My folder" description="Folder description">
  ... other folder elements ...
  <ancestry>
@@ -196,7 +196,7 @@ Finally, the root `<ancestry>` element includes a UNIX-style path from the root 
 
 You can retrieve the subfolders' child count (both folders and files) by adding the `subfolderChildCount` projection as demonstrated below.
 
-```
+```http
 GET /files/folders/12345?projection=subfolderChildCount HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -205,7 +205,7 @@ If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 
 In addition to the information above, the `<folder>` elements will also contain `folderCount` and `documentCount` attributes like so:
 
-```
+```xml
 <folder itemType="folder" title="My folder" displayName="My folder" description="Folder description">
   ... other folder elements ...
   <folders>
@@ -224,14 +224,14 @@ The information returned only counts the **immediate** children of the folders a
 
 ## Retrieving a root folder ##
 
-This resource allows a user to retrieve the root folder of a workspace. The response is the same as when you issue a GET for a folder ([see above](#Retrieving_a_folder)). The [optional projections](#Optional_projections) described above for retrieving a folder are also valid for retrieving a root folder.
+This resource allows a user to retrieve the root folder of a workspace. The response is the same as when you issue a GET for a folder ([see above](#retrieving-a-folder)). The [optional projections](#optional-projections) described above for retrieving a folder are also valid for retrieving a root folder.
 
 ### Example ###
 
 In the example below, we get the root folder for workspace 123.
 
 #### Request ####
-```
+```http
 GET /files/workspaces/123/folders/root HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -239,20 +239,18 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
-```
+```xml
 <folder>
   <link rel="self" href="files/folders/456" />
   <link rel="collection" href="files/pagedfolders/12345" />
   <link rel="workspace-summary" href="workspaces/123" />
   <link rel="publications" href="/publishing/workspaces/123/" />
-
   ...other folder elements...
-
 </folder>
 ```
 
@@ -279,7 +277,7 @@ user has permission to create a new document within a folder, the folder resourc
 will contain a [Link](Link) with a @rel value of _create-document_.
 
 Uploading files via the Huddle API is a two-step process.
-  1. To create a new document, issue a POST request to the [create-document URI](#Link_relations) with an empty [Document](Document).
+  1. To create a new document, issue a POST request to the [create-document URI](#link-relations) with an empty [Document](Document).
   2. Once a document has been created, you may upload content to its upload URI.
 
 The initial POST request must include the the document content's mime type and the
@@ -290,7 +288,7 @@ For more information on uploading files, see [UploadingDocuments](UploadingDocum
 ### Request ###
 
 #### Example ####
-```
+```http
 POST /files/folders/12345/documents HTTP/1.1
 Host: api.huddle.net
 Authorization: OAuth2 fooglybooglynooglybeep
@@ -298,7 +296,7 @@ Content-Type: application/vnd.huddle.data+xml
 X-Upload-Content-Type: application/msword
 X-Upload-Content-Length: 54126
 ```
-```
+```xml
 <document title="TPS report May 2010" description="relentlessly mundane and enervating." extension=".doc" />
 ```
 
@@ -319,12 +317,12 @@ If @extension is supplied and more than one document with the same title and the
 The new document will advertise an [upload uri](Document#Link_relations) to which you can upload content. For more information see [UploadingDocuments](UploadingDocuments).
 
 #### Success Example ####
-```
+```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+xml
 Location: http://api.huddle.net/documents/83847
 ```
-```
+```xml
 <document xmlns="https://schema.huddle.net/2011/02/"
           title="TPS report May 2010" description="relentlessly mundane and enervating.">   
   <link rel="self" href="..." />
@@ -333,12 +331,12 @@ Location: http://api.huddle.net/documents/83847
 ```
 
 #### Conflict Example ####
-```
+```http
 HTTP/1.1 409 Conflict
 Content-Type: application/vnd.huddle.data+xml
 Location: http://api.huddle.net/documents/83847
 ```
-```
+```xml
 <ErrorResult>
 	<StatusCode>409</StatusCode>
 	<ErrorMessages>
@@ -352,17 +350,16 @@ Location: http://api.huddle.net/documents/83847
 </ErrorResult>
 ```
 
-
 ---
 
 ## Deleting a folder ##
 
-This resource supports deleting a folder. If the authenticated user has permission to delete a folder, the folder resource will contain a [Link](Link) with a @rel value of _delete_. To delete a folder, send a DELETE request to the [delete URI](#Link_relations).
+This resource supports deleting a folder. If the authenticated user has permission to delete a folder, the folder resource will contain a [Link](Link) with a @rel value of _delete_. To delete a folder, send a DELETE request to the [delete URI](#link-relations).
 
 ### Request ###
 
 #### Example ####
-```
+```http
 DELETE /files/folders/123432 HTTP/1.1
 Host: api.huddle.net
 Authorization: OAuth2 howsaboutacookie
@@ -374,7 +371,7 @@ If successful, this method will return an empty response with an OK status code 
 
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
-```
+```http
 HTTP/1.1 200 OK
 Link: </folders/123>;rel="parent"
 ```
@@ -391,7 +388,7 @@ All documents that were deleted with the folder are also restored.
 ### Example ###
 
 #### Request ####
-```
+```http
 PUT /files/folders/123/restore HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -402,7 +399,7 @@ If successful, this operation will return a 204 No content, with a [link header]
 
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
-```
+```http
 HTTP/1.1 204 No Content
 Location: /files/folders/123
 ```
@@ -412,7 +409,7 @@ Location: /files/folders/123
 
 ## Updating folder title and description ##
 
-If the authenticated user is authorized to edit a folder, it will advertise a link with a @rel value of _edit_. To update folder metadata submit a PUT request to this URI with the editable fields of the folder. For an overview of editing resource in Huddle see [editing resources](Resources#Editing_Resources).
+If the authenticated user is authorized to edit a folder, it will advertise a link with a @rel value of _edit_. To update folder metadata submit a PUT request to this URI with the editable fields of the folder. For an overview of editing resource in Huddle see [editing resources](Resources#editing-resources).
 
 ### Example ###
 
@@ -420,14 +417,14 @@ In this example we update the folder's title and description using the URI adver
 
 #### Request ####
 
-```
+```http
 PUT /files/folders/123/edit HTTP/1.1
 Host: api.huddle.net
 Content-Type: application/vnd.huddle.data+xml
 Content-Length: 102
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+```xml
 <folder xmlns="http://schema.huddle.net/2011/02/" itemType="folder" title="new title" description="new description" >
 	<link rel="parent" href="..." />
 </folder>
@@ -441,7 +438,7 @@ If successful, this operation will return a 204 No content, with a [link header]
 
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
-```
+```http
 HTTP/1.1 204 No Content
 Link </folders/123>;rel="parent"
 ```
@@ -451,19 +448,19 @@ Link </folders/123>;rel="parent"
 
 ## Creating a subfolder ##
 
-This resource supports creating a new sub folder. To create a new sub-folder, POST an [empty folder](#Syntax) structure to the containing folder's [create-folder URI](#Link_relations). If the sub folder name supplied is already in the parent folder a number will be appended to the end of the folder name e.g. NewFolder(1)
+This resource supports creating a new sub folder. To create a new sub-folder, POST an [empty folder](#Syntax) structure to the containing folder's [create-folder URI](#link-relations). If the sub folder name supplied is already in the parent folder a number will be appended to the end of the folder name e.g. NewFolder(1)
 
 ### Request ###
 
 #### Example ####
 
-```
+```http
 POST /files/folders/12345 HTTP/1.1
 Host: api.huddle.net
 Authorization: OAuth2 fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <folder title="My new folder" description="This folder will one day contain awesome things" />
 ```
 
@@ -476,12 +473,12 @@ If a folder with the same title already exists within the folder, you will recei
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
 #### Example ####
-```
+```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+xml
 Location: https://api.huddle.net/folders/988665
 ```
-```
+```xml
 <folder xmlns="https://schema.huddle.net/2011/02/" title="My new folder" displayName="My new folder" description="This folder will one day contain awesome things">
   <link rel="self" href="/files/folders/988665" />
   <link rel="collection" href="files/pagedfolders/12345"
@@ -494,7 +491,7 @@ Location: https://api.huddle.net/folders/988665
 
 ## Moving a folder ##
 
-This resource supports moving a folder to a new location. If the authenticated user can move a folder, the folder resource will advertise a link with a @rel value of _move_. Note that the @href value of the move link is the same as the value for the edit link, since moving an item is in fact an edit operation. To move a folder, PUT a new link to this _move_ uri, with a @rel value of parent, and an @href value pointing to the new parent folder. For an overview of editing resource in Huddle see [editing resources](Resources#Editing_Resources).
+This resource supports moving a folder to a new location. If the authenticated user can move a folder, the folder resource will advertise a link with a @rel value of _move_. Note that the @href value of the move link is the same as the value for the edit link, since moving an item is in fact an edit operation. To move a folder, PUT a new link to this _move_ uri, with a @rel value of parent, and an @href value pointing to the new parent folder. For an overview of editing resource in Huddle see [editing resources](Resources#editing-resources).
 
 ### Example ###
 
@@ -503,18 +500,18 @@ In this example, the user wishes to move a folder which has a _self_ uri of `htt
 The user wishes to move their folder to a new parent with a _self_ uri of `http://api.huddle.net/folders/`**3**. First, they retrieve the _move_ uri of the folder they wish to move.
 
 #### Request ####
-```
+```http
 GET /files/folders/1/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <folder title="My folder" displayName="My folder" description="">
   <link rel="parent" href="/files/folders/2" />
 </folder>
@@ -523,11 +520,11 @@ Content-Type: application/vnd.huddle.data+xml
 The user then updates the parent link in the editable folder resource, setting the @href to the URI of the new parent folder, and PUTs it back to the server.
 
 #### Request ####
-```
+```http
 PUT /files/folders/1/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <folder title="my folder" description="">
   <link rel="parent" href="/files/folders/3" />
 </folder>
@@ -538,7 +535,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 The server responds with a 204 No content, and provides a link header with a @rel value of _parent_ pointing back to the updated folder.
 
-```
+```http
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+xml
 Link: </folders/1>;rel="parent"
@@ -551,7 +548,7 @@ Link: </folders/1>;rel="parent"
 
 It is possible to share the folder resource via the share link.
 
-```
+```xml
 <link rel="share" href="..." />
 ```
 
@@ -568,7 +565,7 @@ In order to copy a folder, the user must have write access to both the source fo
 
 The folder copy will have the same title and description as the original. If a folder with the same title already exists in the target folder, then the copied folder will be re-titled. For example, a copy of the folder "My Folder" would be re-titled "My Folder (1)".
 
-To copy a folder, first [retrieve the folder](Folder#Retrieving_a_folder) to get its _copy_ link, then POST to the folder's copy URI, including a link to the target folder in the body of the request (see Example below). Folders can be copied to the same folder, to another folder in the same workspace, or to a folder in another workspace.
+To copy a folder, first [retrieve the folder](Folder#retrieving-a-folder) to get its _copy_ link, then POST to the folder's copy URI, including a link to the target folder in the body of the request (see Example below). Folders can be copied to the same folder, to another folder in the same workspace, or to a folder in another workspace.
 
 If the copy operation is successful, the copy folder endpoint will return a 201 Created response, along with the URI of the new folder copy in the Location header.
 
@@ -581,18 +578,18 @@ In this example, we will copy folder 123 to folder 456.
 #### Step 1. Retrieve the folder to get its copy link ####
 
 ##### Request #####
-```
+```http
 GET .../files/folders/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 ##### Response #####
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <folder>
   <link rel="self" href=".../files/folders/123" />
   <link rel="copy" href=".../files/folders/123/copy" />
@@ -603,21 +600,21 @@ Content-Type: application/vnd.huddle.data+xml
 #### Step 2. Post to the folder's copy URI ####
 
 ##### Request #####
-```
+```http
 POST .../folders/123/copy HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+```xml
 <copyFolder>
   <targetFolder>
-    <link rel="self" href=".../files/folders/456" />  
+    <link rel="self" href=".../files/folders/456" />
   </targetFolder>
 </copyFolder>
 ```
 
 ##### Response #####
-```
+```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+xml
 Location: .../files/folders/789
@@ -646,10 +643,10 @@ uploading a Zip archive containing the desired structure. If the authenticated
 user has permission to both create documents and subfolders within a folder,
 the folder resource will contain a [Link](Link) with a @rel value of _upload-archive_.
 
-Uploading archives is analogous to [creating documents](#Create_a_document):
-    1. Issue a POST request to the [upload-archive URI](#Link_relations) with
-       metadata about the archive.
-    2. Once the upload has been created, you may upload content to its upload URI.
+Uploading archives is analogous to [creating documents](#creating-a-document):
+  1. Issue a POST request to the [upload-archive URI](#link-relations) with
+     metadata about the archive.
+  2. Once the upload has been created, you may upload content to its upload URI.
 
 The initial POST request must include the the document content's mime type and the
 size in bytes in the `X-Upload-Content-Type` and `X-Upload-Content-Length`, respectively.
@@ -681,7 +678,7 @@ and email and a dashboard notification with the results of the extraction.
 ### Example ###
 
 #### Request ####
-```
+```http
 POST /files/folders/12345/archives HTTP/1.1
 Host: api.huddle.net
 Authorization: OAuth2 fooglybooglynooglybeep
@@ -689,29 +686,45 @@ Content-Type: application/vnd.huddle.data+xml
 X-Upload-Content-Type: application/zip
 X-Upload-Content-Length: 54126
 ```
-```
+```xml
 <archive title="My massive structure" description="" extension=".zip" />
+```
+```json
+{
+  "title": "My massive structure",
+  "description": "",
+  "extension": ".zip"
+}
 ```
 
 #### Response ####
-```
+```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
 Location: http://api.huddle.net/folders/12345
 ```
-```
+```xml
 <archive xmlns="https://schema.huddle.net/2011/02/"
           title="My massive structure" description="">
   <link rel="upload" href="..." />
 </archive>
 ```
-
+```json
+{
+  "links": [ {
+    "rel": "upload",
+    "href": "..."
+  } ],
+  "title": "My massive structure",
+  "extension": ".zip"
+}
+```
 
 # Syntax #
 
 ## Example ##
 
-```
+```xml
 <folder xmlns="http://schema.huddle.net/2011/02/" itemType="folder" title="An example folder" displayName="An example folder">
   <link rel="self" href="/files/folders/988665" />
   <link rel="collection" href="files/pagedfolders/12345" />
@@ -760,13 +773,13 @@ Location: http://api.huddle.net/folders/12345
 | self                  | The current URI of this folder                                                                                                                                                                                    | GET         |
 | collection            | The paged folder variant of this folder                                                                                                                                                                           | GET         |
 | parent                | The folder which contains this folder                                                                                                                                                                             | GET         |
-| create-document       | The URI for [creating new files](#Create_a_document) in this folder.                                                                                                                                              | POST        |
-| create-folder         | The URI for [creating subfolders](#Create_a_subfolder) in this folder.                                                                                                                                            | POST        |
-| upload-archive        | The URI for [uploading archives](#Uploading_an_archive) in this folder.                                                                                                                                            | POST        |
+| create-document       | The URI for [creating documents](#creating-a-document) in this folder.                                                                                                                                              | POST        |
+| create-folder         | The URI for [creating subfolders](#creating-a-subfolder) in this folder.                                                                                                                                            | POST        |
+| upload-archive        | The URI for [uploading archives](#uploading-an-archive) in this folder.                                                                                                                                            | POST        |
 | changes               | The URI for [the changes](Changes) made to the folder since its creation.                                                                                                                                         | GET         |
 | delete                | If the user has permission to delete this folder, they can do so at this URI                                                                                                                                      | DELETE      |
-| bulk-delete           | Allows bulk deletion of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Delete](BulkProcess#Bulk_Delete) for details.                                  | POST        |
-| bulk-move             | Allows bulk moves of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Move](BulkProcess#Bulk_Move) for details.                                         | POST        |
+| bulk-delete           | Allows bulk deletion of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Delete](BulkProcess#bulk-delete) for details.                                  | POST        |
+| bulk-move             | Allows bulk moves of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Move](BulkProcess#bulk-move) for details.                                         | POST        |
 | edit                  | If the user can update folder details, they can do so at this URI                                                                                                                                                 | PUT         |
 | move                  | If the user can move a folder, they can do so at this URI. The URI is the same as the edit URI, but using a distinct link to advertise movability better indicates to the client that this operation is available | PUT         |
 | permissions           | Returns the permissions currently in effect for this folder                                                                                                                                                       | GET         |
@@ -778,7 +791,6 @@ Location: http://api.huddle.net/folders/12345
 ## Schema ##
 
 ```
-
 start |= folder
 
 folder = element h:folder {
