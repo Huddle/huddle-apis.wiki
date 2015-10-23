@@ -7,19 +7,20 @@ Folders in Huddle are conceptually similar to folders on a hard drive in that fo
 [Access controls](BasicConcepts#AccessControlEntries) can be set on a folder to allow different groups of people to read, write, and delete those documents.
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving a folder|Live        |
-|Retrieving a root folder|Live        |
-|Retrieving a folder using paging|Live        |
-|Creating a document|Live        |
-|Uploading binary content|Live        |
-|Deleting a folder|Live        |
-|Updating folder title and description|Live        |
-|Creating a subfolder|Live        |
-|Moving a folder|Live        |
-|Sharing a folder|Live        |
-|Copying a folder|Live        |
+| **Operation**                         | **Status** |
+|:--------------------------------------|:-----------|
+| Retrieving a folder                   | Live       |
+| Retrieving a root folder              | Live       |
+| Retrieving a folder using paging      | Live       |
+| Creating a document                   | Live       |
+| Uploading binary content              | Live       |
+| Uploading an archive                  | Beta       |
+| Deleting a folder                     | Live       |
+| Updating folder title and description | Live       |
+| Creating a subfolder                  | Live       |
+| Moving a folder                       | Live       |
+| Sharing a folder                      | Live       |
+| Copying a folder                      | Live       |
 
 # Operations #
 
@@ -273,13 +274,16 @@ For more information on using a paged approach to retrieving a folder (which is 
 
 ## Creating a document ##
 
-This resource supports creating a new [Document](Document). If the authenticated user has permission to create a new document within a folder, the folder resource will contain a [Link](Link) with a @rel value of _create-document_.
+This resource supports creating a new [Document](Document). If the authenticated
+user has permission to create a new document within a folder, the folder resource
+will contain a [Link](Link) with a @rel value of _create-document_.
 
 Uploading files via the Huddle API is a two-step process.
   1. To create a new document, issue a POST request to the [create-document URI](#Link_relations) with an empty [Document](Document).
-  1. Once a document has been created, you may upload content to its upload URI.
+  2. Once a document has been created, you may upload content to its upload URI.
 
-The initial POST request must include the mime type and the size in bytes of the document content in the `X-Upload-Content-Type` and `X-Upload-Content-Length`, respectively.
+The initial POST request must include the the document content's mime type and the
+size in bytes in the `X-Upload-Content-Type` and `X-Upload-Content-Length`, respectively.
 
 For more information on uploading files, see [UploadingDocuments](UploadingDocuments).
 
@@ -298,11 +302,11 @@ X-Upload-Content-Length: 54126
 <document title="TPS report May 2010" description="relentlessly mundane and enervating." extension=".doc" />
 ```
 
-| **Name** | **Description** |
-|:---------|:----------------|
-| @title   | The title of the document. |
-| @description | The description of the document.  |
-| @extension | A extension for the document (optional).  This property is optional but recommended.  This helps us determine useful information about duplicate file names.  See Response for more info. |
+| **Name**     | **Description**                 |
+|:-------------|:--------------------------------|
+| @title       | The title of the document       |
+| @description | The description of the document |
+| @extension   | The extension of the document   |
 
 ### Response ###
 
@@ -324,7 +328,6 @@ Location: http://api.huddle.net/documents/83847
 <document xmlns="https://schema.huddle.net/2011/02/"
           title="TPS report May 2010" description="relentlessly mundane and enervating.">   
   <link rel="self" href="..." />
-
       ... other document elements ...
 </document>
 ```
@@ -632,6 +635,78 @@ Location: .../files/folders/789
 |User does not have permission to copy folders from the source folder|403 Forbidden|
 |User does not have permission to create folders in the target folder|403 Forbidden|
 
+
+
+---
+
+## Uploading an Archive ##
+
+You can create entire directory structures containing folders and documents by
+uploading a Zip archive containing the desired structure. If the authenticated
+user has permission to both create documents and subfolders within a folder,
+the folder resource will contain a [Link](Link) with a @rel value of _upload-archive_.
+
+Uploading archives is analogous to [creating documents](#Create_a_document):
+    1. Issue a POST request to the [upload-archive URI](#Link_relations) with
+       metadata about the archive.
+    2. Once the upload has been created, you may upload content to its upload URI.
+
+The initial POST request must include the the document content's mime type and the
+size in bytes in the `X-Upload-Content-Type` and `X-Upload-Content-Length`, respectively.
+
+For more information on uploading files, see [UploadingDocuments](UploadingDocuments).
+
+
+Once the upload has been completed, the server will extract the archive and
+create the folders and/or documents in the background. You can immediately start
+browsing the newly created structure as the server is processing the archive,
+and new content will appear until the extraction is completed.
+
+If any conflicts occur during extraction, the conflicting files will be renamed
+by appending ` (n)` to the title, where `n` is the number of existing duplicates.
+There are no guarantees on the order of extraction, and as such no guarantees on
+which of the conflicting files will be renamed.
+
+Once the extraction has been completed, the authenticated user will receive
+and email and a dashboard notification with the results of the extraction.
+
+
+### Limitations: ###
+* Only Zip archives are supported.
+* Password protected archives are not supported.
+* The maximum depth of the directory structure is 20. Any items deeper than 20 levels will be skipped.
+* Names of files and folders in an archive are treated as case-insensitive and extracted case-preserving.
+
+
+### Example ###
+
+#### Request ####
+```
+POST /files/folders/12345/archives HTTP/1.1
+Host: api.huddle.net
+Authorization: OAuth2 fooglybooglynooglybeep
+Content-Type: application/vnd.huddle.data+xml
+X-Upload-Content-Type: application/zip
+X-Upload-Content-Length: 54126
+```
+```
+<archive title="My massive structure" description="" extension=".zip" />
+```
+
+#### Response ####
+```
+HTTP/1.1 202 Accepted
+Content-Type: application/vnd.huddle.data+xml
+Location: http://api.huddle.net/folders/12345
+```
+```
+<archive xmlns="https://schema.huddle.net/2011/02/"
+          title="My massive structure" description="">
+  <link rel="upload" href="..." />
+</archive>
+```
+
+
 # Syntax #
 
 ## Example ##
@@ -680,24 +755,25 @@ Location: .../files/folders/789
 
 ## Link relations ##
 
-| **Name** | **Description** | **Methods** |
-|:---------|:----------------|:------------|
-| self     | The current URI of this folder | GET         |
-| collection | The paged folder variant of this folder | GET         |
-| parent   | The folder which contains this folder | GET         |
-| create-document | The URI for [creating new files](#Create_a_document) in this folder. | POST        |
-| create-folder | The URI for [creating subfolders](#Create_a_subfolder) in this folder. | POST        |
-| changes  | The URI for [the changes](Changes) made to the folder since its creation. | GET         |
-| delete   | If the user has permission to delete this folder, they can do so at this URI | DELETE      |
-| bulk-delete | Allows bulk deletion of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Delete](BulkProcess#Bulk_Delete) for details. | POST        |
-| bulk-move| Allows bulk moves of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Move](BulkProcess#Bulk_Move) for details. | POST        |
-| edit     | If the user can update folder details, they can do so at this URI | PUT         |
-| move     | If the user can move a folder, they can do so at this URI. The URI is the same as the edit URI, but using a distinct link to advertise movability better indicates to the client that this operation is available | PUT         |
-| permissions | Returns the permissions currently in effect for this folder | GET         |
-| cascading-permissions | Setting folder permissions including all subfolders. See [CascadingPermissions](CascadingPermissions). | POST        |
-| workspace | Returns details of the workspace that this folder belongs to | GET         |
-| share    | To share the folder | POST        |
-| copy     | To copy the folder | POST        |
+| **Name**              | **Description**                                                                                                                                                                                                   | **Methods** |
+|-----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
+| self                  | The current URI of this folder                                                                                                                                                                                    | GET         |
+| collection            | The paged folder variant of this folder                                                                                                                                                                           | GET         |
+| parent                | The folder which contains this folder                                                                                                                                                                             | GET         |
+| create-document       | The URI for [creating new files](#Create_a_document) in this folder.                                                                                                                                              | POST        |
+| create-folder         | The URI for [creating subfolders](#Create_a_subfolder) in this folder.                                                                                                                                            | POST        |
+| upload-archive        | The URI for [uploading archives](#Uploading_an_archive) in this folder.                                                                                                                                            | POST        |
+| changes               | The URI for [the changes](Changes) made to the folder since its creation.                                                                                                                                         | GET         |
+| delete                | If the user has permission to delete this folder, they can do so at this URI                                                                                                                                      | DELETE      |
+| bulk-delete           | Allows bulk deletion of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Delete](BulkProcess#Bulk_Delete) for details.                                  | POST        |
+| bulk-move             | Allows bulk moves of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Move](BulkProcess#Bulk_Move) for details.                                         | POST        |
+| edit                  | If the user can update folder details, they can do so at this URI                                                                                                                                                 | PUT         |
+| move                  | If the user can move a folder, they can do so at this URI. The URI is the same as the edit URI, but using a distinct link to advertise movability better indicates to the client that this operation is available | PUT         |
+| permissions           | Returns the permissions currently in effect for this folder                                                                                                                                                       | GET         |
+| cascading-permissions | Setting folder permissions including all subfolders. See [CascadingPermissions](CascadingPermissions).                                                                                                            | POST        |
+| workspace             | Returns details of the workspace that this folder belongs to                                                                                                                                                      | GET         |
+| share                 | To share the folder                                                                                                                                                                                               | POST        |
+| copy                  | To copy the folder                                                                                                                                                                                                | POST        |
 
 ## Schema ##
 
