@@ -71,6 +71,7 @@
     * [SamlPartners](SamlPartners)
       * [Emails](Emails)
       * [Hosts](Hosts)
+    * [Logout](Logout)
   * [Classic](Classic)
     * [Discussions](Discussions)
     * [Registration](Registration)
