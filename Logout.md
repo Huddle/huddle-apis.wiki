@@ -29,12 +29,8 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 ```
-```
-```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-```
-```
 ```
 
 ## Parameters ## 
