@@ -39,3 +39,4 @@ NA
 #### Other Responses ####
 |Case|Response|
 |:---|:-------|
+|Non POST call|405|
