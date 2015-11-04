@@ -16,7 +16,7 @@ The Document Difference feature must be enabled on your account and on the works
 
 ## Difference between a version and its previous version within a document ##
 
-You can create a difference between a version and its previous version within a document.  You can then retrieve a PDF visual representation of the difference along with statistics of the difference.
+You can create a difference between a version and its previous version within a document.  The Difference API can return a PDF representation of both versions, with differences highlights AND can return a statistical summary of those difference.  
 
 #### Json Example ####
 
@@ -117,10 +117,10 @@ Where version 900 is the previous version of 1000.
 >        "rel": "self",
 >        "href": "/files/documents/123/versions/900/difference/1000"
 >    }, { 
->        "rel": "visual",
+>        "rel": "contents",
 >        "href": "/files/documents/123/versions/7303/difference/1000/content/difference.pdf"
 >    }, { 
->        "rel": "stats",
+>        "rel": "summary",
 >        "href": "/files/documents/123/versions/7303/difference/1000/content/difference.json"
 >    } ]
 >}
@@ -142,12 +142,13 @@ Where version 900 is the previous version of 1000.
 >
 ><difference>
 >  <link rel="self" href="/files/documents/123/versions/900/difference/1000" />
->  <link rel="visual" href="/files/documents/123/versions/900/difference/1000/difference.pdf"  />
->  <link rel="stats" href="/files/documents/123/versions/900/difference/1000/difference.json" />
+>  <link rel="contents" href="/files/documents/123/versions/900/difference/1000/difference.pdf"  />
+>  <link rel="summary" href="/files/documents/123/versions/900/difference/1000/difference.json" />
 ></difference>  
 >```
 
-The visual and statistics can be retrieved with a GET at the relevant link.  
+The contents link gives a visual represenation of the difference.
+The summary link gives statistics about the difference.  
 
 ---
 
@@ -160,7 +161,7 @@ The visual and statistics can be retrieved with a GET at the relevant link.
 
 ## Difference between a version and another version within a document within a document ##
 
-You can create a difference between a version and another version within a document.  You can then retrieve a PDF visual representation of the difference along with statistics of the difference.
+You can create a difference between a version and another version within a document.  The Difference API can return a PDF representation of both versions, with differences highlights AND can return a statistical summary of those difference.
 
 The difference link is instructing you to refer to the json-home endpoint to look up how to construct a difference link.
 See [API "Home Document"](Home)
@@ -219,12 +220,37 @@ See [API "Home Document"](Home)
 
 You can now make a 
 
+>#### Request ####
 >```
 >GET http://api.huddle.{TLD}
 >Content-Type: application/json-home
 >``` 
+>#### Response ####
+>```
+>HTTP/1.1 200 OK
+>Content-Type: application/json-home
+>{
+>  "resources": {
+>    ...
+>    "http://api.huddle.net/rel/files/difference": {
+>        "href-template": "/files/documents/{document-id}/versions/{source-document-version-id}/difference/{compared-to-document-version-id}",
+>        "href-vars": {
+>          "document-id": "http://api.huddle.{TLD}/param/document-id",
+>          "source-document-version-id": "http://api.huddle.{TLD}/param/document-version-id",
+>          "compared-to-document-version-id": "http://api.huddle.{TLD}/param/document-version-id"
+>        },
+>  		"hints": {
+>       		"allow": ["GET", "POST"]
+>       	}
+>    }
+>	...
+>  }
+>}
+>```
 
-Look up the resource "http://api.huddle.{TLD}/rel/files/difference" from the response body to find out how to construct the link.
+Now you can look up "http://api.huddle.{TLD}/rel/files/difference" from the response body to find out how to construct the link.
+
+e.g.  /files/documents/123/versions/900/difference/1000
 
 ### Creating a difference between a version and another version within a document within a document  ###
 
@@ -268,10 +294,10 @@ If the difference exists, you will be returned a response detailing the differen
 >        "rel": "self",
 >        "href": "/files/documents/123/versions/900/difference/1000"
 >    }, { 
->        "rel": "visual",
+>        "rel": "contents",
 >        "href": "/files/documents/123/versions/7303/difference/1000/content/difference.pdf"
 >    }, { 
->        "rel": "stats",
+>        "rel": "summary",
 >        "href": "/files/documents/123/versions/7303/difference/1000/content/difference.json"
 >    } ]
 >}
@@ -293,9 +319,10 @@ If the difference exists, you will be returned a response detailing the differen
 >
 ><difference>
 >  <link rel="self" href="/files/documents/123/versions/900/difference/1000" />
->  <link rel="visual" href="/files/documents/123/versions/900/difference/1000/difference.pdf"  />
->  <link rel="stats" href="/files/documents/123/versions/900/difference/1000/difference.json" />
+>  <link rel="contents" href="/files/documents/123/versions/900/difference/1000/difference.pdf"  />
+>  <link rel="summary" href="/files/documents/123/versions/900/difference/1000/difference.json" />
 ></difference>  
 >```
 
-The visual and statistics can be retrieved with a GET at the relevant link.  
+The contents link gives a visual represenation of the difference.
+The summary link gives statistics about the difference.
