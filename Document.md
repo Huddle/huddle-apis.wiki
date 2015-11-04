@@ -18,6 +18,7 @@ Documents have a locking mechanism which prevents others from modifying them. Se
 |Sharing a document|Beta        |
 |Copying a document|Beta        |
 |Moving a document|Beta        |
+|Difference between document versions |Beta        |
 
 # Operations #
 
@@ -547,6 +548,10 @@ For details on sharing a document, see [Sharing](Share).
 ## Previews ##
 
 For details on document previews, see [Previews](Previews).
+
+## Difference between document versions ##
+
+For details on differences between document versions, see [Document Version Difference](Difference).
 
 # Syntax #
 
