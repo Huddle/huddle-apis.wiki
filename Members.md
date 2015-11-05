@@ -42,6 +42,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="edit" href="..." />
     <link rel="delete" href="..." />
     <link rel="company" href="..." />
+    <link rel="user" href="..." />
     <link rel="avatar" href="..." />
     <link rel="profile" href="..." />
 
@@ -60,6 +61,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="edit" href="..." />
     <link rel="delete" href="..." />
     <link rel="company" href="..." />
+    <link rel="user" href="..." />
     <link rel="avatar" href="..." />
     <link rel="profile" href="..." />
     <link rel="companyManager" href="..." />
@@ -120,6 +122,9 @@ Content-Type: application/vnd.huddle.data+json
         "rel" : "company",
         "href" : "..."
       }, {
+        "rel" : "user",
+        "href" : "..."
+      }, {
         "rel" : "avatar",
         "href" : ...
       }, {
@@ -146,6 +151,9 @@ Content-Type: application/vnd.huddle.data+json
         "href" : "..."
       }, {
         "rel" : "company",
+        "href" : "..."
+      }, {
+        "rel" : "user",
         "href" : "..."
       }, {
         "rel" : "avatar",
