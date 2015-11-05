@@ -139,6 +139,8 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
   <emails>
     <email>invalid.email</email>
     <email>nonwhitelisted@huddle.com</email>
+    <email>inviter@huddle.com</email>
+    <email>valid@huddle.com</email>
   </emails>
   <message>Hello!</message>
   <isDefaultMessage>true</isDefaultMessage>
@@ -150,7 +152,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
     rel: "parent",
     href: "..."
   }],
-  "emails": [ "invalid.email", "nonwhitelisted@huddle.com", "valid@huddle.com" ],
+  "emails": [ "invalid.email", "nonwhitelisted@huddle.com", "inviter@huddle.com", "valid@huddle.com" ],
   "message": "Hello!",
   "isDefaultMessage": true,
 }
@@ -176,6 +178,10 @@ Content-Type: application/vnd.huddle.data+json
         <value>nonwhitelisted@huddle.com</value>
         <reason>NotInWhitelist</reason>
     </email>
+    <email>
+        <value>inviter@huddle.com</value>
+        <reason>SelfInvited</reason>
+    </email>
   </emails>
 </error>
 ```
@@ -197,6 +203,10 @@ Content-Type: application/vnd.huddle.data+json
     {
       "value": "nonwhitelisted@huddle.com",
       "reason": "NotInWhitelist"
+    },
+    {
+      "value": "inviter@huddle.com",
+      "reason": "SelfInvited"
     }
   ]
 }
