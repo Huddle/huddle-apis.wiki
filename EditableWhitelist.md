@@ -11,7 +11,9 @@ The Whitelist API is in Beta
 
 # Operations #
 
-## Retrieving the Whitelist ##
+## Retrieving the EditableWhitelist ##
+If a Whitelist has not been created for a Company then a default EditableWhitelist, which is disabled and has no workspaces or entries, will be returned.
+
 ### XML Example ###
 #### Request ####
 ```
@@ -27,9 +29,9 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ```
 <whitelist>
-  <enabled>true<enabled>
+  <enabled>true</enabled>
   <entries>
-    <entry>@huddle.net<entry>
+    <entry>@huddle.net</entry>
     <entry>dom@yahoo.com</entry>
   </entries>
   <workspaces>
@@ -70,7 +72,6 @@ Content-Type: application/vnd.huddle.data+json
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
 |Not a Company Manager|403 Forbidden|
-|Whitelist does not exist|404 Not Found|
 
 
 ---
@@ -93,9 +94,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```
 <whitelist>
-  <enabled>true<enabled>
+  <enabled>true</enabled>
   <entries>
-    <entry>@huddle.net<entry>
+    <entry>@huddle.net</entry>
     <entry>dom@yahoo.com</entry>
   </entries>
   <workspaces>
