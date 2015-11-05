@@ -31,7 +31,7 @@ Content-Type: application/vnd.huddle.data+xml
 <whitelist>
   <enabled>true</enabled>
   <entries>
-    <entry>@huddle.net</entry>
+    <entry>huddle.net</entry>
     <entry>dom@yahoo.com</entry>
   </entries>
   <workspaces>
@@ -57,7 +57,7 @@ Content-Type: application/vnd.huddle.data+json
 {
   "enabled": true,
   "entries": [
-    "@huddle.net",
+    "huddle.net",
     "dom@yahoo.com"
   ],
   "workspaces": [{ 
@@ -114,7 +114,7 @@ Content-Type: application/vnd.huddle.data+xml
 <whitelist>
   <enabled>true<enabled>
   <entries>
-    <entry>@huddle.net<entry>
+    <entry>huddle.net<entry>
     <entry>dom@yahoo.com</entry>
   </entries>
   <workspaces>
@@ -153,7 +153,7 @@ Content-Type: application/vnd.huddle.data+json
 {
   "enabled": true,
   "entries": [
-    "@huddle.net",
+    "huddle.net",
     "dom@yahoo.com"
   ],
   "workspaces": [{ 
