@@ -170,3 +170,4 @@ Content-Type: application/vnd.huddle.data+json
 |Not a Company Manager|403 Forbidden|
 |Greater than 500 entries in the Whitelist|400 Bad Request|
 |Any of the entries are invalid email addresses or domains|400 Bad Request|
+|Whitelist does not exist|404 Not Found|
