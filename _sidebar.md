@@ -65,6 +65,7 @@
     * [User](User)
     * [VersionHistory](VersionHistory)
     * [WhiteboardComments](WhiteboardComments)
+    * [EditableWhitelist](EditableWhitelist)
     * [Whitelist](Whitelist)
     * [Workspace](Workspace)
     * [Workspaces](Workspaces)
