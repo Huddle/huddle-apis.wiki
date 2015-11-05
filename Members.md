@@ -46,7 +46,6 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." />
     <link rel="profile" href="..." />
 
-
     <firstName>Andy</firstName>
     <lastName>McLoughlin</lastName>
     <displayName>Andy</displayName>
