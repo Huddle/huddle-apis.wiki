@@ -220,6 +220,7 @@ Content-Type: application/vnd.huddle.data+json
 |All of the teams are not within the workspace, which the invitations link was obtained from|400 Bad Request|
 |Any of the email addresses does not conform to RFC standards|400 Bad Request|
 |Any of the email addresses is not whitelisted|400 Bad Request|
+|Actor invited themselves|400 Bad Request|
 |Message is over 2500 characters|400 Bad Request|
 |Invalid authorization token|401 Unauthorized|
 |Actor is not in team or not a workspace manager or a company manager|403 Forbidden|
