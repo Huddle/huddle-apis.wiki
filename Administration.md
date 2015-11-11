@@ -6,7 +6,6 @@ The APIs described on this page are accessible only to Huddle administrators.
 
 Issuing a `DELETE` request to this endpoint will revoke access for the given user, logging them out on all clients.
 
-
 Request
 
     DELETE /admin/user/123/sessions
@@ -16,3 +15,6 @@ Request
 Response
 
     204 No Content
+
+
+If you don't have a valid administrator's access token, you will receive a 403 Forbidden status code.
