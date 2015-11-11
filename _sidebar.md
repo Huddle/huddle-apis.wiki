@@ -75,6 +75,7 @@
       * [Emails](Emails)
       * [Hosts](Hosts)
     * [Logout](Logout)
+    * [Administration](Administration)
   * [Classic](Classic)
     * [Discussions](Discussions)
     * [Registration](Registration)
