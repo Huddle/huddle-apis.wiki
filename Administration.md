@@ -9,7 +9,8 @@ This API will revoke access for the given user, logging them out on all clients.
 
 Request
 
-    DELETE /admin/user/{userId}/sessions
+    DELETE /admin/user/123/sessions
+    Host: login.huddle.net
     Authorization: ... an admin access token ...
 
 Response
