@@ -36,8 +36,6 @@ Any Resource Identifier that identifies a "href-template" will also define varia
 |:--------------------------|:--------------------|
 |http://api.huddle.net/param/query-string|Query string for Search APIs|
 |http://api.huddle.net/param/workspace-id|Numerical Workspace Id|
-|http://api.huddle.net/param/document-id|Numerical Document Id|
-|http://api.huddle.net/param/document-version-id|Numerical Document Version Id|
 
 More Parameters are defined on the [API "Home Document"](https://code.google.com/p/huddle-apis-dev/wiki/Home)
 
@@ -58,26 +56,15 @@ Content-Type: application/json-home
     "http://api.huddle.net/rel/searchpage": {
       "href-template": ".../{query-string}",
       "href-vars": {
-        "query-string": "http://api.huddle.{TLD}/param/query-string"
+        "query-string": "http://api.huddle.net/param/query-string"
       }
     },
     "http://api.huddle.net/rel/workspacepage": {
       "href-template": ".../{workspace-id}/",
       "href-vars": {
-        "workspace-id": "http://api.huddle.{TLD}/param/workspace-id"
+        "workspace-id": "http://api.huddle.net/param/workspace-id"
       }
-    },
-    "http://api.huddle.net/rel/files/difference": {
-        "href-template": "/files/documents/{document-id}/versions/{source-document-version-id}/difference/{compared-to-document-version-id}",
-        "href-vars": {
-          "document-id": "http://api.huddle.{TLD}/param/document-id",
-          "source-document-version-id": "http://api.huddle.{TLD}/param/document-version-id",
-          "compared-to-document-version-id": "http://api.huddle.{TLD}/param/document-version-id"
-        },
-  		"hints": {
-       		"allow": ["GET", "POST"]
-       	}
-    }
+    }
   }
 }
 ```
