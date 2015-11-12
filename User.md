@@ -2,9 +2,6 @@
 
 User resources describe registered users of the Huddle applications. A user resource contains profile and contact information, and details of the user's relationship to [workspaces](Workspace), [accounts](Account), and [providers](Provider). From the User resource, you can navigate to active or archived [workspaces](Workspace) of which the user is a member, and perform operations against resources they contain.
 
-|  |
-|:-|
-
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
