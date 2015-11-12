@@ -8,7 +8,7 @@ Follow the `admin-logout` link from the [User](User) response. Issuing a `DELETE
 
 Request
 
-    DELETE /admin/user/123/sessions
+    DELETE ...
     Host: login.huddle.net
     Authorization: ... an admin access token ...
 
