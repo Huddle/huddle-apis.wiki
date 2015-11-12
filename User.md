@@ -48,6 +48,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="hub" href="..."/>
   <link rel="recent-items" href="..."/>
   <link rel="home" href="..."/>
+  <link rel="admin-logout" href="..." />
 
   <membership>
     <workspaces>
