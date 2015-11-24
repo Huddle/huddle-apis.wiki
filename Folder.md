@@ -12,6 +12,7 @@ Folders in Huddle are conceptually similar to folders on a hard drive in that fo
 | Retrieving a folder                   | Live       |
 | Retrieving a root folder              | Live       |
 | Retrieving a folder using paging      | Live       |
+| Folder locking                        | Beta       | 
 | Creating a document                   | Live       |
 | Uploading binary content              | Live       |
 | Uploading an archive                  | Beta       |
@@ -266,7 +267,29 @@ If you are dealing with large folders we do not recommend retrieving the folder 
 
 For more information on using a paged approach to retrieving a folder (which is encouraged for large folders) please see [PagedFolder](PagedFolder)
 
+---
 
+## Folder Locking ##
+
+Operations on a  [Folder](Folder) or [PagedFolder](PagedFolder) may result in the resource being locked. Clients cannot initiate a lock, instead Huddle chooses when to lock the resource, to prevent conflicting updates.
+
+When a client issues a GET request to a  [Folder](Folder) or [PagedFolder](PagedFolder) when a lock is present it will be shown in the response body.
+
+The lock is taken for the duration of the operation, and then automatically released afterwards. In many cases you will never need to be aware that a lock exists, as it will only be held for such a short period of time that there is no collision.
+
+If you try to perform an operation on a locked  [Folder](Folder) or [PagedFolder](PagedFolder) then we will return a [423 Locked](https://tools.ietf.org/html/rfc4918) (WebDAV) and your request will fail.
+
+See [Folder Lock](FolderLock) for more details.
+
+It is easier to explicitly list those operations that do **not** result in a Lock and note that all other operations do lock, than to list those that do.
+
+The following operations do **not** lock a Folder:
+
+* Retrieving a Folder (paged, or non-paged)
+* Retrieving a root Folder
+* Creating a document
+* Uploading binary content
+* Sharing a folder
 
 ---
 
