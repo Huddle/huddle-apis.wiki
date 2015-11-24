@@ -15,7 +15,6 @@ It is worth noting that this resource extends the [Lock](Lock) resource used for
 | **Operation** | **Status** |
 |:--------------|:-----------|
 |Retrieving a Lock|Beta      |
-|Lock Contention| Beta       |
 |Unlocking a Folder|Beta     |
 
 
@@ -68,7 +67,7 @@ The body of the response will be the Lock resource, which can be mined to unders
 
 You may choose to retry the operation in the belief that the locking operation will have completed and released the lock. This a valid approach, but be aware that operations that cascade over many folders such as a permissions change or deletion may hold the lock long enough that a retry will still fail, and your code should be prepared to eventually accept failure under those circumstances.
 
-### Unlocking a Folder ###
+## Unlocking a Folder ##
 You should not need to remove a lock, it will be automatically deleted when the operation completes. 
 
 In case of error, we provide a mechanism to force an unlock. 
