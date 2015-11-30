@@ -29,7 +29,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 ```
-<membersAutocomplete>
+<memberAutocomplete>
     <link rel="self" href="..." />
     <members>
         <actor rel="member" name="Isidore McHohenheim" email="isidore.mchohenheim@example.com">
@@ -37,7 +37,7 @@ Content-Type: application/vnd.huddle.data+xml
             <identity email="isidore.mchohenheim@example.com" />
         </actor>
     </members>
-</membersAutocomplete>
+</memberAutocomplete>
 ```
 ```
 HTTP/1.1 200 OK
