@@ -79,6 +79,6 @@ Note: Unlike elsewhere in the API, the Actor links do not currently include self
 
 |Case|Response|
 |:---|:-------|
-|q is empty or whitespaces|400 Bad request|
+|q is less than 2 chars or whitespaces|400 Bad request|
 |Hits less than 1 |400 Bad request|
 |Hits more than 20|400 Bad request|
