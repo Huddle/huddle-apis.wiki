@@ -4,7 +4,7 @@ Request
 ```
 POST https://login.huddle.net/impersonation/end HTTP/1.1
 Host: login.huddle.net
-Authorization: ... an impersonation token ...
+Authorization: ... an impersonation access token ...
 ```
 
 Response
