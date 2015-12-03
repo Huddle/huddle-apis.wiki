@@ -11,7 +11,11 @@ Repsonse
 ```
 HTTP/1.1 200 OK
 
-access_token=...&expires_in=1200&location=https://login.huddle.net/impersonation/e014c954-12ce-429c-a2e2-a3671e136ba9
+{
+    "access_token":...,
+    "expires_in":1200
+    "location": https://login.huddle.net/impersonation/e014c954-12ce-429c-a2e2-a3671e136ba9
+}
 ```
 
 # End an impersonation session
