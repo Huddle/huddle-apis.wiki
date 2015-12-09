@@ -47,7 +47,7 @@ In addition to the information above, the `<folder>` element will also contain a
   </actor>
   <lockCode>0</lockCode>
   <lockIntent>CreateFolder</lockIntent>
-  <lockedAt> Sun, 06 Nov 1994 08:49:37 GMT</lockedAt>
+  <lockedAt>2007-01-01T00:02:03Z</lockedAt>
 </lock>
 </folder>
 ```
