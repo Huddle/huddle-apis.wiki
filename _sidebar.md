@@ -23,7 +23,7 @@
     * [Calendar](Calendar)
     * [Company](Company)
       * [BusinessUnits](BusinessUnits)
-      * [Clients](ManagingPermittedClients)
+      * [Clients](Managing Permitted Clients)
       * [Managers](CompanyManagers)
       * [Members](Members)
         * [Member](Member)
