@@ -126,3 +126,28 @@ Returns a `204 No Content` if the operation was successful. Returns a `400 Bad R
 	<link rel="client" href="..." />
 </permittedClients>
 ```
+
+## Getting Permitting Clients
+```http
+GET /people/companies/:id/clients/permitted HTTP/1.1
+```
+Get the clients permitted by a company to access its data.
+
+```json
+{
+	"permittedClients": [{
+		"rel": "client",
+		"href": "..."
+	}, {
+		"rel": "client",
+		"href": "..."
+	}]
+}
+```
+
+```xml
+<permittedClients>
+	<link rel="client" href="..." />
+	<link rel="client" href="..." />
+</permittedClients>
+```
