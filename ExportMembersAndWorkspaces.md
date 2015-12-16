@@ -62,8 +62,5 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 
----
-
-
-### Attachment ###
-File name: 'Company Export [dd/mm/yyyy].xls'
+### Attachment for JSON and XML ###
+'Company Export [dd/mm/yyyy].xls'
