@@ -13,11 +13,11 @@ The API is in Beta
 
 ## Export the members and workspaces within my company to CSV ##
 
-You can GET the company for a given ID and it will display the representation for a single Company.
+You can GET CSV for a given company by company id.
 
 ### XML Example ###
 
-In this example we are asking for the company with id 123
+In this example we are asking for the CSV from company with id 123
 #### Request ####
 ```
 GET /people/companies/123/exportmembersandworkspaces HTTP/1.1
@@ -39,7 +39,7 @@ Content-Type: application/xml
 
 ### JSON Example ###
 
-In this example we are asking for a company specifying json in the accept header.
+In this example we are asking for the CSV from company with id 123
 
 #### Request ####
 ```
