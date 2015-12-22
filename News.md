@@ -17,7 +17,7 @@ The values returned are as follows:
 * `TargetId` - The ID of the created or modified resource.
 * `TargetText` - Varies by activity type. Can be e.g. "Document Title" or "Meeting title"
 * `TargetType` - The type of resource that has been modified. e.g. Document, Task, Meeting
-* `UpdatedItemDataType` - The type of item that relates to what has been modified, e.g. `document` for feed items of `"TargetType" : "Comment"`
+* `UpdatedItemDataType` - Usually same as Target Type, but can be different e.g. for comments, their updated item type is `document` or `whiteboard` depending on where the comment was made.
 * `Uri` - Only provided for documents. The API Uri where the resource can be queried or retrieved
 * `UserAvatar` - The link to the avatar of the user who created or modified the resource.
 * `UserId` - The unique ID of the user who created or modified the resource.
@@ -77,25 +77,19 @@ Content-Type: application/json
 
 401: Authentication Error
 
-### TargetTypes
-* `Comment`
-* `Document`
-* `Task`
-* `User`
-
 ### Operation Types
 * `Create`
 * `Update`
 * `Null`
 
-### Activity types
-* 0 - Comment (either on Document or Whiteboard)
-* 1 - Document (create or update)
-* 3 - Task (create or update)
-* 4 - Whiteboard (create or update)
-* 5 - User (when added to workspace)
-* 6 - DiscussionPost (when someone comments on discussion)
-* 7 - Discussion (create or update)
-* 9 - Meeting (create or update)
+### Target types
+* Comment (either on Document or Whiteboard)
+* Document (create or update)
+* Task (create or update)
+* Whiteboard (create or update)
+* User (when added to workspace)
+* DiscussionPost (when someone comments on discussion)
+* Discussion (create or update)
+* Meeting (create or update)
 
 
