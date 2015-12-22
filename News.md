@@ -1,6 +1,7 @@
 # Summary #
 
-This classic API provides functionality for retrieving news feeds for users. The Workspaces API provides functionality for retrieving news feeds for an individual workspace.
+This classic API provides functionality for retrieving news feed (activity) for users. 
+The Workspaces API also provides functionality for retrieving news feeds for an individual workspace.
 
 News is a [Classic API](Classic)
 
@@ -9,18 +10,18 @@ News is a [Classic API](Classic)
 What's new feed items are generated when an item is created or modified in Huddle.
 
 The values returned are as follows:
-* `DateAdded`
-* `Description`
-* `DisplayName`
-* `Operation`
+* `DateAdded` - The date
+* `Description` - Varies by activity type. Can be e.g. Comment text
+* `DisplayName` - Usually the display name of the person who did the activity
+* `Operation` - Varies by activity type. Can be e.g. "Create"
 * `TargetId` - The ID of the created or modified resource.
-* `TargetText`
-* `TargetType` - The type of resource that has been modified.
+* `TargetText` - Varies by activity type. Can be e.g. "Document Title" or "Meeting title"
+* `TargetType` - The type of resource that has been modified. e.g. Document, Task, Meeting
 * `UpdatedItemDataType` - The type of item that relates to what has been modified, e.g. `document` for feed items of `"TargetType" : "Comment"`
-* `Uri` - The Uri where the resource can be queried or retrieved. For some items this value will be null.
+* `Uri` - Only provided for documents. The API Uri where the resource can be queried or retrieved
 * `UserAvatar` - The link to the avatar of the user who created or modified the resource.
 * `UserId` - The unique ID of the user who created or modified the resource.
-* `VersionNumber` 
+* `VersionNumber` - Only provided for documents. e.g. 1
 * `WorkspaceId` - The id of the workspace where the resource was modified. This will be `null` for the news feed items: User Profile Updated, Comments Updated.
 * `WorkspaceTitle` - The title of the workspace where the resource was modified. This will be `null` for the news feed items: User Profile Updated, Comments Updated.
 
@@ -85,20 +86,16 @@ Content-Type: application/json
 ### Operation Types
 * `Create`
 * `Update`
-* `Delete`
-* `Restore`
+* `Null`
 
-### Response Data
-`Action order:` File Added|File Updated|User Joined WS|Task Added|Task Updated|Comment added to Doc
+### Activity types
+* 0 - Comment (either on Document or Whiteboard)
+* 1 - Document (create or update)
+* 3 - Task (create or update)
+* 4 - Whiteboard (create or update)
+* 5 - User (when added to workspace)
+* 6 - DiscussionPost (when someone comments on discussion)
+* 7 - Discussion (create or update)
+* 9 - Meeting (create or update)
 
-`Types`
-* Description: null|null|null|null|null|null|comment text
-* TargetType: Document|Document|User|Task|Task|Comment
-* UserId: UserId|UserId|null|UserId|UserId|UserId
-* TargetId: TargetId|TargetId|UserId|TargetId|TargetId|TargetId
-* TargetTitle: TargetTitle|TargetTitle|Username|TargetTitle|TargetTitle|TargetTitle
-* OpType: Create|Update|null|Create|Update|Create
-* Date: Date|Date|Date|Date|Date|Date
-* WSId: WSId|WSId|WSId|WSId|WSId|WSId 
-* WSTitle: WSTitle|WSTitle|WSTitle|WSTitle|WSTitle|WSTitle|
 
