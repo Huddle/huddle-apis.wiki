@@ -33,14 +33,14 @@ No validation is performed on the count parameter, and we will default to 10 ite
 In this example we request the whats new feed for the current authenticated user across all their workspaces
 
 ### Request
-```
+```http
 GET https://{host}/v1/json/whats-new HTTP/1.1
 Accept: application/json
 Authorization: Bearer theresamooseloose/abootthishoose
 ```
 
 ### Response
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
@@ -63,7 +63,7 @@ Content-Type: application/json
             "UpdatedItemDataType": "whiteboard",
             "Uri": null,
             "UserId": 382694,
-            "UserAvatar": "...",
+            "UserAvatar": "https://api.huddle.net/files/users/89789/avatar?h=hdj8907sd89fe7f89",
             "VersionNumber": 1,
             "WorkspaceId": 382713,
             "WorkspaceTitle": "Open workspace"
@@ -91,5 +91,3 @@ Content-Type: application/json
 * DiscussionPost (when someone comments on discussion)
 * Discussion (create or update)
 * Meeting (create or update)
-
-
