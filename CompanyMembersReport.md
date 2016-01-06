@@ -41,7 +41,7 @@ Content-Type: application/xml
 </companymembersreport>
 ```
 
-# Status #
+### Status ###
 | **Operation** | **Status** |
 |:--------------|:-----------|
 |Successful|202       |
