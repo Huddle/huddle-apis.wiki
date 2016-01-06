@@ -63,7 +63,3 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   }
 
 ```
-
-
-### Attachment for JSON and XML ###
-#### Company Export [dd/mm/yyyy].xls ####
