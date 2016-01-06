@@ -1,0 +1,69 @@
+# Summary #
+
+As a company manager, I want to get a list of all members and all workspaces within my company, so that I can see who is in my company.
+
+## Beta warning ##
+
+The API is in Beta
+
+|  |
+|:-|
+
+# Operations #
+
+## Create the Company Members Report ##
+
+You can GET the report for a given company by company id. The response will provide a link to poll for the creation of the report or return a bad request if the report is too large to process.
+
+### XML Example ###
+
+In this example we are asking for the Company Members report from a company with id 123
+#### Request ####
+```
+GET /people/companies/123/companymembersreport HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/xml
+```
+```
+<companymembersreport>
+  <link rel="self" href="people/companies/123/companymembersreport" />  
+  <link rel="polling-link" href="people/companies/123/companymembersreport/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55/status" />  
+</companymembersreport>
+```
+
+### JSON Example ###
+
+In this example we are asking for the Company Members report from a company with id 123
+
+#### Request ####
+```
+GET /people/companies/123/companymembersreport HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+```
+
+  {
+    "links" : [{
+      "rel" : "self",
+        "href" : "people/companies/123/exportmembersandworkspaces " },
+      "rel" : "polling-link",
+        "href" : "people/companies/123/companymembersreport/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55/status" 
+     }]
+  }
+
+```
+
+
+### Attachment for JSON and XML ###
+#### Company Export [dd/mm/yyyy].xls ####
