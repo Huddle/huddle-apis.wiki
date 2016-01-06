@@ -83,3 +83,16 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   <documentProgress>
 </companyMembersReportDownloadProgress>
 ```
+
+#### Response - CSV Creation Completed ####
+
+```
+<companyMembersReportDownloadProgress>
+  <link rel="self" href="../people/companies/123/companymembersreport" />  
+  <link rel="content" href="../people/companies/123/companymembersreport/download/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55/content" />  
+  <documentProgress>
+    <link rel="self" href="../people/companies/123/companymembersreport/download/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55" />
+    <status>Completed</status>  
+  <documentProgress>
+</companyMembersReportDownloadProgress>
+```
