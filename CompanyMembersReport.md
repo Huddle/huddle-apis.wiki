@@ -76,7 +76,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 ```
 <companyMembersReportDownloadProgress>
-  <link rel="self" href="../people/companies/123/companymembersreport/download/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55" />  
+  <link rel="self" href="../people/companies/123/companymembersreport" />  
   <documentProgress>
     <link rel="self" href="../people/companies/123/companymembersreport/download/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55" />
     <status>InProgress</status>  
