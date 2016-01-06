@@ -23,7 +23,7 @@ In this example we are asking for the Company Members report of a company with i
 ### XML Example ###
 #### Request ####
 ```
-GET /people/companies/123/companymembersreport HTTP/1.1
+POST /people/companies/123/companymembersreport HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
