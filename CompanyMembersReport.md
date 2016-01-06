@@ -13,7 +13,9 @@ The API is in Beta
 
 ## Create the Company Members Report ##
 
-You can call GET for the report for a given company by company id of the report to be created. Since the process is async,  the response will provide a link to poll for the creation of the report or return a bad request if the report is too large to process.
+Thsi resource supports the creation and download of the Company Members report. The initial GET request kicks starts the process of creating and CSV and initially the endpoint will return a 202 Accepted response containing a link to GET the progress of the CSV creation action. 
+
+The polling end point will return the status of the action if completed successfully, will return a link to another end point to download the file. 
 
 ### Example Overview ###
 In this example we are asking for the Company Members report of a company with id 123
@@ -27,7 +29,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-
+If successful, this method will return a 202 Accepted status code and a URI in the header that can be used in subsequent polling GET requests to check the status of the operation. A 400 will be thrown if the total number of members in the report exceed our performance threhold of 20,000.
 ```
 HTTP/1.1 200 OK
 Content-Type: application/xml
