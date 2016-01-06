@@ -40,14 +40,6 @@ Content-Type: application/xml
   <link rel="polling-link" href="../people/companies/123/companymembersreport/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55/status" />  
 </companymembersreport>
 ```
-
-### Status ###
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Successful|202       |
-|Not a company manager|401       |
-|Report exceeds perforamnce limitations|403       |
-
 ### JSON Example ###
 #### Request ####
 ```
@@ -68,6 +60,13 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
      }]
   }
 ```
+
+### Status ###
+| **Operation** | **Status** |
+|:--------------|:-----------|
+|Successful|202       |
+|Not a company manager|401       |
+|Report exceeds perforamnce limitations|403       |
 
 ## Poll the status of the Company Members Report ##
 
