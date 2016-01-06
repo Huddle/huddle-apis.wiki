@@ -80,7 +80,7 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response - CSV Creation inProgress ####
+### Response - CSV Creation inProgress ###
 
 ```
 <companyMembersReportDownloadProgress>
