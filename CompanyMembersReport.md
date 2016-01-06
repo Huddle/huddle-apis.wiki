@@ -41,6 +41,13 @@ Content-Type: application/xml
 </companymembersreport>
 ```
 
+# Status #
+| **Operation** | **Status** |
+|:--------------|:-----------|
+|Successful|202       |
+|Not a company manager|401       |
+|Report exceeds perforamnce limitations|403       |
+
 ### JSON Example ###
 #### Request ####
 ```
