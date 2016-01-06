@@ -50,7 +50,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Response ####
 
 ```
-
   {
     "links" : [{
       "rel" : "self",
@@ -59,7 +58,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
         "href" : "../people/companies/123/companymembersreport/download/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55" 
      }]
   }
-
 ```
 
 ## Poll the status of the Company Members Report ##
@@ -84,5 +82,4 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     <status>InProgress</status>  
   <documentProgress>
 </companyMembersReportDownloadProgress>
-
 ```
