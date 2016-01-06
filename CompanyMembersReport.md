@@ -54,10 +54,55 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   {
     "links" : [{
       "rel" : "self",
-        "href" : "people/companies/123/exportmembersandworkspaces " },
+        "href" : "people/companies/123/companymembersreport" },
       "rel" : "polling-link",
         "href" : "people/companies/123/companymembersreport/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55/status" 
      }]
+  }
+
+```
+
+## Poll the status of the Company Members Report ##
+
+You can call GET to find the status of the creation of the report
+
+### JSON Example ###
+#### Request ####
+```
+GET /people/companies/123/companymembersreport HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response - CSV Creation inProgress ####
+
+```
+
+  {
+    "links" : [{
+      "rel" : "self",
+        "href" : "people/companies/123/companymembersreport/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55/status"
+     }],
+    "completed" : false 
+  }
+
+```
+
+#### Response - CSV Creation Completed ####
+
+```
+
+  {
+    "links" : [
+     {
+      "rel" : "self",
+        "href" : "people/companies/123/companymembersreport/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55/status"
+     },
+     {
+       "rel" : "download",
+       "href" : "people/companies/123/companymembersreport/bf55b733-1c81-4602-b7eb-1f2a6b3d4e55/download"
+     }],
+    "completed" : true,
   }
 
 ```
