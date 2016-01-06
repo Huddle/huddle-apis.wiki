@@ -13,11 +13,12 @@ The API is in Beta
 
 ## Create the Company Members Report ##
 
-You can GET the report for a given company by company id. The response will provide a link to poll for the creation of the report or return a bad request if the report is too large to process.
+You can call GET for the report for a given company by company id of the report to be created. Since the process is async,  the response will provide a link to poll for the creation of the report or return a bad request if the report is too large to process.
+
+### Example Overview ###
+In this example we are asking for the Company Members report of a company with id 123
 
 ### XML Example ###
-
-In this example we are asking for the Company Members report from a company with id 123
 #### Request ####
 ```
 GET /people/companies/123/companymembersreport HTTP/1.1
@@ -39,9 +40,6 @@ Content-Type: application/xml
 ```
 
 ### JSON Example ###
-
-In this example we are asking for the Company Members report from a company with id 123
-
 #### Request ####
 ```
 GET /people/companies/123/companymembersreport HTTP/1.1
