@@ -102,4 +102,3 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | **Name** | **Description** |
 |:---------|:----------------|
 | status (on documentProgress)| Indicates the status of the CSV creation operation. Statuses: InProgress, Complete, Error. All elements start as InProgress. On successful creation the status is set to Complete. If an error occurs when creating the CSV element status is set to Error. |
-| status flag (on bulkMoveProgress)| The status flag for all the items in the bulk move operation. Will be Complete if all the items have been processed, InProgress otherwise. |
