@@ -7,9 +7,9 @@ All operations must be performed by a Company Manager, otherwise the response wi
 ## Create Member Export ##
 This resource supports the creation of a CSV file containing all Members of a Company. As this can take some time, it is treated as an asynchronous process.
 
-A successful POST will initiate the process and return a 202 Accepted response containing a link to GET the progress of the action in the location header.
+A successful POST will initiate this process and return a 202 Accepted response containing a link to GET the progress of the action in the location header.
 
-The response will be 403 Forbidden the number of Members in the Company is too large to generate a CSV.
+The response will be 403 Forbidden if the number of Members in the Company is too large.
 #### Request ####
 ```
 POST /people/companies/123/members/export HTTP/1.1
