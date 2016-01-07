@@ -29,6 +29,7 @@
       * [Managers](CompanyManagers)
       * [Members](Members)
         * [Member](Member)
+        * [Export](Member Export)
       * [Workspaces](CompanyWorkspaces)
     * [DiscussionPost](DiscussionPost)
     * [Document](Document)
