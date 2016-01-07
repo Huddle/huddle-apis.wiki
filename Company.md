@@ -53,45 +53,23 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Response ####
 
 ```
-
-  {
-    "links" : [{
-      "rel" : "self",
-        "href" : "people/companies/123"
-    },{
-      "rel" : "members",
-      "href" : "people/companies/123/members"
-    },{
-      "rel" : "members-search",
-      "href" : "people/companies/123/members/search"
-    },{
-      "rel" : "businessUnits",
-      "href" : "people/companies/123/businessunits"
-    },{
-      "rel" : "workspaces",
-      "href" : "people/companies/123/workspaces"
-    },{
-      "rel" : "managers",
-      "href" : "people/companies/123/managers"
-    },{
-      "rel" : "bulk-delete",
-      "href" : "people/companies/123/bulkdelete"
-    },
-    {
-      "rel" : "published-documents",
-      "href" : "publishing/companies/123"
-    },{
-      "rel" : "whitelist",
-      "href" : "people/companies/123/whitelist"
-    }],
-    "name" : "Huddle"
-  }
-
+{
+  "links" : [
+    { "rel": "self", "href": "..."},
+    { "rel": "members", "href": "..."},
+    { "rel": "members-search", "href": "..."},
+    { "rel": "members-export", "href": "..."},
+    { "rel": "businessUnits", "href": "..."},
+    { "rel": "workspaces", "href": "..."},
+    { "rel": "managers", "href": "..."},
+    { "rel": "bulk-delete", "href": "..."},
+    { "rel": "published-documents", "href": "..."},
+    { "rel": "whitelist", "href": "..."},
+  ],
+  "name" : "Huddle"
+}
 ```
-
-
 ---
-
 
 ## Retrieve all companies ##
 
