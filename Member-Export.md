@@ -9,7 +9,7 @@ This resource supports the creation of a CSV file containing all Members of a Co
 
 A successful POST will initiate this process and return a 202 Accepted response containing a URI to GET the progress of the action in the link header.
 
-The link to this API can be found on the [Company](Company) resource.
+The link to this API can be found on the [Company](Company) resource with the rel "members-export".
 
 The response will be 403 Forbidden if the number of Members in the Company is too large.
 #### Request ####
