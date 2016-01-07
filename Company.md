@@ -1,16 +1,8 @@
 # Summary #
-
 The Company API is a representation of Companies within Huddle.
-
 ## Beta warning ##
-
 The Company API is in Beta
-
-|  |
-|:-|
-
 # Operations #
-
 ## Retrieve a given company ##
 
 You can GET the company for a given ID and it will display the representation for a single Company.
@@ -33,15 +25,16 @@ Content-Type: application/xml
 ```
 ```
 <company>
-  <link rel="self" href="people/companies/123" />
-  <link rel="members" href="people/companies/123/members" />
-  <link rel="members-search" href="people/companies/123/members/search" />
-  <link rel="businessUnits" href="people/companies/123/businessunits" /> 
-  <link rel="workspaces" href="people/companies/123/workspaces" />
-  <link rel="managers" href="people/companies/123/managers" />
-  <link rel="bulk-delete" href="people/companies/123/bulkdelete" />
-  <link rel="published-documents" href="publishing/companies/123" />
-  <link rel="whitelist" href="people/companies/123/whitelist" />
+  <link rel="self" href="..." />
+  <link rel="members" href="..." />
+  <link rel="members-search" ..." />
+  <link rel="members-export" href="..." />
+  <link rel="businessUnits" href="..." /> 
+  <link rel="workspaces" href="..." />
+  <link rel="managers" href="..." />
+  <link rel="bulk-delete" href="..." />
+  <link rel="published-documents" href="..." />
+  <link rel="whitelist" href="..." />
   <name>Huddle</name>
 </company>
 ```
