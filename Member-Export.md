@@ -45,7 +45,6 @@ The endpoint to download the CSV file once it has been created.
 #### Request ####
 ```
 GET /people/companies/123/members/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a/content HTTP/1.1
-Accept: text/csv
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response ####
