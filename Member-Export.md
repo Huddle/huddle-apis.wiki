@@ -13,69 +13,83 @@ The link to this API can be found on the [Company](Company) resource with the re
 #### Request ####
 ```
 POST /people/companies/123/members/export HTTP/1.1
-Accept: application/vnd.huddle.data+xml (or +json)
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```
+POST /people/companies/123/members/export HTTP/1.1
+Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response - Accepted ####
-**Header**
 ```
 HTTP/1.1 202 Accepted
-Content-Type: application/vnd.huddle.data+xml (or +json)
+Content-Type: application/vnd.huddle.data+json
+Link: <...>;rel="progress"
+```
+```
+HTTP/1.1 202 Accepted
+Content-Type: application/vnd.huddle.data+xml
 Link: <...>;rel="progress"
 ```
 #### Response - Member Limit Exceeded ####
 Due to the processing cost, this API is limited to Companies that have under 10,000 Members
-**Header**
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/vnd.huddle.data+json
+
+{ "code": "MemberLimitExceeded" }
+```
 ```
 HTTP/1.1 403 Forbidden
 Content-Type: application/vnd.huddle.data+xml (or +json)
-```
-**Body - XML**
-```
+
 <error>
   <code>MemberLimitExceeded</code>
 <error>
-```
-**Body - JSON**
-```
-{ "code": "MemberLimitExceeded" }
 ```
 ## Get Progress ##
 This resource returns the progress of the action. Clients are expected to poll the progress endpoint to retrieve the current status of the operation. On completion, it will return a link header with a URI to download the CSV file.
 #### Request ####
 ```
 GET /people/companies/123/members/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a HTTP/1.1
-Accept: application/vnd.huddle.data+xml (or +json)
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```
+GET /people/companies/123/members/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a HTTP/1.1
+Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response - In Progress ####
-**Header**
 ```
 HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml (or +json)
+Content-Type: application/vnd.huddle.data+json
+
+{ "status": "InProgress" }
 ```
-**Body - XML**
 ```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+
 <memberExport>
   <status>InProgress</status>
 <memberExport>
 ```
-**Body - JSON**
-```
-{ "status": "InProgress" }
-```
 #### Response - Complete ####
 ```
 HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml
-<memberExport>
-  <status>Complete</status>
-<memberExport>
+Content-Type: application/vnd.huddle.data+json
+
+{ "status": "Complete" }
 ```
 ```
 HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+json
-{ "status": "Complete" }
+Content-Type: application/vnd.huddle.data+xml
+
+<memberExport>
+  <status>Complete</status>
+<memberExport>
 ```
 ## Download CSV ##
 The endpoint to download the CSV file once it has been created.
@@ -86,7 +100,10 @@ Accept: text/csv
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response ####
+CSV fields are FirstName, LastName, Email, Role, Last Login Date, Is Company Manager, Status (Active/inactive - whether or not the Member has accepted their Invitation)
 ```
 HTTP/1.1 200 OK
 Content-Type: text/csv
+
+Isidore,McHohenheim,isidore.mchohenheim@example.com,Manager,2015-12-31T23:59:59,True,Active
 ```
