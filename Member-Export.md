@@ -48,7 +48,7 @@ Content-Type: application/vnd.huddle.data+json
 **XML**
 ```
 HTTP/1.1 403 Forbidden
-Content-Type: application/vnd.huddle.data+xml (or +json)
+Content-Type: application/vnd.huddle.data+xml
 
 <error>
   <code>MemberLimitExceeded</code>
