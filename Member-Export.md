@@ -92,6 +92,7 @@ Content-Type: application/vnd.huddle.data+xml
 <memberExport>
 ```
 #### Response - Complete ####
+**JSON**
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
@@ -115,6 +116,7 @@ Content-Type: application/vnd.huddle.data+xml
 ## Download CSV ##
 The endpoint to download the CSV file once it has been created.
 #### Request ####
+**CSV**
 ```
 GET /people/companies/123/members/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a/content HTTP/1.1
 Accept: text/csv
