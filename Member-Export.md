@@ -37,6 +37,7 @@ Link: <...>;rel="progress"
 ```
 #### Response - Member Limit Exceeded ####
 Due to the processing cost, this API is limited to Companies that have under 10,000 Members
+
 **JSON**
 ```
 HTTP/1.1 403 Forbidden
@@ -55,7 +56,7 @@ Content-Type: application/vnd.huddle.data+xml (or +json)
 ```
 #### Response - Other (no body) ####
 |Status Code|Reason|
-|:-|:-|
+|:----------|:-----|
 |403|Not a Manager of Company|
 |404|Company Not Found|
 ## Get Progress ##
