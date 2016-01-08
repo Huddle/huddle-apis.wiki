@@ -13,13 +13,13 @@ The link to this API can be found on the [Company](Company) resource with the re
 **JSON**
 ```
 POST /people/companies/123/members/export HTTP/1.1
-Accept: application/vnd.huddle.data+xml
+Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 **XML**
 ```
 POST /people/companies/123/members/export HTTP/1.1
-Accept: application/vnd.huddle.data+json
+Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response - Accepted ####
@@ -129,7 +129,7 @@ The CSV response has a header row with the field names
 HTTP/1.1 200 OK
 Content-Type: text/csv
 
-FirstName,LastName,Email,Role, ast Login Date, IsCompanyManager,Status
+FirstName,LastName,Email,Role,LastLoginDate,IsCompanyManager,Status
 Isidore,McHohenheim,isidore.mchohenheim@example.com,Manager,2015-12-31T23:59:59,Yes,Active
 John,Doe,john.doe@example.com,CEO,2015-12-31T23:59:59,No,Inactive
 ```
