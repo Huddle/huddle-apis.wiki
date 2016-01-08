@@ -31,16 +31,40 @@ While in progress, this endpoint will return a 200 OK response. On completion, i
 #### Request ####
 ```
 GET /people/companies/123/members/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a HTTP/1.1
+Accept: application/vnd.huddle.data+xml (or +json)
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response - In Progress ####
+Header
 ```
 HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml (or +json)
+```
+XML
+```
+<memberExport>
+  <status>InProgress</status>
+<memberExport>
+```
+JSON
+```
+{ "status": "InProgress" }
 ```
 #### Response - Complete ####
 ```
-HTTP/1.1 303 See Other
-Location: ...
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml (or +json)
+Link: <...>;rel="content"
+```
+XML
+```
+<memberExport>
+  <status>Complete</status>
+<memberExport>
+```
+JSON
+```
+{ "status": "Complete" }
 ```
 ## Download CSV ##
 The endpoint to download the CSV file once it has been created.
