@@ -123,14 +123,15 @@ Accept: text/csv
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response ####
-Fields are FirstName, LastName, Email, Role, Last Login Date, Is Company Manager and Status (Active/inactive - whether or not the Member has accepted their Invitation)
-
 **CSV**
+The CSV response has a header row with the field names
 ```
 HTTP/1.1 200 OK
 Content-Type: text/csv
 
-Isidore,McHohenheim,isidore.mchohenheim@example.com,Manager,2015-12-31T23:59:59,True,Active
+FirstName,LastName,Email,Role, ast Login Date, IsCompanyManager,Status
+Isidore,McHohenheim,isidore.mchohenheim@example.com,Manager,2015-12-31T23:59:59,Yes,Active
+John,Doe,john.doe@example.com,CEO,2015-12-31T23:59:59,No,Inactive
 ```
 #### Response - Other (no body) ####
 |Status Code|Reason|
