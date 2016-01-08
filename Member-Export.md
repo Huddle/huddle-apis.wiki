@@ -25,9 +25,7 @@ Content-Type: application/vnd.huddle.data+xml (or +json)
 Link: <...>;rel="progress"
 ```
 ## Get Progress ##
-This resource returns the progress of the action. Clients are expected to poll the progress endpoint to retrieve the current status of the operation.
-
-While in progress, this endpoint will return a 200 OK response. On completion, it will return a 303 See Other response with a link to download the CSV file in the location header.
+This resource returns the progress of the action. Clients are expected to poll the progress endpoint to retrieve the current status of the operation. On completion, it will return a link header with a URI to download the CSV file.
 #### Request ####
 ```
 GET /people/companies/123/members/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a HTTP/1.1
@@ -35,34 +33,34 @@ Accept: application/vnd.huddle.data+xml (or +json)
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response - In Progress ####
-Header
+**Header**
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml (or +json)
 ```
-XML
+**Body - XML**
 ```
 <memberExport>
   <status>InProgress</status>
 <memberExport>
 ```
-JSON
+**Body - JSON**
 ```
 { "status": "InProgress" }
 ```
 #### Response - Complete ####
+**Header**
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml (or +json)
-Link: <...>;rel="content"
 ```
-XML
+**Body - XML**
 ```
 <memberExport>
   <status>Complete</status>
 <memberExport>
 ```
-JSON
+**Body - JSON**
 ```
 { "status": "Complete" }
 ```
