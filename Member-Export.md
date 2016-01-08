@@ -25,7 +25,6 @@ Link: <...>;rel="progress"
 ```
 #### Response - Member Limit Exceeded ####
 Due to the processing cost, this API is limited to Companies that have under 10,000 Members
-
 **Header**
 ```
 HTTP/1.1 403 Forbidden
@@ -66,19 +65,16 @@ Content-Type: application/vnd.huddle.data+xml (or +json)
 { "status": "InProgress" }
 ```
 #### Response - Complete ####
-**Header**
 ```
 HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml (or +json)
-```
-**Body - XML**
-```
+Content-Type: application/vnd.huddle.data+xml
 <memberExport>
   <status>Complete</status>
 <memberExport>
 ```
-**Body - JSON**
 ```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
 { "status": "Complete" }
 ```
 ## Download CSV ##
