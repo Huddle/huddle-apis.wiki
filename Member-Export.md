@@ -7,22 +7,38 @@ All operations must be performed by a Company Manager, otherwise the response wi
 ## Create Member Export ##
 This resource supports the creation of a CSV file containing all Members of a Company. As this can take some time, it is treated as an asynchronous process.
 
-A successful POST will initiate this process and return a 202 Accepted response containing a URI to GET the progress of the action in the link header.
+A successful POST will initiate this process and return a 202 Accepted response containing a link header with a URI to GET the progress of the action.
 
 The link to this API can be found on the [Company](Company) resource with the rel "members-export".
-
-The response will be 403 Forbidden if the number of Members in the Company is too large.
 #### Request ####
 ```
 POST /people/companies/123/members/export HTTP/1.1
 Accept: application/vnd.huddle.data+xml (or +json)
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-#### Response ####
+#### Response - Accepted ####
+**Header**
 ```
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml (or +json)
 Link: <...>;rel="progress"
+```
+#### Response - Member Limit Exceeded ####
+Due to the processing cost, this API is limited to Companies that have under 10,000 Members
+**Header**
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/vnd.huddle.data+xml (or +json)
+```
+**Body - XML**
+```
+<error>
+  <code>MemberLimitExceeded</code>
+<error>
+```
+**Body - JSON**
+```
+{ "code": "MemberLimitExceeded" }
 ```
 ## Get Progress ##
 This resource returns the progress of the action. Clients are expected to poll the progress endpoint to retrieve the current status of the operation. On completion, it will return a link header with a URI to download the CSV file.
