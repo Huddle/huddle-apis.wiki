@@ -109,7 +109,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 #### Response - Other (no body) ####
 |Status Code|Reason|
-|:-|:-|
+|:----------|:-----|
 |403|Not a Manager of Company|
 |404|Company or Progress Not Found|
 ## Download CSV ##
@@ -132,6 +132,6 @@ Isidore,McHohenheim,isidore.mchohenheim@example.com,Manager,2015-12-31T23:59:59,
 ```
 #### Response - Other (no body) ####
 |Status Code|Reason|
-|:-|:-|
+|:----------|:-----|
 |403|Not a Manager of Company|
 |404|Company or Progress Not Found|
