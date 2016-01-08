@@ -10,22 +10,26 @@ A successful POST will initiate this process and return a 202 Accepted response 
 
 The link to this API can be found on the [Company](Company) resource with the rel "members-export".
 #### Request ####
+**JSON**
 ```
 POST /people/companies/123/members/export HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
+**XML**
 ```
 POST /people/companies/123/members/export HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response - Accepted ####
+**JSON**
 ```
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+json
 Link: <...>;rel="progress"
 ```
+**XML**
 ```
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
@@ -33,12 +37,14 @@ Link: <...>;rel="progress"
 ```
 #### Response - Member Limit Exceeded ####
 Due to the processing cost, this API is limited to Companies that have under 10,000 Members
+**JSON**
 ```
 HTTP/1.1 403 Forbidden
 Content-Type: application/vnd.huddle.data+json
 
 { "code": "MemberLimitExceeded" }
 ```
+**XML**
 ```
 HTTP/1.1 403 Forbidden
 Content-Type: application/vnd.huddle.data+xml (or +json)
@@ -55,23 +61,27 @@ Content-Type: application/vnd.huddle.data+xml (or +json)
 ## Get Progress ##
 This resource returns the progress of the action. Clients are expected to poll the progress endpoint to retrieve the current status of the operation. On completion, it will return a link header with a URI to download the CSV file.
 #### Request ####
+**JSON**
 ```
 GET /people/companies/123/members/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
+**XML**
 ```
 GET /people/companies/123/members/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response - In Progress ####
+**JSON**
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 
 { "status": "InProgress" }
 ```
+**XML**
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -87,6 +97,7 @@ Content-Type: application/vnd.huddle.data+json
 
 { "status": "Complete" }
 ```
+**XML**
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -109,7 +120,9 @@ Accept: text/csv
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response ####
-CSV fields are FirstName, LastName, Email, Role, Last Login Date, Is Company Manager and Status (Active/inactive - whether or not the Member has accepted their Invitation)
+Fields are FirstName, LastName, Email, Role, Last Login Date, Is Company Manager and Status (Active/inactive - whether or not the Member has accepted their Invitation)
+
+**CSV**
 ```
 HTTP/1.1 200 OK
 Content-Type: text/csv
