@@ -43,7 +43,7 @@ Due to the processing cost, this API is limited to Companies that have under 10,
 HTTP/1.1 403 Forbidden
 Content-Type: application/vnd.huddle.data+json
 
-[ "MemberLimitExceeded" ]
+{ "errors": [ "MemberLimitExceeded" ] }
 ```
 **XML**
 ```
