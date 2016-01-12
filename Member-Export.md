@@ -28,12 +28,18 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+json
 Link: <...>;rel="progress"
+
+{ "status": "InProgress" }
 ```
 **XML**
 ```
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
 Link: <...>;rel="progress"
+
+<memberExport>
+  <status>InProgress</status>
+<memberExport>
 ```
 #### Response - Member Limit Exceeded ####
 Due to the processing cost, this API is limited to Companies that have under 10,000 Members
