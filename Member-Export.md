@@ -29,7 +29,12 @@ HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+json
 Link: <...>;rel="progress"
 
-{ "status": "InProgress" }
+{
+  "links": [
+    { "rel": "self", "href": "..." }
+  ],
+  "status": "InProgress"
+}
 ```
 **XML**
 ```
@@ -38,6 +43,7 @@ Content-Type: application/vnd.huddle.data+xml
 Link: <...>;rel="progress"
 
 <memberExport>
+  <link rel="self" href="..." />
   <status>InProgress</status>
 <memberExport>
 ```
@@ -86,7 +92,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 
-{ "status": "InProgress" }
+{
+  "links": [
+    { "rel": "self", "href": "..." }
+  ],
+  "status": "InProgress"
+}
 ```
 **XML**
 ```
@@ -94,6 +105,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 
 <memberExport>
+  <link rel="self" href="..." />
   <status>InProgress</status>
 <memberExport>
 ```
@@ -103,7 +115,12 @@ Content-Type: application/vnd.huddle.data+xml
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 
-{ "status": "Complete" }
+{
+  "links": [
+    { "rel": "self", "href": "..." }
+  ],
+  "status": "Complete"
+}
 ```
 **XML**
 ```
@@ -111,6 +128,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 
 <memberExport>
+  <link rel="self" href="..." />
   <status>Complete</status>
 <memberExport>
 ```
