@@ -104,10 +104,10 @@ Content-Type: application/vnd.huddle.data+json
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 
-<memberExport>
+<membersExport>
   <link rel="self" href="..." />
   <status>InProgress</status>
-<memberExport>
+<membersExport>
 ```
 #### Response - Complete ####
 **JSON**
@@ -127,10 +127,10 @@ Content-Type: application/vnd.huddle.data+json
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 
-<memberExport>
+<membersExport>
   <link rel="self" href="..." />
   <status>Complete</status>
-<memberExport>
+<membersExport>
 ```
 #### Response - Other (no body) ####
 |Status Code|Reason|
