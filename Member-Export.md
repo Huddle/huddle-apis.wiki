@@ -138,7 +138,7 @@ Link: <...>;rel="content"
 |Status Code|Reason|
 |:----------|:-----|
 |403|Not a Manager of Company|
-|404|Company or Progress Not Found|
+|404|Progress Not Found|
 ## Download CSV ##
 The endpoint to download the CSV file once it has been created.
 #### Request ####
