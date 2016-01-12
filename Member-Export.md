@@ -103,6 +103,7 @@ Content-Type: application/vnd.huddle.data+json
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
+Link: <...>;rel="content"
 
 <membersExport>
   <link rel="self" href="..." />
@@ -114,6 +115,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+Link: <...>;rel="content"
 
 {
   "links": [
