@@ -109,7 +109,7 @@ Content-Type: application/vnd.huddle.data+xml
   <status>InProgress</status>
 <membersExport>
 ```
-#### Response - Complete ####
+#### Response - Finished ####
 **JSON**
 ```
 HTTP/1.1 200 OK
@@ -121,7 +121,7 @@ Link: <...>;rel="content"
     { "rel": "self", "href": "..." },
     { "rel": "content", "href": "..." }
   ],
-  "status": "Complete"
+  "status": "Finished"
 }
 ```
 **XML**
@@ -133,7 +133,7 @@ Link: <...>;rel="content"
 <membersExport>
   <link rel="self" href="..." />
   <link rel="content" href="..." />
-  <status>Complete</status>
+  <status>Finished</status>
 <membersExport>
 ```
 #### Response - Other (no body) ####
