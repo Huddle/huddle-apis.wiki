@@ -45,11 +45,52 @@ In addition to the information above, the `<folder>` element will also contain a
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <lockCode>0</lockCode>
-  <lockIntent>CreateFolder</lockIntent>
-  <lockedAt>2007-01-01T00:02:03Z</lockedAt>
+  <code>0</code>
+  <intent>CreateFolder</intent>
+  <created>2007-01-01T00:02:03Z</created>
 </lock>
 </folder>
+```
+```json
+{
+  "links": [
+    {
+      "rel": "self",
+      "href": "..."
+    },
+    {
+      "rel": "parent",
+      "href": "..."
+    },
+    {
+      "rel": "delete",
+      "href": "..."
+    }
+  ],
+  "actor": {
+    "name": "...",
+    "email": "...",
+    "rel": "owner",
+    "links": [
+      {
+        "rel": "self",
+        "href": "..."
+      },
+      {
+        "rel": "avatar",
+        "href": "..."
+      },
+      {
+        "rel": "alternate",
+        "href": "...",
+        "type": "text/html"
+      }
+    ]
+  },
+  "code": 3,
+  "intent": "UpdatePermissions",
+  "created": "Fri, 18 Dec 2015 09:22:25 GMT"
+}
 ```
 
 The lock element will contain a link with a @rel value of _self_, which can be used to retrieve the lock resource directly. The body of the response is the lock element.
