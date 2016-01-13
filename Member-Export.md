@@ -118,7 +118,8 @@ Link: <...>;rel="content"
 
 {
   "links": [
-    { "rel": "self", "href": "..." }
+    { "rel": "self", "href": "..." },
+    { "rel": "content", "href": "..." }
   ],
   "status": "Complete"
 }
@@ -131,6 +132,7 @@ Link: <...>;rel="content"
 
 <membersExport>
   <link rel="self" href="..." />
+  <link rel="content" href="..." />
   <status>Complete</status>
 <membersExport>
 ```
