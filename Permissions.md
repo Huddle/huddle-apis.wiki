@@ -236,7 +236,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 <permissionseUpdateProgress>
   <link rel="self" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3" />
-  <percentageProcessed>60</percentageProcessed>
+  <isCompleted>60</isCompleted>
 </permissionseUpdateProgress>
 ```
 
@@ -259,7 +259,7 @@ start |= permissionseUpdateProgress
 permissionseUpdateProgress = element permissionseUpdateProgress {
   (
     link,
-    percentageProcessed { xsd:string }
+    isCompleted { xsd:boolean }
   )
 }
 ```
@@ -275,7 +275,7 @@ Content-Type: application/vnd.huddle.data+xml
 <permissionsUpdateProgress>
   <link rel="self" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3" />
   <link rel="results" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3/results" />
-  <percentageProcessed>100</percentageProcessed>
+  <isCompleted>true</isCompleted>
 </permissionsUpdateProgress>
 ```
 
@@ -310,8 +310,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
       </folder>
     </processedSuccessfully>
-    <skipped>
-    </skipped>
+    <skipped />
   </teamResults>
   <teamResults teamId="222">  
     <processedSuccessfully>
@@ -322,8 +321,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
       </folder>
     </processedSuccessfully>
-    <skipped>
-    </skipped>
+    <skipped />
   </teamResults>
 </permissionsUpdateResults>
 ```
