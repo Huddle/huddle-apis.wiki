@@ -31,6 +31,7 @@
         * [Member](Member)
         * [Export](Member Export)
       * [Workspaces](CompanyWorkspaces)
+        * [Export](Workspace Export)
     * [DiscussionPost](DiscussionPost)
     * [Document](Document)
       * [Approvals](DocumentApprovals)
