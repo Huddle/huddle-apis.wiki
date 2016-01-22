@@ -189,9 +189,26 @@ POST /people/bulk-process/clients HTTP/1.1
 ```
 
 ```xml
-<clients>
-	<add>
-		<link rel="client" href="..." />
-	</add>
-</clients>
+<bulkClient>
+    <add rel="client" href="..." />
+</bulkClient>
+```
+
+## Remove a client from all companies
+```http
+POST /people/bulk-process/clients HTTP/1.1
+```
+```json
+{
+	"remove": {
+		"rel": "client",
+		"href": "..."
+	}
+}
+```
+
+```xml
+<bulkClient>
+    <remove rel="client" href="..." />
+</bulkClient>
 ```
