@@ -5,10 +5,10 @@ GET /people/companies/:id/clients HTTP/1.1
 A list of clients, `isPermitted` meaning that the company allows the client to access its data.
 ```json
 {
-  "links": [{
-    "rel": "self",
-    "href": "..."
-  }],
+	"links": [{
+		"rel": "self",
+		"href": "..."
+	}],
 	"clients": [{
 		"links": [{
 			"rel": "self",
@@ -127,7 +127,7 @@ Returns a `204 No Content` if the operation was successful. Returns a `400 Bad R
 </permittedClients>
 ```
 
-## Getting Permitting Clients
+## Getting Permitted Clients
 ```http
 GET /people/companies/:id/clients/permitted HTTP/1.1
 ```
@@ -150,4 +150,48 @@ Get the clients permitted by a company to access its data.
 	<link rel="client" href="..." />
 	<link rel="client" href="..." />
 </permittedClients>
+```
+
+# Admin only APIs
+
+## Add a client to a company list
+```http
+POST /people/companies/:id/clients HTTP/1.1
+```
+
+```json
+{
+	"rel": "client",
+	"href": "..."
+}
+```
+
+```xml
+<link rel="client" href="..." />
+```
+
+## Remove a client from a company list
+```http
+DELETE /people/companies/:id/clients/:clientid HTTP/1.1
+```
+
+## Add a client to all companies
+```http
+POST /people/bulk-process/clients HTTP/1.1
+```
+```json
+{
+	"add": {
+		"rel": "client",
+		"href": "..."
+	}
+}
+```
+
+```xml
+<clients>
+	<add>
+		<link rel="client" href="..." />
+	</add>
+</clients>
 ```
