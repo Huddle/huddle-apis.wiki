@@ -189,10 +189,54 @@ POST /people/bulk-process/clients HTTP/1.1
 ```
 
 ```xml
-<bulkClient>
+<clients>
     <add rel="client" href="..." />
-</bulkClient>
+</clients>
 ```
+#### Response
+Link header is returned containing link to progress link. In addition to header body contains information about the progress link
+
+
+```json
+{
+  "link": {
+    "rel": "progress",
+    "href": "..."
+  },
+
+  "clientId": "...",
+}
+```
+```xml
+<clients>
+  <link rel="progress" href="..." />
+  <clientId>...</clientId>
+</clients>
+```
+
+### Query Progress
+GET /people/bulk-process/clients/:clientId/:requestId  HTTP/1.1
+
+```json
+{
+  "link": {
+    "rel": "self",
+    "href": "https://api.huddle.local/people/bulk-process/clients/huddle-pc/0590da92-3389-42b1-b78f-c077c4695d57"
+  },
+  "status": "InProgress"
+}
+```
+
+```xml
+<clients>
+  <link ="progress" ="..." />
+  <status>InProgress</status>
+</clients>
+```
+#### Status values
+* InProgress
+* Finished
+* Error
 
 ## Remove a client from all companies
 ```http
