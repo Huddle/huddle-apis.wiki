@@ -110,13 +110,12 @@ The error\_uri variable contains the address of a document which explains the er
 |Error Code|Meaning|
 |:---------|:------|
 |invalid\_request|The request is missing a required parameter, includes an unsupported parameter or parameter value, or is otherwise malformed.|
-|unauthorized\_client|The client is not authorized to access Huddle. Examine the error_description for details of why the client is not authorized. This description will be one of the following;
-1. _`This app has been disabled. Contact Huddle support for help.` - the client has been permanently disabled for all customers._
-2. _`This app has been disabled by your company. Contact your Huddle admin for help.` - the client is not permitted by a specific customer._|
-|invalid\_client|The client identifier provided is invalid.|
-|redirect\_uri\_mismatch|The redirection URI provided does not match a pre-registered value<sup>1</sup>|
+|unauthorized\_client|The client is not authorized to access Huddle. Examine the error_description for details of why the client is not authorized. This description will be one of the following; _`This app has been disabled. Contact Huddle support for help.` - the client has been permanently disabled for all customers._
+_`This app has been disabled by your company. Contact your Huddle admin for help.` - the client is not permitted by a specific customer._|
 |access\_denied|The end-user or authorization server denied the request.|
 |unsupported\_response\_type|The requested response type is not supported by the authorization server.|
+|invalid\_client|The client identifier provided is invalid.|
+|redirect\_uri\_mismatch|The redirection URI provided does not match a pre-registered value<sup>1</sup>|
 
 <sub>1 Your registered Redirect URI must match the URI included in the original authorisation request. This URI is used to ensure that only your application can successfully complete an authorisation request using its assigned client id.</sub>
 
