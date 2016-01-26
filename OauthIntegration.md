@@ -14,7 +14,8 @@ Huddle uses the OAuth 2.0 protocol (proposed) for authorisation of requests to o
 # Registering your client #
 Taken from [Oauth 2.0 RFC](https://tools.ietf.org/html/rfc6749#section-1.1)
 
-   _`client`_
+   _**client**_
+
 `      An application making protected resource requests on behalf of the`
       `resource owner and with its authorization.  The term "client" does`
       `not imply any particular implementation characteristics (e.g.,`
