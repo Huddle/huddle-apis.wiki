@@ -637,6 +637,7 @@ For details on document previews, see [Previews](Previews).
       <link rel="avatar" href="..." type="image/jpg" />
       <link rel="alternate" href="..." type="text/html" />
     </actor>
+    <lockDate>2007-10-10T09:02:17Z</lockDate>
   </lock>
 </document>
 ```
@@ -653,6 +654,7 @@ For details on document previews, see [Previews](Previews).
       <link rel="avatar" href="..." type="image/jpg" />
       <link rel="alternate" href="..." type="text/html" />
     </actor>
+    <lockDate>2007-10-10T09:02:17Z</lockDate>
   </lock>
 </document>
 ```

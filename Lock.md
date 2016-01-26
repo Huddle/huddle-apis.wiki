@@ -61,6 +61,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="alternate" href="..." type="text/html" />
   </actor>
   <lockIntent>lockedForEdit</lockIntent>
+  <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
 
@@ -124,6 +125,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="alternate" href="..." type="text/html" />
   </actor>
   <lockIntent>lockedForEdit</lockIntent>
+  <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
 
