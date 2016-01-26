@@ -106,6 +106,7 @@ GET /receiveAuthCode?error=access_denied&error_uri=https%3A%2F%2Flogin.huddle.ne
 Host: MyAppServer.com
 ```
 The error\_uri variable contains the address of a document which explains the error in more detail. The possible values of the error variable are defined in the OAuth specification, and are summarised as follows:
+
 |Error Code|Meaning|
 |:---------|:------|
 |invalid\_request|The request is missing a required parameter, includes an unsupported parameter or parameter value, or is otherwise malformed.|
@@ -113,7 +114,8 @@ The error\_uri variable contains the address of a document which explains the er
 |redirect\_uri\_mismatch|The redirection URI provided does not match a pre-registered value<sup>1</sup>|
 |access\_denied|The end-user or authorization server denied the request.|
 |unsupported\_response\_type|The requested response type is not supported by the authorization server.|
-<sub>1 Your registered Redirect URI must match the URI included in the original authorisation request. This URI is used to ensure that only your application can successfully complete an authorisation request using its assigned client id.</sub>
+<sub>1 Your registered Redirect URI must match the URI included in the original authorisation request. This URI is used to ensure that only your application can successfully complete an authorisation request using its assigned client id.</sub>|
+
 Note that error codes invalid\_scope and unauthorized\_client are not used by Huddle.
 
 ### Sample code (C#) ###
