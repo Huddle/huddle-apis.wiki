@@ -31,6 +31,7 @@ Content-Type: application/xml
   <link rel="members-export" href="..." />
   <link rel="businessUnits" href="..." /> 
   <link rel="workspaces" href="..." />
+  <link rel="workspaces-export" href="..." />
   <link rel="managers" href="..." />
   <link rel="bulk-delete" href="..." />
   <link rel="published-documents" href="..." />
