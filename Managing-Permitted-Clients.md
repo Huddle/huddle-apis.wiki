@@ -229,7 +229,7 @@ GET /people/bulk-process/clients/:clientId/:requestId  HTTP/1.1
 
 ```xml
 <clients>
-  <link ="progress" ="..." />
+  <link rel="progress" href="..." />
   <status>InProgress</status>
 </clients>
 ```
