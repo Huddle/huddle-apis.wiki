@@ -1,3 +1,15 @@
+Taken from [Oauth 2.0 Framework](https://tools.ietf.org/html/rfc6749#section-1.1)
+
+   _**client**_
+
+`      An application making protected resource requests on behalf of the`
+      `resource owner and with its authorization.  The term "client" does`
+      `not imply any particular implementation characteristics (e.g.,`
+      `whether the application executes on a server, a desktop, or other`
+      `devices).`
+
+***
+
 ## Getting Clients
 ```http
 GET /people/companies/:id/clients HTTP/1.1
