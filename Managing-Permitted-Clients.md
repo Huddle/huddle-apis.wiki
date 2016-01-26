@@ -1,4 +1,4 @@
-Taken from [Oauth 2.0 Framework](https://tools.ietf.org/html/rfc6749#section-1.1)
+Taken from [OAuth 2.0 Framework](https://tools.ietf.org/html/rfc6749#section-1.1)
 
    _**client**_
 
