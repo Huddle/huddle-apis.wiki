@@ -233,7 +233,7 @@ GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
 {
   "link": {
     "rel": "self",
-    "href": "https://api.huddle.local/people/bulk-process/clients/huddle-pc/0590da92-3389-42b1-b78f-c077c4695d57"
+    "href": "..."
   },
   "status": "InProgress"
 }
