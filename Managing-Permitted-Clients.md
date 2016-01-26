@@ -227,7 +227,7 @@ Link header is returned containing link to progress link. In addition to header 
 ```
 
 ### Query Progress
-GET /people/bulk-process/clients/:clientId/:requestId  HTTP/1.1
+GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
 
 ```json
 {
