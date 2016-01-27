@@ -164,9 +164,11 @@ Get the clients permitted by a company to access its data.
 </permittedClients>
 ```
 
-# Admin only APIs
+# Administration only APIs
 
-## Add a client to a company list
+To use these APIs the client must be authorized as a Huddle Administrator.
+
+## Make a client available on a company list
 ```http
 POST /people/companies/:id/clients HTTP/1.1
 ```
@@ -182,12 +184,14 @@ POST /people/companies/:id/clients HTTP/1.1
 <link rel="client" href="..." />
 ```
 
+When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs.
+
 ## Remove a client from a company list
 ```http
 DELETE /people/companies/:id/clients/:clientid HTTP/1.1
 ```
 
-## Add a client to all companies
+## Make a client available for all companies
 ```http
 POST /people/bulk-process/clients HTTP/1.1
 ```
@@ -225,6 +229,7 @@ Link header is returned containing link to progress link. In addition to header 
   <clientId>...</clientId>
 </clients>
 ```
+When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs.
 
 ### Query Progress
 GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
