@@ -227,6 +227,20 @@ Cache-Control: no-store
    "error_uri":"https://login.huddle.net/docs/error#TokenRequestInvalidGrant"
 }
 ```
+
+If the client has been disabled during an active session, an HTTP 403 response will be received for refreshing the token. This response also contains data encoded using the application/json media type.
+#### Example: ####
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+Cache-Control: no-store
+
+{	
+	"error":"unauthorized_client",
+	"error_description":"This app has been disabled by your company. Contact your Huddle admin for help.",
+	"error_uri":"https://login.huddle.dev/docs/errors#ClientForbidden"
+}
+```
 The error value supplied is a single error code as described in section 4.3.1 of the OAuth 2.0 specification. A summary of the possible error codes is included:
 
 |Error Code|Meaning|
