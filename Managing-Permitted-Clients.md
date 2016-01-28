@@ -255,6 +255,65 @@ GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
 * Finished
 * Error
 
+## Permit a client for all companies
+```http
+POST /people/bulk-process/clients HTTP/1.1
+```
+```json
+{
+	"permit": {
+		"rel": "client",
+		"href": "..."
+	}
+}
+```
+
+```xml
+<clients>
+    <permit rel="client" href="..." />
+</clients>
+```
+
+#### Response
+Link header is returned containing link to progress link. In addition to header body contains information about the progress link
+
+```json
+{
+  "link": {
+    "rel": "progress",
+    "href": "..."
+  },
+
+  "clientId": "...",
+}
+```
+```xml
+<clients>
+  <link rel="progress" href="..." />
+  <clientId>...</clientId>
+</clients>
+```
+
+### Query Progress
+GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
+
+```json
+{
+  "link": {
+    "rel": "self",
+    "href": "..."
+  },
+  "status": "InProgress"
+}
+```
+
+```xml
+<clients>
+  <link rel="self" href="..." />
+  <status>InProgress</status>
+</clients>
+```
+
 ## Remove a client from all companies
 ```http
 POST /people/bulk-process/clients HTTP/1.1
@@ -269,7 +328,47 @@ POST /people/bulk-process/clients HTTP/1.1
 ```
 
 ```xml
-<bulkClient>
+<clients>
     <remove rel="client" href="..." />
-</bulkClient>
+</clients>
+```
+
+#### Response
+Link header is returned containing link to progress link. In addition to header body contains information about the progress link
+
+```json
+{
+  "link": {
+    "rel": "progress",
+    "href": "..."
+  },
+
+  "clientId": "...",
+}
+```
+```xml
+<clients>
+  <link rel="progress" href="..." />
+  <clientId>...</clientId>
+</clients>
+```
+
+### Query Progress
+GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
+
+```json
+{
+  "link": {
+    "rel": "self",
+    "href": "..."
+  },
+  "status": "InProgress"
+}
+```
+
+```xml
+<clients>
+  <link rel="self" href="..." />
+  <status>InProgress</status>
+</clients>
 ```
