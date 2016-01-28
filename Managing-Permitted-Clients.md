@@ -256,6 +256,9 @@ GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
 * Error
 
 ## Permit a client for all companies
+
+Permitting a client for all companies will overwrite existing setting for any company client.
+
 ```http
 POST /people/bulk-process/clients HTTP/1.1
 ```
