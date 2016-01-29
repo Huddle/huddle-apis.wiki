@@ -73,6 +73,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
   <link rel="share" href="..." />
   <link rel="copy" href="..." />
   <link rel="document-library-settings" href="..." />
+  <link rel="alternate" href="..." type="text/html" />  
   <actors>
     <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
       <link rel="self" href="..." />
@@ -760,6 +761,8 @@ Location: http://api.huddle.net/folders/12345
   <link rel="create-document" href="..." />
   <link rel="share" href="..." />
   <link rel="copy" href="..." />
+  <link rel="alternate" href="..." type="text/html" />
+
   <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
     <link rel="self" href="..." />
     ... other actor elements ...
@@ -791,25 +794,26 @@ Location: http://api.huddle.net/folders/12345
 
 ## Link relations ##
 
-| **Name**              | **Description**                                                                                                                                                                                                   | **Methods** |
-|-----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
-| self                  | The current URI of this folder                                                                                                                                                                                    | GET         |
-| collection            | The paged folder variant of this folder                                                                                                                                                                           | GET         |
-| parent                | The folder which contains this folder                                                                                                                                                                             | GET         |
-| create-document       | The URI for [creating documents](#creating-a-document) in this folder.                                                                                                                                              | POST        |
-| create-folder         | The URI for [creating subfolders](#creating-a-subfolder) in this folder.                                                                                                                                            | POST        |
-| upload-archive        | The URI for [uploading archives](#uploading-an-archive) in this folder.                                                                                                                                            | POST        |
-| changes               | The URI for [the changes](Changes) made to the folder since its creation.                                                                                                                                         | GET         |
-| delete                | If the user has permission to delete this folder, they can do so at this URI                                                                                                                                      | DELETE      |
-| bulk-delete           | Allows bulk deletion of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Delete](BulkProcess#bulk-delete) for details.                                  | POST        |
-| bulk-move             | Allows bulk moves of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Move](BulkProcess#bulk-move) for details.                                         | POST        |
-| edit                  | If the user can update folder details, they can do so at this URI                                                                                                                                                 | PUT         |
-| move                  | If the user can move a folder, they can do so at this URI. The URI is the same as the edit URI, but using a distinct link to advertise movability better indicates to the client that this operation is available | PUT         |
-| permissions           | Returns the permissions currently in effect for this folder                                                                                                                                                       | GET         |
-| cascading-permissions | Setting folder permissions including all subfolders. See [CascadingPermissions](CascadingPermissions).                                                                                                            | POST        |
-| workspace             | Returns details of the workspace that this folder belongs to                                                                                                                                                      | GET         |
-| share                 | To share the folder                                                                                                                                                                                               | POST        |
-| copy                  | To copy the folder                                                                                                                                                                                                | POST        |
+| **Name** | **Description** | **Methods** |
+|----------|-----------------|-------------|
+| self     | The current URI of this Folder | GET |
+| collection            | The paged folder variant of this folder | GET |
+| parent                | The folder which contains this folder | GET |
+| create-document       | The URI for [creating documents](#creating-a-document) in this folder. | POST |
+| create-folder         | The URI for [creating subfolders](#creating-a-subfolder) in this folder. | POST |
+| upload-archive        | The URI for [uploading archives](#uploading-an-archive) in this folder. | POST |
+| changes               | The URI for [the changes](Changes) made to the folder since its creation. | GET |
+| delete                | If the user has permission to delete this folder, they can do so at this URI | DELETE |
+| bulk-delete           | Allows bulk deletion of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Delete](BulkProcess#bulk-delete) for details. | POST |
+| bulk-move             | Allows bulk moves of many folders and documents in one request. Note, this link is not owned by a particular folder.  See [Bulk Move](BulkProcess#bulk-move) for details. | POST |
+| edit                  | If the user can update folder details, they can do so at this URI. | PUT |
+| move                  | If the user can move a folder, they can do so at this URI. The URI is the same as the edit URI, but using a distinct link to advertise movability better indicates to the client that this operation is available. | PUT |
+| permissions           | Returns the permissions currently in effect for this folder. | GET |
+| cascading-permissions | Setting folder permissions including all subfolders. See [CascadingPermissions](CascadingPermissions). | POST |
+| workspace             | Returns details of the workspace that this folder belongs to. | GET |
+| share                 | To share the folder. | POST |
+| copy                  | To copy the folder. | POST |
+| alternate             | With a type of 'text/html', this is the link to view the folder in the Huddle website. | GET |
 
 ## Schema ##
 
