@@ -98,6 +98,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   <views>-1</views>
   <workspace title="My workspace">
     <link rel="self" href="..." />
+	<link rel="alternate" href="..." type="text/html" />
   </workspace>
   <thumbnails>
     <thumbnail type=”medium”>

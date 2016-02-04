@@ -96,6 +96,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
   <updated>2007-01-01T00:02:03Z</updated>
   <workspace title="My workspace">
     <link rel="self" href="..." />
+	<link rel="alternate" href="..." type="text/html" />
   </workspace>
 </folder>
 ```
