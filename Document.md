@@ -95,7 +95,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   <created>2007-10-10T09:02:17Z</created>
   <updated>2011-10-10T09:02:17Z</updated>
   <processingStatus>Complete</processingStatus>
-  <views>9</views>
+  <views>-1</views>
   <workspace title="My workspace">
     <link rel="self" href="..." />
   </workspace>
@@ -600,7 +600,7 @@ For details on document previews, see [Previews](Previews).
   <created>2007-10-10T09:02:17Z</created>
   <updated>2011-10-10T09:02:17Z</updated>
   <processingStatus>Complete</processingStatus>
-  <views>9</views>
+  <views>-1</views>
 </document>
 ```
 
@@ -671,7 +671,7 @@ For details on document previews, see [Previews](Previews).
 | created	 | Document created date. |
 | updated	 | Document updated date. |
 | processingStatus | Complete = the document is not processing | Processing = the document is empty or an upload is in progress | Moving = the document is being moved in another location | Error = a processing error occurred |
-| views    | How many times the document content has been viewed. |
+| views    | Depreciated field |
 | assignment | If the authenticated user has a document approval assignment for the latest version of the document, an assignment element will be present. See the [DocumentApprovals](DocumentApprovals) resource for more information |
 | publications scope | none = not published | public = published on the internet  |
 | approval | The approval for the document if applicable.  This currently only contains the approval status and requester. |
