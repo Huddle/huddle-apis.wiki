@@ -219,14 +219,11 @@ Link header is returned containing link to progress link. In addition to header 
     "rel": "progress",
     "href": "..."
   },
-
-  "clientId": "...",
 }
 ```
 ```xml
 <clients>
   <link rel="progress" href="..." />
-  <clientId>...</clientId>
 </clients>
 ```
 When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs.
@@ -285,15 +282,12 @@ Link header is returned containing link to progress link. In addition to header 
   "link": {
     "rel": "progress",
     "href": "..."
-  },
-
-  "clientId": "...",
+  }
 }
 ```
 ```xml
 <clients>
   <link rel="progress" href="..." />
-  <clientId>...</clientId>
 </clients>
 ```
 
@@ -344,15 +338,12 @@ Link header is returned containing link to progress link. In addition to header 
   "link": {
     "rel": "progress",
     "href": "..."
-  },
-
-  "clientId": "...",
+  }
 }
 ```
 ```xml
 <clients>
   <link rel="progress" href="..." />
-  <clientId>...</clientId>
 </clients>
 ```
 
