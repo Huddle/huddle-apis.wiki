@@ -11,19 +11,38 @@ Taken from [OAuth 2.0 Framework](https://tools.ietf.org/html/rfc6749#section-1.1
 ***
 
 ## Getting Clients
-```http
-GET /people/companies/:id/clients HTTP/1.1
-```
+
 A list of clients, `isPermitted` meaning that the company allows the client to access its data.
+Only if calling user is huddle admin, we return `add`, `permit` and `delete` links on response objects.
+#### Request ####
+```
+GET /people/companies/:id/clients HTTP/1.1
+Accept: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+#### Response ####
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+```
 ```json
 {
 	"links": [{
 		"rel": "self",
 		"href": "..."
+	},{
+		"rel": "add",
+		"href": "..."
+	},{
+		"rel": "petmit",
+		"href": "..."
 	}],
 	"clients": [{
 		"links": [{
 			"rel": "self",
+			"href": "..."
+		},{
+			"rel": "delete",
 			"href": "..."
 		}],
 		"name": "Huddle for Mac",
@@ -33,46 +52,39 @@ A list of clients, `isPermitted` meaning that the company allows the client to a
 		"links": [{
 			"rel": "self",
 			"href": "..."
+		},{
+			"rel": "delete",
+			"href": "..."
 		}],
 		"name": "Huddle for Office",
 		"isPermitted": true,
 		"isPublic": true
-	}, {
-		"links": [{
-			"rel": "self",
-			"href": "..."
-		}],
-		"name": "Huddle for Windows",
-		"isPermitted": true,
-		"isPublic": true
-	}, {
-		"links": [{
-			"rel": "self",
-			"href": "..."
-		}],
-		"name": "Huddle for iOS",
-		"isPermitted": false,
-		"isPublic": true
-	}, {
-		"links": [{
-			"rel": "self",
-			"href": "..."
-		}],
-		"name": "3rd Party Company Client",
-		"isPermitted": true,
-		"isPublic": false
 	}]
 }
 ```
 
+#### Request ####
+```
+GET /people/companies/:id/clients HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+#### Response ####
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
 ```xml
 <clients>
     <links>
         <link rel="self" href="..." />
+        <link rel="add" href="..." />
+        <link rel="permit" href="..." />
     </links>
     <client>
         <links>
             <link rel="self" href="..." />
+            <link rel="delete" href="..." />
         </links>
         <name>Huddle for Mac</name>
         <isPermitted>true</isPermitted>
@@ -81,37 +93,20 @@ A list of clients, `isPermitted` meaning that the company allows the client to a
     <client>
         <links>
             <link rel="self" href="..." />
+            <link rel="delete" href="..." />
         </links>
         <name>Huddle for Office</name>
         <isPermitted>true</isPermitted>
         <isPublic>true</isPublic>
     </client>
-    <client>
-        <links>
-            <link rel="self" href="..." />
-        </links>
-        <name>Huddle for Windows</name>
-        <isPermitted>true</isPermitted>
-        <isPublic>true</isPublic>
-    </client>
-    <client>
-        <links>
-            <link rel="self" href="..." />
-        </links>
-        <name>Huddle for iOS</name>
-        <isPermitted>false</isPermitted>
-        <isPublic>true</isPublic>
-    </client>
-    <client>
-        <links>
-            <link rel="self" href="..." />
-        </links>
-        <name>3rd Party Client</name>
-        <isPermitted>true</isPermitted>
-        <isPublic>false</isPublic>
-    </client>
 </clients>
 ```
+
+#### Response - Other (no body) ####
+|Status Code|Reason|
+|:----------|:-----|
+|403|Not a Manager of Company or Huddle Adminstrator|
+|404|Company or Client Not Found|
 
 ## Permitting Clients
 ```http
