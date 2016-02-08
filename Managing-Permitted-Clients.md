@@ -34,7 +34,7 @@ Content-Type: application/json
 		"rel": "add",
 		"href": "..."
 	},{
-		"rel": "petmit",
+		"rel": "permit",
 		"href": "..."
 	}],
 	"clients": [{
