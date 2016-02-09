@@ -2,11 +2,11 @@ Taken from [OAuth 2.0 Framework](https://tools.ietf.org/html/rfc6749#section-1.1
 
    _**client**_
 
-`      An application making protected resource requests on behalf of the`
-      `resource owner and with its authorization.  The term "client" does`
-      `not imply any particular implementation characteristics (e.g.,`
-      `whether the application executes on a server, a desktop, or other`
-      `devices).`
+>  An application making protected resource requests on behalf of the
+>       resource owner and with its authorization.  The term "client" does
+>       not imply any particular implementation characteristics (e.g.,
+>       whether the application executes on a server, a desktop, or other
+>       devices).
 
 ***
 
@@ -117,7 +117,7 @@ Replace the clients permitted by a company to access its data with the clients s
 #### Request ####
 ```
 PUT /people/companies/:id/clients/permitted HTTP/1.1
-Accept: application/json
+Content-Type: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
@@ -134,14 +134,13 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Response ####
 ```
 HTTP/1.1 204 OK
-Content-Type: application/json
 ```
 
 ### XML ###
 #### Request ####
 ```
 PUT /people/companies/:id/clients/permitted HTTP/1.1
-Accept: application/vnd.huddle.data+xml
+Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```xml
@@ -218,11 +217,15 @@ Content-Type: application/vnd.huddle.data+xml
 
 # Administration only APIs
 
-To use these APIs the client must be authorized as a Huddle Administrator.
+To use these APIs the client must be authorized as a Huddle Administrator. When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs.
 
 ## Make a client available on a company list
-```http
+### JSON ###
+#### Request ####
+```
 POST /people/companies/:id/clients HTTP/1.1
+Content-Type: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -232,11 +235,32 @@ POST /people/companies/:id/clients HTTP/1.1
 }
 ```
 
+#### Response ####
+```
+HTTP/1.1 200 OK
+```
+
+### XML ###
+#### Request ####
+```
+POST /people/companies/:id/clients HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
 ```xml
 <link rel="client" href="..." />
 ```
 
-When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs.
+#### Response ####
+```
+HTTP/1.1 200 OK
+```
+
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|403|Not a Manager of Company or Huddle Adminstrator|
+|404|Company or Client Not Found|
 
 ## Remove a client from a company list
 ```http
