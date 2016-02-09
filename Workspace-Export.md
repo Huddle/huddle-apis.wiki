@@ -136,6 +136,29 @@ Link: <...>;rel="content"
   <status>Finished</status>
 <workspacesExport>
 ```
+#### Response - Error####
+**JSON**
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+
+{
+  "links": [
+    { "rel": "self", "href": "..." }
+  ],
+  "status": "Error"
+}
+```
+**XML**
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+
+<workspacesExport>
+  <link rel="self" href="..." />
+  <status>Error</status>
+<workspacesExport>
+```
 #### Response - Other (no body) ####
 |Status Code|Reason|
 |:----------|:-----|
