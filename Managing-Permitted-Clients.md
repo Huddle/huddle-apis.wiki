@@ -14,6 +14,8 @@ Taken from [OAuth 2.0 Framework](https://tools.ietf.org/html/rfc6749#section-1.1
 
 A list of clients, `isPermitted` meaning that the company allows the client to access its data.
 Only if calling user is huddle admin, we return `add`, `permit` and `delete` links on response objects.
+
+### JSON Example ###
 #### Request ####
 ```
 GET /people/companies/:id/clients HTTP/1.1
@@ -62,7 +64,7 @@ Content-Type: application/json
 	}]
 }
 ```
-
+### XML Example ###
 #### Request ####
 ```
 GET /people/companies/:id/clients HTTP/1.1
@@ -102,19 +104,22 @@ Content-Type: application/vnd.huddle.data+xml
 </clients>
 ```
 
-#### Response - Other (no body) ####
+### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
 |403|Not a Manager of Company or Huddle Adminstrator|
 |404|Company or Client Not Found|
 
 ## Permitting Clients
-```http
-PUT /people/companies/:id/clients/permitted HTTP/1.1
-```
 Replace the clients permitted by a company to access its data with the clients sent in the request.
 
-Returns a `204 No Content` if the operation was successful. Returns a `400 Bad Request` if clients were not able to be permitted.
+### JSON Example ###
+#### Request ####
+```
+PUT /people/companies/:id/clients/permitted HTTP/1.1
+Accept: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
 ```json
 {
 	"permittedClients": [{
@@ -126,13 +131,37 @@ Returns a `204 No Content` if the operation was successful. Returns a `400 Bad R
 	}]
 }
 ```
+#### Response ####
+```
+HTTP/1.1 204 OK
+Content-Type: application/json
+```
 
+### XML Example ###
+#### Request ####
+```
+PUT /people/companies/:id/clients/permitted HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
 ```xml
 <permittedClients>
 	<link rel="client" href="..." />
 	<link rel="client" href="..." />
 </permittedClients>
 ```
+
+#### Response ####
+```
+HTTP/1.1 204 OK
+```
+
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|403|Not a Manager of Company or Huddle Adminstrator|
+|404|Company or Client Not Found|
+|400|Clients were not able to be permitted|
 
 ## Getting Permitted Clients
 ```http
