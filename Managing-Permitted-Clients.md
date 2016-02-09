@@ -15,7 +15,7 @@ Taken from [OAuth 2.0 Framework](https://tools.ietf.org/html/rfc6749#section-1.1
 A list of clients, `isPermitted` meaning that the company allows the client to access its data.
 Only if calling user is huddle admin, we return `add`, `permit` and `delete` links on response objects.
 
-### JSON Example ###
+### JSON ###
 #### Request ####
 ```
 GET /people/companies/:id/clients HTTP/1.1
@@ -64,7 +64,7 @@ Content-Type: application/json
 	}]
 }
 ```
-### XML Example ###
+### XML ###
 #### Request ####
 ```
 GET /people/companies/:id/clients HTTP/1.1
@@ -113,7 +113,7 @@ Content-Type: application/vnd.huddle.data+xml
 ## Permitting Clients
 Replace the clients permitted by a company to access its data with the clients sent in the request.
 
-### JSON Example ###
+### JSON ###
 #### Request ####
 ```
 PUT /people/companies/:id/clients/permitted HTTP/1.1
@@ -137,7 +137,7 @@ HTTP/1.1 204 OK
 Content-Type: application/json
 ```
 
-### XML Example ###
+### XML ###
 #### Request ####
 ```
 PUT /people/companies/:id/clients/permitted HTTP/1.1
@@ -166,7 +166,7 @@ HTTP/1.1 204 OK
 ## Getting Permitted Clients
 Get the clients permitted by a company to access its data.
 
-### JSON Example ###
+### JSON ###
 #### Request ####
 ```
 GET /people/companies/:id/clients/permitted HTTP/1.1
@@ -190,7 +190,7 @@ Content-Type: application/json
 }
 ```
 
-### XML Example ###
+### XML ###
 #### Request ####
 ```
 GET /people/companies/:id/clients/permitted HTTP/1.1
