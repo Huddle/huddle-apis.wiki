@@ -164,11 +164,20 @@ HTTP/1.1 204 OK
 |400|Clients were not able to be permitted|
 
 ## Getting Permitted Clients
-```http
-GET /people/companies/:id/clients/permitted HTTP/1.1
-```
 Get the clients permitted by a company to access its data.
 
+### JSON Example ###
+#### Request ####
+```
+GET /people/companies/:id/clients/permitted HTTP/1.1
+Accept: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+#### Response ####
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+```
 ```json
 {
 	"permittedClients": [{
@@ -181,12 +190,31 @@ Get the clients permitted by a company to access its data.
 }
 ```
 
+### XML Example ###
+#### Request ####
+```
+GET /people/companies/:id/clients/permitted HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
 ```xml
 <permittedClients>
 	<link rel="client" href="..." />
 	<link rel="client" href="..." />
 </permittedClients>
 ```
+
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|403|Not a Manager of Company or Huddle Adminstrator|
+|404|Company or Client Not Found|
 
 # Administration only APIs
 
