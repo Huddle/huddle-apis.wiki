@@ -136,6 +136,29 @@ Link: <...>;rel="content"
   <status>Finished</status>
 <membersExport>
 ```
+#### Response - Error ####
+**JSON**
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+
+{
+  "links": [
+    { "rel": "self", "href": "..." }
+  ],
+  "status": "Error"
+}
+```
+**XML**
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+
+<membersExport>
+  <link rel="self" href="..." />
+  <status>Error</status>
+<membersExport>
+```
 #### Response - Other (no body) ####
 |Status Code|Reason|
 |:----------|:-----|
