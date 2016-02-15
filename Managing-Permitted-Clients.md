@@ -296,7 +296,7 @@ HTTP/1.1 200 OK
 |404|Company or Client Not Found|
 
 ## Make a client available for all companies
-When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs. Link header is returned containing link to progress link. In addition to header body contains information about the progress link.
+When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs. Link header is returned containing link to progress link. In addition to header body contains information about the progress link. Details on monitoring performance can be found in [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress). 
 
 ### JSON ###
 #### Request ####
