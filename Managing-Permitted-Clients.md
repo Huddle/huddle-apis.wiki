@@ -357,6 +357,132 @@ Link: <...>;rel="progress"
 </clients>
 ```
 
+## Permit a client for all companies
+
+Permitting a client for all companies will overwrite existing setting for any company client. Link header is returned containing link to progress link. In addition to header body contains information about the progress link. Details on monitoring performance can be found in [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress). 
+
+### JSON ###
+#### Request ####
+```
+POST /people/bulk-process/clients HTTP/1.1
+Content-Type: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+```
+{
+	"permit": {
+		"rel": "client",
+		"href": "..."
+	}
+}
+```
+
+#### Response ####
+```
+HTTP/1.1 201 Created
+Content-Type: application/json
+Link: <...>;rel="progress"
+```
+
+```json
+{
+  "link": {
+    "rel": "progress",
+    "href": "..."
+  },
+}
+```
+
+### XML ###
+#### Request ####
+```
+POST /people/bulk-process/clients HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+```
+<clients>
+    <permit rel="client" href="..." />
+</clients>
+```
+
+#### Response ####
+```
+HTTP/1.1 201 Created
+Content-Type: application/vnd.huddle.data+xml
+Link: <...>;rel="progress"
+```
+```
+<clients>
+  <link rel="progress" href="..." />
+</clients>
+```
+
+
+## Remove a client from all companies
+Link header is returned containing link to progress link. In addition to header body contains information about the progress link. Details on monitoring performance can be found in [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress). 
+
+### JSON ###
+#### Request ####
+```
+POST /people/bulk-process/clients HTTP/1.1
+Content-Type: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+```
+{
+	"remove": {
+		"rel": "client",
+		"href": "..."
+	}
+}
+```
+
+#### Response ####
+```
+HTTP/1.1 201 Created
+Content-Type: application/json
+Link: <...>;rel="progress"
+```
+
+```json
+{
+  "link": {
+    "rel": "progress",
+    "href": "..."
+  },
+}
+```
+
+### XML ###
+#### Request ####
+```
+POST /people/bulk-process/clients HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+```
+<clients>
+    <remove rel="client" href="..." />
+</clients>
+```
+
+#### Response ####
+```
+HTTP/1.1 201 Created
+Content-Type: application/vnd.huddle.data+xml
+Link: <...>;rel="progress"
+```
+```
+<clients>
+  <link rel="progress" href="..." />
+</clients>
+```
+
 ### Query Progress
 GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
 
@@ -380,118 +506,3 @@ GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
 * InProgress
 * Finished
 * Error
-
-## Permit a client for all companies
-
-Permitting a client for all companies will overwrite existing setting for any company client.
-
-```http
-POST /people/bulk-process/clients HTTP/1.1
-```
-```json
-{
-	"permit": {
-		"rel": "client",
-		"href": "..."
-	}
-}
-```
-
-```xml
-<clients>
-    <permit rel="client" href="..." />
-</clients>
-```
-
-#### Response
-Link header is returned containing link to progress link. In addition to header body contains information about the progress link
-
-```json
-{
-  "link": {
-    "rel": "progress",
-    "href": "..."
-  }
-}
-```
-```xml
-<clients>
-  <link rel="progress" href="..." />
-</clients>
-```
-
-### Query Progress
-GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
-
-```json
-{
-  "link": {
-    "rel": "self",
-    "href": "..."
-  },
-  "status": "InProgress"
-}
-```
-
-```xml
-<clients>
-  <link rel="self" href="..." />
-  <status>InProgress</status>
-</clients>
-```
-
-## Remove a client from all companies
-```http
-POST /people/bulk-process/clients HTTP/1.1
-```
-```json
-{
-	"remove": {
-		"rel": "client",
-		"href": "..."
-	}
-}
-```
-
-```xml
-<clients>
-    <remove rel="client" href="..." />
-</clients>
-```
-
-#### Response
-Link header is returned containing link to progress link. In addition to header body contains information about the progress link
-
-```json
-{
-  "link": {
-    "rel": "progress",
-    "href": "..."
-  }
-}
-```
-```xml
-<clients>
-  <link rel="progress" href="..." />
-</clients>
-```
-
-### Query Progress
-GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
-
-```json
-{
-  "link": {
-    "rel": "self",
-    "href": "..."
-  },
-  "status": "InProgress"
-}
-```
-
-```xml
-<clients>
-  <link rel="self" href="..." />
-  <status>InProgress</status>
-</clients>
-```
