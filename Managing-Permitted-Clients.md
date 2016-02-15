@@ -296,10 +296,17 @@ HTTP/1.1 200 OK
 |404|Company or Client Not Found|
 
 ## Make a client available for all companies
-```http
-POST /people/bulk-process/clients HTTP/1.1
+When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs. Link header is returned containing link to progress link. In addition to header body contains information about the progress link.
+
+### JSON ###
+#### Request ####
 ```
-```json
+POST /people/bulk-process/clients HTTP/1.1
+Content-Type: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+```
 {
 	"add": {
 		"rel": "client",
@@ -308,14 +315,12 @@ POST /people/bulk-process/clients HTTP/1.1
 }
 ```
 
-```xml
-<clients>
-    <add rel="client" href="..." />
-</clients>
+#### Response ####
 ```
-#### Response
-Link header is returned containing link to progress link. In addition to header body contains information about the progress link
-
+HTTP/1.1 201 Created
+Content-Type: application/json
+Link: <...>;rel="progress"
+```
 
 ```json
 {
@@ -325,12 +330,32 @@ Link header is returned containing link to progress link. In addition to header 
   },
 }
 ```
-```xml
+
+### XML ###
+#### Request ####
+```
+POST /people/bulk-process/clients HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+```
+<clients>
+    <add rel="client" href="..." />
+</clients>
+```
+
+#### Response ####
+```
+HTTP/1.1 201 Created
+Content-Type: application/vnd.huddle.data+xml
+Link: <...>;rel="progress"
+```
+```
 <clients>
   <link rel="progress" href="..." />
 </clients>
 ```
-When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs.
 
 ### Query Progress
 GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
