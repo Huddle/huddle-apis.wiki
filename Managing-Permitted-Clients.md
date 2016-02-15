@@ -263,9 +263,37 @@ HTTP/1.1 200 OK
 |404|Company or Client Not Found|
 
 ## Remove a client from a company list
-```http
-DELETE /people/companies/:id/clients/:clientid HTTP/1.1
+### JSON ###
+#### Request ####
 ```
+DELETE /people/companies/:id/clients/:clientid HTTP/1.1
+Content-Type: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+```
+HTTP/1.1 200 OK
+```
+
+### XML ###
+#### Request ####
+```
+DELETE /people/companies/:id/clients/:clientid HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+```
+HTTP/1.1 200 OK
+```
+
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|403|Not a Manager of Company or Huddle Adminstrator|
+|404|Company or Client Not Found|
 
 ## Make a client available for all companies
 ```http
