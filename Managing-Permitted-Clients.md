@@ -107,7 +107,7 @@ Content-Type: application/vnd.huddle.data+xml
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
-|403|Not a Manager of Company or Huddle Adminstrator|
+|403|Not a Manager of Company or Huddle Administrator|
 |404|Company or Client Not Found|
 
 ## Permitting Clients
@@ -158,7 +158,7 @@ HTTP/1.1 204 OK
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
-|403|Not a Manager of Company or Huddle Adminstrator|
+|403|Not a Manager of Company or Huddle Administrator|
 |404|Company or Client Not Found|
 |400|Clients were not able to be permitted|
 
@@ -212,7 +212,7 @@ Content-Type: application/vnd.huddle.data+xml
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
-|403|Not a Manager of Company or Huddle Adminstrator|
+|403|Not a Manager of Company or Huddle Administrator|
 |404|Company or Client Not Found|
 
 # Administration only APIs
@@ -259,7 +259,7 @@ HTTP/1.1 200 OK
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
-|403|Not a Manager of Company or Huddle Adminstrator|
+|403|Not a Huddle Administrator|
 |404|Company or Client Not Found|
 
 ## Remove a client from a company list
@@ -292,7 +292,7 @@ HTTP/1.1 200 OK
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
-|403|Not a Manager of Company or Huddle Adminstrator|
+|403|Not a Huddle Administrator|
 |404|Company or Client Not Found|
 
 ## Make a client available for all companies
@@ -357,6 +357,13 @@ Link: <...>;rel="progress"
 </clients>
 ```
 
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|403|Not a Huddle Administrator|
+|404|Company or Client Not Found|
+
+
 ## Permit a client for all companies
 
 Permitting a client for all companies will overwrite existing setting for any company client. Link header is returned containing link to progress link. In addition to header body contains information about the progress link. Details on monitoring performance can be found in [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress). 
@@ -420,6 +427,11 @@ Link: <...>;rel="progress"
 </clients>
 ```
 
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|403|Not a Huddle Administrator|
+|404|Company or Client Not Found|
 
 ## Remove a client from all companies
 Link header is returned containing link to progress link. In addition to header body contains information about the progress link. Details on monitoring performance can be found in [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress). 
@@ -483,8 +495,27 @@ Link: <...>;rel="progress"
 </clients>
 ```
 
-### Query Progress
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|403|Not a Huddle Administrator|
+|404|Company or Client Not Found|
+## Query Progress
+
+### JSON ###
+#### Request ####
+```
 GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
+Content-Type: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+Link: <...>;rel="progress"
+```
 
 ```json
 {
@@ -496,13 +527,37 @@ GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
 }
 ```
 
-```xml
+
+### XML ###
+#### Request ####
+```
+GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+Link: <...>;rel="progress"
+```
+```
 <clients>
   <link rel="self" href="..." />
   <status>InProgress</status>
 </clients>
 ```
-#### Status values
-* InProgress
-* Finished
-* Error
+
+### Status values
+|Status| Reason |
+|:-----|:-------|
+|InProgress|Request is currently in progress|
+|Finished|Request has completed successfully|
+|Error|Requested has finished in error|
+
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|403|Not a Huddle Administrator|
+|404|Request Not Found|
