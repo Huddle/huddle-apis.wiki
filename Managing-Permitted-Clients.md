@@ -435,6 +435,7 @@ Link: <...>;rel="progress"
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
+|401|Invalid authorization token|
 |403|Not a Huddle Administrator|
 |404|Client Not Found|
 
