@@ -19,13 +19,13 @@ Only if calling user is huddle admin, we return `add`, `permit` and `delete` lin
 #### Request ####
 ```
 GET /people/companies/:id/clients HTTP/1.1
-Accept: application/json
+Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response ####
 ```
 HTTP/1.1 200 OK
-Content-Type: application/json
+Content-Type: application/vnd.huddle.data+json
 ```
 ```json
 {
@@ -107,6 +107,7 @@ Content-Type: application/vnd.huddle.data+xml
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
+|401|Invalid authorization token|
 |403|Not a Manager of Company or Huddle Administrator|
 |404|Company or Client Not Found|
 
@@ -117,7 +118,7 @@ Replace the clients permitted by a company to access its data with the clients s
 #### Request ####
 ```
 PUT /people/companies/:id/clients/permitted HTTP/1.1
-Content-Type: application/json
+Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
@@ -158,6 +159,7 @@ HTTP/1.1 204 OK
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
+|401|Invalid authorization token|
 |403|Not a Manager of Company or Huddle Administrator|
 |404|Company or Client Not Found|
 |400|Clients were not able to be permitted|
@@ -169,13 +171,13 @@ Get the clients permitted by a company to access its data.
 #### Request ####
 ```
 GET /people/companies/:id/clients/permitted HTTP/1.1
-Accept: application/json
+Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response ####
 ```
 HTTP/1.1 200 OK
-Content-Type: application/json
+Content-Type: application/vnd.huddle.data+json
 ```
 ```json
 {
@@ -212,6 +214,7 @@ Content-Type: application/vnd.huddle.data+xml
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
+|401|Invalid authorization token|
 |403|Not a Manager of Company or Huddle Administrator|
 |404|Company or Client Not Found|
 
@@ -224,7 +227,7 @@ To use these APIs the client must be authorized as a Huddle Administrator. When 
 #### Request ####
 ```
 POST /people/companies/:id/clients HTTP/1.1
-Content-Type: application/json
+Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
@@ -259,6 +262,7 @@ HTTP/1.1 200 OK
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
+|401|Invalid authorization token|
 |403|Not a Huddle Administrator|
 |404|Company or Client Not Found|
 
@@ -267,7 +271,7 @@ HTTP/1.1 200 OK
 #### Request ####
 ```
 DELETE /people/companies/:id/clients/:clientid HTTP/1.1
-Content-Type: application/json
+Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
@@ -292,11 +296,12 @@ HTTP/1.1 200 OK
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
+|401|Invalid authorization token|
 |403|Not a Huddle Administrator|
 |404|Company or Client Not Found|
 
 ## Make a client available for all companies
-When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs. A progress link is returned as both a Link header and in the body of the response. Details on monitoring progress can be found in [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress). 
+When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs. A progress link is returned as both a Link header and within the body of the response. Details on monitoring progress can be found in the [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress). 
 
 ### JSON ###
 #### Request ####
@@ -318,7 +323,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Response ####
 ```
 HTTP/1.1 201 Created
-Content-Type: application/json
+Content-Type: application/vnd.huddle.data+json
 Link: <...>;rel="progress"
 ```
 
@@ -360,12 +365,13 @@ Link: <...>;rel="progress"
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
+|401|Invalid authorization token|
 |403|Not a Huddle Administrator|
 |404|Client Not Found|
 
 ## Permit a client for all companies
 
-Permitting a client for all companies will overwrite any existing permitted setting for a given company/client. A progress link is returned as both a Link header and in the body of the response. Details on monitoring progress can be found in [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress).
+Permitting a client for all companies will overwrite any existing permitted setting for a given company/client. A progress link is returned as both a Link header and within the body of the response. Details on monitoring progress can be found in the [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress).
 
 ### JSON ###
 #### Request ####
@@ -387,7 +393,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Response ####
 ```
 HTTP/1.1 201 Created
-Content-Type: application/json
+Content-Type: application/vnd.huddle.data+json
 Link: <...>;rel="progress"
 ```
 
@@ -434,7 +440,7 @@ Link: <...>;rel="progress"
 
 ## Remove a client from all companies
 
-Removing a client from all companies will delete any existing permitted setting for a given company/client.  A progress link is returned as both a Link header and in the body of the response. Details on monitoring progress can be found in [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress).
+Removing a client from all companies will delete any existing permitted setting for a given company/client.  A progress link is returned as both a Link header and within the body of the response. Details on monitoring progress can be found in the [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress).
 
 ### JSON ###
 #### Request ####
@@ -456,7 +462,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Response ####
 ```
 HTTP/1.1 201 Created
-Content-Type: application/json
+Content-Type: application/vnd.huddle.data+json
 Link: <...>;rel="progress"
 ```
 
@@ -498,6 +504,7 @@ Link: <...>;rel="progress"
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
+|401|Invalid authorization token|
 |403|Not a Huddle Administrator|
 |404|Client Not Found|
 
@@ -507,14 +514,14 @@ Link: <...>;rel="progress"
 #### Request ####
 ```
 GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
-Content-Type: application/json
+Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
 ```
 HTTP/1.1 200 OK
-Content-Type: application/json
+Content-Type: application/vnd.huddle.data+json
 Link: <...>;rel="progress"
 ```
 
@@ -560,5 +567,6 @@ Link: <...>;rel="progress"
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
+|401|Invalid authorization token|
 |403|Not a Huddle Administrator|
 |404|Request Not Found|
