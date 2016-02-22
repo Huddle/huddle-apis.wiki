@@ -12,8 +12,7 @@ Taken from [OAuth 2.0 Framework](https://tools.ietf.org/html/rfc6749#section-1.1
 
 ## Getting Clients
 
-A list of clients, `isPermitted` meaning that the company allows the client to access its data.
-Only if calling user is huddle admin, we return `add`, `permit` and `delete` links on response objects.
+Returns a list of clients, `isPermitted` indicates that the company allows the client to access data belonging to that company in Huddle.  For users authorized as Huddle Administrator the response returns `add`, `permit` and `delete` links.
 
 ### JSON ###
 #### Request ####
@@ -111,61 +110,9 @@ Content-Type: application/vnd.huddle.data+xml
 |403|Not a Manager of Company or Huddle Administrator|
 |404|Company or Client Not Found|
 
-## Permitting Clients
-Replace the clients permitted by a company to access its data with the clients sent in the request.
-
-### JSON ###
-#### Request ####
-```
-PUT /people/companies/:id/clients/permitted HTTP/1.1
-Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-```json
-{
-	"permittedClients": [{
-		"rel": "client",
-		"href": "..."
-	}, {
-		"rel": "client",
-		"href": "..."
-	}]
-}
-```
-#### Response ####
-```
-HTTP/1.1 204 OK
-```
-
-### XML ###
-#### Request ####
-```
-PUT /people/companies/:id/clients/permitted HTTP/1.1
-Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-```xml
-<permittedClients>
-	<link rel="client" href="..." />
-	<link rel="client" href="..." />
-</permittedClients>
-```
-
-#### Response ####
-```
-HTTP/1.1 204 OK
-```
-
-### Response - Other (no body) ###
-|Status Code|Reason|
-|:----------|:-----|
-|400|Clients were not able to be permitted|
-|401|Invalid authorization token|
-|403|Not a Manager of Company or Huddle Administrator|
-|404|Company or Client Not Found|
 
 ## Getting Permitted Clients
-Get the clients permitted by a company to access its data.
+Get the clients permitted by a company to access data belonging to that company in Huddle.
 
 ### JSON ###
 #### Request ####
@@ -218,11 +165,67 @@ Content-Type: application/vnd.huddle.data+xml
 |403|Not a Manager of Company or Huddle Administrator|
 |404|Company or Client Not Found|
 
+## Permitting Clients
+Replaces the current permitted client list with the clients specified in the request.  These will become the only clients permitted by a company to access data belonging to that company in Huddle.
+
+### JSON ###
+#### Request ####
+```
+PUT /people/companies/:id/clients/permitted HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```json
+{
+	"permittedClients": [{
+		"rel": "client",
+		"href": "..."
+	}, {
+		"rel": "client",
+		"href": "..."
+	}]
+}
+```
+#### Response ####
+```
+HTTP/1.1 204 OK
+```
+
+### XML ###
+#### Request ####
+```
+PUT /people/companies/:id/clients/permitted HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```xml
+<permittedClients>
+	<link rel="client" href="..." />
+	<link rel="client" href="..." />
+</permittedClients>
+```
+
+#### Response ####
+```
+HTTP/1.1 204 OK
+```
+
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|400|Clients were not able to be permitted|
+|401|Invalid authorization token|
+|403|Not a Manager of Company or Huddle Administrator|
+|404|Company or Client Not Found|
+
 # Administration only APIs
 
-To use these APIs the client must be authorized as a Huddle Administrator. When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs.
+To use these APIs the client must be authorized as a Huddle Administrator.
 
 ## Make a client available on a company list
+
+Makes a client available to a company with `IsPermitted` set to the default value of `false`.  Once a client is made available to a company, it can be permitted using the non-administration APIs.  Only one client at a time can be made available with this request.  To make multiple clients available to a company, this API must be called once for each client.
+
 ### JSON ###
 #### Request ####
 ```
@@ -267,6 +270,9 @@ HTTP/1.1 200 OK
 |404|Company or Client Not Found|
 
 ## Remove a client from a company list
+
+Removes a client from the list of clients available to a company, deleting any existing permitted setting for that client.
+
 ### JSON ###
 #### Request ####
 ```
@@ -301,7 +307,10 @@ HTTP/1.1 200 OK
 |404|Company or Client Not Found|
 
 ## Make a client available for all companies
-When making a client available the default value of `IsPermitted` will be `false`.  Only once a client is made available to a company, can it be permitted using the non-administration APIs. A progress link is returned as both a Link header and within the body of the response. Details on monitoring progress can be found in the [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress). 
+
+Makes a client available to all company with `IsPermitted` set to the default value of `false`.  Once a client is made available to a company, it can be permitted using the non-administration APIs.  Only one client at a time can be made available with this request.  To make multiple clients available to a company, this API must be called once for each client.
+
+A progress link is returned as both a Link header and within the body of the response. Details on monitoring progress can be found in the [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress). 
 
 ### JSON ###
 #### Request ####
@@ -371,7 +380,9 @@ Link: <...>;rel="progress"
 
 ## Permit a client for all companies
 
-Permitting a client for all companies will overwrite any existing permitted setting for a given company/client. A progress link is returned as both a Link header and within the body of the response. Details on monitoring progress can be found in the [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress).
+Permits a client for all companies, overwriting any existing permitted setting for a given company/client.
+
+A progress link is returned as both a Link header and within the body of the response. Details on monitoring progress can be found in the [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress).
 
 ### JSON ###
 #### Request ####
@@ -441,7 +452,9 @@ Link: <...>;rel="progress"
 
 ## Remove a client from all companies
 
-Removing a client from all companies will delete any existing permitted setting for a given company/client.  A progress link is returned as both a Link header and within the body of the response. Details on monitoring progress can be found in the [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress).
+Removes a client from the list of clients available to all companies, deleting any existing permitted setting for a given company/client.
+
+A progress link is returned as both a Link header and within the body of the response. Details on monitoring progress can be found in the [query progress section](https://github.com/Huddle/huddle-apis/wiki/Managing%20Permitted%20Clients#query-progress).
 
 ### JSON ###
 #### Request ####
