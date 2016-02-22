@@ -12,7 +12,7 @@ Taken from [OAuth 2.0 Framework](https://tools.ietf.org/html/rfc6749#section-1.1
 
 ## Getting Clients
 
-Returns a list of clients, `isPermitted` indicates that the company allows the client to access data belonging to that company in Huddle.  For users authorized as Huddle Administrator the response returns `add`, `permit` and `delete` links.
+Returns a list of clients; `isPermitted` indicates that the company allows the client to access data belonging to that company in Huddle.  For users authorized as Huddle Administrator the response includes `add`, `permit` and `delete` links.
 
 ### JSON ###
 #### Request ####
