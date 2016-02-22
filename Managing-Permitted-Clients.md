@@ -159,10 +159,10 @@ HTTP/1.1 204 OK
 ### Response - Other (no body) ###
 |Status Code|Reason|
 |:----------|:-----|
+|400|Clients were not able to be permitted|
 |401|Invalid authorization token|
 |403|Not a Manager of Company or Huddle Administrator|
 |404|Company or Client Not Found|
-|400|Clients were not able to be permitted|
 
 ## Getting Permitted Clients
 Get the clients permitted by a company to access its data.
