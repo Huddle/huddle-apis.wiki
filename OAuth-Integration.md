@@ -405,7 +405,7 @@ The variables in the body should be replaced with values specific to your client
 |:--|:----|
 |grant\_type|Should be client_credentials. Other values are not supported.|
 |client\_id|This should be your registered Client ID|
-|client\_secret|This should be your registered Client Secret <sup>1</sup>|
+|client\_secret|This should be your registered Client Secret|
 
 ## Typical response ##
 If the Client ID and Client Secret are determined to be valid by the server, a standard HTTP 200 response will be received, including the token data as the entity body of the response using the application/json media type:
