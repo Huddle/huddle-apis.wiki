@@ -387,6 +387,20 @@ private static bool TryConvertResponse(IDictionary responseDictionary, HuddleAcc
 # Client credentials flow
 Confidential clients can request an access token using their client credentials. In this flow there is no resource owner granting the client access to protected resources. The level of access that a client has must be agreed out-of-band. Also, in this flow there is no refresh token so the client needs to ask for a new access token on expiry.
 
+## Initial Request ##
+
+Requests to this endpoint can be [secured](#Securing_requests).
+
+To obtain an Access token issue a POST to the token endpoint, as follows:
+```
+POST /token HTTP/1.1
+Host: login.huddle.net
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&client_id=YQZisfkc7sVPAcX&client_secret=4FAE59C35C6B8
+```
+
+
 # Calling The Huddle APIs #
 
 How to use your Access token when calling the API
