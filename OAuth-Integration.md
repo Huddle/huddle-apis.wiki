@@ -399,7 +399,13 @@ Content-Type: application/x-www-form-urlencoded
 
 grant_type=client_credentials&client_id=YQZisfkc7sVPAcX&client_secret=4FAE59C35C6B8
 ```
+The variables in the body should be replaced with values specific to your client, with the exception of grant\_type:
 
+|Key|Value|
+|:--|:----|
+|grant\_type|Should be client_credentials. Other values are not supported.|
+|client\_id|This should be your registered Client ID|
+|client\_secret|This should be your registered Client Secret <sup>1</sup>|
 
 # Calling The Huddle APIs #
 
