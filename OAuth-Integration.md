@@ -384,6 +384,9 @@ private static bool TryConvertResponse(IDictionary responseDictionary, HuddleAcc
 }
 ```
 
+# Client credentials flow
+Confidential clients can request an access token using their client credentials. In this flow there is no resource owner granting the client access to protected resources. The level of access that a client has must be agreed out-of-band. Also, in this flow there is no refresh token so the client needs to ask for a new access token on expiry.
+
 # Calling The Huddle APIs #
 
 How to use your Access token when calling the API
