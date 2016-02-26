@@ -407,6 +407,18 @@ The variables in the body should be replaced with values specific to your client
 |client\_id|This should be your registered Client ID|
 |client\_secret|This should be your registered Client Secret <sup>1</sup>|
 
+## Typical response ##
+If the Client ID and Client Secret are determined to be valid by the server, a standard HTTP 200 response will be received, including the token data as the entity body of the response using the application/json media type:
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+Cache-Control: no-store
+
+{
+   "access_token":"S1AV32hkKG",
+   "expires_in":86400,
+}
+```
 # Calling The Huddle APIs #
 
 How to use your Access token when calling the API
