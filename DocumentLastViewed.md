@@ -23,8 +23,8 @@ If the the document is deleted, they will receive the standard document 410 GONE
 
 >#### Request ####
 >```
->GET documents/15538/versions/last-viewed HTTP/1.1
->Accept: application/vnd.huddle.data+xml
+>GET /files/documents/15538/versions/last-viewed HTTP/1.1
+>Accept: application/vnd.huddle.data+json
 >Authorization: OAuth2 frootymcnooty/vonbootycherooty
 >```
 >
@@ -38,11 +38,11 @@ If the the document is deleted, they will receive the standard document 410 GONE
 >  "links": [
 >    {
 >      "rel": "self",
->      "href": "https://my.huddle.local/apigateway/files/documents/15538/versions/last-viewed"
+>      "href": "/files/documents/15538/versions/last-viewed"
 >    },
 >    {
 >      "rel": "difference",
->      "href": "https://my.huddle.local/apigateway/files/documents/15538/versions/18067/difference/18069"
+>      "href": "/files/documents/15538/versions/18064/difference/18069"
 >    }
 >  ],
 >  "hasViewedLatestVersion": false,
@@ -51,7 +51,7 @@ If the the document is deleted, they will receive the standard document 410 GONE
 >   "links": [
 >    {
 >      "rel": "self",
->      "href": "https://my.huddle.local/apigateway/files/documents/15538/version/18064"
+>      "href": "/files/documents/15538/version/18064"
 >    },
 >    "versionNumber": 3,
 >    "createdDate": "Tue, 01 Mar 2016 16:41:53 GMT",
@@ -62,15 +62,15 @@ If the the document is deleted, they will receive the standard document 410 GONE
 >      "links": [
 >        {
 >          "rel": "self",
->          "href": "https://my.huddle.local/apigateway/users/100"
+>          "href": "/users/100"
 >        },
 >        {
 >          "rel": "avatar",
->          "href": "https://my.huddle.local/apigateway/files/users/100/avatar?h=4_3FdWZOVRgzSbvZUfniOo7AspfSkgv5eTJibzwMHts"
+>          "href": "/users/100/avatar?h=4_3FdWZOVRgzSbvZUfniOo7AspfSkgv5eTJibzwMHts"
 >        },
 >        {
 >          "rel": "alternate",
->          "href": "https://my.huddle.local/user/frootymcnooty",
+>          "href": "/user/frootymcnooty",
 >          "type": "text/html"
 >        }
 >      ]
@@ -83,7 +83,7 @@ If the the document is deleted, they will receive the standard document 410 GONE
 
 >#### Request ####
 >```
->GET documents/15538/versions/last-viewed HTTP/1.1
+>GET /files/documents/15538/versions/last-viewed HTTP/1.1
 >Accept: application/vnd.huddle.data+xml
 >Authorization: OAuth2 frootymcnooty/vonbootycherooty
 >```
@@ -91,20 +91,23 @@ If the the document is deleted, they will receive the standard document 410 GONE
 >#### Response ####
 >```
 >HTTP/1.1 200 OK
->Content-Type: application/vnd.huddle.data+json
+>Content-Type: application/vnd.huddle.data+xml
 >```
 >```
 ><?xml version="1.0" encoding="utf-8"?>
 ><lastViewed xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 >  <link
 >    rel="self"
->    href="https://my.huddle.local/apigateway/files/documents/15538/versions/last-viewed" />
+>    href="/files/documents/15538/versions/last-viewed" />
 >  <link
 >    rel="difference"
->    href="https://my.huddle.local/apigateway/files/documents/15538/versions/18067/difference/18069" />
+>    href="/files/documents/15538/versions/18064/difference/18069" />
 >  <HasViewedLatestVersion>false</HasViewedLatestVersion>
 >  <ViewedOn>2016-03-01T21:07:47.703</ViewedOn>
 >  <Version>
+>    <link
+>      rel="self"
+>      href="/files/documents/15538/version/18064" />
 >    <VersionNumber>3</VersionNumber>
 >    <CreatedDate>2016-03-01T16:41:53.307</CreatedDate>
 >    <CreatedBy
@@ -113,13 +116,13 @@ If the the document is deleted, they will receive the standard document 410 GONE
 >      rel="creator">
 >      <link
 >        rel="self"
->        href="https://my.huddle.local/apigateway/users/100" />
+>        href="/users/100" />
 >      <link
 >        rel="avatar"
->        href="https://my.huddle.local/apigateway/files/users/100/avatar?h=4_3FdWZOVRgzSbvZUfniOo7AspfSkgv5eTJibzwMHts" />
+>        href="/users/100/avatar?h=4_3FdWZOVRgzSbvZUfniOo7AspfSkgv5eTJibzwMHts" />
 >      <link
 >        rel="alternate"
->        href="https://my.huddle.local/user/frootymcnooty"
+>        href="/user/frootymcnooty"
 >        type="text/html" />
 >    </CreatedBy>
 >  </Version>
