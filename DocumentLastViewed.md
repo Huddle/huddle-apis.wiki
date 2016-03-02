@@ -17,7 +17,7 @@ If the user has never viewed a version of this document they will receive a 204 
 
 If the user does not have access to the document they will receive the standard document 403 FORBIDDEN response.
 
-If the the document is deleted, they will receive the standard document 410 GONE response. 
+If the document is deleted, they will receive the standard document 410 GONE response. 
 
 #### Json Example ####
 
@@ -66,7 +66,7 @@ If the the document is deleted, they will receive the standard document 410 GONE
 >        },
 >        {
 >          "rel": "avatar",
->          "href": "/users/100/avatar?h=4_3FdWZOVRgzSbvZUfniOo7AspfSkgv5eTJibzwMHts"
+>          "href": "/users/100/avatar?h=zzz"
 >        },
 >        {
 >          "rel": "alternate",
@@ -103,13 +103,13 @@ If the the document is deleted, they will receive the standard document 410 GONE
 >    rel="difference"
 >    href="/files/documents/15538/versions/18064/difference/18069" />
 >  <HasViewedLatestVersion>false</HasViewedLatestVersion>
->  <ViewedOn>2016-03-01T21:07:47.703</ViewedOn>
+>  <ViewedOn>2016-03-01T21:07:47.70Z</ViewedOn>
 >  <Version>
 >    <link
 >      rel="self"
 >      href="/files/documents/15538/version/18064" />
 >    <VersionNumber>3</VersionNumber>
->    <CreatedDate>2016-03-01T16:41:53.307</CreatedDate>
+>    <CreatedDate>2016-03-01T16:41:53.30Z</CreatedDate>
 >    <CreatedBy
 >      name="frootymcnooty"
 >      email="frootymcnooty@huddle.com"
@@ -119,7 +119,7 @@ If the the document is deleted, they will receive the standard document 410 GONE
 >        href="/users/100" />
 >      <link
 >        rel="avatar"
->        href="/users/100/avatar?h=4_3FdWZOVRgzSbvZUfniOo7AspfSkgv5eTJibzwMHts" />
+>        href="/users/100/avatar?h=zzz" />
 >      <link
 >        rel="alternate"
 >        href="/user/frootymcnooty"
