@@ -11,8 +11,6 @@ When a user views a document, the view is recorded in the documents activity tra
 
 ## Get last viewed ##
 
-The [document](Document) resource will advertise a link "last-viewed".  Follow this link to determine when you last viewed the document.  The user is determined from the Authorization header given in the request.
-
 If the user has viewed the latest version, the difference link will not be returned (even if the user's account has the Difference feature turned on).
 
 If the user has never viewed a version of this document they will receive a 204 NO CONTENT response.
