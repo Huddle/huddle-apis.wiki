@@ -40,6 +40,8 @@
       * [Previews](Previews)
       * [Locks](Lock)
       * [Publishing](PublishDocument)
+      * [Difference](Difference)
+      * [Last Viewed](DocumentLastViewed)
     * [Document library settings](DocumentLibrarySettings)
     * [Folder](Folder)
     * [Paged Folder](PagedFolder)

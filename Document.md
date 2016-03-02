@@ -18,11 +18,8 @@ Documents have a locking mechanism which prevents others from modifying them. Se
 |Sharing a document|Beta        |
 |Copying a document|Beta        |
 |Moving a document|Beta        |
-<<<<<<< HEAD
-=======
 |Difference between document versions |Beta        |
 |Last viewed version of document |Beta  |
->>>>>>> ec54d56... FIL-2005 Added documentation for last-viewed
 
 # Operations #
 
@@ -555,8 +552,6 @@ For details on sharing a document, see [Sharing](Share).
 
 For details on document previews, see [Previews](Previews).
 
-<<<<<<< HEAD
-=======
 ## Difference between document versions ##
 
 For details on differences between document versions, see [Document Version Difference](Difference).
@@ -565,7 +560,6 @@ For details on differences between document versions, see [Document Version Diff
 
 The document resource will advertise a link "last-viewed". Follow this link to determine when you last viewed the document. The user is determined from the Authorization header given in the request.  See [Document Last Viewed](DocumentLastViewed).
 
->>>>>>> ec54d56... FIL-2005 Added documentation for last-viewed
 # Syntax #
 
 ## Examples ##
