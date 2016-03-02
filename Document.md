@@ -18,6 +18,11 @@ Documents have a locking mechanism which prevents others from modifying them. Se
 |Sharing a document|Beta        |
 |Copying a document|Beta        |
 |Moving a document|Beta        |
+<<<<<<< HEAD
+=======
+|Difference between document versions |Beta        |
+|Last viewed version of document |Beta  |
+>>>>>>> ec54d56... FIL-2005 Added documentation for last-viewed
 
 # Operations #
 
@@ -80,6 +85,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   <link rel="make-offline" href="..." />
   <link rel="publish" href="..." />
   <link rel="publications" href="..." />
+  <link rel="last-viewed" href="..." />
   <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
@@ -549,6 +555,17 @@ For details on sharing a document, see [Sharing](Share).
 
 For details on document previews, see [Previews](Previews).
 
+<<<<<<< HEAD
+=======
+## Difference between document versions ##
+
+For details on differences between document versions, see [Document Version Difference](Difference).
+
+## Last viewed version of document ##
+
+The document resource will advertise a link "last-viewed". Follow this link to determine when you last viewed the document. The user is determined from the Authorization header given in the request.  See [Document Last Viewed](DocumentLastViewed).
+
+>>>>>>> ec54d56... FIL-2005 Added documentation for last-viewed
 # Syntax #
 
 ## Examples ##
@@ -702,6 +719,7 @@ For details on document previews, see [Previews](Previews).
 | printed  | To add a "Printed" change to a document's audit trail. | POST        |
 | make-offline | To make this document available or unavailable in the current user's offline items collection, POST or DELETE respectively. Note that this link will only be shown if the account that the document belongs to has offline items functionality enabled | POST, DELETE |
 | viewed  | To add a "Viewed" change to a document's audit trail. | POST        |
+| last-viewed | Details on the version of document that the user last viewed. | GET |
 
 
 ## Schema ##
