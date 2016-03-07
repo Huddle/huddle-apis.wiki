@@ -337,7 +337,7 @@ If successful, this operation will return a [201 Created](HttpStatusCodes) with 
 
 If @extension is supplied and a document with the same title and the same extension already exists within the folder, you will receive a [409 Conflict](HttpStatusCodes). The conflict response contains a reason and a document with a _self_ and a _create-version_ [Link](Link).
 
-If @extension is supplied and more than one document with the same title and the same extension already exists within the folder, you will receive a [422 Unprocessable Entity](HttpStatusCodes).
+If @extension is not supplied and more than one document with the same title already exist within the folder, you will receive a [422 Unprocessable Entity](HttpStatusCodes).
 
 The new document will advertise an [upload uri](Document#Link_relations) to which you can upload content. For more information see [UploadingDocuments](UploadingDocuments).
 
