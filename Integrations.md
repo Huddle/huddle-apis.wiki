@@ -13,7 +13,7 @@ Extension | MIME Type | Integration
 ## Document Integrations
 Document integrations can be used to view or edit a document using a third party
 client. The link to this endpoint is advertised on the
-[document response](Document#Retrieving_a_document) with the @rel value `integrations`.
+[document response](Document#retrieving-a-document) with the @rel value `integrations`.
 
 ### Example
 #### Request
@@ -45,7 +45,7 @@ Content-Type: application/vnd.huddle.data+json
 ## Folder Integrations
 Folder integrations can be used to create a document for editing using a third
 party client. The link to this endpoint is advertised on the
-[folder response](Folder#Retrieving_a_folder) with the @rel value `integrations`.
+[folder response](Folder#retrieving-a-folder) with the @rel value `integrations`.
 
 The response contains a link with a @rel value `create` for every available mime type.
 
