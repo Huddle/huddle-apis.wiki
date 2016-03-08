@@ -18,7 +18,7 @@ client. The link to this endpoint is advertised on the
 ### Example
 #### Request
 ```http
-GET .../files/integrations?documentId=123 HTTP/1.1
+GET .../files/integrations/document/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 ```
 
@@ -41,6 +41,12 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
+#### Response - Other (no body) ###
+| Status Code | Reason |
+|:------------|:-------|
+| 401         | Invalid authorization token |
+| 404         | Document not found |
+
 
 ## Folder Integrations
 Folder integrations can be used to create a document for editing using a third
@@ -52,7 +58,7 @@ The response contains a link with a @rel value `create` for every available mime
 ### Example
 #### Request
 ```http
-GET .../files/integrations?folderId=123 HTTP/1.1
+GET .../files/integrations/folder/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 ```
 
@@ -80,3 +86,9 @@ Content-Type: application/vnd.huddle.data+json
     }
 }
 ```
+
+#### Response - Other (no body) ###
+| Status Code | Reason |
+|:------------|:-------|
+| 401         | Invalid authorization token |
+| 404         | Folder not found |
