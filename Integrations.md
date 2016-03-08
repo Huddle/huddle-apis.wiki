@@ -7,7 +7,7 @@ Extension | MIME Type | Integration
 ----------|-----------|------------
 `.docx`   | `application/vnd.openxmlformats-officedocument.wordprocessingml.document` | Office Online
 `.pptx`   | `application/vnd.openxmlformats-officedocument.presentationml.presentation` | Office Online
-`.xslx`   | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` | Office Online
+`.xlsx`   | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` | Office Online
 
 
 ## Document Integrations
