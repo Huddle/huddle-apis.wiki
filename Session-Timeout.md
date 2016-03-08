@@ -5,7 +5,7 @@ The Session Timeout API which logs the user out of its current session.
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
-|SessionTimeout|200         |
+|SessionTimeout|200   (or 204?)      |
 
 # Operations #
 
