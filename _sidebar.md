@@ -32,6 +32,7 @@
         * [Export](Member Export)
       * [Workspaces](CompanyWorkspaces)
         * [Export](Workspace Export)
+      * [Scim] (Provisioning Users)
     * [DiscussionPost](DiscussionPost)
     * [Document](Document)
       * [Approvals](DocumentApprovals)
