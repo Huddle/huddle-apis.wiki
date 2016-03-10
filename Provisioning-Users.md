@@ -54,7 +54,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
   "title":"Tour Guide",
   "preferredLanguage":"en-US",
   "timezone":"America/Los_Angeles",
-   "meta":{
+  "meta":{
     "location":"https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645"
   },
 }
