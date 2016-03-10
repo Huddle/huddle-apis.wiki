@@ -8,7 +8,8 @@ To authenticate to the SCIM APIs, use the [client credentials flow](https://gith
 ## Users ##
 ### Create a new user ###
 To create a new user, you can issue a POST request
-#### Request ####
+#### JSON example ####
+##### Request #####
 ```
 POST /people/companies/123/users HTTP/1.1
 Content-Type: application/scim+json
@@ -32,7 +33,7 @@ Host: api.huddle.net
   "timezone":"America/Los_Angeles"
 }
 ```
-#### Response ####
+##### Response #####
 If successful the method returns a 201 Created response with the created resource. The response includes _id_ and _meta_ data as well as a location header
 ```
 HTTP/1.1 201 Created
@@ -58,4 +59,19 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
     "location":"https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645"
   },
 }
+```
+#### XML example ####
+##### Request #####
+```
+POST /people/companies/123/users HTTP/1.1
+Content-Type: application/xml
+Accept: application/xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Host: api.huddle.net
+```
+##### Response #####
+```
+HTTP/1.1 201 Created
+Content-Type: application/xml
+Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645
 ```
