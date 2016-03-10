@@ -6,7 +6,7 @@ To authenticate to the SCIM APIs, use the [client credentials flow](https://gith
 
 # Operations #
 ## Users ##
-### Create a new user
+### Create a new user ###
 To create a new user, you can issue a POST request
 #### Request ####
 ```
