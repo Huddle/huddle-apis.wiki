@@ -75,3 +75,13 @@ HTTP/1.1 201 Created
 Content-Type: application/xml
 Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645
 ```
+
+##### Other Responses #####
+
+|Case|Response|
+|:---|:-------|
+|Actor does not have provisioning permissions|403 Forbidden|
+|Actor is not in company|403 Forbidden|
+|Email domain of provisioned user is not authorized for company|403 Forbidden|
+|Request is invalid|400 Bad Request|
+|Provisioned user already exists|409 Conflict|
