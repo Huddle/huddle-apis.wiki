@@ -68,7 +68,6 @@ Content-Type: application/xml
 Accept: application/xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Host: api.huddle.net
-
 <?xml version="1.0" encoding="utf-8"?>
 <scimUser xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <schemas>
