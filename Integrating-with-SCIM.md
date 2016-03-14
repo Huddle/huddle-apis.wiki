@@ -68,12 +68,55 @@ Content-Type: application/xml
 Accept: application/xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Host: api.huddle.net
+
+<?xml version="1.0" encoding="utf-8"?>
+<scimUser xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <schemas>
+    <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
+  </schemas>
+  <userName>bjensen@huddle.net</userName>
+  <name>
+    <givenName>Barbara</givenName>
+    <familyName>Jensen</familyName>
+  </name>
+  <phoneNumbers>
+    <phoneNumber>
+      <value>555-555-5555</value>
+    </phoneNumber>
+  </phoneNumbers>
+  <title>Tour Guide</title>
+  <preferredLanguage>en-US</preferredLanguage>
+  <timezone>America/Los_Angeles</timezone>
+</scimUser>
 ```
 ##### Response #####
 ```
 HTTP/1.1 201 Created
 Content-Type: application/xml
 Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645
+<?xml version="1.0" encoding="utf-8"?>
+<scimUser xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <schemas>
+    <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
+  </schemas>
+  <id>78579b5f-39c2-4932-b72a-2485ae233645</id>
+  <userName>bjensen@huddle.net</userName>
+  <name>
+    <givenName>Barbara</givenName>
+    <familyName>Jensen</familyName>
+  </name>
+  <phoneNumbers>
+    <phoneNumber>
+      <value>555-555-5555</value>
+    </phoneNumber>
+  </phoneNumbers>
+  <title>Tour Guide</title>
+  <preferredLanguage>en-US</preferredLanguage>
+  <timezone>America/Los_Angeles</timezone>
+  <meta>
+    <location>https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645</Location>
+  </meta>
+</scimUser>
 ```
 
 ##### Other Responses #####
