@@ -143,3 +143,11 @@ If the document is deleted, they will receive the standard document 410 GONE res
 |:---------|:----------------|:------------|
 | self     | The current URI of this endpoint. | GET         |
 | difference | If the difference feature is enabled, and the last viewed version is not the latest, a link to the document [difference](Difference) is available. | GET         |
+
+#### Response - Other (no body) ###
+| Status Code | Reason |
+|:------------|:-------|
+| 401         | Invalid authorization token |
+| 403         | User does not have read access to document |
+| 404         | Document does not exist |
+| 410         | Document is gone (deleted) |
