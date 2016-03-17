@@ -35,7 +35,7 @@ Host: api.huddle.net
 }
 ```
 ##### Response #####
-If successful the method returns a 202 Accepted response with the updated resource. The response includes _id_ and _meta_ data as well as a location header
+If successful the method returns a 200 OK response with the updated resource. The response includes _id_ and _meta_ data as well as a location header
 ```
 HTTP/1.1 200 OK
 Content-Type: application/scim+json
