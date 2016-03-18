@@ -131,4 +131,4 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 |User does not have a member for the company|404 Not found|
 |Email domain of provisioned user is not authorized for company|403 Forbidden|
 |Request is invalid|400 Bad Request|
-|The new requested username is already in use|409 Conflict|
+|The new requested username (email) is already in use|409 Conflict|
