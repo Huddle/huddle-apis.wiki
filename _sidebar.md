@@ -33,7 +33,6 @@
       * [Workspaces](CompanyWorkspaces)
         * [Export](Workspace Export)
       * [Scim] (Integrating with SCIM)
-      * [Scim Update] (Updating SCIM Users)
     * [DiscussionPost](DiscussionPost)
     * [Document](Document)
       * [Approvals](DocumentApprovals)
