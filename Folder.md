@@ -752,6 +752,7 @@ Location: http://api.huddle.net/folders/12345
 You can export the entire directory structure of a folder, its subfolders and documents
 as a Zip archive that can be downloaded. If the authenticated
 user has permission, the folder resource will contain a [Link](Link) with a @rel value of _export_.
+The body of the POST allows specifying if comments should be exported with each document, and if an index should be created.
 
 ### Example ###
 
