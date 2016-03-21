@@ -22,6 +22,7 @@ Folders in Huddle are conceptually similar to folders on a hard drive in that fo
 | Moving a folder                       | Live       |
 | Sharing a folder                      | Live       |
 | Copying a folder                      | Live       |
+| Exporting a folder                    | Beta       |
 
 # Operations #
 
@@ -745,6 +746,120 @@ Location: http://api.huddle.net/folders/12345
 }
 ```
 
+---
+
+## Exporting a folder ##
+You can export the entire directory structure of a folder, its subfolders and documents
+as a Zip archive that can be downloaded. If the authenticated
+user has permission, the folder resource will contain a [Link](Link) with a @rel value of _export_.
+
+### Example ###
+
+#### Request ####
+```http
+POST /files/folders/12345/export HTTP/1.1
+Host: api.huddle.net
+Authorization: OAuth2 fooglybooglynooglybeep
+Content-Type: application/vnd.huddle.data+xml
+```
+```xml
+<export comments="true" index="true" />
+```
+```json
+{
+  "comments": true,
+  "index": true
+}
+```
+
+#### Response ####
+```http
+HTTP/1.1 202 Accepted
+Content-Type: application/vnd.huddle.data+xml
+Link: <.../files/export/7654abcd-ffgg-1234-xy89>;rel="progress"
+```
+
+### Getting the progress of an export operation ###
+
+Authorized API clients can use the link returned by the POST to get the progress of the export operation. The response contains the progress information for the export operation.
+
+The GET call will return a 503 Service Unavailable response with Retry-After if there was a temporary problem retrieving the bulk export progress specified by the URI.
+
+The GET call will return a 404 response if there was a problem finding the progress for the export operation specified by the URI.
+
+#### Request ####
+```
+GET .../files/export/7654abcd-ffgg-1234-xy89
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response (in progress) ####
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
+```
+<exportFolderProgress status="InProgress">
+  <link rel="self" href=".../files/export/7654abcd-ffgg-1234-xy89" />
+</exportFolderProgress>
+```
+
+#### Response (process complete) ####
+A completed export will return a [Link](Link) with a @rel value of _content_. Following this link will download the Zip.
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
+```
+<exportFolderProgress status="Complete">
+  <link rel="self" href=".../files/export/7654abcd-ffgg-1234-xy89" />
+  <link rel="content" href=".../files/export/7654abcd-ffgg-1234-xy89" />
+</exportFolderProgress >
+```
+
+#### Response (process failed) ####
+A failed export will return a list of failed documents and a reason code why they couldn't be exported.
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
+```
+<exportFolderProgress status="Failed">
+  <link rel="self" href=".../files/export/7654abcd-ffgg-1234-xy89" />
+  <failedItems>
+      <failedItem>
+        <document>
+           <reason>NotFound</reason>
+        </document>
+        <folder>
+           <reason>Deleted</reason>
+        </folder>
+      </failedItem>
+  </failedItems>
+</exportFolderProgress>
+```
+
+### Cancelling an export operation ###
+An export operation can be cancelled by issuing a DELETE request to the progress endpoint.
+
+#### Request ####
+```
+DELETE .../files/export/7654abcd-ffgg-1234-xy89
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
+
 # Syntax #
 
 ## Example ##
@@ -763,6 +878,7 @@ Location: http://api.huddle.net/folders/12345
   <link rel="share" href="..." />
   <link rel="copy" href="..." />
   <link rel="alternate" href="..." type="text/html" />
+  <link rel="copy" href="..." />
 
   <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
     <link rel="self" href="..." />
@@ -815,6 +931,7 @@ Location: http://api.huddle.net/folders/12345
 | share                 | To share the folder. | POST |
 | copy                  | To copy the folder. | POST |
 | alternate             | With a type of 'text/html', this is the link to view the folder in the Huddle website. | GET |
+| export                | To export the folder. | POST |
 
 ## Schema ##
 
