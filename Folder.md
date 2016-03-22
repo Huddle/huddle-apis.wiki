@@ -822,6 +822,15 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="self" href=".../files/export/7654abcd-ffgg-1234-xy89" />
 </exportFolderProgress>
 ```
+```json
+{
+  "links": [ {
+    "rel": "self",
+    "href": "..."
+  }],
+  "status": "InProgress"
+}
+```
 
 #### Response (process complete) ####
 A completed export will return a [Link](Link) with a @rel value of _content_. Following this link will download the Zip.
@@ -836,6 +845,18 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="content" href="..." />
 </exportFolderProgress >
 ```
+```json
+{
+  "links": [ {
+    "rel": "self",
+    "href": "..."
+  },
+    "rel": "content",
+    "href": "..."
+  }],
+  "status": "Complete"
+}
+```
 
 #### Response (process failed) ####
 A failed export will return a list of failed documents and a reason code why they couldn't be exported.
@@ -848,16 +869,29 @@ Content-Type: application/vnd.huddle.data+xml
 <exportFolderProgress status="Failed">
   <link rel="self" href=".../files/export/7654abcd-ffgg-1234-xy89" />
   <failedItems>
-      <failedItem>
-        <document>
-           <reason>NotFound</reason>
-        </document>
-        <folder>
-           <reason>Deleted</reason>
-        </folder>
-      </failedItem>
+      <failedItem type="document" reason="NotFound" />
+      <failedItem type="folder" reason="Deleted" />
   </failedItems>
 </exportFolderProgress>
+```
+```json
+{
+  "links": [ {
+    "rel": "self",
+    "href": "..."
+  } ],   
+  "status": "Failed" 
+  failedItems: [
+    {
+      "type": "document",
+      "reason": "NotFound"
+    },
+    {
+      "type": "folder",
+      "reason: "Deleted"
+    }
+  ]
+}
 ```
 
 #### Response - Other (no body) ####
@@ -872,7 +906,7 @@ Content-Type: application/vnd.huddle.data+xml
 An export operation can be cancelled by issuing a DELETE request to the progress endpoint.
 
 #### Request ####
-```
+```http
 DELETE .../files/export/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -880,7 +914,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
