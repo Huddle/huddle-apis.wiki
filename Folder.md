@@ -22,7 +22,7 @@ Folders in Huddle are conceptually similar to folders on a hard drive in that fo
 | Moving a folder                       | Live       |
 | Sharing a folder                      | Live       |
 | Copying a folder                      | Live       |
-| Exporting a folder                    | Beta       |
+| [Exporting a folder](#exporting-a-folder)| Beta       |
 
 # Operations #
 
