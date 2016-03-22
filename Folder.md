@@ -21,7 +21,7 @@ Folders in Huddle are conceptually similar to folders on a hard drive in that fo
 | [Moving a folder](#moving-a-folder) | Live |
 | [Sharing a folder](#sharing-a-folder) | Live |
 | [Copying a folder](#copying-a-folder) | Live |
-| [Uploading an archive](#uploading-an-archive) | Beta |
+| [Uploading an archive](#uploading-an-archive) | Live |
 | [Exporting a folder](#exporting-a-folder)| Beta |
 
 # Operations #
