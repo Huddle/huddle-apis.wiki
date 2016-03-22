@@ -793,13 +793,16 @@ Content-Type: application/vnd.huddle.data+xml
 Link: <.../files/export/7654abcd-ffgg-1234-xy89>;rel="progress"
 ```
 
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|401|Invalid authorization token|
+|403|Not a Workspace Manager|
+|404|Folder does not exist|
+
 ### Getting the progress of an export operation ###
 
 Authorized API clients can use the link returned by the POST to get the progress of the export operation. The response contains the progress information for the export operation.
-
-The GET call will return a 503 Service Unavailable response with Retry-After if there was a temporary problem retrieving the bulk export progress specified by the URI.
-
-The GET call will return a 404 response if there was a problem finding the progress for the export operation specified by the URI.
 
 #### Request ####
 ```
@@ -857,6 +860,14 @@ Content-Type: application/vnd.huddle.data+xml
 </exportFolderProgress>
 ```
 
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|401|Invalid authorization token|
+|403|Not a Workspace Manager|
+|404|Progress status was not found|
+|503|Unavailable response, with Retry-After if there was a temporary problem retrieving the bulk export progress specified by the URI.|
+
 ### Cancelling an export operation ###
 An export operation can be cancelled by issuing a DELETE request to the progress endpoint.
 
@@ -873,6 +884,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
+
+### Response - Other (no body) ###
+|Status Code|Reason|
+|:----------|:-----|
+|401|Invalid authorization token|
+|403|Not a Workspace Manager|
+|404|Progress status was not found|
+
 
 # Syntax #
 
