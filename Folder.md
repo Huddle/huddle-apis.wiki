@@ -805,7 +805,7 @@ Link: <.../files/export/7654abcd-ffgg-1234-xy89>;rel="progress"
 Authorized API clients can use the link returned by the POST to get the progress of the export operation. The response contains the progress information for the export operation.
 
 #### Request ####
-```
+```http
 GET .../files/export/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -813,11 +813,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response (in progress) ####
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <exportFolderProgress status="InProgress">
   <link rel="self" href=".../files/export/7654abcd-ffgg-1234-xy89" />
 </exportFolderProgress>
@@ -826,11 +826,11 @@ Content-Type: application/vnd.huddle.data+xml
 #### Response (process complete) ####
 A completed export will return a [Link](Link) with a @rel value of _content_. Following this link will download the Zip.
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <exportFolderProgress status="Complete">
   <link rel="self" href="..." />
   <link rel="content" href="..." />
@@ -840,11 +840,11 @@ Content-Type: application/vnd.huddle.data+xml
 #### Response (process failed) ####
 A failed export will return a list of failed documents and a reason code why they couldn't be exported.
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <exportFolderProgress status="Failed">
   <link rel="self" href=".../files/export/7654abcd-ffgg-1234-xy89" />
   <failedItems>
