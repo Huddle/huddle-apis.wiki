@@ -816,8 +816,8 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ```
 <exportFolderProgress status="Complete">
-  <link rel="self" href=".../files/export/7654abcd-ffgg-1234-xy89" />
-  <link rel="content" href=".../files/export/7654abcd-ffgg-1234-xy89" />
+  <link rel="self" href="..." />
+  <link rel="content" href="..." />
 </exportFolderProgress >
 ```
 
