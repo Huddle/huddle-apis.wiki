@@ -9,20 +9,20 @@ Folders in Huddle are conceptually similar to folders on a hard drive in that fo
 # Status #
 | **Operation**                         | **Status** |
 |:--------------------------------------|:-----------|
-| Retrieving a folder                   | Live       |
-| Retrieving a root folder              | Live       |
-| Retrieving a folder using paging      | Live       |
-| Folder locking                        | Beta       | 
-| Creating a document                   | Live       |
-| Uploading binary content              | Live       |
-| Uploading an archive                  | Beta       |
-| Deleting a folder                     | Live       |
-| Updating folder title and description | Live       |
-| Creating a subfolder                  | Live       |
-| Moving a folder                       | Live       |
-| Sharing a folder                      | Live       |
-| Copying a folder                      | Live       |
-| [Exporting a folder](#exporting-a-folder)| Beta       |
+| [Retrieving a folder](#retrieving-a-folder) | Live |
+| [Retrieving a root folder](#retrieving-a-root-folder) | Live |
+| [Retrieving a folder using paging](#retrieving-a-folder-using-paging) | Live |
+| [Folder locking](#folder-locking) | Beta | 
+| [Creating a document](#creating-a-document) | Live |
+| [Deleting a folder](#deleting-a-folder) | Live |
+| [Restoring a folder](#restoring-a-folder) | Live |
+| [Updating folder title and description](#updating-folder-title-and-description) | Live |
+| [Creating a subfolder](#creating-a-subfolder) | Live |
+| [Moving a folder](#moving-a-folder) | Live |
+| [Sharing a folder](#sharing-a-folder) | Live |
+| [Copying a folder](#copying-a-folder) | Live |
+| [Uploading an archive](#uploading-an-archive) | Beta |
+| [Exporting a folder](#exporting-a-folder)| Beta |
 
 # Operations #
 
