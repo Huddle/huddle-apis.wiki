@@ -342,6 +342,9 @@ The new document will advertise an [upload uri](Document#Link_relations) to whic
 
 |Status Code|Reason|
 |:----------|:-----|
+|401|Invalid authorization token|
+|403|No permissions to create documents in this folder|
+|404|Folder does not exist|
 |409|Conflict, if @extension is supplied and a document with the same title and the same extension already exists within the folder.  The conflict response contains a reason and a document with a _self_ and a _create-version_ [Link](Link). |
 |422|Unprocessable Entity, if @extension is not supplied and more than one document with the same title already exist within the folder. |
 
