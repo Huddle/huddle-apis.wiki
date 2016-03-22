@@ -408,6 +408,13 @@ HTTP/1.1 200 OK
 Link: </folders/123>;rel="parent"
 ```
 
+### Response - Other ###
+
+|Status Code|Reason|
+|:----------|:-----|
+|401|Invalid authorization token|
+|403|No permissions to create documents in this folder|
+|404|Folder does not exist|
 
 ---
 
