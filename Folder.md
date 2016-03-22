@@ -793,7 +793,7 @@ Content-Type: application/vnd.huddle.data+xml
 Link: <.../files/export/7654abcd-ffgg-1234-xy89>;rel="progress"
 ```
 
-### Response - Other (no body) ###
+#### Response - Other (no body) ####
 |Status Code|Reason|
 |:----------|:-----|
 |401|Invalid authorization token|
@@ -860,7 +860,7 @@ Content-Type: application/vnd.huddle.data+xml
 </exportFolderProgress>
 ```
 
-### Response - Other (no body) ###
+#### Response - Other (no body) ####
 |Status Code|Reason|
 |:----------|:-----|
 |401|Invalid authorization token|
@@ -885,7 +885,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-### Response - Other (no body) ###
+#### Response - Other (no body) ####
 |Status Code|Reason|
 |:----------|:-----|
 |401|Invalid authorization token|
