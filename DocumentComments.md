@@ -8,8 +8,8 @@ The DocumentComments resource represents the collection of comments for a specif
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
-|Retrieving document comments|Beta        |
-|Creating a new comment|Beta        |
+|Retrieving document comments|Live        |
+|Creating a new comment|Live        |
 
 Also see "Mentioning Users and Teams within Comments" below.
 
