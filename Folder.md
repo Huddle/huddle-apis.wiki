@@ -847,10 +847,10 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ```json
 {
-  "links": [ {
+  "links": [{
     "rel": "self",
     "href": "..."
-  },
+  }, {
     "rel": "content",
     "href": "..."
   }],
@@ -880,8 +880,8 @@ Content-Type: application/vnd.huddle.data+xml
     "rel": "self",
     "href": "..."
   } ],   
-  "status": "Failed" 
-  failedItems: [
+  "status": "Failed",
+  "failedItems": [
     {
       "type": "document",
       "reason": "NotFound"
