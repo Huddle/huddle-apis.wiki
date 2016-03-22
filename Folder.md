@@ -876,21 +876,18 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ```json
 {
-  "links": [ {
+  "links": [{
     "rel": "self",
     "href": "..."
-  } ],   
+  }],
   "status": "Failed",
-  "failedItems": [
-    {
-      "type": "document",
-      "reason": "NotFound"
-    },
-    {
-      "type": "folder",
-      "reason: "Deleted"
-    }
-  ]
+  "failedItems": [{
+    "type": "document",
+    "reason": "NotFound"
+  }, {
+    "type": "folder",
+    "reason": "Deleted "
+  }]
 }
 ```
 
