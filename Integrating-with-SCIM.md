@@ -254,3 +254,85 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 |Email domain of provisioned user is not authorized for company|403 Forbidden|
 |Request is invalid|400 Bad Request|
 |The new requested username (email) is already in use|409 Conflict|
+
+### Query for SCIM User ###
+To query for a SCIM user, you can issue a GET request. Only the username attribute and the eq operator are supported.
+#### JSON example ####
+##### Request #####
+```
+GET /people/companies/123/users?filter=username eq "bjensen@huddle.net" HTTP/1.1
+Accept: application/scim+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Host: api.huddle.net
+```
+##### Response #####
+If successful the method returns a 200 with the matching SCIM user.
+```
+HTTP/1.1 200 OK
+Content-Type: application/scim+json
+{
+  "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
+  "id": "78579b5f-39c2-4932-b72a-2485ae233645",
+  "userName":"bjensen@huddle.net",
+  "name":{
+    "familyName": "Jensen",
+    "givenName": "Barbara"
+  },
+  "phoneNumbers":[
+    {
+      "value":"555-555-8377"
+    }
+  ],
+  "title":"Tour Guide",
+  "preferredLanguage":"en-US",
+  "timezone":"America/Los_Angeles",
+  "meta":{
+    "location":"https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645"
+  },
+}
+```
+#### XML example ####
+##### Request #####
+```
+GET /people/companies/123/users?filter=username eq "bjensen@huddle.net" HTTP/1.1
+Accept: application/xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Host: api.huddle.net
+```
+##### Response #####
+```
+HTTP/1.1 200 OK
+Content-Type: application/xml
+<?xml version="1.0" encoding="utf-8"?>
+<scimUser xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <schemas>
+    <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
+  </schemas>
+  <id>78579b5f-39c2-4932-b72a-2485ae233645</id>
+  <userName>bjensen@huddle.net</userName>
+  <name>
+    <givenName>Barbara</givenName>
+    <familyName>Jensen</familyName>
+  </name>
+  <phoneNumbers>
+    <phoneNumber>
+      <value>555-555-5555</value>
+    </phoneNumber>
+  </phoneNumbers>
+  <title>Tour Guide</title>
+  <preferredLanguage>en-US</preferredLanguage>
+  <timezone>America/Los_Angeles</timezone>
+  <meta>
+    <location>https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645</Location>
+  </meta>
+</scimUser>
+```
+
+##### Other Responses #####
+
+|Case|Response|
+|:---|:-------|
+|Actor does not have provisioning permissions|403 Forbidden|
+|Actor is not in company|403 Forbidden|
+|Email domain of user is not authorized for company|403 Forbidden|
+|Request is invalid|400 Bad Request|
