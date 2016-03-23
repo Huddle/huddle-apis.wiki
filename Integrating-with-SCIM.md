@@ -275,24 +275,27 @@ If successful the method returns a 200 with the matching SCIM user.
 HTTP/1.1 200 OK
 Content-Type: application/scim+json
 {
-  "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
-  "id": "78579b5f-39c2-4932-b72a-2485ae233645",
-  "userName":"bjensen@huddle.net",
-  "name":{
-    "familyName": "Jensen",
-    "givenName": "Barbara"
-  },
-  "phoneNumbers":[
-    {
-      "value":"555-555-8377"
+  "schemas":["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
+  "totalResults":1,
+  "Resources":[{
+    "id": "78579b5f-39c2-4932-b72a-2485ae233645",
+    "userName":"bjensen@huddle.net",
+    "name":{
+      "familyName": "Jensen",
+      "givenName": "Barbara"
+    },
+    "phoneNumbers":[
+      {
+        "value":"555-555-8377"
+      }
+    ],
+    "title":"Tour Guide",
+    "preferredLanguage":"en-US",
+    "timezone":"America/Los_Angeles",
+    "meta":{
+      "location":"https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645"
     }
-  ],
-  "title":"Tour Guide",
-  "preferredLanguage":"en-US",
-  "timezone":"America/Los_Angeles",
-  "meta":{
-    "location":"https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645"
-  },
+  }]
 }
 ```
 #### XML example ####
