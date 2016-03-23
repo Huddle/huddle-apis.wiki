@@ -69,7 +69,7 @@ Accept: application/xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 <?xml version="1.0" encoding="utf-8"?>
-<scimUser xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<User xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <schemas>
     <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
   </schemas>
@@ -86,7 +86,7 @@ Host: api.huddle.net
   <title>Tour Guide</title>
   <preferredLanguage>en-US</preferredLanguage>
   <timezone>America/Los_Angeles</timezone>
-</scimUser>
+</User>
 ```
 ##### Response #####
 ```
@@ -94,7 +94,7 @@ HTTP/1.1 201 Created
 Content-Type: application/xml
 Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645
 <?xml version="1.0" encoding="utf-8"?>
-<scimUser xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<User xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <schemas>
     <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
   </schemas>
@@ -115,7 +115,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
   <meta>
     <location>https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645</Location>
   </meta>
-</scimUser>
+</User>
 ```
 
 ##### Other Responses #####
@@ -194,7 +194,7 @@ Accept: application/xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 <?xml version="1.0" encoding="utf-8"?>
-<scimUser xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<User xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <schemas>
     <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
   </schemas>
@@ -212,7 +212,7 @@ Host: api.huddle.net
   <title>Tour Guide</title>
   <preferredLanguage>en-US</preferredLanguage>
   <timezone>America/Los_Angeles</timezone>
-</scimUser>
+</User>
 ```
 ##### Response #####
 ```
@@ -220,7 +220,7 @@ HTTP/1.1 200 OK
 Content-Type: application/xml
 Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645
 <?xml version="1.0" encoding="utf-8"?>
-<scimUser xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<User xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <schemas>
     <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
   </schemas>
@@ -241,7 +241,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
   <meta>
     <location>https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645</Location>
   </meta>
-</scimUser>
+</User>
 ```
 
 ##### Other Responses #####
@@ -311,28 +311,36 @@ Host: api.huddle.net
 HTTP/1.1 200 OK
 Content-Type: application/xml
 <?xml version="1.0" encoding="utf-8"?>
-<scimUser xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <schemas>
-    <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
-  </schemas>
-  <id>78579b5f-39c2-4932-b72a-2485ae233645</id>
-  <userName>bjensen@huddle.net</userName>
-  <name>
-    <givenName>Barbara</givenName>
-    <familyName>Jensen</familyName>
-  </name>
-  <phoneNumbers>
-    <phoneNumber>
-      <value>555-555-5555</value>
-    </phoneNumber>
-  </phoneNumbers>
-  <title>Tour Guide</title>
-  <preferredLanguage>en-US</preferredLanguage>
-  <timezone>America/Los_Angeles</timezone>
-  <meta>
-    <location>https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645</Location>
-  </meta>
-</scimUser>
+<ListResponse xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Schemas>
+    <string>urn:ietf:params:scim:api:messages:2.0:ListResponse</string>
+  </Schemas>
+  <TotalResults>1</TotalResults>
+  <Resources>
+    <User>
+      <schemas>
+        <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
+      </schemas>
+      <id>b2a760d7-9a11-47a4-b0c4-98eb39364baa</id>
+      <userName>robin.miklinski54321@huddle.local</userName>
+      <name>
+        <givenName>Robin</givenName>
+        <familyName>Miklinski</familyName>
+      </name>
+      <phoneNumbers>
+        <phoneNumber>
+          <value>1234567890</value>
+        </phoneNumber>
+      </phoneNumbers>
+      <title>QA</title>
+      <preferredLanguage>en-us</preferredLanguage>
+      <timezone>Europe/London</timezone>
+      <meta>
+        <Location>https://my.huddle.dev/apigateway/people/companies/145298/users/b2a760d7-9a11-47a4-b0c4-98eb39364baa</Location>
+      </meta>
+    </User>
+  </Resources>
+</ListResponse>
 ```
 
 ##### Other Responses #####
