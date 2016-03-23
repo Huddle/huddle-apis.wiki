@@ -128,6 +128,8 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 |Request is invalid|400 Bad Request|
 |Provisioned user already exists|409 Conflict|
 
+---
+
 ### Update a user ###
 To update a user, you can issue a PUT request
 #### JSON example ####
@@ -254,6 +256,8 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 |Email domain of provisioned user is not authorized for company|403 Forbidden|
 |Request is invalid|400 Bad Request|
 |The new requested username (email) is already in use|409 Conflict|
+
+---
 
 ### Query for SCIM User ###
 To query for a SCIM user, you can issue a GET request. Only the username attribute and the eq operator are supported.
