@@ -30,12 +30,14 @@ Content-Type: application/xml
 ```
 GET /people/companies/123/edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
 ```
 {
   "name" : "Huddle"
@@ -107,7 +109,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
 ```
 {
   "links" : [
