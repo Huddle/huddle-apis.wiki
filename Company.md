@@ -76,7 +76,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ### Other Responses ###
 |Case|Response|
 |:---|:-------|
-|400 Bad Request|Name is not there or over 255 characters|
 |401 Unauthorized|Invalid authorization token|
 |404 Not Found|Company does not exist|
 
