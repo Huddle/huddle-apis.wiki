@@ -1,6 +1,6 @@
 # Summary #
 
-The GET operation shows which fields are editable and provides a template for the PUT operation, which updates the Whitelist. The link for editing the Whitelist can be found by [retrieving the Whitelist](Whitelist#Retrieving_the_whitelist).
+The GET operation shows which fields are editable and provides a template for the PUT operation, which updates the Whitelist. The link for editing the Whitelist can be found by [retrieving the Whitelist](Whitelist#retrieve-a-given-company).
 
 ## Beta warning ##
 
