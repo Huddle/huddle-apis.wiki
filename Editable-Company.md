@@ -43,13 +43,15 @@ Content-Type: application/vnd.huddle.data+json
   "name" : "Huddle"
 }
 ```
----
+
 ### Other Responses ###
 |Case|Response|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|
 |403 Forbidden|Actor is not Company Manager or Admin|
 |404 Not Found|Company does not exist|
+
+---
 
 ## Updating the Company ##
 
