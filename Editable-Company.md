@@ -11,7 +11,6 @@ A GET to this endpoint shows which properties are editable and provides a templa
 ```
 GET /people/companies/123/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
@@ -43,6 +42,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 }
 ```
 ---
+### Other Responses ###
+|Case|Response|
+|:---|:-------|
+|401 Unauthorized|Invalid authorization token|
+|403 Forbidden|Actor is not Company Manager or Admin|
+|404 Not Found|Company does not exist|
 
 ## Updating the Company ##
 
@@ -55,7 +60,6 @@ In this example we are updating the name of Company 123 to Huddle.
 ```
 PUT /people/companies/123/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```
