@@ -36,6 +36,7 @@ Content-Type: application/xml
   <link rel="bulk-delete" href="..." />
   <link rel="published-documents" href="..." />
   <link rel="whitelist" href="..." />
+  <link rel="edit" href="..." />
   <name>Huddle</name>
 </company>
 ```
@@ -66,6 +67,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     { "rel": "bulk-delete", "href": "..."},
     { "rel": "published-documents", "href": "..."},
     { "rel": "whitelist", "href": "..."},
+    { "rel": "edit", "href": "..."},
   ],
   "name" : "Huddle"
 }
@@ -111,6 +113,7 @@ Content-Type: application/xml
   <link rel="bulk-delete" href="..." />
   <link rel="published-documents" href="..." />
   <link rel="whitelist" href="..." />
+  <link rel="edit" href="..." />
   <name>Huddle</name>
 </company>
 ```
@@ -125,7 +128,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```
 {
-  name: "Huddle"
+  "name": "Huddle"
 }
 ```
 
@@ -144,6 +147,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     { "rel": "bulk-delete", "href": "..."},
     { "rel": "published-documents", "href": "..."},
     { "rel": "whitelist", "href": "..."},
+    { "rel": "edit", "href": "..."},
   ],
   "name" : "Huddle"
 }
@@ -192,6 +196,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="bulk-delete" href="people/companies/123/bulkdelete" />
   <link rel="published-documents" href="publishing/companies/123" />
   <link rel="whitelist" href="people/companies/123/whitelist" />
+  <link rel="edit" href="..." />
   <name>Huddle</name>
 </company>
 <company>
@@ -204,6 +209,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="bulk-delete" href="people/companies/987/bulkdelete" />
   <link rel="published-documents" href="publishing/companies/987" />
   <link rel="whitelist" href="people/companies/987/whitelist" />
+  <link rel="edit" href="..." />
   <name>AnotherCompany</name>
 </company>
 </companies>
@@ -260,6 +266,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       },{
         "rel" : "whitelist",
         "href" : "people/companies/123/whitelist"
+      },{ 
+        "rel": "edit", 
+        "href": "..."
       }],
       "name" : "Huddle"
     },{
@@ -290,6 +299,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       },{
         "rel" : "whitelist",
         "href" : "people/companies/987/whitelist"
+      },{ 
+        "rel": "edit", 
+        "href": "..."
       }],
       "name" : "AnotherCompany"
     }]
