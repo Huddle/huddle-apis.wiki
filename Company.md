@@ -90,7 +90,7 @@ Allows updating of a company's name.
 In this example we are updating the name of company with id 123 to Huddle.
 #### Request ####
 ```
-PUT /people/companies/123 HTTP/1.1
+PUT /people/companies/123/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -128,7 +128,7 @@ Content-Type: application/xml
 ### JSON Example ###
 #### Request ####
 ```
-PUT /people/companies/123 HTTP/1.1
+PUT /people/companies/123/edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
