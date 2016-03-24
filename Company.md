@@ -323,9 +323,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 ## Add company manager ##
 
-To make a member a manager of a company see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#Assign_Company_Manager_permissions
+To make a member a manager of a company see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers
 
 
 ## Remove company manager ##
 
-For removing manager permissions for a member see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#Revoke_Company_Manager_permissions
+For removing manager permissions for a member see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers
