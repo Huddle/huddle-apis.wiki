@@ -1,19 +1,20 @@
 # Summary #
-The Editable Company is a representation of Companies within Huddle and shows what properties can be edited.
+The Editable Company is a representation of Companies within Huddle that shows what properties can be edited and allows them to be updated.
 ## Beta warning ##
 The Company API is in Beta
 # Operations #
-## Get editable properties ##
+## Retrieving the EditableCompany ##
 
+A GET to this endpoint shows which properties are editable and provides a template for the PUT. The link for this can be found by [retrieving the Company](Company#Retrieving_the_whitelist).
 ---
 
-## Update a given company ##
+## Updating the Company ##
 
-Allows updating of a company's name.
+A PUT to this endpoint will update the Company to the specified properties.
 
 ### XML Example ###
 
-In this example we are updating the name of company with id 123 to Huddle.
+In this example we are updating the name of Company 123 to Huddle.
 #### Request ####
 ```
 PUT /people/companies/123/edit HTTP/1.1
