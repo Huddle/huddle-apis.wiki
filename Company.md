@@ -156,9 +156,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ### Other Responses ###
 |Case|Response|
 |:---|:-------|
-|Actor is not Company Manager or Admin|403 Forbidden|
-|Actor is not in company|404 Not Found|
-|Name is not there or over 255 characters|400 Bad Request|
+|400 Bad Request|Name is not there or over 255 characters|
+|403 Forbidden|Actor is not Company Manager or Admin|
+|404 Not Found|Actor is not in company|404 Not Found|
 
 ---
 
