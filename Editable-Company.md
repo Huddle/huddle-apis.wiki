@@ -6,7 +6,42 @@ The Company API is in Beta
 ## Retrieving the EditableCompany ##
 
 A GET to this endpoint shows which properties are editable and provides a template for the PUT. The link for this can be found by [retrieving the Company](Company#retrieve-a-given-company).
+### XML Example ###
+#### Request ####
+```
+GET /people/companies/123/edit HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
 
+#### Response ####
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/xml
+```
+```
+<company>
+  <name>Huddle</name>
+</company>
+```
+### JSON Example ###
+#### Request ####
+```
+GET /people/companies/123/edit HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Content-Type: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+```
+{
+  "name" : "Huddle"
+}
+```
 ---
 
 ## Updating the Company ##
