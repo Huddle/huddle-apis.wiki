@@ -72,6 +72,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   "name" : "Huddle"
 }
 ```
+
+### Other Responses ###
+|Case|Response|
+|:---|:-------|
+|400 Bad Request|Name is not there or over 255 characters|
+|401 Unauthorized|Invalid authorization token|
+|404 Not Found|Company does not exist|
+
 ---
 
 ## Update a given company ##
@@ -157,8 +165,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 |Case|Response|
 |:---|:-------|
 |400 Bad Request|Name is not there or over 255 characters|
+|401 Unauthorized|Invalid authorization token|
 |403 Forbidden|Actor is not Company Manager or Admin|
-|404 Not Found|Actor is not in company|404 Not Found|
+|404 Not Found|Actor is not in company|
 
 ---
 
