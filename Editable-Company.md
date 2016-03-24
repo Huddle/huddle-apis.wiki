@@ -5,7 +5,7 @@ The Company API is in Beta
 # Operations #
 ## Retrieving the EditableCompany ##
 
-A GET to this endpoint shows which properties are editable and provides a template for the PUT. The link for this can be found by [retrieving the Company](Company#Retrieving_the_whitelist).
+A GET to this endpoint shows which properties are editable and provides a template for the PUT. The link for this can be found by [retrieving the Company](Company#retrieve-a-given-company).
 
 ---
 
