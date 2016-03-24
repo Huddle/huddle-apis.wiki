@@ -62,12 +62,12 @@ Location: /people/companies/123/managers/432
 
 |Case|Response|
 |:---|:-------|
-|Actor does not have company manager permissions|403 Forbidden|
-|Company does not exist|404 Not Found|
-|Member does not exist|400 Bad Request|
-|Member is not in that company|400 Bad Request|
-|Invalid authorization token|401 Unauthorized|
-|Member is already a company manager| 201 Created |
+|201 Created|Member is already a company manager|
+|400 Bad Request|Member does not exist|
+|400 Bad Request|Member is not in that company|
+|401 Unauthorized|Invalid authorization token|
+|403 Forbidden|Actor does not have company manager permissions|
+|404 Not Found|Company does not exist|
 
 ## Revoke Company Manager permissions ##
 
@@ -95,7 +95,8 @@ HTTP/1.1 204 No Content
 
 |Case|Response|
 |:---|:-------|
-|Actor does not have company manager permissions|403 Forbidden|
-|Company does not exist|404 Not Found|
-|Manager does not exist|404 Not Found|
-|Invalid authorization token|401 Unauthorized|
+|401 Unauthorized|Invalid authorization token|
+|403 Forbidden|Actor does not have company manager permissions|
+|404 Not Found|Company does not exist|
+|404 Not Found|Manager does not exist|
+
