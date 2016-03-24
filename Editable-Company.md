@@ -80,18 +80,6 @@ Content-Type: application/xml
 ```
 ```
 <company>
-  <link rel="self" href="..." />
-  <link rel="members" href="..." />
-  <link rel="members-search" ..." />
-  <link rel="members-export" href="..." />
-  <link rel="businessUnits" href="..." /> 
-  <link rel="workspaces" href="..." />
-  <link rel="workspaces-export" href="..." />
-  <link rel="managers" href="..." />
-  <link rel="bulk-delete" href="..." />
-  <link rel="published-documents" href="..." />
-  <link rel="whitelist" href="..." />
-  <link rel="edit" href="..." />
   <name>Huddle</name>
 </company>
 ```
@@ -117,19 +105,6 @@ Content-Type: application/vnd.huddle.data+json
 ```
 ```
 {
-  "links" : [
-    { "rel": "self", "href": "..."},
-    { "rel": "members", "href": "..."},
-    { "rel": "members-search", "href": "..."},
-    { "rel": "members-export", "href": "..."},
-    { "rel": "businessUnits", "href": "..."},
-    { "rel": "workspaces", "href": "..."},
-    { "rel": "managers", "href": "..."},
-    { "rel": "bulk-delete", "href": "..."},
-    { "rel": "published-documents", "href": "..."},
-    { "rel": "whitelist", "href": "..."},
-    { "rel": "edit", "href": "..."},
-  ],
   "name" : "Huddle"
 }
 ```
