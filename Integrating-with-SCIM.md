@@ -122,11 +122,12 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 
 |Case|Response|
 |:---|:-------|
-|Actor does not have provisioning permissions|403 Forbidden|
-|Actor is not in company|403 Forbidden|
-|Email domain of provisioned user is not authorized for company|403 Forbidden|
-|Request is invalid|400 Bad Request|
-|Provisioned user already exists|409 Conflict|
+|400 Bad Request|Request is invalid|
+|401 Unauthorized|Invalid authorization token|
+|403 Forbidden|Actor does not have provisioning permissions|
+|403 Forbidden|Actor is not in company|
+|403 Forbidden|Email domain of provisioned user is not authorized for company|
+|409 Conflict|Provisioned user already exists|
 
 ---
 
@@ -248,14 +249,15 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 
 |Case|Response|
 |:---|:-------|
-|Actor does not have provisioning permissions|403 Forbidden|
-|Actor is not in company|403 Forbidden|
-|SCIM id in url does not match id in request|400 Bad request|
-|SCIM user not found|404 Not found|
-|User does not have a member for the company|404 Not found|
-|Email domain of provisioned user is not authorized for company|403 Forbidden|
-|Request is invalid|400 Bad Request|
-|The new requested username (email) is already in use|409 Conflict|
+|400 Bad Request|Request is invalid|
+|400 Bad request|SCIM id in url does not match id in request|
+|401 Unauthorized|Invalid authorization token|
+|403 Forbidden|Actor does not have provisioning permissions|
+|403 Forbidden|Actor is not in company|
+|403 Forbidden|Email domain of provisioned user is not authorized for company|
+|404 Not found|SCIM user not found|
+|404 Not found|User does not have a member for the company|
+|409 Conflict|The new requested username (email) is already in use|
 
 ---
 
@@ -347,10 +349,11 @@ Content-Type: application/xml
 
 |Case|Response|
 |:---|:-------|
-|Actor does not have provisioning permissions|403 Forbidden|
-|Actor is not in company|403 Forbidden|
-|Email domain of user is not authorized for company|403 Forbidden|
-|Request is invalid|400 Bad Request|
+|400 Bad Request|Request is invalid|
+|401 Unauthorized|Invalid authorization token|
+|403 Forbidden|Actor does not have provisioning permissions|
+|403 Forbidden|Actor is not in company|
+|403 Forbidden|Email domain of provisioned user is not authorized for company|
 
 ---
 
@@ -372,7 +375,8 @@ HTTP/1.1 204 No Content
 
 |Case|Response|
 |:---|:-------|
-|Actor does not have delete permissions|403 Forbidden|
-|Actor is not in company|403 Forbidden|
-|Email domain of user is not authorized for company|403 Forbidden|
-|Request is invalid|400 Bad Request|
+|401 Unauthorized|Invalid authorization token|
+|403 Forbidden|Actor does not have provisioning permissions|
+|403 Forbidden|Actor is not in company|
+|403 Forbidden|Email domain of provisioned user is not authorized for company|
+|404 Not found|SCIM user not found|
