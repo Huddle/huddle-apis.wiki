@@ -26,6 +26,7 @@
     * [Company](Company)
       * [BusinessUnits](BusinessUnits)
       * [Clients](Managing Permitted Clients)
+      * [EditableCompany](Editable Company)
       * [Managers](CompanyManagers)
       * [Members](Members)
         * [Member](Member)
