@@ -260,7 +260,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 ---
 
 ### Query for SCIM User ###
-To query for a SCIM user, you can issue a GET request. Only the username attribute and the eq operator are supported.
+To query for a SCIM user you can issue a GET request. Only the username attribute and the eq operator are supported.
 #### JSON example ####
 ##### Request #####
 ```
@@ -348,6 +348,31 @@ Content-Type: application/xml
 |Case|Response|
 |:---|:-------|
 |Actor does not have provisioning permissions|403 Forbidden|
+|Actor is not in company|403 Forbidden|
+|Email domain of user is not authorized for company|403 Forbidden|
+|Request is invalid|400 Bad Request|
+
+---
+
+### Delete SCIM User ###
+To delete a SCIM user you can issue a DELETE request. 
+#### Example ####
+##### Request #####
+```
+DELETE /people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645 HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Host: api.huddle.net
+```
+##### Response #####
+If successful the method returns a 200 with the matching SCIM user.
+```
+HTTP/1.1 204 No Content
+```
+##### Other Responses #####
+
+|Case|Response|
+|:---|:-------|
+|Actor does not have delete permissions|403 Forbidden|
 |Actor is not in company|403 Forbidden|
 |Email domain of user is not authorized for company|403 Forbidden|
 |Request is invalid|400 Bad Request|
