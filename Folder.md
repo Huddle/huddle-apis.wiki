@@ -12,7 +12,7 @@ Folders in Huddle are conceptually similar to folders on a hard drive in that fo
 | [Retrieving a folder](#retrieving-a-folder) | Live |
 | [Retrieving a root folder](#retrieving-a-root-folder) | Live |
 | [Retrieving a folder using paging](#retrieving-a-folder-using-paging) | Live |
-| [Folder locking](#folder-locking) | Beta | 
+| [Folder locking](#folder-locking) | Beta |
 | [Creating a document](#creating-a-document) | Live |
 | [Deleting a folder](#deleting-a-folder) | Live |
 | [Restoring a folder](#restoring-a-folder) | Live |
@@ -380,6 +380,37 @@ Location: http://api.huddle.net/documents/83847
 		<link rel="create-version" href="..." />
 	</Links>
 </ErrorResult>
+```
+
+##### Creating a document from a template
+It is also possible to create a document from a system template by adding the
+name of the template as an URI parameter. This will create the document with the
+content immediately and does not require uploading any binary content. Thus the
+`X-Upload-Content-Type` and `X-Upload-Content-Length` headers are not required,
+and no upload link will be returned.
+The expected document POST request body is the same as for the regular create
+document endpoint, but the extension will be ignored, if provided.
+
+This API is mainly used by [Integrations](Integrations).
+
+**Supported templates**
+
+| **Name**       | **Description**                        |
+|:---------------|:---------------------------------------|
+| `empty-docx`   | An empty Microsoft Word document       |
+| `empty-pptx`   | An empty Microsoft Powerpoint document |
+| `empty-xlsx`   | An empty Microsoft Excel document      |
+
+
+**Example**
+```http
+POST /files/folders/12345/documents?template=empty-docx HTTP/1.1
+Host: api.huddle.net
+Authorization: OAuth2 fooglybooglynooglybeep
+Content-Type: application/vnd.huddle.data+xml
+```
+```xml
+<document title="TPS report May 2010" description="relentlessly mundane and enervating." />
 ```
 
 ---
