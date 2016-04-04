@@ -30,13 +30,8 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
     "officeOnline": {
-        "links": [{
-            "rel": "edit",
-            "href": "..."
-        }, {
-            "rel": "view",
-            "href": "..."
-        }]
+        "canView": true,
+        "canEdit": false
     }
 }
 ```
