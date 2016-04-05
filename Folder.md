@@ -824,9 +824,10 @@ Content-Type: application/vnd.huddle.data+xml
 Link: <.../files/export/7654abcd-ffgg-1234-xy89>;rel="progress"
 ```
 
-#### Response - Other (no body) ####
+#### Response ####
 |Status Code|Reason|
 |:----------|:-----|
+|202|The export process request has been accepted|
 |401|Invalid authorization token|
 |403|Not a Workspace Manager|
 |404|Folder does not exist|
@@ -922,9 +923,10 @@ Content-Type: application/vnd.huddle.data+xml
 }
 ```
 
-#### Response - Other (no body) ####
+#### Response ####
 |Status Code|Reason|
 |:----------|:-----|
+|200|OK, shows export status|
 |401|Invalid authorization token|
 |403|Not a Workspace Manager|
 |404|Progress status was not found|
@@ -947,9 +949,10 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-#### Response - Other (no body) ####
+#### Response ####
 |Status Code|Reason|
 |:----------|:-----|
+|200|OK, Delete request was successful|
 |401|Invalid authorization token|
 |403|Not a Workspace Manager|
 |404|Progress status was not found|
