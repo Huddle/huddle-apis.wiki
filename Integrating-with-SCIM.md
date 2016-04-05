@@ -367,7 +367,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 ```
 ##### Response #####
-If successful the method returns a 200 with the matching SCIM user.
+If successful the method returns a 204.
 ```
 HTTP/1.1 204 No Content
 ```
