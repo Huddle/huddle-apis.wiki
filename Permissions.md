@@ -68,8 +68,8 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
        <members>
        <actor name="Barry Potter" email="barry.potter@example.com" rel="member">
          <link rel="self" href="..." />
-           <link rel="avatar" href="..." type="image/jpg" />
-	   <link rel="alternate" href="..." type="text/html" />
+         <link rel="avatar" href="image/jpg" />
+         <link rel="alternate" href="text/html" />
         </actor>
        </members>
      </team>
