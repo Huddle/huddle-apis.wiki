@@ -142,6 +142,7 @@ In addition to the information above, the `<folder>` element will also contain a
             <permission type="Read" />
             <permission type="Edit" />
             <permission type="Delete" />
+            <permission type="Restricted" />
           </permissions>
           <members>
             <actor name="Barry Zuckercorn" email="barry@zuckercorn.com" rel="manager">
