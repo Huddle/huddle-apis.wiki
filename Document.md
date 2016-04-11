@@ -46,6 +46,8 @@ If a document has restricted permissions then the links with the following `rel`
 * `content`
 * `copy`
 
+Additionally the `previews` link will return a boolean value indicating if the document is restricted
+
 ### Example ###
 
 #### Request ####
@@ -76,7 +78,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   <link rel="approvals" href="..." />
   <link rel="permissions" href="..." />
   <link rel="share" href="..." />
-  <link rel="previews" href="..." />
+  <link rel="previews" href="..." restricted="false" />
   <link rel="alternate" href="..." />
   <link rel="alternate" href="..." type="text/html" />
   <link rel="shortlink" href="..." type="text/html" />
