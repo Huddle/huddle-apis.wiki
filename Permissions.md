@@ -130,7 +130,7 @@ permissionsSet= element permissionsSet{
 
 ## Updating permissions ##
 
-To update permissions for a folder, POST details of changes to teams' permissions to the folder permissions resource.
+To update permissions for a folder, POST details of changes to teams' permissions to the folder permissions resource. In addition to `read` and `edit` permissions, if an account has restricted view enabled then a permission of type `restricted` can be set.
 
 When updating permissions, you must indicate whether you want changes to be made the current folder only, or if you want changes to be applied to the current folder and its subfolders. This is controlled by the "cascade" attribute on the permissions element. When "cascade" is "true", then permissions for that team will be cascaded to subfolders (otherwise permissions changes will only be applied to the current folder).
 
@@ -168,6 +168,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     <team title="teamB" type="members">
       <link rel="self" href="/teams/22345" />
       <permissions>
+      </permissions>
+    </team>  
+  </permissionChange>
+  <permissionChange cascade="true">
+    <team title="teamC" type="members">
+      <link rel="self" href="/teams/22345" />
+      <permissions>
+        <permission type="Restricted" />
       </permissions>
     </team>  
   </permissionChange>
