@@ -99,6 +99,8 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   <updated>2011-10-10T09:02:17Z</updated>
   <processingStatus>Complete</processingStatus>
   <views>-1</views>
+  <mimeType>application/...</mimeType>
+  <extension>doc</extension>
   <workspace title="My workspace">
     <link rel="self" href="..." />
 	<link rel="alternate" href="..." type="text/html" />
