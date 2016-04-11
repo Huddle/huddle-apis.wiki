@@ -30,7 +30,7 @@ Two faux-teams are included in the response: Workspace Managers, and the Default
 Get the permissions for the folder 123.
 
 #### Request ####
-```
+```http
 GET /folders/123/permissions
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -41,12 +41,12 @@ If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
-```
+```xml
 <permissionsSet>
   <link rel="self" href="/folders/123/permissions" />
   <teams>
@@ -66,8 +66,8 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
        <permissions/>
        <parentPermissions/>
        <members>
-	 <actor name="Barry Potter" email="barry.potter@example.com" rel="member">
-	   <link rel="self" href="..." />
+       <actor name="Barry Potter" email="barry.potter@example.com" rel="member">
+         <link rel="self" href="..." />
            <link rel="avatar" href="..." type="image/jpg" />
 	   <link rel="alternate" href="..." type="text/html" />
         </actor>
@@ -145,14 +145,14 @@ Do not attempt to send a workspace managers team in this request. Although it is
 Update the permissions on folder 123
 
 #### Request ####
-```
+```http
 POST /folders/123/permissions
 Accept: application/vnd.huddle.data+xml
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-```
+```xml
 <permissionChanges>
   <link rel="self" href="/folders/123/permissions" />
   <permissionChange cascade="false">
@@ -192,11 +192,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 If successful, this method will return a 202 Accepted status code and a link that can be used in subsequent polling GET requests to check the status of the operation.
 
-```
+```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <permissionseUpdate>
   <link rel="self" href="/folders/123/permissions" />
   <link rel="progress" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3" />
@@ -221,7 +221,7 @@ Authorised API clients can use the link returned by the POST to GET the progress
 Get progress information for the previously initiated permissions update operation with id 7b512a88-89a6-45f6-b81b-324e8bcfa4c3.
 
 #### Request ####
-```
+```http
 GET /bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -229,11 +229,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response (update in progress) ####
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <permissionseUpdateProgress>
   <link rel="self" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3" />
   <isCompleted>60</isCompleted>
@@ -267,11 +267,11 @@ permissionseUpdateProgress = element permissionseUpdateProgress {
 #### Response (update is completed) ####
 
 Once the update operation has completed, the response will additionally include a link to GET the results of the operation.
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <permissionsUpdateProgress>
   <link rel="self" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3" />
   <link rel="results" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3/results" />
@@ -290,18 +290,18 @@ Possible error responses returned by this endpoint can be found on the [Error Ha
 Get the results of a completed permissions update operation with id 7b512a88-89a6-45f6-b81b-324e8bcfa4c3.
 
 #### Request ####
-```
+```http
 GET /bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3/results
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <permissionsUpdateResults>
   <link rel="self" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3/results" />
   <teamResults teamId="111">  
