@@ -41,6 +41,11 @@ An If-Modified-Since header can be specified in the Request header to indicate t
 
 Additionally, Last-Modified is included in the response to indicate the last time the Document resource was generated.
 
+If a document has restricted permissions then the links with the following rel attributes will not be returned:
+* `make-offline`
+* `content`
+* `copy`
+
 ### Example ###
 
 #### Request ####
