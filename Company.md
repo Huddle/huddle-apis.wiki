@@ -37,6 +37,7 @@ Content-Type: application/xml
   <link rel="published-documents" href="..." />
   <link rel="whitelist" href="..." />
   <link rel="edit" href="..." />
+  <link rel="internal-domain-list" href="..." />
   <name>Huddle</name>
 </company>
 ```
@@ -68,6 +69,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     { "rel": "published-documents", "href": "..."},
     { "rel": "whitelist", "href": "..."},
     { "rel": "edit", "href": "..."},
+    { "rel": "internal-domain-list", "href": "..." }
   ],
   "name" : "Huddle"
 }
@@ -116,6 +118,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="published-documents" href="publishing/companies/123" />
   <link rel="whitelist" href="people/companies/123/whitelist" />
   <link rel="edit" href="..." />
+  <link rel="internal-domain-list" href="..." />
   <name>Huddle</name>
 </company>
 <company>
@@ -129,6 +132,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="published-documents" href="publishing/companies/987" />
   <link rel="whitelist" href="people/companies/987/whitelist" />
   <link rel="edit" href="..." />
+  <link rel="internal-domain-list" href="..." />
   <name>AnotherCompany</name>
 </company>
 </companies>
@@ -188,6 +192,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       },{ 
         "rel": "edit", 
         "href": "..."
+      },{ 
+        "rel": "internal-domain-list", 
+        "href": "..." 
       }],
       "name" : "Huddle"
     },{
@@ -221,6 +228,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       },{ 
         "rel": "edit", 
         "href": "..."
+      },{ 
+        "rel": "internal-domain-list", 
+        "href": "..." 
       }],
       "name" : "AnotherCompany"
     }]
