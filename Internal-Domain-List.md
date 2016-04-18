@@ -80,7 +80,7 @@ Content-Type: application/vnd.huddle.data+json
 |edit|The URI to update the internal domain list|PUT|
 
 ### Other Responses ###
-|Case|Response|
+|Response|Case|
 |:---|:-------|
-|Invalid authorization token|401 Unauthorized|
-|Not a Company Manager|403 Forbidden|
+|401 Unauthorized|Invalid authorization token|
+|403 Forbidden|Not a Company Manager|
