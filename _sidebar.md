@@ -33,7 +33,7 @@
         * [Export](Member Export)
       * [Scim] (Integrating with SCIM)
       * [Whitelist](Whitelist)
-        * [EditableWhitelist](EditableWhitelist)
+        * [Editable Whitelist](EditableWhitelist)
       * [Workspaces](CompanyWorkspaces)
         * [Export](Workspace Export)
     * [DiscussionPost](DiscussionPost)
