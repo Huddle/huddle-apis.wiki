@@ -6,9 +6,6 @@ A Whitelist represents the allowed emails and email domains that members of a Co
 
 The Whitelist API is in Beta
 
-|  |
-|:-|
-
 # Operations #
 
 ## Retrieving the Whitelist ##
@@ -98,6 +95,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Link relations ###
 |Name|Description|Methods|
+|:---|:-------|:------|
 |self|The current URI of this company whitelist|GET|
 |parent|The URI of the company|GET|
 |edit|The URI to update the whitelist|PUT|
@@ -107,4 +105,3 @@ Content-Type: application/vnd.huddle.data+json
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
 |Not a Company Manager|403 Forbidden|
-|POST, DELETE used|405 method not allowed|
