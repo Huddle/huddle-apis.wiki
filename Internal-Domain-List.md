@@ -42,7 +42,7 @@ Content-Type: application/vnd.huddle.data+xml
 ### JSON Example ###
 #### Request ####
 ```
-GET /people/companies/123/internalDomains/edit
+GET /people/companies/123/internalDomains
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
