@@ -14,7 +14,7 @@ This represents the fields of the Internal Domain List that can be updated.
 ### XML Example ###
 #### Request ####
 ```
-GET /people/companies/123/internalDomainList/edit
+GET /people/companies/123/internalDomains/edit
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -37,7 +37,7 @@ Content-Type: application/vnd.huddle.data+xml
 ### JSON Example ###
 #### Request ####
 ```
-GET /people/companies/123/whitelist
+GET /people/companies/123/internalDomains/edit
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -61,7 +61,7 @@ Content-Type: application/vnd.huddle.data+json
 |Response|Case|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|
-|403 Forbidden|Not a Company Manager|
+|403 Forbidden|Not a Company Manager or Admin|
 
 ## Creating/Updating the Editable Internal Domain List ##
 A PUT will create or update the Internal Domain List replacing what was previously there. All the domains must be well formed.
@@ -69,7 +69,7 @@ A PUT will create or update the Internal Domain List replacing what was previous
 ### XML Example ###
 #### Request ####
 ```
-PUT /people/companies/123/internalDomainList/edit
+PUT /people/companies/123/internalDomains/edit
 Accept: application/vnd.huddle.data+xml
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -102,7 +102,7 @@ Content-Type: application/vnd.huddle.data+xml
 ### JSON Example ###
 #### Request ####
 ```
-PUT /people/companies/123/whitelist
+PUT /people/companies/123/internalDomains/edit
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
