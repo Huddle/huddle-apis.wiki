@@ -14,7 +14,7 @@ If an Internal Domain List has not been created for a Company then it will have 
 ### XML Example ###
 #### Request ####
 ```
-GET /people/companies/123/internalDomainList
+GET /people/companies/123/internalDomains
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -42,7 +42,7 @@ Content-Type: application/vnd.huddle.data+xml
 ### JSON Example ###
 #### Request ####
 ```
-GET /people/companies/123/whitelist
+GET /people/companies/123/internalDomains/edit
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -83,4 +83,4 @@ Content-Type: application/vnd.huddle.data+json
 |Response|Case|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|
-|403 Forbidden|Not a Company Manager|
+|403 Forbidden|Not a Company Manager or and Admin|
