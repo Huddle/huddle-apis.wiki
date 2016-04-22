@@ -83,4 +83,4 @@ Content-Type: application/vnd.huddle.data+json
 |Response|Case|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|
-|403 Forbidden|Not a Company Manager or and Admin|
+|403 Forbidden|Not a Company Manager or an Admin|
