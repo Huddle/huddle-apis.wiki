@@ -26,9 +26,9 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ```
 <internalDomains>
-  <enabled>true<enabled>
+  <enabled>true</enabled>
   <entries>
-    <entry>huddle.net<entry>
+    <entry>huddle.net</entry>
     <entry>yahoo.com</entry>
   </entries>
 </internalDomains>
@@ -76,9 +76,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```
 <internalDomains>
-  <enabled>true<enabled>
+  <enabled>true</enabled>
   <entries>
-    <entry>huddle.net<entry>
+    <entry>huddle.net</entry>
     <entry>yahoo.com</entry>
   </entries>
 </internalDomains>
@@ -91,9 +91,9 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ```
 <internalDomains>
-  <enabled>true<enabled>
+  <enabled>true</enabled>
   <entries>
-    <entry>huddle.net<entry>
+    <entry>huddle.net</entry>
     <entry>yahoo.com</entry>
   </entries>
 </internalDomains>
