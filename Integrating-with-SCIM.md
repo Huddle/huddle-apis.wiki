@@ -324,19 +324,19 @@ Content-Type: application/xml
         <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
       </schemas>
       <id>b2a760d7-9a11-47a4-b0c4-98eb39364baa</id>
-      <userName>robin.miklinski54321@huddle.local</userName>
+      <userName>bjensen@huddle.net</userName>
       <name>
-        <givenName>Robin</givenName>
-        <familyName>Miklinski</familyName>
+        <givenName>Barbara</givenName>
+        <familyName>Jensen</familyName>
       </name>
       <phoneNumbers>
         <phoneNumber>
           <value>1234567890</value>
         </phoneNumber>
       </phoneNumbers>
-      <title>QA</title>
+      <title>Tour Guide</title>
       <preferredLanguage>en-us</preferredLanguage>
-      <timezone>Europe/London</timezone>
+      <timezone>America/Los_Angeles</timezone>
       <meta>
         <Location>https://my.huddle.dev/apigateway/people/companies/145298/users/b2a760d7-9a11-47a4-b0c4-98eb39364baa</Location>
       </meta>
