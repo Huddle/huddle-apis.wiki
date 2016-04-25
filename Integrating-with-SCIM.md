@@ -29,7 +29,7 @@ Host: api.huddle.net
     }
   ],
   "title":"Tour Guide",
-  "preferredLanguage":"en-US",
+  "preferredLanguage":"en-us",
   "timezone":"America/Los_Angeles"
 }
 ```
@@ -53,7 +53,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
     }
   ],
   "title":"Tour Guide",
-  "preferredLanguage":"en-US",
+  "preferredLanguage":"en-us",
   "timezone":"America/Los_Angeles",
   "meta":{
     "location":"https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645"
@@ -84,7 +84,7 @@ Host: api.huddle.net
     </phoneNumber>
   </phoneNumbers>
   <title>Tour Guide</title>
-  <preferredLanguage>en-US</preferredLanguage>
+  <preferredLanguage>en-us</preferredLanguage>
   <timezone>America/Los_Angeles</timezone>
 </User>
 ```
@@ -110,7 +110,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
     </phoneNumber>
   </phoneNumbers>
   <title>Tour Guide</title>
-  <preferredLanguage>en-US</preferredLanguage>
+  <preferredLanguage>en-us</preferredLanguage>
   <timezone>America/Los_Angeles</timezone>
   <meta>
     <location>https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645</Location>
@@ -155,7 +155,7 @@ Host: api.huddle.net
     }
   ],
   "title":"Tour Guide",
-  "preferredLanguage":"en-US",
+  "preferredLanguage":"en-us",
   "timezone":"America/Los_Angeles"
 }
 ```
@@ -179,7 +179,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
     }
   ],
   "title":"Tour Guide",
-  "preferredLanguage":"en-US",
+  "preferredLanguage":"en-us",
   "timezone":"America/Los_Angeles",
   "meta":{
     "location":"https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645"
@@ -211,7 +211,7 @@ Host: api.huddle.net
     </phoneNumber>
   </phoneNumbers>
   <title>Tour Guide</title>
-  <preferredLanguage>en-US</preferredLanguage>
+  <preferredLanguage>en-us</preferredLanguage>
   <timezone>America/Los_Angeles</timezone>
 </User>
 ```
@@ -237,7 +237,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
     </phoneNumber>
   </phoneNumbers>
   <title>Tour Guide</title>
-  <preferredLanguage>en-US</preferredLanguage>
+  <preferredLanguage>en-us</preferredLanguage>
   <timezone>America/Los_Angeles</timezone>
   <meta>
     <location>https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645</Location>
@@ -292,7 +292,7 @@ Content-Type: application/scim+json
       }
     ],
     "title":"Tour Guide",
-    "preferredLanguage":"en-US",
+    "preferredLanguage":"en-us",
     "timezone":"America/Los_Angeles",
     "meta":{
       "location":"https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645"
