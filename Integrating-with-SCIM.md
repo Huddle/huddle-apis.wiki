@@ -323,7 +323,7 @@ Content-Type: application/xml
       <schemas>
         <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
       </schemas>
-      <id>b2a760d7-9a11-47a4-b0c4-98eb39364baa</id>
+      <id>78579b5f-39c2-4932-b72a-2485ae233645</id>
       <userName>bjensen@huddle.net</userName>
       <name>
         <givenName>Barbara</givenName>
@@ -331,14 +331,14 @@ Content-Type: application/xml
       </name>
       <phoneNumbers>
         <phoneNumber>
-          <value>1234567890</value>
+          <value>555-555-8377</value>
         </phoneNumber>
       </phoneNumbers>
       <title>Tour Guide</title>
       <preferredLanguage>en-us</preferredLanguage>
       <timezone>America/Los_Angeles</timezone>
       <meta>
-        <Location>https://my.huddle.dev/apigateway/people/companies/145298/users/b2a760d7-9a11-47a4-b0c4-98eb39364baa</Location>
+        <Location>https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645</Location>
       </meta>
     </User>
   </Resources>
