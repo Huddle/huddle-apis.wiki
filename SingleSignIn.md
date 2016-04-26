@@ -177,6 +177,23 @@ This email address must belong to a user with a Huddle account, and must be an e
 
 eg. BigCorp is a SAML partner, and they are whitelisted for email addresses @bigcorp.com, but they may not authenticate a user with the address bob@huddle.com
 
+OAuth 2.0 requires that the subject identify the user, but allows attributes to add additional info. As ADFS gives us the user's email address in an attribute named "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress”, we prioritize this for authenticating the a user.
+```
+<Attribute Name="http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress”>
+<AttributeValue>YourEmailAddress@somewhere.com</AttributeValue>
+</Attribute>
+```
+
+Some SSO providers choose to give a user's email address in an attribute named "Name" like this:
+```  
+<Attribute 
+Name="Name" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:basic" >
+<AttributeValue>YourEmailAddress@somewhere.com</AttributeValue>
+</Attribute>
+```
+Huddle will accept this additional attribute info, but will take the email from the previously mentioned field, http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress.
+
+
 ### IDP-initiated SAML ###
 Huddle supports the [IDP-initiated Single Sign-On POST Binding](http://saml.xml.org/wiki/idp-initiated-single-sign-on-post-binding).
 
