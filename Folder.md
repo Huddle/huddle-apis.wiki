@@ -797,7 +797,7 @@ Location: http://api.huddle.net/folders/12345
 You can export the entire directory structure of a folder, its subfolders and documents
 as a Zip archive that can be downloaded. If the authenticated
 user has permission, the folder resource will contain a [Link](Link) with a @rel value of _export_.
-The body of the POST allows specifying if comments should be exported with each document, and if an index CSV should be created. An index is a CSV document that contains a list of all documents, their metadata, and the path to their content within the zip archive.
+The body of the POST allows specifying if subfolders, comments for each document, and if an index CSV should be created. An index is a CSV document that contains a list of all documents, their metadata, and the path to their content within the zip archive.
 
 ### Example ###
 
@@ -809,10 +809,11 @@ Authorization: OAuth2 fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
 ```
 ```xml
-<export comments="true" index="true" />
+<export subfolders="true" comments="true" index="true" />
 ```
 ```json
 {
+  "subfolders": true,
   "comments": true,
   "index": true
 }
