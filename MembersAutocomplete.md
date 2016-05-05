@@ -13,6 +13,8 @@ The Members Autocomplete API provides a list of Members (from a specific company
 
 When autocompleting Members, the response will contain an array of Members that match the query across the start of firstname, lastname or email. Members are filtered by their CompanyIds of which must contain the CompanyId of the request. Actor is an abbreviated Member resource.
 
+Autocomplete results are also dependent on whether the requestor is an internal or external member of the company. If the requestor is an external member then they will receive no autocomplete results. If the requestor was internal, then the autocomplete results should contain all the members (internal or external) of the company. 
+
 ### Example ###
 
 #### Request ####
@@ -82,4 +84,4 @@ Note: Unlike elsewhere in the API, the Actor links do not currently include self
 |q is less than 2 chars or whitespaces|400 Bad request|
 |Hits less than 1 |400 Bad request|
 |Hits more than 20|400 Bad request|
-|User making the request is not a member of the company|404 Not found|
+|Requestor is not a member of the company|404 not found|
