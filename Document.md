@@ -143,8 +143,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
 
 ## Downloading document content ##
 
-See DocumentContent
-
+See [Document Content](https://github.com/Huddle/huddle-apis/wiki/DocumentContent)
 
 ---
 
