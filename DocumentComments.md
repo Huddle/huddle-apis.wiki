@@ -150,7 +150,7 @@ Content-Type: application/vnd.huddle.data+xml
 </documentComments>
 ```
 
-### Mentioning Users and Teams within Comments [BETA]###
+### Mentioning Users and Teams within Comments ###
 
 It is also possible to submit users, teams and everyone within a workspace to be notify embedded within the comment.  This is done by including valid markdown huddle user links of the following format:
 
@@ -210,26 +210,14 @@ Content-Type: application/vnd.huddle.data+xml
       <link rel="self" href="documents/123/comments/987" />
       <link rel="delete" href="documents/123/comments/987" />
       <content>Hey John Smith, This is a comment for the document.  This will be owned by Team A.</content>
-	  <contentMarkdown>Hey [John Smith](https://my.huddle.net/apigateway/users/111), This is a comment for the document.  This will be owned by [Team A]().</contentMarkdown>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
 
-	  <actors>
-		  <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
-			<link rel="self" href="..." />
-			<link rel="avatar" href="..." type="image/jpg" />
-			<link rel="alternate" href="..." type="text/html" />
-		  </actor>
-	  </actors>
-	  
-	  <mentionedActors>
-		<actor name="John Smith" email="john.smith@example.com">
-			<link rel="self" href="..." />
-			<link rel="avatar" href="..." type="image/jpg" />
-			<link rel="alternate" href="..." type="text/html" />
-		</actor>        
-      </mentionedActors>
-	  
+      <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+        <link rel="self" href="..." />
+        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="alternate" href="..." type="text/html" />
+      </actor>
     </comment>
 
     <comment>
@@ -310,7 +298,6 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
       </actor>
-	  
     </comment>
 
   </comments>
