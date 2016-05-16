@@ -823,7 +823,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
-Link: <.../files/export/7654abcd-ffgg-1234-xy89>;rel="progress"
+Link: <.../files/exports/7654abcd-ffgg-1234-xy89>;rel="progress"
 ```
 
 #### Response ####
@@ -840,7 +840,7 @@ Authorized API clients can use the link returned by the POST to get the progress
 
 #### Request ####
 ```http
-GET .../files/export/7654abcd-ffgg-1234-xy89
+GET .../files/exports/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -853,7 +853,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ```xml
 <exportFolderProgress status="InProgress">
-  <link rel="self" href=".../files/export/7654abcd-ffgg-1234-xy89" />
+  <link rel="self" href=".../files/exports/7654abcd-ffgg-1234-xy89" />
 </exportFolderProgress>
 ```
 ```json
