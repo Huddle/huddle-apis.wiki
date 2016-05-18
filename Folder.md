@@ -833,6 +833,9 @@ Link: <.../files/exports/7654abcd-ffgg-1234-xy89>;rel="progress"
 |401|Invalid authorization token|
 |403|Not a Workspace Manager|
 |404|Folder does not exist|
+|400|Folder is empty|
+|400|Folder content is too large (> 4GB)|
+|400|You are already exporting the folder|
 
 ### Getting the progress of an export operation ###
 
