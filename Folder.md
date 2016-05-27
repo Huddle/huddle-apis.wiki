@@ -827,15 +827,15 @@ Link: <.../files/exports/7654abcd-ffgg-1234-xy89>;rel="progress"
 ```
 
 #### Response ####
-|Status Code|Reason|
-|:----------|:-----|
-|202|The export process request has been accepted|
-|401|Invalid authorization token|
-|403|Not a Workspace Manager|
-|404|Folder does not exist|
-|400|Folder is empty|
-|400|Folder content is too large (> 4GB)|
-|400|You are already exporting the folder|
+|Status Code|Reason|Code|
+|:----------|:-----|:---|
+|202|The export process request has been accepted||
+|401|Invalid authorization token||
+|403|Not a Workspace Manager||
+|404|Folder does not exist||
+|400|Folder is empty|FolderIsEmpty|
+|400|Folder content is too large (> 4GB)|ContentTooLarge|
+|503|Service Unavailable, we can't process your request||
 
 ### Getting the progress of an export operation ###
 
