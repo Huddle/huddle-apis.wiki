@@ -155,8 +155,8 @@ Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-9
     },
     "phoneNumbers": [{"value" : "555-555-8377"}],
     "title": "Tour Guide",
-    "preferredLanguage": "en-gb",
-    "timezone": "Europe/London",
+    "preferredLanguage": "en-us",
+    "timezone": "America/Los_Angeles",
     "meta": {
         "location":"https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce"
     }
@@ -170,7 +170,32 @@ Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-9
 ```
 ##### Response #####
 ```
-
+HTTP/1.1 200 OK
+Content-Type: application/xml
+Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce
+<?xml version="1.0" encoding="utf-8"?>
+<User xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <schemas>
+    <schema>urn:ietf:params:scim:schemas:core:2.0:User</schema>
+  </schemas>
+  <id>0c094b2f-953a-457c-96d1-603a7d3e02ce</id>
+  <userName>bjensen@example.com</userName>
+  <name>
+    <givenName>Barbara</givenName>
+    <familyName>Jensen</familyName>
+  </name>
+  <phoneNumbers>
+    <phoneNumber>
+      <value>555-555-8377</value>
+    </phoneNumber>
+  </phoneNumbers>
+  <title>Tour Guide</title>
+  <preferredLanguage>en-us</preferredLanguage>
+  <timezone>America/Los_Angeles</timezone>
+  <meta>
+    <location>https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce</Location>
+  </meta>
+</User>
 ```
 ---
 ### Update a user ###
