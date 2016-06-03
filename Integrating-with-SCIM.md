@@ -207,7 +207,7 @@ Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-9
 |401 Unauthorized|Invalid authorization token|
 |403 Forbidden|Actor does not have provisioning permissions|
 |403 Forbidden|Actor is not in company|
-
+|404 Not found|SCIM user not found|
 ---
 ### Update a user ###
 To update a user, you can issue a PUT request
