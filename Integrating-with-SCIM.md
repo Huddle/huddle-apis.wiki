@@ -166,7 +166,9 @@ Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-9
 #### XML example ####
 ##### Request #####
 ```
-
+GET /people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce
+Accept: application/xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ##### Response #####
 ```
