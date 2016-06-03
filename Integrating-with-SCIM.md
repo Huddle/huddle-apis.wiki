@@ -131,6 +131,48 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 
 ---
 
+### Retrieve a user ###
+To retrieve a user by their unique id, you can issue a GET request
+#### JSON example ####
+##### Request #####
+```
+GET /people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce
+Accept: application/scim+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+##### Response #####
+```
+HTTP/1.1 200 OK
+Content-Type: application/scim+json
+Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce
+{
+    "schemas":["urn:ietf:params:scim:schemas:core:2.0:User"],
+    "id":"0c094b2f-953a-457c-96d1-603a7d3e02ce",
+    "userName": "bjensen@example.com",
+    "name": {
+        "familyName": "Jensen",
+        "givenName": "Barbara"
+    },
+    "phoneNumbers": [{"value" : "555-555-8377"}],
+    "title": "Tour Guide",
+    "preferredLanguage": "en-gb",
+    "timezone": "Europe/London",
+    "meta": {
+        "location":"https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce"
+    }
+}
+```
+
+#### XML example ####
+##### Request #####
+```
+
+```
+##### Response #####
+```
+
+```
+---
 ### Update a user ###
 To update a user, you can issue a PUT request
 #### JSON example ####
