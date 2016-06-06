@@ -953,8 +953,22 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
+```xml
+<exportFolderProgress status="Cancelled">
+  <link rel="self" href="..." />
+</exportFolderProgress >
+```
+```json
+{
+  "links": [{
+    "rel": "self",
+    "href": "..."
+  }],
+  "status": "Cancelled"
+}
+```
 
-#### Response ####
+#### Other response codes ####
 |Status Code|Reason|
 |:----------|:-----|
 |200|OK, Delete request was successful|
