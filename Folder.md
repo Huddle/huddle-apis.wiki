@@ -857,6 +857,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```xml
 <exportFolderProgress status="InProgress">
   <link rel="self" href=".../files/exports/7654abcd-ffgg-1234-xy89" />
+  <link rel="parent" href="..." title="Folder Title" />
 </exportFolderProgress>
 ```
 ```json
@@ -864,6 +865,10 @@ Content-Type: application/vnd.huddle.data+xml
   "links": [ {
     "rel": "self",
     "href": "..."
+  }, {
+    "rel": "parent",
+    "href": "...",
+    "title": "Folder Title"
   }],
   "status": "InProgress"
 }
@@ -880,6 +885,7 @@ Content-Type: application/vnd.huddle.data+xml
 <exportFolderProgress status="Complete">
   <link rel="self" href="..." />
   <link rel="content" href="..." />
+  <link rel="parent" href="..." title="Folder Title" />
 </exportFolderProgress >
 ```
 ```json
@@ -890,6 +896,10 @@ Content-Type: application/vnd.huddle.data+xml
   }, {
     "rel": "content",
     "href": "..."
+  }, {
+    "rel": "parent",
+    "href": "...",
+    "title": "Folder Title"
   }],
   "status": "Complete"
 }
@@ -905,6 +915,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```xml
 <exportFolderProgress status="Failed">
   <link rel="self" href=".../files/export/7654abcd-ffgg-1234-xy89" />
+  <link rel="parent" href="..." title="Folder Title" />
   <failedItems>
       <failedItem type="document" reason="NotFound" />
       <failedItem type="folder" reason="Deleted" />
@@ -916,6 +927,10 @@ Content-Type: application/vnd.huddle.data+xml
   "links": [{
     "rel": "self",
     "href": "..."
+  },{
+    "rel": "parent",
+    "href": "...",
+    "title": "Folder Title"
   }],
   "status": "Failed",
   "failedItems": [{
