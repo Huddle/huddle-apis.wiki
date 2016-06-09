@@ -116,3 +116,4 @@ Content-Type: application/vnd.huddle.data+json
 |401 Unauthorized|Invalid authorization token|
 |403 Forbidden|Actor is not Company Manager or Admin|
 |404 Not Found|Company does not exist|
+|409 Conflict|Name is already in use|
