@@ -117,6 +117,20 @@ Response body for a video preview:
 </previews>
 ```
 
+#### Restricted preview ####
+
+If the requesting user only has restricted permissions on a document, then the preview resource will indicate this to clients in the response body.
+
+```
+<previews isRestricted=true>
+  <preview type="flexpaper">
+    <link rel="preview" href="/files/documents/versions/417/previews/data.swf" />
+  </preview>
+</previews>
+```
+
+If the attribute is present and set to true, clients may want to limit functionality on say PDF controls for examples disallow selecting text.
+
 ## Downloading a document preview ##
 
 Preview content can be downloaded by issuing a GET request to the Preview Content link (or template) advertised in the Get Previews response. See the [example responses](#Get_Previews_Response) above.

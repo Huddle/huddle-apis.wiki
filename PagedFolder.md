@@ -279,7 +279,8 @@ The `<folder>` element will contain a `<permissionsSummary>` element
 </folder>
 ```
 
-The information returned includes a list of the teams which have permissions of some kind on the folder and what permissions these are. They do not include a list of members, with the exception of the **Workspace Managers** team. The permissionsSummary element also includes an attribute to indicate whether the folder is restricted to a subset of groups in the workspace or available to any group.
+The information returned includes a list of the teams which have permissions of some kind on the folder and what permissions these are. They do not include a list of members, with the exception of the **Workspace Managers** team. 
+The permissionsSummary attribute "restricted" is deprecated and should be ignored.  
 
 A `self` link is also included as a link to the full [Permissions](Permissions) entity for the folder, which _does_ include the member list for each team.
 
