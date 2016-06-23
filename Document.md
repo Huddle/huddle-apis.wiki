@@ -690,7 +690,7 @@ The document resource will advertise a link "last-viewed". Follow this link to d
 | version	 | The version of the document. |
 | created	 | Document created date. |
 | updated	 | Document updated date. |
-| processingStatus | Complete = the document is not processing | Processing = the document is empty or an upload is in progress | Moving = the document is being moved in another location | Error = a processing error occurred |
+| processingStatus | <ul><li>Complete: the document is not processing</li><li>Processing: the document is empty or an upload is in progress</li><li>Moving: the document is being moved in another location</li><li>Error: a processing error occurred</li><li>Uploaded: The document has had all its content upload and has some final processing processing before it will be marked as complete</li></ul> |
 | views    | Depreciated field |
 | assignment | If the authenticated user has a document approval assignment for the latest version of the document, an assignment element will be present. See the [DocumentApprovals](DocumentApprovals) resource for more information |
 | publications scope | none = not published | public = published on the internet  |
@@ -744,7 +744,7 @@ document = element h:document {
           element h:version {xsd:unsignedInt},
           element h:created {xsd:dateTime},
           element h:updated {xsd:dateTime},
-          element h:processingStatus {"Complete"|"Error"|"Moving"|"Processing"},
+          element h:processingStatus {"Complete"|"Error"|"Moving"|"Processing"|"Uploaded"},
           element h:views {xsd:unsignedInt},
           assignment?,
           thumbnails?
