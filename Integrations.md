@@ -64,7 +64,7 @@ Content-Type: application/vnd.huddle.data+json
 ```
 ```json
 {
-    "officeOnline": {
+    "documentTemplates": {
         "links": [{
             "rel": "create",
             "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
