@@ -180,6 +180,10 @@ Content-Type: application/vnd.huddle.data+xml
     <utcOffset>60</utcOffset>
     <languageCode>en-gb</languageCode>
   </internationalisation>	
+
+  <client>
+    <isMobilePinEnabled>False</isMobilePinEnabled>
+  <client>
 </user>
 ```
 
@@ -229,7 +233,7 @@ internationalisation = element h:internationalisation {
 }
 
 client = element h:client {
-  element h:client { xsd:string }
+  element h:isMobilePinEnabled { xsd:string }
 }
 
 ```
