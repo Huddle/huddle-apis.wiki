@@ -86,7 +86,11 @@ Content-Type: application/vnd.huddle.data+xml
     <timezone>Europe/London</timezone>
     <utcOffset>60</utfOffset>
     <languageCode>en-gb</languageCode>
-  </internationalisation>  
+  </internationalisation>
+
+  <client>
+    <IsMobilePinEnabled>False</IsMobilePinEnabled>
+  </client>
 </user>
 ```
 
@@ -224,6 +228,10 @@ internationalisation = element h:internationalisation {
   element h:languageCode { xsd:string }
 }
 
+client = element h:client {
+  element h:client { xsd:string }
+}
+
 ```
 
 ### Properties ###
@@ -258,6 +266,13 @@ User is a complex resource.
 | @timezone | The user's timezone preference, in IANA time zone format |
 | @utcOffset| The offset in minutes |
 | @languageCode | The user's language preference, in ISO 639-1 standard format |
+
+#### Client ####
+
+| **Name** | **Description** |
+|:---------|:----------------|
+| @isMobilePinEnabled | True if the user is in a company that uses Mobile Pin, this will be consumed by mobile clients. |
+
 
 #### Contacts ####
 
