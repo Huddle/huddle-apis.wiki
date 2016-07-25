@@ -35,7 +35,7 @@ You can can create a new document within a folder by using the advertised link w
 
 ## Retrieving a document ##
 
-When [retrieving a folder](Folder#Retrieve_a_folder), the response will contain the list of documents within the folder. Each document will advertise a _self_ link, which you can use to GET the full document.
+When [retrieving a folder](Folder#Retrieve_a_folder), the response will contain the list of documents within the folder. Each document will advertise a _self_ link, which you can use to GET the full document.  This endpoint also supports HEAD requests.
 
 An If-Modified-Since header can be specified in the Request header to indicate that only if there are changes to the Document resource since the specified time should they be sent.
 
