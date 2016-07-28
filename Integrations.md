@@ -44,11 +44,11 @@ Content-Type: application/vnd.huddle.data+json
 
 
 ## Folder Integrations
-Folder integrations can be used to create a document for editing using a third
-party client. The link to this endpoint is advertised on the
+Folder integrations can be used to determine which integrations are available. The link to this endpoint is advertised on the
 [folder response](Folder#retrieving-a-folder) with the @rel value `integrations`.
 
-The response contains a link with a @rel value `create` for every available mime type.
+It will return a list of integrations that are available.  This is currently only Microsoft Office Online.
+If a user can edit the folder, the response contains document template integrations links with a @rel value `create` for every available mime type.
 
 ### Example
 #### Request
@@ -78,6 +78,10 @@ Content-Type: application/vnd.huddle.data+json
             "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             "href": "..."
         }]
+    },
+    "officeOnline": {
+        "canView": true,
+        "canEdit": true
     }
 }
 ```
