@@ -6,9 +6,6 @@ A user's summary calendar represents a collection of all the [tasks](Task) a use
 
 The calendar APIs are in Beta and differ in format to the other APIs documented here, documentation about how to use the calendar APIs can be found at the CalendarApi page.
 
-|  |
-|:-|
-
 # Operations #
 
 ## Retrieving the summary calendar for a user ##
@@ -16,7 +13,7 @@ The calendar APIs are in Beta and differ in format to the other APIs documented 
 ### Example ###
 
 #### Request ####
-```
+```http
 GET /v2/calendar/workspaces/all HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
@@ -24,12 +21,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 ```
 
-```
+```xml
 <SummaryCalendar Uri="..." AltUri="..." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Events>
     <Task ... />
@@ -38,7 +35,54 @@ Content-Type: application/xml
 ```
 
 
----
+## Retrieving the summary calendar for a user (paged) ##
+The paged calendar endpoint is the preferred way of retrieving tasks. It returns the same data as the non-paged endpoint.
+In addition to URI parameters controlling paging and ordering, all filters from the non-paged endpoint are available.
+
+| **Parameter** | **Default value** | **Additional notes** |
+|:--------------|:------------------|:---------------------|
+| `pagesize`    | `50`              | Minimum value: 0; Maximum value: 500 |
+| `skipitems`   | 0                 |                      |
+| `ordering`    | `duedate,desc`    | Avalable fields: `duedate`, `status`; Available directions: `asc`, `desc` |
+
+If there are more tasks than the current page size, the link collection will contain a `next` link.
+If there is a previous page, the link collection will return a `prev` link.
+Use these links to navigate between pages.
+
+### Link relations ###
+| **Name** | **Description** | **Methods** |
+|:---------|:----------------|:------------|
+| next     | The URI of the next page, using sort order specified. | GET |
+| prev     | The URI of the previous page, using sort order specified. | GET |
+
+### Example ###
+
+#### Request ####
+```http
+GET /v2/calendar/workspaces/all/paged?pagesize=10&skipitems=100 HTTP/1.1
+Content-Type: application/xml
+Accept: application/xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+```http
+HTTP/1.1 200 OK
+Content-Type: application/xml
+```
+
+```xml
+<SummaryCalendar Uri="..." AltUri="..." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <links>
+    <link rel="self" href=".../tasks/workspaces/all/paged?pagesize=10&skipitems=100" />
+    <link rel="prev" href=".../tasks/workspaces/all/paged?pagesize=10&skipitems=90" />
+    <link rel="next" href=".../tasks/workspaces/all/paged?pagesize=10&skipitems=110" />    
+  <links>
+  <Events>
+    <Task ... />
+  </Events>
+</SummaryCalendar>
+```
 
 
 # Syntax #

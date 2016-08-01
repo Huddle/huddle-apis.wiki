@@ -6,9 +6,6 @@ Workspace calendars represent a collection of [tasks](Task) for a [workspace](Wo
 
 The calendar APIs are in Beta and differ in format to the other APIs documented here, documentation about how to use the calendar APIs can be found at the CalendarApi page.
 
-|  |
-|:-|
-
 # Operations #
 
 ## Retrieving a calendar ##
@@ -18,7 +15,7 @@ Each workspace includes a calendar that contains all the [Task](Task)s for that 
 ### Example ###
 
 #### Request ####
-```
+```http
 GET /v2/calendar/workspaces/123 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
@@ -26,12 +23,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 ```
 
-```
+```xml
 <WorkspaceCalendar xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Uri="...">
   <Workspace
     Id="..."
@@ -44,7 +41,62 @@ Content-Type: application/xml
 </WorkspaceCalendar>
 ```
 
-## Create a task ##
+## Retrieving a calendar (paged) ##
+
+The paged calendar endpoint is the preferred way of retrieving tasks. It returns the same data as the non-paged endpoint.
+In addition to URI parameters controlling paging and ordering, all filters from the non-paged endpoint are available.
+
+| **Parameter** | **Default value** | **Additional notes** |
+|:--------------|:------------------|:---------------------|
+| `pagesize`    | `50`              | Minimum value: 0; Maximum value: 500 |
+| `skipitems`   | 0                 |                      |
+| `ordering`    | `duedate,desc`    | Avalable fields: `duedate`, `status`; Available directions: `asc`, `desc` |
+
+If there are more tasks than the current page size, the link collection will contain a `next` link.
+If there is a previous page, the link collection will return a `prev` link.
+Use these links to navigate between pages.
+
+### Link relations ###
+| **Name** | **Description** | **Methods** |
+|:---------|:----------------|:------------|
+| next     | The URI of the next page, using sort order specified. | GET |
+| prev     | The URI of the previous page, using sort order specified. | GET |
+
+### Example ###
+
+#### Request ####
+```http
+GET /tasks/workspaces/123/paged?pagesize=10&skipitems=100 HTTP/1.1
+Content-Type: application/xml
+Accept: application/xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+```xml
+HTTP/1.1 200 OK
+Content-Type: application/xml
+```
+
+```xml
+<WorkspaceCalendar xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Uri="...">
+  <links>
+    <link rel="self" href=".../tasks/workspaces/123/paged?pagesize=10&skipitems=100" />
+    <link rel="prev" href=".../tasks/workspaces/123/paged?pagesize=10&skipitems=90" />
+    <link rel="next" href=".../tasks/workspaces/123/paged?pagesize=10&skipitems=110" />    
+  <links>
+  <Workspace
+    Id="..."
+    Uri="...">
+    <DisplayName>My workspace</DisplayName>
+  </Workspace>
+  <Events>
+    <Task ... />
+  </Events>
+</WorkspaceCalendar>
+```
+
+## Creating a task ##
 
 This resource supports creating a new [Task](Task).
 
@@ -53,14 +105,14 @@ When [retrieving a workspace calendar](WorkspaceCalendar#Retrieving_a_calendar) 
 ### Example ###
 
 #### Request ####
-```
+```http
 POST /v2/calendar/workspaces/123 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Task xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Id="0">
     <Status>NotStarted</Status>
