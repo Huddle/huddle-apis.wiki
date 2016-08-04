@@ -28,7 +28,7 @@ Content-Type: application/xml
   <link rel="self" href="..." />
   <link rel="parent" href="..." />
   <link rel="edit" href="..." />  
-  <isenabled>true</isenabled>
+  <enabled>true</enabled>
 </companymobilepinsettings>
 ```
 
