@@ -24,12 +24,12 @@ HTTP/1.1 200 OK
 Content-Type: application/xml
 ```
 ```
-<company>
+<mobilepinsettings>
   <link rel="self" href="..." />
   <link rel="parent" href="..." />
   <link rel="edit" href="..." />  
   <isenabled>true</isenabled>
-</company>
+</mobilepinsettings>
 ```
 
 ### JSON Example ###
