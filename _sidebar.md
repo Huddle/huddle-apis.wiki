@@ -33,6 +33,7 @@
       * [Members](Members)
         * [Member](Member)
         * [Export](Member Export)
+      * [Mobile Pin](Company-Mobile-Pin)
       * [Scim] (Integrating with SCIM)
       * [Whitelist](Whitelist)
         * [Editable Whitelist](EditableWhitelist)
