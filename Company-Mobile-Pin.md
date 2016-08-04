@@ -1,7 +1,7 @@
 # Summary #
 The Mobile pin API allows company managers to enable or disable mobile pin for the company 
 ## Beta warning ##
-The Company API is in Beta
+The Company Mobile Pin API is in Beta
 # Operations #
 ## Retrieve the settings ##
 
