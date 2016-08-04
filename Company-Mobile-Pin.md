@@ -56,6 +56,13 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 }
 ```
 
+### Link relations ###
+|Name|Description|Methods|
+|:---|:-------|:------|
+|self|The current URI of this company's mobile pin settings|GET|
+|parent|The URI of the company|GET|
+|edit|The URI to update the mobile pin settings for the company|PUT|
+
 ### Other Responses ###
 |Case|Response|
 |:---|:-------|
