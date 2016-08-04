@@ -34,6 +34,7 @@
         * [Member](Member)
         * [Export](Member Export)
       * [Mobile Pin](Company-Mobile-Pin)
+        * [Editable Mobile Pin](Editable-Company-Mobile-Pin)
       * [Scim] (Integrating with SCIM)
       * [Whitelist](Whitelist)
         * [Editable Whitelist](EditableWhitelist)
