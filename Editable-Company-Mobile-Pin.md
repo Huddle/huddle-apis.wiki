@@ -25,7 +25,7 @@ Content-Type: application/xml
 ```
 ```
 <companymobilepinsettings>
-  <isenabled>true</isenabled>
+  <enabled>true</enabled>
 </companymobilepinsettings>
 ```
 
@@ -83,7 +83,7 @@ Content-Type: application/xml
 ```
 ```
 <companymobilepinsettings>
-  <isenabled>true</isenabled>
+  <enabled>true</enabled>
 </companymobilepinsettings>
 ```
 
