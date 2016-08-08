@@ -37,13 +37,13 @@ Content-Type: application/xml
 
 ## Retrieving the summary calendar for a user (paged) ##
 The paged calendar endpoint is the preferred way of retrieving tasks. It returns the same data as the non-paged endpoint.
-In addition to URI parameters controlling paging and ordering, all filters from the non-paged endpoint are available.
+In addition to URI parameters controlling paging and sort order, all filters from the non-paged endpoint are available.
 
 | **Parameter** | **Default value** | **Additional notes** |
 |:--------------|:------------------|:---------------------|
 | `pagesize`    | `50`              | Minimum value: 0; Maximum value: 500 |
 | `skipitems`   | 0                 |                      |
-| `ordering`    | `duedate,desc`    | Avalable fields: `duedate`, `status`; Available directions: `asc`, `desc` |
+| `sort`        | `duedate,desc`    | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
 
 If there are more tasks than the current page size, the link collection will contain a `next` link.
 If there is a previous page, the link collection will return a `prev` link.
