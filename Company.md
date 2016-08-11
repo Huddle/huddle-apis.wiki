@@ -38,6 +38,7 @@ Content-Type: application/xml
   <link rel="whitelist" href="..." />
   <link rel="edit" href="..." />
   <link rel="internal-domains" href="..." />
+  <link rel="settings" href="..." />
   <name>Huddle</name>
 </company>
 ```
@@ -69,7 +70,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     { "rel": "published-documents", "href": "..."},
     { "rel": "whitelist", "href": "..."},
     { "rel": "edit", "href": "..."},
-    { "rel": "internal-domains", "href": "..." }
+    { "rel": "internal-domains", "href": "..." },
+    { "rel": "settings", "href": "..." },
   ],
   "name" : "Huddle"
 }
