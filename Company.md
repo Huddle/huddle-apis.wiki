@@ -121,6 +121,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="whitelist" href="people/companies/123/whitelist" />
   <link rel="edit" href="..." />
   <link rel="internal-domains" href="..." />
+  <link rel="settings" href="..." />
   <name>Huddle</name>
 </company>
 <company>
@@ -135,6 +136,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="whitelist" href="people/companies/987/whitelist" />
   <link rel="edit" href="..." />
   <link rel="internal-domains" href="..." />
+  <link rel="settings" href="..." />
   <name>AnotherCompany</name>
 </company>
 </companies>
@@ -233,7 +235,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       },{ 
         "rel": "internal-domains", 
         "href": "..." 
-      }],
+      }],{ 
+        "rel": "settings", 
+        "href": "..." 
+      }]
       "name" : "AnotherCompany"
     }]
   }
