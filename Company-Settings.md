@@ -75,7 +75,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ### Other Responses ###
 |Case|Response|
 |:---|:-------|
-|400 Unauthorized|Invalid company settings type|
 |401 Unauthorized|Invalid authorization token|
 |404 Not Found|Not a company manager|
 |404 Not Found|Company does not exist|
