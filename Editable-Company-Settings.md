@@ -48,7 +48,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   settings: [
               {
                 "name" : "MobilePin",
-                "isenabled" : true
+                "enabled" : true
               }
             [
 }
@@ -104,7 +104,7 @@ Content-Type: application/xml
 
 #### Request ####
 ```
-PUT /people/companies/123//edit HTTP/1.1
+PUT /people/companies/123/settings/edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -113,7 +113,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 ```
 {
-  "isenabled" : "true"
+  settings: [
+              {
+                "name" : "MobilePin",
+                "enabled" : true
+              }
+            [
 }
 ```
 
