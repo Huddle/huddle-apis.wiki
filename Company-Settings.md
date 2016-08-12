@@ -24,17 +24,17 @@ HTTP/1.1 200 OK
 Content-Type: application/xml
 ```
 ```
-<settings>
+<companysettings>
   <link rel="self" href="..." />
   <link rel="parent" href="..." />
   <link rel="edit" href="..." />  
   <settings>
     <setting>
-      <setting>MobilePin</setting>
+      <name>MobilePin</name>
       <enabled>true</enabled>
     </setting>
    </settings>
-</settings>
+</companysettings>
 ```
 
 ### JSON Example ###
@@ -59,7 +59,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   ],
   [
     {
-      "setting" : "MobilePin",
+      "name" : "MobilePin",
       "enabled" : "true"
     }
 }
@@ -75,6 +75,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ### Other Responses ###
 |Case|Response|
 |:---|:-------|
+|400 Unauthorized|Invalid company settings type|
 |401 Unauthorized|Invalid authorization token|
 |404 Not Found|Not a company manager|
 |404 Not Found|Company does not exist|
