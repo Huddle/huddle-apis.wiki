@@ -397,7 +397,7 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 HTTP/1.1 204 No Content
 Location: .../files/documents/123
 ```
-
+** Note that there is a restore window on comment, any comments deleted within the 30 seconds from when the document was deleted will be restored. Any comments deleted beforehand will remain as deleted.
 
 ---
 
