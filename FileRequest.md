@@ -37,27 +37,23 @@ Content-Type: application/vnd.huddle.data+xml
 <task title="A new task" description="A new task description" type="FileRequest">
     <link rel="self" href="..."/>
     <link rel="parent" href="..." title="..."/>
+    <link rel="destination-folder" href="..."/>
     <link rel="edit" href="..."/>
     <link rel="delete" href="..."/>
     <link rel="move" href="..."/>
     <link rel="copy" href="..."/>
     <link rel="share" href="..."/>
-    <link rel="audittrail" href="..."/>
+    <link rel="audit-trail" href="..."/>
     <link rel="comments" href="..." count="2"/>
     <link rel="attachments" href="..." count="2"/>
     <link rel="assignments" href="..." count="2"/>
-    <link rel="customFields" href="..." count="2"/>
+    <link rel="custom-fields" href="..." count="2"/>
     <createdDate>2011-05-05T09:48:35.0151996Z</createdDate>
     <updatedDate>2011-05-05T09:48:35.1577686Z</updatedDate>
     <dueDate>2011-05-10T00:00:00Z</dueDate>
     <completedDate>2011-05-10T00:00:00Z</completedDate>
     <status>NotStarted</status>
     <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
-        <link rel="self" href="..."/>
-        <link rel="avatar" href="..." type="image/jpg"/>
-        <link rel="alternate" href="..." type="text/html"/>
-    </actor>
-    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="updated-by">
         <link rel="self" href="..."/>
         <link rel="avatar" href="..." type="image/jpg"/>
         <link rel="alternate" href="..." type="text/html"/>
