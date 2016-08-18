@@ -34,7 +34,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 ```xml
-<task title="A new task" description="A new task description" type="FileRequest">
+<task title="A new task" type="FileRequest">
     <link rel="self" href="..."/>
     <link rel="parent" href="..." title="..."/>
     <link rel="destination-folder" href="..."/>
@@ -94,7 +94,23 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
 {
-  "todo"
+  "title": "A new task",
+  "status": "NotStarted",
+  "dueDate": "2011-05-10T00:00:00Z",
+  "links": [
+    {
+      "rel": "destination-folder",
+      "href": "..."
+    }
+  ],
+  "workspace": {
+    "links": [
+      {
+        "rel": "self",
+        "href": "..."
+      }
+    ]
+  }
 }
 ```
 
@@ -123,7 +139,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
 {
-  "todo"
+  "title": "A new task",
+  "status": "InProgress",
+  "dueDate": "2011-05-10T00:00:00Z"
+  }
 }
 ```
 
