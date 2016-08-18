@@ -1,0 +1,163 @@
+# Summary
+Tasks represent work items to be completed by an arbitrary set of assignees.
+
+## Alpha warning ##
+The File Request API is in Alpha
+
+# Status #
+| **Operation**                                                   | **Status** |
+|:----------------------------------------------------------------|:-----------|
+| [Retrieve a file request](#retrieve-a-file-request)             | Alpha      |
+| [Retrieve all file requests in a workspace](#retrieve-all-file-requests-in-a-workspace) | Alpha |
+| [Retrieve all file requests for the current user](#retrieve-all-file-requests-for-the-current-user) | Alpha |
+| [Create a file request](#create-a-file-request)                 | Alpha      |
+| [Edit a file request](#edit-a-file-request)                     | Alpha      |
+| [Delete a file request](#delete-a-file-request)                 | Alpha      |
+
+# Operations
+
+## Retrieve a file request
+
+### Example
+
+#### Request
+```http
+GET /tasks/12345 HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
+```xml
+<task title="A new task" description="A new task description" type="FileRequest">
+    <link rel="self" href="..."/>
+    <link rel="parent" href="..." title="..."/>
+    <link rel="edit" href="..."/>
+    <link rel="delete" href="..."/>
+    <link rel="move" href="..."/>
+    <link rel="copy" href="..."/>
+    <link rel="share" href="..."/>
+    <link rel="audittrail" href="..."/>
+    <link rel="comments" href="..." count="2"/>
+    <link rel="attachments" href="..." count="2"/>
+    <link rel="assignments" href="..." count="2"/>
+    <link rel="customFields" href="..." count="2"/>
+    <createdDate>2011-05-05T09:48:35.0151996Z</createdDate>
+    <updatedDate>2011-05-05T09:48:35.1577686Z</updatedDate>
+    <dueDate>2011-05-10T00:00:00Z</dueDate>
+    <completedDate>2011-05-10T00:00:00Z</completedDate>
+    <status>NotStarted</status>
+    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+        <link rel="self" href="..."/>
+        <link rel="avatar" href="..." type="image/jpg"/>
+        <link rel="alternate" href="..." type="text/html"/>
+    </actor>
+    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="updated-by">
+        <link rel="self" href="..."/>
+        <link rel="avatar" href="..." type="image/jpg"/>
+        <link rel="alternate" href="..." type="text/html"/>
+    </actor>
+    <actor name="Barry Potter" email="barry.potter@example.com" rel="completed-by">
+        <link rel="self" href="..."/>
+        <link rel="avatar" href="..." type="image/jpg"/>
+        <link rel="alternate" href="..." type="text/html"/>
+    </actor>
+    <workspace title="My workspace">
+        <link rel="self" href="..."/>
+        <link rel="alternate" href="..." type="text/html"/>
+    </workspace>
+</task>
+```
+
+---
+
+## Retrieve all file requests in a workspace
+todo
+
+---
+
+## Retrieve all file requests for the current user
+todo
+
+---
+
+## Create a file request
+
+### Example
+
+#### Request
+```http
+POST /tasks HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```json
+{
+  "todo"
+}
+```
+
+#### Response
+
+If successful, this method will return an empty response with a Created status code
+and a `Location` header containing the URI of the created task.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 201 Created
+Location: /tasks/12345
+```
+
+---
+
+## Edit a file request
+
+### Example
+
+#### Request
+```http
+POST /tasks/12345 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```json
+{
+  "todo"
+}
+```
+
+#### Response
+
+If successful, this method will return an empty response with a No Content status code.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 204 No Content
+```
+
+---
+
+## Delete a file request
+
+### Example
+
+#### Request
+```http
+DELETE /tasks/12345 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response
+
+If successful, this method will return an empty response with a No Content status code.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 204 No Content
+```
