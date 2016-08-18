@@ -141,7 +141,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 {
   "title": "A new task",
   "status": "InProgress",
-  "dueDate": "2011-05-10T00:00:00Z"
+  "dueDate": "Mon, 15 Jun 2009 20:45:30 GMT"
 }
 ```
 
