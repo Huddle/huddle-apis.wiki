@@ -98,7 +98,7 @@ Use these links to navigate between pages.
 
 #### Request
 ```http
-GET /tasks/workspace/{workspaceId} HTTP/1.1
+GET /tasks/workspace/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -111,7 +111,9 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 HTTP/1.1 200 OK
 ```
 ```xml
-<tasks>
+<tasks>>
+    <link rel="self" href="..." />
+    <link rel="parent" href="..." title="..."/>
     <link rel="current" href="..." />
     <link rel="prev" href="..." />
     <link rel="next" href="..." />
@@ -166,6 +168,8 @@ HTTP/1.1 200 OK
 ```
 ```xml
 <tasks>
+    <link rel="self" href="..." />
+    <link rel="parent" href="..."/>
     <link rel="current" href="..." />
     <link rel="prev" href="..." />
     <link rel="next" href="..." />
