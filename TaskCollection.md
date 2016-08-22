@@ -1,4 +1,6 @@
 # Summary #
+# These apis are now deprecated #
+**We are creating a new REST api for [tasks](tasks)**
 
 Task collections represent groups of tasks. The create task collection operation provides a convenient means by which a number of tasks each with start dates differing by a specified interval can be created at the same time. The delete task collection operation provides a convenient way to delete all the tasks that were created as part of a collection.
 
