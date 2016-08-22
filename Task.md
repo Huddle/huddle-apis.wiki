@@ -1,5 +1,6 @@
 # Summary #
 # These apis are now deprecated #
+**We are creating a new REST api for [tasks](tasks)**
 
 Tasks represent work items to be completed by an arbitary set of assignees.
 
