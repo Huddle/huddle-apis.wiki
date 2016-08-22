@@ -73,8 +73,8 @@
     * [Recycle Bin](RecycleBin)
     * [Search](Search)
     * [Share](Share)
-    * [Tasks]
-      *[File Requests](FileRequest)
+    * [Tasks](Tasks)
+      * [File Requests](FileRequest)
     * [Task](Task)
     * [TaskCollection](TaskCollection)
     * [UserApprovals](UserApprovals)
