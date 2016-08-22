@@ -28,6 +28,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
+If successful, this method will return a response with an OK status code.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
 ```http
 HTTP/1.1 200 OK
@@ -73,13 +75,108 @@ Content-Type: application/vnd.huddle.data+xml
 ---
 
 ## Retrieve all file requests in a workspace
-todo
+This endpoints returns all the tasks in a [Workspace](Workspace).
+
+| **Parameter** | **Default value**                     | **Additional notes** |
+|:--------------|:--------------------------------------|:---------------------|
+| `pagesize`    | `50`                  | Minimum value: 0; Maximum value: 500 |
+| `skipitems`   | 0                                     |                      |
+| `sort`        | `duedate,desc` | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
+
+If there are more tasks than the current page size, the link collection will contain a `next` link.
+If there are one or more previous pages, the link collection will return a `prev` and a `first` link.
+Use these links to navigate between pages.
+
+### Link relations ###
+| **Name** | **Description**                                     | **Methods** |
+|:---------|:----------------------------------------------------|:------------|
+| next     | The URI of the next page, using sort order specified. |       GET |
+| prev     | The URI of the previous page, using sort order specified. |   GET |
+| first    | The URI of the first page, using sort order specified. |      GET |
+
+### Example
+
+#### Request
+```http
+GET /tasks/workspace/{workspaceId} HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response
+If successful, this method will return a response with an OK status code.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 200 OK
+```
+```xml
+<tasks>
+    <link rel="current" href="..." />
+    <link rel="prev" href="..." />
+    <link rel="next" href="..." />
+    <link rel="first" href="..." />
+    <items>
+        <task title="A new task" type="FileRequest">
+            <link rel="self" href="..."/>
+            ... other task elements ...
+        </task>
+    </items>
+</tasks>
+```
 
 ---
 
 ## Retrieve all file requests for the current user
-todo
+This endpoints returns all the tasks in a [Workspace](Workspace).
 
+| **Parameter** | **Default value**                     | **Additional notes** |
+|:--------------|:--------------------------------------|:---------------------|
+| `pagesize`    | `50`                  | Minimum value: 0; Maximum value: 500 |
+| `skipitems`   | 0                                     |                      |
+| `sort`        | `duedate,desc` | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
+
+If there are more tasks than the current page size, the link collection will contain a `next` link.
+If there are one or more previous pages, the link collection will return a `prev` and a `first` link.
+Use these links to navigate between pages.
+
+### Link relations ###
+| **Name** | **Description**                                     | **Methods** |
+|:---------|:----------------------------------------------------|:------------|
+| next     | The URI of the next page, using sort order specified. |       GET |
+| prev     | The URI of the previous page, using sort order specified. |   GET |
+| first    | The URI of the first page, using sort order specified. |      GET |
+
+### Example
+
+#### Request
+```http
+GET /tasks HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response
+If successful, this method will return a response with an OK status code.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 200 OK
+```
+```xml
+<tasks>
+    <link rel="current" href="..." />
+    <link rel="prev" href="..." />
+    <link rel="next" href="..." />
+    <link rel="first" href="..." />
+    <items>
+        <task title="A new task" type="FileRequest">
+            <link rel="self" href="..."/>
+            ... other task elements ...
+        </task>
+    </items>
+</tasks>
+```
 ---
 
 ## Create a file request
@@ -115,7 +212,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-
 If successful, this method will return an empty response with a Created status code
 and a `Location` header containing the URI of the created task.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
@@ -146,7 +242,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-
 If successful, this method will return an empty response with a No Content status code.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
@@ -168,7 +263,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-
 If successful, this method will return an empty response with a No Content status code.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
