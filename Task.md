@@ -1,4 +1,5 @@
 # Summary #
+# These apis are now deprecated #
 
 Tasks represent work items to be completed by an arbitary set of assignees.
 
