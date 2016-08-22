@@ -79,7 +79,7 @@ This endpoints returns all the tasks in a [Workspace](Workspace).
 
 | **Parameter** | **Default value**                     | **Additional notes** |
 |:--------------|:--------------------------------------|:---------------------|
-| `pagesize`    | `50`                  | Minimum value: 0; Maximum value: 500 |
+| `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
 | `skipitems`   | 0                                     |                      |
 | `sort`        | `duedate,desc` | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
 
@@ -133,7 +133,7 @@ regardless of [Workspace](Workspace).
 
 | **Parameter** | **Default value**                     | **Additional notes** |
 |:--------------|:--------------------------------------|:---------------------|
-| `pagesize`    | `50`                  | Minimum value: 0; Maximum value: 500 |
+| `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
 | `skipitems`   | 0                                     |                      |
 | `sort`        | `duedate,desc` | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
 
