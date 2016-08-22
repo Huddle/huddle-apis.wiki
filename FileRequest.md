@@ -128,7 +128,8 @@ HTTP/1.1 200 OK
 ---
 
 ## Retrieve all file requests for the current user
-This endpoints returns all the tasks in a [Workspace](Workspace).
+This endpoints returns all the tasks visible to the current [User](User),
+regardless of [Workspace](Workspace).
 
 | **Parameter** | **Default value**                     | **Additional notes** |
 |:--------------|:--------------------------------------|:---------------------|
