@@ -38,6 +38,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```xml
 <task title="A new task" type="FileRequest">
     <link rel="self" href="..."/>
+    <link rel="alternate" href="..." type="text/html"/>
     <link rel="parent" href="..." title="..."/>
     <link rel="destination-folder" href="..."/>
     <link rel="edit" href="..."/>
@@ -113,11 +114,11 @@ HTTP/1.1 200 OK
 ```xml
 <tasks>>
     <link rel="self" href="..." />
-    <link rel="parent" href="..." title="..."/>
+    <link rel="parent" href="..."/>
     <link rel="current" href="..." />
+    <link rel="first" href="..." />
     <link rel="prev" href="..." />
     <link rel="next" href="..." />
-    <link rel="first" href="..." />
     <items>
         <task title="A new task" type="FileRequest">
             <link rel="self" href="..."/>
@@ -171,9 +172,9 @@ HTTP/1.1 200 OK
     <link rel="self" href="..." />
     <link rel="parent" href="..."/>
     <link rel="current" href="..." />
+    <link rel="first" href="..." />
     <link rel="prev" href="..." />
     <link rel="next" href="..." />
-    <link rel="first" href="..." />
     <items>
         <task title="A new task" type="FileRequest">
             <link rel="self" href="..."/>
