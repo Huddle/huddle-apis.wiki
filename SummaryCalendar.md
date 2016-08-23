@@ -9,6 +9,7 @@ The calendar APIs are in Beta and differ in format to the other APIs documented 
 # Operations #
 
 ## Retrieving the summary calendar for a user ##
+All query string params must be lowercase.
 
 ### Example ###
 
@@ -56,6 +57,8 @@ Use these links to navigate between pages.
 | prev     | The URI of the previous page, using sort order specified. | GET |
 
 ### Supported Filters ###
+All filters are off by default.
+
 | **Parameter**     | **Example**  |**Additional notes** |
 | :---              | :---         | :---                |
 | `assignedtousers` | `56,57`      | Should be a valid userIds. `none` can be used to find Tasks with no assignees. Should not be used in conjunction with `assignedtoteams` |
