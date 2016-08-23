@@ -10,7 +10,7 @@ The calendar APIs are in Beta and differ in format to the other APIs documented 
 
 ## Retrieving a calendar ##
 
-Each workspace includes a calendar that contains all the [Task](Task)s for that workspace.
+Each workspace includes a calendar that contains all the [Task](Task)s for that workspace. Query string params should be lowercase.
 
 ### Example ###
 
