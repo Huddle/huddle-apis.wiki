@@ -49,8 +49,18 @@ In addition to URI parameters controlling paging and sort order, all filters fro
 | **Parameter** | **Default value** | **Additional notes** |
 |:--------------|:------------------|:---------------------|
 | `pagesize`    | `50`              | Minimum value: 0; Maximum value: 500 |
-| `skipitems`   | 0                 |                      |
+| `skipitems`   | `0`               |                      |
 | `sort`        | `duedate,desc`    | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
+
+### Supported Filters ###
+All filters are off by default.
+
+| **Parameter** | **Example** |**Additional notes** |
+|:------------------|:---------------------|:---------------------|
+| `assignedtousers` | `56,57` | Should be a valid userIds. `none` can be used to find Tasks with no assignees. Should not be used in conjunction with `assignedtoteams` |
+| `assignedtoteams` | `123,67` | Finds Tasks assigned to Users in those teams. Should be a valid teamIds. Should not be used in conjunction with `assignedtousers` |
+
+### Supported Sorts ###
 
 If there are more tasks than the current page size, the link collection will contain a `next` link.
 If there is a previous page, the link collection will return a `prev` link.
