@@ -50,7 +50,11 @@ In addition to URI parameters controlling paging and sort order, all filters fro
 |:--------------|:------------------|:---------------------|
 | `pagesize`    | `50`              | Minimum value: 0; Maximum value: 500 |
 | `skipitems`   | `0`               |                      |
-| `sort`        | `duedate,desc`    | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
+| `sort`        | `duedate,desc`    | Available fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
+
+If there are more tasks than the current page size, the link collection will contain a `next` link.
+If there is a previous page, the link collection will return a `prev` link.
+Use these links to navigate between pages.
 
 ### Supported Filters ###
 All filters are off by default.
@@ -61,12 +65,8 @@ All filters are off by default.
 | `assignedtoteams` | `123,67`     | Finds Tasks assigned to Users in those teams. Should be a valid teamIds. Should not be used in conjunction with `assignedtousers` |
 | `earliestduedate` | `2016-08-13` | Date format should be `YYYY-MM-DD` |
 | `latestduedate`   | `2016-08-13` | Date format should be `YYYY-MM-DD` |
-
-### Supported Sorts ###
-
-If there are more tasks than the current page size, the link collection will contain a `next` link.
-If there is a previous page, the link collection will return a `prev` link.
-Use these links to navigate between pages.
+| `statuses`        | `InProgress` | Available statuses: `NotStarted`, `InProgress`, `Complete` |
+| `customField`     | `123,A`      | A comma separated pair of `customFieldId,customFieldValue`. Can only filter based on one id,value pair |
 
 ### Link relations ###
 | **Name** | **Description** | **Methods** |
