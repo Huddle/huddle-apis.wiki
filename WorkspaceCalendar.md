@@ -42,7 +42,6 @@ Content-Type: application/xml
 ```
 
 ## Retrieving a calendar (paged) ##
-
 The paged calendar endpoint is the preferred way of retrieving tasks. It returns the same data as the non-paged endpoint.
 In addition to URI parameters controlling paging and sort order, all filters from the non-paged endpoint are available.
 
