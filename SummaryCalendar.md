@@ -55,6 +55,15 @@ Use these links to navigate between pages.
 | next     | The URI of the next page, using sort order specified. | GET |
 | prev     | The URI of the previous page, using sort order specified. | GET |
 
+### Supported Filters ###
+| **Parameter**     | **Example**  |**Additional notes** |
+| :---              | :---         | :---                |
+| `assignedtousers` | `56,57`      | Should be a valid userIds. `none` can be used to find Tasks with no assignees. Should not be used in conjunction with `assignedtoteams` |
+| `assignedtoteams` | `123,67`     | Finds Tasks assigned to Users in those teams. Should be a valid teamIds. Should not be used in conjunction with `assignedtousers` |
+| `earliestduedate` | `2016-08-13` | Date format should be `YYYY-MM-DD` |
+| `latestduedate`   | `2016-08-13` | Date format should be `YYYY-MM-DD` |
+| `statuses`        | `InProgress` | Available statuses: `NotStarted`, `InProgress`, `Complete` |
+
 ### Example ###
 
 #### Request ####
