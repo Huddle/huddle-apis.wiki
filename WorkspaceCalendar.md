@@ -52,6 +52,12 @@ In addition to URI parameters controlling paging and sort order, all filters fro
 | `skipitems`   | `0`               |                      |
 | `sort`        | `duedate,desc`    | Available fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
 
+### Link relations ###
+| **Name** | **Description** | **Methods** |
+|:---------|:----------------|:------------|
+| next     | The URI of the next page, using sort order specified. | GET |
+| prev     | The URI of the previous page, using sort order specified. | GET |
+
 If there are more tasks than the current page size, the link collection will contain a `next` link.
 If there is a previous page, the link collection will return a `prev` link.
 Use these links to navigate between pages.
@@ -66,13 +72,7 @@ All filters are off by default.
 | `earliestduedate` | `2016-08-13` | Date format should be `YYYY-MM-DD` |
 | `latestduedate`   | `2016-08-13` | Date format should be `YYYY-MM-DD` |
 | `statuses`        | `InProgress` | Available statuses: `NotStarted`, `InProgress`, `Complete` |
-| `customField`     | `123,A`      | A comma separated pair of `customFieldId,customFieldValue`. Can only filter based on one id,value pair |
-
-### Link relations ###
-| **Name** | **Description** | **Methods** |
-|:---------|:----------------|:------------|
-| next     | The URI of the next page, using sort order specified. | GET |
-| prev     | The URI of the previous page, using sort order specified. | GET |
+| `customField`     | `123,A`      | A comma separated pair of `customFieldId,customFieldValue`. Can only filter based on one id,value pair. Custom field must belong to the workspace and be active. |
 
 ### Example ###
 
