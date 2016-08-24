@@ -18,6 +18,20 @@ The File Request API is in Alpha
 
 ## Retrieve a file request
 
+### Link relations ###
+| **Name** | **Description**                                     | **Methods** |
+|:---------|:----------------------------------------------------|:------------|
+| `self`   | The URI of the Task.                    | `GET`, `POST`, `DELETE` |
+| `alternate` | The Web URI of the Task.                         |       `GET` |
+| `parent` | The URI of the [Workspace](Workspace).              |       `GET` |
+| `destination-folder` | The URI of the [Destination Folder](Folder). |  `GET` |
+| `edit`   | The URI to edit the Task.                           |      `POST` |
+| `delete` | The URI to delete the Task.                         |    `DELETE` |
+| `audit-trail` | The URI of the Task's audit trail.             |       `GET` |
+| `comments` | The URI of the Task's comments.       | `GET`, `POST`, `DELETE` |
+| `attachments` | The URI of the Task's attachments. | `GET`, `POST`, `PUT`, `DELETE` |
+| `assignments` | The URI of the Task's assignments. | `GET`, `POST`, `PUT`, `DELETE` |
+
 ### Example
 
 #### Request
@@ -43,14 +57,10 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="destination-folder" href="..."/>
     <link rel="edit" href="..."/>
     <link rel="delete" href="..."/>
-    <link rel="move" href="..."/>
-    <link rel="copy" href="..."/>
-    <link rel="share" href="..."/>
     <link rel="audit-trail" href="..."/>
     <link rel="comments" href="..." count="2"/>
     <link rel="attachments" href="..." count="2"/>
     <link rel="assignments" href="..." count="2"/>
-    <link rel="custom-fields" href="..." count="2"/>
     <createdDate>2011-05-05T09:48:35.0151996Z</createdDate>
     <updatedDate>2011-05-05T09:48:35.1577686Z</updatedDate>
     <dueDate>2011-05-10T00:00:00Z</dueDate>
@@ -73,6 +83,16 @@ Content-Type: application/vnd.huddle.data+xml
 </task>
 ```
 
+### Error Responses ###
+
+| **Case**                                                  |     **Response** |
+|:----------------------------------------------------------|:-----------------|
+| Task does not exist                                       |  `404 Not Found` |
+| Task is deleted                                           |       `410 Gone` |
+| User is not a member of the Workspace                     |  `403 Forbidden` |
+| Workspace is locked                                       |  `403 Forbidden` |
+| Workspace is deleted                                      |       `410 Gone` |
+
 ---
 
 ## Retrieve all file requests in a workspace
@@ -83,7 +103,12 @@ This endpoints returns all the tasks in a [Workspace](Workspace).
 | `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
 | `skipitems`   | 0                                     |                      |
 | `sort`        | `duedate,desc` | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
+| `assignedtousers` | `56,57`      | Comma separated list of User ids. `none` can be used to find Tasks with no assignees. |
+| `earliestduedate` | | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
+| `latestduedate` |   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
+| `statuses`    | | Comma separated list of statuses. Available statuses: `NotStarted`, `InProgress`, `Complete` |
 
+All filters are disabled by default.
 If there are more tasks than the current page size, the link collection will contain a `next` link.
 If there are one or more previous pages, the link collection will return a `prev` and a `first` link.
 Use these links to navigate between pages.
@@ -91,9 +116,12 @@ Use these links to navigate between pages.
 ### Link relations ###
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
-| next     | The URI of the next page, using sort order specified. |       GET |
-| prev     | The URI of the previous page, using sort order specified. |   GET |
-| first    | The URI of the first page, using sort order specified. |      GET |
+| `self`   | The URI of the Task collection.                   | `GET`, `POST` |
+| `parent` | The URI of the [Workspace](Workspace).              |       `GET` |
+| `current`| The URI of the current page, using the specified sort order and filters. | `GET` |
+| `first`  | The URI of the first page, using the specified sort order and filters. |    `GET` |
+| `next`   | The URI of the next page, using the specified sort order and filters. | `GET` |
+| `prev`   | The URI of the previous page, using the specified sort order and filters. | `GET` |
 
 ### Example
 
@@ -112,7 +140,7 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 HTTP/1.1 200 OK
 ```
 ```xml
-<tasks>>
+<tasks>
     <link rel="self" href="..." />
     <link rel="parent" href="..."/>
     <link rel="current" href="..." />
@@ -128,6 +156,15 @@ HTTP/1.1 200 OK
 </tasks>
 ```
 
+### Error Responses ###
+
+| **Case**                                                  |     **Response** |
+|:----------------------------------------------------------|:-----------------|
+| Workspace does not exist                                  |  `404 Not Found` |
+| User is not a member of the Workspace                     |  `403 Forbidden` |
+| Workspace is locked                                       |  `403 Forbidden` |
+| Workspace is deleted                                      |       `410 Gone` |
+
 ---
 
 ## Retrieve all file requests for the current user
@@ -139,7 +176,12 @@ regardless of [Workspace](Workspace).
 | `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
 | `skipitems`   | 0                                     |                      |
 | `sort`        | `duedate,desc` | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
+| `assignedtousers` | `56,57`      | Comma separated list of User ids. `none` can be used to find Tasks with no assignees. |
+| `earliestduedate` | | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
+| `latestduedate` |   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
+| `statuses`    | | Comma separated list of statuses. Available statuses: `NotStarted`, `InProgress`, `Complete` |
 
+All filters are disabled by default.
 If there are more tasks than the current page size, the link collection will contain a `next` link.
 If there are one or more previous pages, the link collection will return a `prev` and a `first` link.
 Use these links to navigate between pages.
@@ -147,9 +189,12 @@ Use these links to navigate between pages.
 ### Link relations ###
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
-| next     | The URI of the next page, using sort order specified. |       GET |
-| prev     | The URI of the previous page, using sort order specified. |   GET |
-| first    | The URI of the first page, using sort order specified. |      GET |
+| `self`   | The URI of the Task collection.                   | `GET`, `POST` |
+| `parent` | The URI of the [User](User).                        |       `GET` |
+| `current`| The URI of the current page, using the specified sort order and filters. | `GET` |
+| `first`  | The URI of the first page, using the specified sort order and filters. |    `GET` |
+| `next`   | The URI of the next page, using the specified sort order and filters. | `GET` |
+| `prev`   | The URI of the previous page, using the specified sort order and filters. | `GET` |
 
 ### Example
 
@@ -183,6 +228,7 @@ HTTP/1.1 200 OK
     </items>
 </tasks>
 ```
+
 ---
 
 ## Create a file request
@@ -227,6 +273,21 @@ HTTP/1.1 201 Created
 Location: /tasks/12345
 ```
 
+### Error Responses ###
+
+| **Case**                                                 |      **Response** |
+|:---------------------------------------------------------|:------------------|
+| Title is missing or empty                                | `400 Bad Request` |
+| Status is missing or empty                               | `400 Bad Request` |
+| Destination Folder URI is malformed                      | `400 Bad Request` |
+| Workspace URI is malformed                               | `400 Bad Request` |
+| Any date is malformed                                    | `400 Bad Request` |
+| Workspace does not exist                                 |   `404 Not Found` |
+| User is not a member of the Workspace                    |   `403 Forbidden` |
+| Workspace is locked                                      |   `403 Forbidden` |
+| Workspace is archived                                    |   `403 Forbidden` |
+| Workspace is deleted                                     |        `410 Gone` |
+
 ---
 
 ## Edit a file request
@@ -255,6 +316,18 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 HTTP/1.1 204 No Content
 ```
 
+### Error Responses ###
+
+| **Case**                                                 |      **Response** |
+|:---------------------------------------------------------|:------------------|
+| Task does not exist                                      |   `404 Not Found` |
+| Title is missing or empty                                | `400 Bad Request` |
+| Status is missing or empty                               | `400 Bad Request` |
+| Any date is malformed                                    | `400 Bad Request` |
+| Workspace is locked                                      |   `403 Forbidden` |
+| Workspace is archived                                    |   `403 Forbidden` |
+| Workspace is deleted                                     |        `410 Gone` |
+
 ---
 
 ## Delete a file request
@@ -275,3 +348,12 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 ```http
 HTTP/1.1 204 No Content
 ```
+
+### Error Responses ###
+
+| **Case**                                                 |      **Response** |
+|:---------------------------------------------------------|:------------------|
+| Task does not exist                                      |   `404 Not Found` |
+| Workspace is locked                                      |   `403 Forbidden` |
+| Workspace is archived                                    |   `403 Forbidden` |
+| Workspace is deleted                                     |        `410 Gone` |
