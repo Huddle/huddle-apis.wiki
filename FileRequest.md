@@ -101,9 +101,9 @@ This endpoints returns all the tasks in a [Workspace](Workspace).
 | **Parameter** | **Default value**                     | **Additional notes** |
 |:--------------|:--------------------------------------|:---------------------|
 | `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
-| `skipitems`   | 0                                     |                      |
+| `skipitems`   | `0`                                   |                      |
 | `sort`        | `duedate,desc` | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
-| `assignedtousers` | `56,57`      | Comma separated list of User ids. `none` can be used to find Tasks with no assignees. |
+| `assignedtousers` | | Comma separated list of User ids. `none` can be used to find Tasks with no assignees. |
 | `earliestduedate` | | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `latestduedate` |   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `statuses`    | | Comma separated list of statuses. Available statuses: `NotStarted`, `InProgress`, `Complete` |
@@ -174,9 +174,9 @@ regardless of [Workspace](Workspace).
 | **Parameter** | **Default value**                     | **Additional notes** |
 |:--------------|:--------------------------------------|:---------------------|
 | `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
-| `skipitems`   | 0                                     |                      |
+| `skipitems`   | `0`                                   |                      |
 | `sort`        | `duedate,desc` | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
-| `assignedtousers` | `56,57`      | Comma separated list of User ids. `none` can be used to find Tasks with no assignees. |
+| `assignedtousers` | | Comma separated list of User ids. `none` can be used to find Tasks with no assignees. |
 | `earliestduedate` | | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `latestduedate` |   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `statuses`    | | Comma separated list of statuses. Available statuses: `NotStarted`, `InProgress`, `Complete` |
