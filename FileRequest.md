@@ -85,13 +85,13 @@ Content-Type: application/vnd.huddle.data+xml
 
 ### Error Responses ###
 
-| **Case**                                                  |     **Response** |
-|:----------------------------------------------------------|:-----------------|
-| Task does not exist                                       |  `404 Not Found` |
-| Task is deleted                                           |       `410 Gone` |
-| User is not a member of the Workspace                     |  `403 Forbidden` |
-| Workspace is locked                                       |  `403 Forbidden` |
-| Workspace is deleted                                      |       `410 Gone` |
+| **Case**                                                 |      **Response** |
+|:---------------------------------------------------------|:------------------|
+| Task does not exist                                      |   `404 Not Found` |
+| Task is deleted                                          |   `404 Not Found` |
+| User is not a member of the Workspace                    |   `403 Forbidden` |
+| Workspace is locked                                      |   `403 Forbidden` |
+| Workspace is deleted                                     | `400 Bad Request` |
 
 ---
 
@@ -119,7 +119,7 @@ Use these links to navigate between pages.
 | `self`   | The URI of the Task collection.                   | `GET`, `POST` |
 | `parent` | The URI of the [Workspace](Workspace).              |       `GET` |
 | `current`| The URI of the current page, using the specified sort order and filters. | `GET` |
-| `first`  | The URI of the first page, using the specified sort order and filters. |    `GET` |
+| `first`  | The URI of the first page, using the specified sort order and filters. | `GET` |
 | `next`   | The URI of the next page, using the specified sort order and filters. | `GET` |
 | `prev`   | The URI of the previous page, using the specified sort order and filters. | `GET` |
 
@@ -163,7 +163,7 @@ HTTP/1.1 200 OK
 | Workspace does not exist                                  |  `404 Not Found` |
 | User is not a member of the Workspace                     |  `403 Forbidden` |
 | Workspace is locked                                       |  `403 Forbidden` |
-| Workspace is deleted                                      |       `410 Gone` |
+| Workspace is deleted                                      |  `404 Not Found` |
 
 ---
 
@@ -192,7 +192,7 @@ Use these links to navigate between pages.
 | `self`   | The URI of the Task collection.                   | `GET`, `POST` |
 | `parent` | The URI of the [User](User).                        |       `GET` |
 | `current`| The URI of the current page, using the specified sort order and filters. | `GET` |
-| `first`  | The URI of the first page, using the specified sort order and filters. |    `GET` |
+| `first`  | The URI of the first page, using the specified sort order and filters. | `GET` |
 | `next`   | The URI of the next page, using the specified sort order and filters. | `GET` |
 | `prev`   | The URI of the previous page, using the specified sort order and filters. | `GET` |
 
@@ -282,11 +282,11 @@ Location: /tasks/12345
 | Destination Folder URI is malformed                      | `400 Bad Request` |
 | Workspace URI is malformed                               | `400 Bad Request` |
 | Any date is malformed                                    | `400 Bad Request` |
-| Workspace does not exist                                 |   `404 Not Found` |
+| Workspace does not exist                                 | `400 Bad Request` |
 | User is not a member of the Workspace                    |   `403 Forbidden` |
 | Workspace is locked                                      |   `403 Forbidden` |
 | Workspace is archived                                    |   `403 Forbidden` |
-| Workspace is deleted                                     |        `410 Gone` |
+| Workspace is deleted                                     | `400 Bad Request` |
 
 ---
 
@@ -326,7 +326,7 @@ HTTP/1.1 204 No Content
 | Any date is malformed                                    | `400 Bad Request` |
 | Workspace is locked                                      |   `403 Forbidden` |
 | Workspace is archived                                    |   `403 Forbidden` |
-| Workspace is deleted                                     |        `410 Gone` |
+| Workspace is deleted                                     | `400 Bad Request` |
 
 ---
 
@@ -356,4 +356,4 @@ HTTP/1.1 204 No Content
 | Task does not exist                                      |   `404 Not Found` |
 | Workspace is locked                                      |   `403 Forbidden` |
 | Workspace is archived                                    |   `403 Forbidden` |
-| Workspace is deleted                                     |        `410 Gone` |
+| Workspace is deleted                                     | `400 Bad Request` |
