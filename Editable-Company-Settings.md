@@ -51,7 +51,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
                 "name" : "MobilePin",
                 "enabled" : true
               }
-            [
+            ]
 }
 ```
 
@@ -120,7 +120,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
                 "name" : "MobilePin",
                 "enabled" : true
               }
-            [
+            ]
 }
 ```
 
