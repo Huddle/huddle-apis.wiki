@@ -21,16 +21,16 @@ The File Request API is in Alpha
 ### Link relations ###
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
-| `self`   | The URI of the Task.                    | `GET`, `POST`, `DELETE` |
+| `self`   | The URI of the Task.                                |       `GET` |
 | `alternate` | The Web URI of the Task.                         |       `GET` |
 | `parent` | The URI of the [Workspace](Workspace).              |       `GET` |
 | `destination-folder` | The URI of the [Destination Folder](Folder). |  `GET` |
 | `edit`   | The URI to edit the Task.                           |      `POST` |
 | `delete` | The URI to delete the Task.                         |    `DELETE` |
 | `audit-trail` | The URI of the Task's audit trail.             |       `GET` |
-| `comments` | The URI of the Task's comments.       | `GET`, `POST`, `DELETE` |
-| `attachments` | The URI of the Task's attachments. | `GET`, `POST`, `PUT`, `DELETE` |
-| `assignments` | The URI of the Task's assignments. | `GET`, `POST`, `PUT`, `DELETE` |
+| `comments` | The URI of the Task's comments.                 | `GET`, `POST` |
+| `attachments` | The URI of the Task's attachments.    | `GET`, `POST`, `PUT` |
+| `assignments` | The URI of the Task's assignments.    | `GET`, `POST`, `PUT` |
 
 ### Example
 
@@ -85,13 +85,14 @@ Content-Type: application/vnd.huddle.data+xml
 
 ### Error Responses ###
 
-| **Case**                                                 |      **Response** |
-|:---------------------------------------------------------|:------------------|
-| Task does not exist                                      |   `404 Not Found` |
-| Task is deleted                                          |   `404 Not Found` |
-| User is not a member of the Workspace                    |   `403 Forbidden` |
-| Workspace is locked                                      |   `403 Forbidden` |
-| Workspace is deleted                                     | `400 Bad Request` |
+| **Case**                                              | **Response Code** |                ** Error Code ** |
+| - - - - - - - - - - - - - - - - - - - - - - - - - - - | - - - - - - - - - | - - - - - - - - - - - - - - - - |
+| Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
+| Task is deleted                                       |   `404 Not Found` |                `ObjectNotFound` |
+| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
+| Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceDeleted` |
+| Workspace is deleted                                  | `400 Bad Request` |                    `BadRequest` |
 
 ---
 
@@ -116,7 +117,7 @@ Use these links to navigate between pages.
 ### Link relations ###
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
-| `self`   | The URI of the Task collection.                   | `GET`, `POST` |
+| `self`   | The URI of the Task collection.                     |       `GET` |
 | `parent` | The URI of the [Workspace](Workspace).              |       `GET` |
 | `current`| The URI of the current page, using the specified sort order and filters. | `GET` |
 | `first`  | The URI of the first page, using the specified sort order and filters. | `GET` |
@@ -158,12 +159,12 @@ HTTP/1.1 200 OK
 
 ### Error Responses ###
 
-| **Case**                                                  |     **Response** |
-|:----------------------------------------------------------|:-----------------|
-| Workspace does not exist                                  |  `404 Not Found` |
-| User is not a member of the Workspace                     |  `403 Forbidden` |
-| Workspace is locked                                       |  `403 Forbidden` |
-| Workspace is deleted                                      |  `404 Not Found` |
+| **Case**                                              | **Response Code** |                ** Error Code ** |
+| - - - - - - - - - - - - - - - - - - - - - - - - - - - | - - - - - - - - - | - - - - - - - - - - - - - - - - |
+| Workspace does not exist                              |   `404 Not Found` |                `ObjectNotFound` |
+| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
+| Workspace is deleted                                  |   `404 Not Found` |                `ObjectNotFound` |
 
 ---
 
@@ -189,7 +190,7 @@ Use these links to navigate between pages.
 ### Link relations ###
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
-| `self`   | The URI of the Task collection.                   | `GET`, `POST` |
+| `self`   | The URI of the Task collection.                     |       `GET` |
 | `parent` | The URI of the [User](User).                        |       `GET` |
 | `current`| The URI of the current page, using the specified sort order and filters. | `GET` |
 | `first`  | The URI of the first page, using the specified sort order and filters. | `GET` |
@@ -275,18 +276,18 @@ Location: /tasks/12345
 
 ### Error Responses ###
 
-| **Case**                                                 |      **Response** |
-|:---------------------------------------------------------|:------------------|
-| Title is missing or empty                                | `400 Bad Request` |
-| Status is missing or empty                               | `400 Bad Request` |
-| Destination Folder URI is malformed                      | `400 Bad Request` |
-| Workspace URI is malformed                               | `400 Bad Request` |
-| Any date is malformed                                    | `400 Bad Request` |
-| Workspace does not exist                                 | `400 Bad Request` |
-| User is not a member of the Workspace                    |   `403 Forbidden` |
-| Workspace is locked                                      |   `403 Forbidden` |
-| Workspace is archived                                    |   `403 Forbidden` |
-| Workspace is deleted                                     | `400 Bad Request` |
+| **Case**                                              | **Response Code** |    ** Error Code ** |
+| - - - - - - - - - - - - - - - - - - - - - - - - - - - | - - - - - - - - - | - - - - - - - - - - |   
+| Title is missing or empty                             | `400 Bad Request` |        `BadRequest` |
+| Status is missing or empty                            | `400 Bad Request` |        `BadRequest` |
+| Destination Folder URI is malformed                   | `400 Bad Request` |        `BadRequest` |
+| Workspace URI is malformed                            | `400 Bad Request` |        `BadRequest` |
+| Any date is malformed                                 | `400 Bad Request` |        `BadRequest` |
+| Workspace does not exist                              | `400 Bad Request` |        `BadRequest` |
+| User is not a member of the Workspace                 |   `403 Forbidden` | `WorkspaceMembershipRequired` |
+| Workspace is locked                                   |   `403 Forbidden` |   `WorkspaceLocked` |
+| Workspace is archived                                 |   `403 Forbidden` |  `WorkspaceDeleted` |
+| Workspace is deleted                                  | `400 Bad Request` |        `BadRequest` |
 
 ---
 
@@ -318,15 +319,16 @@ HTTP/1.1 204 No Content
 
 ### Error Responses ###
 
-| **Case**                                                 |      **Response** |
-|:---------------------------------------------------------|:------------------|
-| Task does not exist                                      |   `404 Not Found` |
-| Title is missing or empty                                | `400 Bad Request` |
-| Status is missing or empty                               | `400 Bad Request` |
-| Any date is malformed                                    | `400 Bad Request` |
-| Workspace is locked                                      |   `403 Forbidden` |
-| Workspace is archived                                    |   `403 Forbidden` |
-| Workspace is deleted                                     | `400 Bad Request` |
+| **Case**                                              | **Response Code** |                ** Error Code ** |
+| - - - - - - - - - - - - - - - - - - - - - - - - - - - | - - - - - - - - - | - - - - - - - - - - - - - - - - |
+| Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
+| Title is missing or empty                             | `400 Bad Request` |                    `BadRequest` |
+| Status is missing or empty                            | `400 Bad Request` |                    `BadRequest` |
+| Any date is malformed                                 | `400 Bad Request` |                    `BadRequest` |
+| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
+| Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
+| Workspace is deleted                                  |   `404 Not Found` |                `ObjectNotFound` |
 
 ---
 
@@ -351,9 +353,10 @@ HTTP/1.1 204 No Content
 
 ### Error Responses ###
 
-| **Case**                                                 |      **Response** |
-|:---------------------------------------------------------|:------------------|
-| Task does not exist                                      |   `404 Not Found` |
-| Workspace is locked                                      |   `403 Forbidden` |
-| Workspace is archived                                    |   `403 Forbidden` |
-| Workspace is deleted                                     | `400 Bad Request` |
+| **Case**                                              | **Response Code** |                ** Error Code ** |
+| - - - - - - - - - - - - - - - - - - - - - - - - - - - | - - - - - - - - - | - - - - - - - - - - - - - - - - |
+| Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
+| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
+| Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
+| Workspace is deleted                                  | `400 Bad Request` |                    `BadRequest` |
