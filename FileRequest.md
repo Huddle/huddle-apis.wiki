@@ -1,5 +1,5 @@
 # Summary
-Tasks represent work items to be completed by an arbitrary set of assignees.
+Tasks represent work items to be completed by an arbitrary set of assignees. A File Request is a Task that is linked to a Folder location.
 
 ## Alpha warning ##
 The File Request API is in Alpha
