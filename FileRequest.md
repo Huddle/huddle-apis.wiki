@@ -85,7 +85,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ### Error Responses ###
 
-| **Case**                                              | **Response Code** |                ** Error Code ** |
+| **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
 | Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
 | Task is deleted                                       |   `404 Not Found` |                `ObjectNotFound` |
@@ -159,7 +159,7 @@ HTTP/1.1 200 OK
 
 ### Error Responses ###
 
-| **Case**                                              | **Response Code** |                ** Error Code ** |
+| **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
 | Workspace does not exist                              |   `404 Not Found` |                `ObjectNotFound` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
@@ -276,7 +276,7 @@ Location: /tasks/12345
 
 ### Error Responses ###
 
-| **Case**                                              | **Response Code** |                ** Error Code ** |
+| **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
 | Title is missing or empty                             | `400 Bad Request` |                    `BadRequest` |
 | Status is missing or empty                            | `400 Bad Request` |                    `BadRequest` |
@@ -319,7 +319,7 @@ HTTP/1.1 204 No Content
 
 ### Error Responses ###
 
-| **Case**                                              | **Response Code** |                ** Error Code ** |
+| **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
 | Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
 | Title is missing or empty                             | `400 Bad Request` |                    `BadRequest` |
@@ -353,7 +353,7 @@ HTTP/1.1 204 No Content
 
 ### Error Responses ###
 
-| **Case**                                              | **Response Code** |                ** Error Code ** |
+| **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
 | Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
