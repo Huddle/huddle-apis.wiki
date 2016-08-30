@@ -89,7 +89,7 @@ Content-Type: application/vnd.huddle.data+xml
 |-------------------------------------------------------|-------------------|---------------------------------|
 | Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
 | Task is deleted                                       |   `404 Not Found` |                `ObjectNotFound` |
-| Owner is not a member of the Workspace                |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| User is not a member of the Workspace                |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
 | Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceDeleted` |
 | Workspace is deleted                                  | `400 Bad Request` |                    `BadRequest` |
