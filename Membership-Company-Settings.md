@@ -43,7 +43,7 @@ In this example we are asking for a company's mobile pin setting whilst specifyi
 
 #### Request ####
 ```
-GET /people/companies/123/mobilepin HTTP/1.1
+GET /people/companies/123/settings HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -57,12 +57,13 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     { "rel": "parent", "href": "..."},
     { "rel": "edit", "href": "..."}
   ],
-  [
+  "settings" : [
     {
       "name" : "MobilePin",
       "enabled" : "true"
     }
 }
+
 ```
 
 ### Link relations ###
