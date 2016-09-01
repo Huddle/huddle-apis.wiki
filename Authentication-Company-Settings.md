@@ -26,7 +26,6 @@ Content-Type: application/xml
 ```
 <companysettings>
   <link rel="self" href="..." />
-  <link rel="parent" href="..." />
   <link rel="edit" href="..." />  
   <settings>
     <setting>
