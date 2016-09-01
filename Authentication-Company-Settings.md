@@ -80,7 +80,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 |Name|Description|Methods|
 |:---|:-------|:------|
 |self|The current URI of this company's settings|GET|
-|parent|The URI of the company|GET|
 |edit|The URI to update the settings for the company|PUT|
 
 ### Other Responses ###
