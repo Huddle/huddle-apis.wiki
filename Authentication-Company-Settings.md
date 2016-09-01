@@ -1,5 +1,5 @@
 # Summary #
-The Company Settings API allows company managers to enable or disable authentication company settings for the company. Note 
+The Company Settings API allows company managers to enable or disable authentication company settings for the company. Note this endpoint does not go via the apigateway
 ## Beta warning ##
 The Company Settings Pin API is in Beta
 # Operations #
