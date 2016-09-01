@@ -33,6 +33,8 @@
       * [Members](Members)
         * [Member](Member)
         * [Export](Member Export)
+      * [Authentication Company Settings](Authentication-Company-Settings)
+        * [Authentication Editable Company Settings](Authentication-Editable-Company-Settings)
       * [Membership Company Settings](Membership-Company-Settings)
         * [Editable Company Settings](Editable-Company-Settings)
       * [Scim] (Integrating with SCIM)
