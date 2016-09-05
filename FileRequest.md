@@ -99,6 +99,12 @@ Content-Type: application/vnd.huddle.data+xml
 ## Retrieve all file requests in a workspace
 This endpoints returns all the tasks in a [Workspace](Workspace).
 
+### Filters ###
+Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
+```http
+GET /tasks/workspace/123?pagesize=50&skip=50&sort=title,asc&assignedtousers=123,456&earliestduedate=2016-08-13&latestduedate=2016-09-01&statuses=NotStarted,Complete
+``` 
+
 | **Parameter** | **Default value**                     | **Additional notes** |
 |:--------------|:--------------------------------------|:---------------------|
 | `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
