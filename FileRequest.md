@@ -177,12 +177,16 @@ HTTP/1.1 200 OK
 This endpoints returns all the tasks visible to the current [User](User),
 regardless of [Workspace](Workspace).
 
+### Filters ###
+Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
+```http
+GET /tasks?pagesize=50&skip=50&sort=title,asc&earliestduedate=2016-08-13&latestduedate=2016-09-01&statuses=NotStarted,Complete
+
 | **Parameter** | **Default value**                     | **Additional notes** |
 |:--------------|:--------------------------------------|:---------------------|
 | `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
 | `skipitems`   | `0`                                   |                      |
 | `sort`        | `duedate,desc` | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
-| `assignedtousers` | | Comma separated list of User ids. `none` can be used to find Tasks with no assignees. |
 | `earliestduedate` | | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `latestduedate` |   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `statuses`    | | Comma separated list of statuses. Available statuses: `NotStarted`, `InProgress`, `Complete` |
