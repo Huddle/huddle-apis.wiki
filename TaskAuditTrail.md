@@ -49,7 +49,7 @@ Content-Type: application/vnd.huddle.data+xml
       </actor>
     </auditEntry>
     ... more audit entries ...
-  <items>
+  </items>
 </auditTrail>
 ```
 
