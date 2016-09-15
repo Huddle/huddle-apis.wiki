@@ -13,7 +13,7 @@ The Task Comments API is in Alpha
 
 # Operations
 
-## Retrieve all comments on a task
+## Retrieve a comment
 
 ### Link relations ###
 | **Name** | **Description**                                     | **Methods** |
