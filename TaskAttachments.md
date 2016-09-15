@@ -46,7 +46,7 @@ Content-Type: application/vnd.huddle.data+json
             { "rel": "alternate", "href": "..", "type": "text/html" }
         ]
     }],
-    "created": "Thu, 15 Sep 2016 12:38:28 GMT",
+    "createdDate": "Thu, 15 Sep 2016 12:38:28 GMT",
     "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
@@ -68,7 +68,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
     </actor> 
-    <created>2007-10-10T09:02:17Z</created>
+    <createdDate>2007-10-10T09:02:17Z</createdDate>
     <link rel="self" href="..." />
     <link rel="parent" href="..." />
     <link rel="delete" href="..." />
@@ -123,7 +123,7 @@ Content-Type: application/vnd.huddle.data+json
                     { "rel": "alternate", "href": "..", "type": "text/html" }
                 ]
             }],
-            "created": "Thu, 15 Sep 2016 12:38:28 GMT",
+            "createdDate": "Thu, 15 Sep 2016 12:38:28 GMT",
             "links": [
                 { "rel": "self", "href": "..." },
                 { "rel": "parent", "href": "..." },
@@ -151,7 +151,7 @@ Content-Type: application/vnd.huddle.data+xml
                 <link rel="avatar" href="..." type="image/jpg" />
                 <link rel="alternate" href="..." type="text/html" />
             </actor> 
-            <created>2007-10-10T09:02:17Z</created>
+            <createdDate>2007-10-10T09:02:17Z</createdDate>
             <link rel="self" href="..." />
             <link rel="parent" href="..." />
             <link rel="delete" href="..." />
