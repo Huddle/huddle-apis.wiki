@@ -181,6 +181,7 @@ regardless of [Workspace](Workspace).
 Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
 ```http
 GET /tasks?pagesize=50&skip=50&sort=title,asc&earliestduedate=2016-08-13&latestduedate=2016-09-01&statuses=NotStarted,Complete
+```
 
 | **Parameter** | **Default value**                     | **Additional notes** |
 |:--------------|:--------------------------------------|:---------------------|
