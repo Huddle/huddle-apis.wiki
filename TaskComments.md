@@ -6,8 +6,8 @@ The Task Comments API is in Alpha
 # Status #
 | **Operation**                                                   | **Status** |
 |:----------------------------------------------------------------|:-----------|
-| [Retrieve a comment(#retrieve-a-comment)                        |      Alpha |
-| [Retrieve all comments on a task(#retrieve-all-comments-on-a-task) |   Alpha |
+| [Retrieve a comment](#retrieve-a-comment)                       |      Alpha |
+| [Retrieve all comments on a task](#retrieve-all-comments-on-a-task) |  Alpha |
 | [Add a comment to a task](#add-a-comment-to-a-task)             |      Alpha |
 | [Delete a comment](#delete-a-comment)                           |      Alpha |
 
