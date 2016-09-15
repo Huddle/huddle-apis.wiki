@@ -400,7 +400,7 @@ HTTP/1.1 204 No Content
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
 | Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
-| Task is not deleted                                   | `400 Bad Request` |                    `BadRequest` |
+| Task is not deleted                                   |    `409 Conflict` |              `ObjectNotDeleted` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
 | Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
