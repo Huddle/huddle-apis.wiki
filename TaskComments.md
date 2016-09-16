@@ -102,7 +102,7 @@ Content-Type: application/vnd.huddle.data+xml
   <items>
     <comment>
       <link rel="self" href="..."/>
-      ... other comment elemts ...
+      ... other comment elements ...
     </comment>
   </items>
 </comments>
