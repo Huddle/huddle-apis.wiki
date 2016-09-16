@@ -1,5 +1,5 @@
 # Summary
-Manage Assignment of [Task](FileRequest) to [User](User) so that File Request users can .
+Assignment of [Users](User) to [Tasks](FileRequest), can be used to indicate who should fulfill a File Request.
 
 ## Alpha warning ##
 The Task Assignment API is in Alpha
@@ -50,7 +50,7 @@ Content-Type: application/vnd.huddle.data+json
             { "rel": "parent", "href": "..." },
             { "rel": "delete", "href": "..." }
         ],
-        "createdDate": "Thu, 15 Sep 2016 12:38:28 GMT",
+        "created": "Thu, 15 Sep 2016 12:38:28 GMT",
         "actors": [{
             "name": "Jimmy Snake",
             "email": "jimmy.snake@example.com",
@@ -88,7 +88,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="self" href="..." />
             <link rel="parent" href="..." />
             <link rel="delete" href="..." />
-            <createdDate>2007-10-10T09:02:17Z</createdDate>
+            <created>2007-10-10T09:02:17Z</created>
             <actor name="Peter Gibson" email="peter.gibson@example.com" rel="assignee">
                 <link rel="self" href="..." />
                 <link rel="avatar" href="..." type="image/jpg" />
@@ -206,7 +206,7 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "parent", "href": "..." },
         { "rel": "delete", "href": "..." }
     ],
-    "createdDate": "Thu, 15 Sep 2016 12:38:28 GMT",
+    "created": "Thu, 15 Sep 2016 12:38:28 GMT",
     "actors": [{
         "name": "Jimmy Snake",
         "email": "jimmy.snake@example.com",
@@ -239,7 +239,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="self" href="..." />
     <link rel="parent" href="..." />
     <link rel="delete" href="..." />
-    <createdDate>2007-10-10T09:02:17Z</createdDate>
+    <created>2007-10-10T09:02:17Z</created>
     <actor name="Peter Gibson" email="peter.gibson@example.com" rel="assignee">
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
