@@ -39,7 +39,7 @@ Content-Type: application/vnd.huddle.data+json
     "actors": [{
         "name": "Jimmy Snake",
         "email": "jimmy.snake@example.com",
-        "rel": "owner",
+        "rel": "attacher",
         "links": [
             { "rel": "self", "href": ".." },
             { "rel": "avatar", "href": "..", "type": "img/jpeg" },
