@@ -266,3 +266,31 @@ Content-Type: application/vnd.huddle.data+xml
 
 
 ## Un-assign task from user
+
+### Example
+#### Request
+```http
+DELETE /tasks/12345/assignment/23 HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response
+If successful, this method will return an empty response with a No Content status code.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 204 No Content
+```
+
+### Error Responses ###
+
+| **Case**                                              | **Response Code** |                **Error Code** |
+|-------------------------------------------------------|-------------------|-------------------------------|
+| Assignment does not exist                                   | `404 Not Found`   | `AssignmentNotFound`              |
+| assignment is deleted                                   | `404 Not Found`   | `AssignmentDeleted`              |
+| Task does not exist                                   | `404 Not Found`   | `TaskNotFound`              |
+| Task is deleted                                       | `404 Not Found`   | `TaskDeleted`              |
+| User is not a member of the Workspace                 | `403 Forbidden`   | `WorkspaceMembershipRequired` |
+| Workspace is locked                                   | `403 Forbidden`   | `WorkspaceLocked`             |
+| Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
+| Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
