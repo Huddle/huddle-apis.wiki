@@ -257,7 +257,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 {
   "title": "A new task",
   "status": "NotStarted",
-  "dueDate": "2011-05-10T00:00:00Z",
+  "dueDate": "2011-05-10",
   "links": [
     {
       "rel": "destination-folder",
@@ -316,7 +316,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 {
   "title": "A new task",
   "status": "InProgress",
-  "dueDate": "Mon, 15 Jun 2009 20:45:30 GMT"
+  "dueDate": "2009-06-15"
 }
 ```
 
