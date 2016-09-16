@@ -332,14 +332,15 @@ HTTP/1.1 204 No Content
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
-| Task does not exist                                   |   `404 Not Found` |                `TaskNotFound` |
+| Task does not exist                                   |   `404 Not Found` |                  `TaskNotFound` |
+| Task deleted                                          |   `404 Not Found` |                   `TaskDeleted` |
 | Title is missing or empty                             | `400 Bad Request` |                    `BadRequest` |
 | Status is missing or empty                            | `400 Bad Request` |                    `BadRequest` |
 | Any date is malformed                                 | `400 Bad Request` |                    `BadRequest` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
 | Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
-| Workspace is deleted                                  |   `404 Not Found` |                `WorkspaceDeleted` |
+| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
 
 ---
 
