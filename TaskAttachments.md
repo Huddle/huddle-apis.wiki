@@ -21,7 +21,7 @@ The Task Attachments API is in Alpha
 | `parent` | The URI of the [Task](Task).                        |       `GET` |
 | `delete` | The URI to delete the Attachment.               |      `DELETE` |
 | `document` | The URI to the attached [Document](Document).               |      `GET` |
-| `document-alternate` | The Web URL to the attached [Document](Document).               |      `GET` |
+
 ### Example
 #### Request
 ```http
@@ -51,8 +51,7 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
         { "rel": "delete", "href": "..." },
-        { "rel": "document", "href": "..." },
-        { "rel": "document-alternate", "href": "...", "type": "text/html" }
+        { "rel": "document", "href": "..." }
     ]
 }
 ```
@@ -73,7 +72,6 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="parent" href="..." />
     <link rel="delete" href="..." />
     <link rel="document" href="..." />
-    <link rel="document-alternate" href="..." type="text/html" />
 </attachment>
 ```
 ### Error Responses ###
@@ -128,8 +126,7 @@ Content-Type: application/vnd.huddle.data+json
                 { "rel": "self", "href": "..." },
                 { "rel": "parent", "href": "..." },
                 { "rel": "delete", "href": "..." },
-                { "rel": "document", "href": "..." },
-                { "rel": "document-alternate", "href": "...", "type": "text/html" }
+                { "rel": "document", "href": "..." }
             ]
     }]
 }
@@ -156,7 +153,6 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="parent" href="..." />
             <link rel="delete" href="..." />
             <link rel="document" href="..." />
-            <link rel="document-alternate" href="..." type="text/html" />
         </attachment>
     </items>
 </attachments>
