@@ -190,3 +190,4 @@ HTTP/1.1 204 No Content
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
 | Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
 | Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
+| User is not Comment Owner or Workspace Manager        |   `403 Forbidden` |       `InsufficientPermissions` |
