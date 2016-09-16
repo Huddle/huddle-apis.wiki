@@ -231,6 +231,7 @@ Location: /tasks/12345/assignments
 | Workspace is locked                                   | `403 Forbidden`   | `WorkspaceLocked`             |
 | Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
+| User is not the Task Owner or Workspace Manager         | `403 Forbidden`   | `InsufficientPermissions` |
 
 ## Un-assign task from user
 
@@ -261,3 +262,4 @@ HTTP/1.1 204 No Content
 | Workspace is locked                                   | `403 Forbidden`   | `WorkspaceLocked`             |
 | Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
+| User is not the Task Owner or Workspace Manager         | `403 Forbidden`   | `InsufficientPermissions` |
