@@ -384,7 +384,7 @@ Link: <...>;rel="restore"
 
 #### Request
 ```http
-DELETE /tasks/12345/restore HTTP/1.1
+PUT /tasks/12345/restore HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
