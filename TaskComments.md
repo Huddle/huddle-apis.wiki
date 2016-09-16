@@ -58,14 +58,14 @@ Content-Type: application/vnd.huddle.data+xml
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
-| Comment does not exist                                |   `404 Not Found` |                `ObjectNotFound` |
-| Comment is deleted                                    |   `404 Not Found` |                `ObjectNotFound` |
-| Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
-| Task is deleted                                       |   `404 Not Found` |                `ObjectNotFound` |
+| Comment does not exist                                |   `404 Not Found` |               `CommentNotFound` |
+| Comment is deleted                                    |   `404 Not Found` |                `CommentDeleted` |
+| Task does not exist                                   |   `404 Not Found` |                  `TaskNotFound` |
+| Task is deleted                                       |   `404 Not Found` |                   `TaskDeleted` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
-| Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceDeleted` |
-| Workspace is deleted                                  | `400 Bad Request` |                    `BadRequest` |
+| Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
+| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
 
 ---
 
@@ -113,12 +113,12 @@ Content-Type: application/vnd.huddle.data+xml
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
-| Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
-| Task is deleted                                       |   `404 Not Found` |                `ObjectNotFound` |
+| Task does not exist                                   |   `404 Not Found` |                  `TaskNotFound` |
+| Task is deleted                                       |   `404 Not Found` |                   `TaskDeleted` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
-| Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceDeleted` |
-| Workspace is deleted                                  | `400 Bad Request` |                    `BadRequest` |
+| Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
+| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
 
 ---
 
@@ -153,13 +153,12 @@ Location: /tasks/12345/comments/456
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
 | Content is missing or empty                           | `400 Bad Request` |                    `BadRequest` |
-| Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
-| Task is deleted                                       |   `404 Not Found` |                `ObjectNotFound` |
-| Workspace does not exist                              | `400 Bad Request` |                    `BadRequest` |
+| Task does not exist                                   |   `404 Not Found` |                  `TaskNotFound` |
+| Task is deleted                                       |   `404 Not Found` |                   `TaskDeleted` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
-| Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceDeleted` |
-| Workspace is deleted                                  | `400 Bad Request` |                    `BadRequest` |
+| Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
+| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
 
 ---
 
@@ -185,12 +184,11 @@ HTTP/1.1 204 No Content
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
-| Comment does not exist                                |   `404 Not Found` |                `ObjectNotFound` |
-| Comment is deleted                                    |   `404 Not Found` |                `ObjectNotFound` |
-| Task does not exist                                   |   `404 Not Found` |                `ObjectNotFound` |
-| Task is deleted                                       |   `404 Not Found` |                `ObjectNotFound` |
-| Workspace does not exist                              | `400 Bad Request` |                    `BadRequest` |
+| Comment does not exist                                |   `404 Not Found` |               `CommentNotFound` |
+| Comment is deleted                                    |   `404 Not Found` |                `CommentDeleted` |
+| Task does not exist                                   |   `404 Not Found` |                  `TaskNotFound` |
+| Task is deleted                                       |   `404 Not Found` |                   `TaskDeleted` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
-| Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceDeleted` |
-| Workspace is deleted                                  | `400 Bad Request` |                    `BadRequest` |
+| Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
+| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
