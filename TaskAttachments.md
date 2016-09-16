@@ -111,23 +111,11 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "create", "href": "..." } 
     ],
     "attachments": [{
-            "actors": [{
-                "name": "Jimmy Snake",
-                "email": "jimmy.snake@example.com",
-                "rel": "owner",
-                "links": [
-                    { "rel": "self", "href": ".." },
-                    { "rel": "avatar", "href": "..", "type": "img/jpeg" },
-                    { "rel": "alternate", "href": "..", "type": "text/html" }
-                ]
-            }],
-            "created": "Thu, 15 Sep 2016 12:38:28 GMT",
             "links": [
                 { "rel": "self", "href": "..." },
-                { "rel": "parent", "href": "..." },
-                { "rel": "delete", "href": "..." },
-                { "rel": "document", "href": "..." }
-            ]
+                ... other attachment links ...
+            ],
+            ... other attachment elements ...
     }]
 }
 ```
@@ -143,16 +131,8 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="create" href=".." />
     <items>
         <attachment>
-            <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
-                <link rel="self" href="..." />
-                <link rel="avatar" href="..." type="image/jpg" />
-                <link rel="alternate" href="..." type="text/html" />
-            </actor> 
-            <created>2007-10-10T09:02:17Z</created>
             <link rel="self" href="..." />
-            <link rel="parent" href="..." />
-            <link rel="delete" href="..." />
-            <link rel="document" href="..." />
+            ... other attachment elements ...
         </attachment>
     </items>
 </attachments>
