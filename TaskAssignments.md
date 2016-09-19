@@ -86,7 +86,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-    </actor> 
+    </actor>
 </assignment>
 ```
 ### Error Responses ###
@@ -127,7 +127,7 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
-        { "rel": "create", "href": "..." } 
+        { "rel": "create", "href": "..." }
     ],
     "assignments": [{
         "links": [
@@ -179,11 +179,15 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 [{
   "links":
     [{
-      "href": "...",
-      "rel": "user"
-    },{
-      "href": "...",
-      "rel": "user"
+      "rel": "assignee",
+      "href": "..."
+    }]
+},
+{
+  "links":
+    [{
+      "rel": "assignee",
+      "href": "..."
     }]
 }]
 ```
@@ -197,8 +201,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```xml
 <assignments>
     <assignment>
-        <link rel="user" href=".." />
-        <link rel="user" href=".." />
+        <link rel="assignee" href=".." />
+    </assignment>
+    <assignment>
+        <link rel="assignee" href=".." />
     </assignment>
 </assignments>
 

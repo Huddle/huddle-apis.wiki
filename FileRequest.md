@@ -258,20 +258,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   "title": "A new task",
   "status": "NotStarted",
   "dueDate": "2011-05-10",
-  "links": [
-    {
-      "rel": "destination-folder",
-      "href": "..."
-    }
-  ],
-  "workspace": {
-    "links": [
-      {
-        "rel": "self",
+  "links":
+    [{
+        "rel": "workspace",
         "href": "..."
-      }
-    ]
-  }
+    }, {
+        "rel": "destination-folder",
+        "href": "..."
+    }]
 }
 ```
 
