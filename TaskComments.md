@@ -69,7 +69,7 @@ Content-Type: application/vnd.huddle.data+xml
 ---
 
 ## Retrieve all comments on a task
-
+This is limited to your 500 most recent comments.
 ### Link relations ###
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
