@@ -102,7 +102,7 @@ Content-Type: application/vnd.huddle.data+xml
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`            |
 
 ## Retrieve assignments for a task
-
+This is limited to your 500 most recent assignments.
 ### Link relations
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
