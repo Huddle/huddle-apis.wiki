@@ -77,10 +77,6 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="avatar" href="..." type="image/jpg"/>
         <link rel="alternate" href="..." type="text/html"/>
     </actor>
-    <workspace title="My workspace">
-        <link rel="self" href="..."/>
-        <link rel="alternate" href="..." type="text/html"/>
-    </workspace>
 </task>
 ```
 
