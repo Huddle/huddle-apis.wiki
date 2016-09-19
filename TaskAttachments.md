@@ -62,7 +62,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ```xml
 <attachment>
-    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="attacher">
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
@@ -85,6 +85,7 @@ Content-Type: application/vnd.huddle.data+xml
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
 
 ## Retrieve all attachments on a task
+This is limited to your 500 most recent attachments.
 ### Link relations
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
