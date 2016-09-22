@@ -10,7 +10,6 @@ It is possible for a user to request approval of a [Document](Document) resource
 |:--------------|:-----------|
 |Retrieving approvals for a document|Beta        |
 |Creating or updating a document approval|Beta        |
-|Updating document approval due date|Beta        |
 |Updating document approval assignees|Beta        |
 |Updating document approval assignment status|Beta        |
 
@@ -39,84 +38,11 @@ Content-Type: application/vnd.huddle.data+xml
 <documentApprovals xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="files/documents/123/approvals" />
   <link rel="updateassigness" href="files/documents/123/approvals/updateassignees" />
-  <link rel="updateduedate" href="files/documents/123/approvals/updateduedate" />
   <link rel="approvalrequest" href="files/documents/123/approvals/request" />
   <link rel="parent" href="files/documents/123" />
   
   <status>Open</status>
   <dueDate>2007-10-10T09:02:17Z</dueDate>  
-  
-  <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
-    <link rel="self" href="..." />
-    <link rel="avatar" href="..." type="image/jpg" />
-    <link rel="alternate" href="..." type="text/html" />
-  </actor>  
-
-  <assignments>
-    <assignment>
-      <link rel="self" href="..." />     
-      <actor name="Peter Gibson" email="peter.gibson@example.com" rel="assignee">
-        <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
-        <link rel="alternate" href="..." type="text/html" />
-      </actor>  
-      <status>Complete</status>
-      <created>2007-10-10T09:02:17Z</created>
-      <completed>2007-10-10T09:02:17Z</completed>
-    </assignment>
-
-    <assignment>
-      <link rel="self" href="..." />
-      <link rel="edit" href="..." />
-      <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="assignee">
-        <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
-        <link rel="alternate" href="..." type="text/html" />
-      </actor>  
-      <status>Open</status>  
-      <created>2007-10-10T09:02:17Z</created>            
-    </assignment>
-  </assignments>
-
-</documentApprovals>
-```
-
-## Updating document approval due date ##
-
-The DocumentApprovals resource will advertise a link with @rel value of _updateduedate_. This allows you update the due date of the approval.
-
-### Example ###
-
-#### Request ####
-```
-POST files/documents/123/approvals/updateduedate HTTP/1.1
-Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-
-```
-<updateApprovalDueDate>
-  <message>Can you approve this please?</message>
-  <dueDate>2012-10-10T09:02:17Z</dueDate>
-</updateApprovalDueDate>
-```
-
-#### Response ####
-```
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml
-```
-
-```
-<documentApprovals xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="files/documents/123/approvals" />
-  <link rel="updateassigness" href="files/documents/123/approvals/updateassignees" />
-  <link rel="updateduedate" href="files/documents/123/approvals/updateduedate" />
-  <link rel="approvalrequest" href="files/documents/123/approvals/request" />
-  <link rel="parent" href="files/documents/123" />
-  
-  <status>Open</status>
-  <dueDate>2012-10-10T09:02:17Z</dueDate>  
   
   <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
     <link rel="self" href="..." />
@@ -186,7 +112,6 @@ Content-Type: application/vnd.huddle.data+xml
 <documentApprovals xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="files/documents/123/approvals" />
   <link rel="updateassigness" href="files/documents/123/approvals/updateassignees" />
-  <link rel="updateduedate" href="files/documents/123/approvals/updateduedate" />
   <link rel="approvalrequest" href="files/documents/123/approvals/request" />
   <link rel="parent" href="files/documents/123" />
   
@@ -293,7 +218,6 @@ Content-Type: application/vnd.huddle.data+xml
 <documentApprovals xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="files/documents/123/approvals" />
   <link rel="updateassigness" href="files/documents/123/approvals/updateassignees" />
-  <link rel="updateduedate" href="files/documents/123/approvals/updateduedate" />
   <link rel="approvalrequest" href="files/documents/123/approvals/request" />
   <link rel="parent" href="files/documents/123" />
   
@@ -387,7 +311,6 @@ Content-Location : http://api.huddle.net/....
   <link rel="self" href="documents/123/approvals" />
   <link rel="parent" href="documents/123" />
   <link rel="updateassigness" href="documents/123/approvals/updateassignees" />
-  <link rel="updateduedate" href="documents/123/approvals/updateduedate" />
   <link rel="approvalrequest" href="documents/123/approvals/request" />
 
   <status>Open</status>
@@ -442,7 +365,6 @@ Content-Location : http://api.huddle.net/....
   <link rel="self" href="documents/123/approvals" />
   <link rel="parent" href="documents/123" />
   <link rel="updateassigness" href="documents/123/approvals/updateassignees" />
-  <link rel="updateduedate" href="documents/123/approvals/updateduedate" />
   <link rel="approvalrequest" href="documents/123/approvals/request" />
 
   <status>Open</status>
@@ -489,7 +411,6 @@ Content-Location : http://api.huddle.net/....
   <link rel="self" href="documents/123/approvals" />
   <link rel="parent" href="documents/123" />
   <link rel="updateassigness" href="documents/123/approvals/updateassignees" />
-  <link rel="updateduedate" href="documents/123/approvals/updateduedate" />
   <link rel="approvalrequest" href="documents/123/approvals/request" />
 
   <status>Open</status>
@@ -535,7 +456,6 @@ Content-Location : http://api.huddle.net/....
   <link rel="self" href="documents/123/approvals" />
   <link rel="parent" href="documents/123" />
   <link rel="updateassigness" href="documents/123/approvals/updateassignees" />
-  <link rel="updateduedate" href="documents/123/approvals/updateduedate" />
   <link rel="approvalrequest" href="documents/123/approvals/request" />
 
   <status>Open</status>
@@ -594,7 +514,6 @@ Content-Location : http://api.huddle.net/....
 | self     | The current URI of this DocumentApprovals resource. | GET         |
 | parent   | Retrieves the [document](Document) that this resource belongs to. | GET         |
 | updateassignees | Used to replace the assignee list for the approval of the document. | POST        |
-| updateduedate | Used to update the due date for approval of the document. | POST        |
 | edit (for the assignment element) | If the authenticated user has an approval assignment, this link can be used to edit the status of that assignment. This link will be present on the relevant assignment. | POST        |
 
 ## Schema ##
