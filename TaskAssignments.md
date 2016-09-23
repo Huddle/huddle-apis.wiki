@@ -27,7 +27,7 @@ The Task Assignment API is in Alpha
 ### Example
 #### Request
 ```http
-GET /tasks/12345/assignment/23 HTTP/1.1
+GET /tasks/12345/assignments/23 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -220,7 +220,7 @@ HTTP/1.1 201 Created
 Location: /tasks/12345/assignments/1
 ```
 
-##### When multiple assignments is made
+##### When multiple assignments are made
 ```http
 HTTP/1.1 201 Created
 Location: /tasks/12345/assignments
@@ -244,7 +244,7 @@ Location: /tasks/12345/assignments
 ### Example
 #### Request
 ```http
-DELETE /tasks/12345/assignment/23 HTTP/1.1
+DELETE /tasks/12345/assignments/23 HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
