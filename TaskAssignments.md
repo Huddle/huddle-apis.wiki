@@ -93,10 +93,9 @@ Content-Type: application/vnd.huddle.data+xml
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
-| Task does not exist                                   | `404 Not Found`   | `TaskNotFound`                |
 | Assignment does not exist                             | `404 Not Found`   | `AssignmentNotFound`          |
+| Task does not exist                                   | `404 Not Found`   | `TaskNotFound`                |
 | Task is deleted                                       | `404 Not Found`   | `TaskDeleted`                 |
-| Assignment is deleted                                 | `404 Not Found`   | `AssignmentDeleted`           |
 | User is not a member of the Workspace                 | `403 Forbidden`   | `WorkspaceMembershipRequired` |
 | Workspace is locked                                   | `403 Forbidden`   | `WorkspaceLocked`             |
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`            |
@@ -262,7 +261,6 @@ HTTP/1.1 204 No Content
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
 | Assignment does not exist                                   | `404 Not Found`   | `AssignmentNotFound`              |
-| assignment is deleted                                   | `409 Conflict`   | `AssignmentDeleted`              |
 | Task does not exist                                   | `404 Not Found`   | `TaskNotFound`              |
 | Task is deleted                                       | `404 Not Found`   | `TaskDeleted`              |
 | User is not a member of the Workspace                 | `403 Forbidden`   | `WorkspaceMembershipRequired` |
