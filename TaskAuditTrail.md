@@ -17,6 +17,7 @@ The Task Audit Trail API is in Alpha
 |:---------|:----------------------------------------------------|:------------|
 | `self`   | The URI of the Audit Trail.                         |       `GET` |
 | `parent` | The URI of the [Task](Task).                        |       `GET` |
+| `workspace` | The URI of the [Workspace](Workspace).           |       `GET` |
 
 ### Example
 
@@ -64,5 +65,4 @@ Content-Type: application/vnd.huddle.data+xml
 | Task is deleted                                       |   `404 Not Found` |                `ObjectNotFound` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
-| Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceDeleted` |
 | Workspace is deleted                                  | `400 Bad Request` |                    `BadRequest` |
