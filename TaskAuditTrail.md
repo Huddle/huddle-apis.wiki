@@ -39,9 +39,12 @@ Content-Type: application/vnd.huddle.data+xml
 <auditTrail>
   <link rel="self" href="..." />
   <link rel="parent" href="..." />
+  <link rel="workspace" href="..." />
   <items>
     <auditEntry>
-      [ fields tbd ]
+      <type>TaskCreated</type>
+      <timeStamp>2007-10-10T09:02:17Z</timeStamp>
+      <clientId>my.huddle<clientId>
       <actor name="Peter Gibson" email="peter.gibson@example.com">
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
