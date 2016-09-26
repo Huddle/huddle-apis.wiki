@@ -223,7 +223,6 @@ HTTP/1.1 204 No Content
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
 | Attachment does not exist                                   | `404 Not Found`   | `AttachmentNotFound`              |
-| Attachment is deleted                                   | `404 Not Found`   | `AttachmentDeleted`              |
 | Task does not exist                                   | `404 Not Found`   | `TaskNotFound`              |
 | Task is deleted                                       | `404 Not Found`   | `TaskDeleted`              |
 | User is not a member of the Workspace                 | `403 Forbidden`   | `WorkspaceMembershipRequired` |
