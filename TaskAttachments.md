@@ -78,6 +78,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
+| Attachment does not exist                             | `404 Not Found`   | `AttachmentNotFound`              |
 | Task does not exist                                   | `404 Not Found`   | `TaskNotFound`              |
 | Task is deleted                                       | `404 Not Found`   | `TaskDeleted`              |
 | User is not a member of the Workspace                 | `403 Forbidden`   | `WorkspaceMembershipRequired` |
