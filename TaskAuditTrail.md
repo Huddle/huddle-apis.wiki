@@ -18,6 +18,10 @@ The Task Audit Trail API is in Alpha
 | `self`   | The URI of the Audit Trail.                         |       `GET` |
 | `parent` | The URI of the [Task](Task).                        |       `GET` |
 | `workspace` | The URI of the [Workspace](Workspace).           |       `GET` |
+| `current`| The URI of the current page.                        |       `GET` |
+| `first`  | The URI of the first page.                          |       `GET` |
+| `next`   | The URI of the next page.                           |       `GET` |
+| `prev`   | The URI of the previous page.                       |       `GET` |
 
 ### Example
 
@@ -41,6 +45,10 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="self" href="..." />
   <link rel="parent" href="..." />
   <link rel="workspace" href="..." />
+  <link rel="current" href="..." />
+  <link rel="first" href="..." />
+  <link rel="prev" href="..." />
+  <link rel="next" href="..." />
   <items>
     <auditEntry>
       <type>TaskCreated</type>
