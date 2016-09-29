@@ -108,6 +108,7 @@ GET /tasks/workspace/123?pagesize=50&skip=50&sort=title,asc&earliestduedate=2016
 | `sort`        | `duedate,desc` | Avalable fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
 | `earliestduedate` | | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `latestduedate` |   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
+| `attacheddocuments` | | `none`, `any`, or a comma separated list of document ids, e.g. `10,20,30` |
 | `statuses`    | | Comma separated list of statuses. Available statuses: `NotStarted`, `InProgress`, `Complete` |
 
 All filters are disabled by default.
