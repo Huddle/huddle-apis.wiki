@@ -79,12 +79,12 @@ Content-Type: application/vnd.huddle.data+xml
     <created>2007-10-10T09:02:17Z</created>
     <actor name="Peter Gibson" email="peter.gibson@example.com" rel="assignee">
         <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="avatar" href="..." type="image/jpeg" />
         <link rel="alternate" href="..." type="text/html" />
     </actor>
     <actor name="JOhn Dow" email="john.doe@example.com" rel="assigner">
         <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="avatar" href="..." type="image/jpeg" />
         <link rel="alternate" href="..." type="text/html" />
     </actor>
 </assignment>

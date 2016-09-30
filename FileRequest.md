@@ -69,12 +69,12 @@ Content-Type: application/vnd.huddle.data+xml
     <status>NotStarted</status>
     <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
         <link rel="self" href="..."/>
-        <link rel="avatar" href="..." type="image/jpg"/>
+        <link rel="avatar" href="..." type="image/jpeg"/>
         <link rel="alternate" href="..." type="text/html"/>
     </actor>
     <actor name="Barry Potter" email="barry.potter@example.com" rel="completed-by">
         <link rel="self" href="..."/>
-        <link rel="avatar" href="..." type="image/jpg"/>
+        <link rel="avatar" href="..." type="image/jpeg"/>
         <link rel="alternate" href="..." type="text/html"/>
     </actor>
 </task>

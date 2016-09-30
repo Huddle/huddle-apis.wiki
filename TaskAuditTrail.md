@@ -56,7 +56,7 @@ Content-Type: application/vnd.huddle.data+xml
       <clientId>my.huddle<clientId>
       <actor name="Peter Gibson" email="peter.gibson@example.com">
         <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="avatar" href="..." type="image/jpeg" />
         <link rel="alternate" href="..." type="text/html" />
       </actor>
     </auditEntry>

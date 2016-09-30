@@ -64,9 +64,9 @@ Content-Type: application/vnd.huddle.data+xml
 <attachment>
     <actor name="Peter Gibson" email="peter.gibson@example.com" rel="attacher">
         <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="avatar" href="..." type="image/jpeg" />
         <link rel="alternate" href="..." type="text/html" />
-    </actor> 
+    </actor>
     <created>2007-10-10T09:02:17Z</created>
     <link rel="self" href="..." />
     <link rel="parent" href="..." />
@@ -110,7 +110,7 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
-        { "rel": "create", "href": "..." } 
+        { "rel": "create", "href": "..." }
     ],
     "attachments": [{
             "links": [
