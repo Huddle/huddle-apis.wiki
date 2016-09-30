@@ -42,7 +42,7 @@ Content-Type: application/vnd.huddle.data+json
         "rel": "attacher",
         "links": [
             { "rel": "self", "href": ".." },
-            { "rel": "avatar", "href": "..", "type": "img/jpeg" },
+            { "rel": "avatar", "href": "..", "type": "image/jpeg" },
             { "rel": "alternate", "href": "..", "type": "text/html" }
         ]
     }],
