@@ -50,7 +50,7 @@ Content-Type: application/vnd.huddle.data+json
         "rel": "assignee",
         "links": [
             { "rel": "self", "href": ".." },
-            { "rel": "avatar", "href": "..", "type": "img/jpeg" },
+            { "rel": "avatar", "href": "..", "type": "image/jpeg" },
             { "rel": "alternate", "href": "..", "type": "text/html" }
         ]
     },{
@@ -59,7 +59,7 @@ Content-Type: application/vnd.huddle.data+json
         "rel": "assigner",
         "links": [
             { "rel": "self", "href": ".." },
-            { "rel": "avatar", "href": "..", "type": "img/jpeg" },
+            { "rel": "avatar", "href": "..", "type": "image/jpeg" },
             { "rel": "alternate", "href": "..", "type": "text/html" }
         ]
     }]
