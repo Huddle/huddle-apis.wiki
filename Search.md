@@ -6,6 +6,7 @@ Search for document and folders
 * [Operations](#operations)
     * [Searching for a document](#searchdocument)
     * [Searching for a folder](#searchfolder)
+    * [Searching for a task](#searchtask)
     * [Parameters](#parameters)
     * [Properties](#properties)
     * [Link relations](#link relations)
@@ -22,6 +23,7 @@ Search for document and folders
 |:--------------|:--------------|
 |Searching for a document| Beta |
 |Searching for a folder  | Beta |
+|Searching for a task    | Beta |
 |Query Language          | Beta |
 
 # Operations #
@@ -148,11 +150,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
                		<links rel="avatar" href="https://..." />
                		<links rel="alternate" href="https://..." type="text/html" />
                 </actors>
-		<updated>Thu, 07 Feb 2013 12:12:58 GMT</updated>
-		<created>Thu, 06 Dec 2012 17:43:40 GMT</created>
-		<workspace title="workspace title">
-		        <links rel="self" href="https://..." />
-	        </workspace>
+		        <updated>Thu, 07 Feb 2013 12:12:58 GMT</updated>
+        		<created>Thu, 06 Dec 2012 17:43:40 GMT</created>
+        		<workspace title="workspace title">
+        		        <links rel="self" href="https://..." />
+	            </workspace>
             </folder>
         </result>
     </results>
@@ -170,6 +172,66 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ### Filter by workspaces ###
 
 The `workspaceids` parameter is optional. If you do not provide it search will return results from all the workspaces that the user has access to.
+
+## Searching for tasks ##
+
+When searching for tasks the response will be an array of results, each with a score, and the task that was found.
+
+### Example ###
+
+#### Request ####
+
+```http
+GET /tasks/events/search?query=something&workspaceid=1&from=2015-05-31T19%3A00%3A17%2B00%3A00 HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+```xml
+<search>
+    <link rel="self" href="..." />
+    <results>
+        <result> 
+            <links rel="self" href="..." />
+            <score>100</score>
+            <task title="something" description="task description">
+                <links rel="self" href="..." />
+                <links rel="alternate" href="http://my.huddle.net/workspace/469/tasks/123" type="text/html" />
+                <actor name="Task Owner" email="task.owner@huddle.net" rel="owner">
+               		<links rel="self" href="https://..." />
+               		<links rel="avatar" href="https://..." type="image/jpeg" />
+               		<links rel="alternate" href="https://..." type="text/html" />
+                </actor>
+                <actor name="Task Updater" email="task.updater@huddle.net" rel="updated-by">
+               		<links rel="self" href="https://..." />
+               		<links rel="avatar" href="https://..." type="image/jpeg" />
+               		<links rel="alternate" href="https://..." type="text/html" />
+                </actor>
+		        <updated>Thu, 07 Feb 2013 12:12:58 GMT</updated>
+		        <created>Thu, 06 Dec 2012 17:43:40 GMT</created>
+		        <workspace title="workspace title">
+		            <links rel="self" href="https://..." />
+	            </workspace>
+            </task>
+        </result>
+    </results>
+</search>
+```
+
+## Parameters ##
+| **Name** | **Description** | **Methods** | **Optional** |
+|:---------|:----------------|:------------|:-------------|
+| query    | The term to search for (truncates to 150 characters) | GET         | No           |
+| pagesize | The maximum number of elements to return, between 1 - 100. Default: 100 | GET         | Yes          |
+| workspaceids | A comma separated lists of workspace ids | GET         | Yes          |
+| from     | The date to start the search from in encoded ISO 8601 format | GET         | Yes          |
+
+### Filter by workspaces ###
+
+The `workspaceids` parameter is optional. If you do not provide it search will return results from all the workspaces that the user has access to.
+
 # Query Language #
 
 Wildcards `*` and `?` not supported.
