@@ -187,7 +187,7 @@ Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### XML Response ####
 
 ```xml
 <search>
@@ -209,6 +209,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
                		<links rel="avatar" href="https://..." type="image/jpeg" />
                		<links rel="alternate" href="https://..." type="text/html" />
                 </actor>
+                <status>NotStarted</status>
 		        <updated>Thu, 07 Feb 2013 12:12:58 GMT</updated>
 		        <created>Thu, 06 Dec 2012 17:43:40 GMT</created>
 		        <workspace title="workspace title">
@@ -218,6 +219,55 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
         </result>
     </results>
 </search>
+```
+
+#### JSON Response ####
+
+```json
+{
+    "results": [
+        "score": 100.0,
+        "task": {
+            "links": [
+                { "rel": "self", "href": "..." },
+                { "rel": "alternate", "href": "...", "type": "text/html" }
+            ],
+            "actors": [{
+                "name": "Jimmy Snake",
+                "email": "jimmy.snake@example.com",
+                "rel": "owner",
+                "links": [
+                    { "rel": "self", "href": ".." },
+                    { "rel": "avatar", "href": "..", "type": "image/jpeg" },
+                    { "rel": "alternate", "href": "..", "type": "text/html" }
+                ]
+            }, {
+                "name": "John Doe",
+                "email": "john.doe@example.com",
+                "rel": "updated-by",
+                "links": [
+                    { "rel": "self", "href": ".." },
+                    { "rel": "avatar", "href": "..", "type": "image/jpeg" },
+                    { "rel": "alternate", "href": "..", "type": "text/html" }
+                ]
+            }],
+            "title": "something",
+            "description": "task description",
+            "status": "NotStarted",
+            "created": "Thu, 07 Feb 2013 12:12:58 GMT",
+            "updated": "Thu, 06 Dec 2012 17:43:40 GMT",
+            "workspace" {
+                "title": "workspace title",
+                "links": [
+                    { "rel": "self", "href": "..." }
+                ]
+            }
+        }
+    ],
+    "links": [
+        { "rel": "self", "href": "..." }
+    ]
+}
 ```
 
 ## Parameters ##
