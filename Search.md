@@ -4,19 +4,19 @@ Search for document and folders
 
 * [Status](#status)
 * [Operations](#operations)
-    * [Searching for a document](#searchdocument)
-    * [Searching for a folder](#searchfolder)
-    * [Searching for a task](#SearchingForTasks)
+    * [Searching for documents](#searching-for-documents)
+    * [Searching for folders](#searching-for-folders)
+    * [Searching for tasks](#searching-for-tasks)
     * [Parameters](#parameters)
     * [Properties](#properties)
-    * [Link relations](#link relations)
+    * [Link relations](#link-relations)
     * [Schema](#schema)
-* [Query Language](#query language)
+* [Query Language](#query-language)
     * [Words](#words)
-    * [Boolean Operators](#boolean operators)
+    * [Boolean Operators](#boolean-operators)
     * [OR](#or)
     * [AND](#and)
-    * [Escaping Special Characters](#Escaping Special Characters)
+    * [Escaping Special Characters](#Escaping-Special-Characters)
 
 # Status #
 | **Operation** | **Status**    |
@@ -28,7 +28,7 @@ Search for document and folders
 
 # Operations #
 
-## Searching for a document ##
+## Searching for documents ##
 
 When searching for a document the response will be an array of results, each with a score, summary of what matched, and the document that was found.
 
