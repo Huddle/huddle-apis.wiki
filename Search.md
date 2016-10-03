@@ -6,7 +6,7 @@ Search for document and folders
 * [Operations](#operations)
     * [Searching for a document](#searchdocument)
     * [Searching for a folder](#searchfolder)
-    * [Searching for a task](#searchtask)
+    * [Searching for a task](#SearchingForATask)
     * [Parameters](#parameters)
     * [Properties](#properties)
     * [Link relations](#link relations)
