@@ -140,7 +140,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     <link rel="self" href="..." />
     <results>
         <result> 
-            <links rel="self" href="..." />
             <score>100</score>
             <folder title="something" description="folder description">
                 <links rel="self" href="..." />
