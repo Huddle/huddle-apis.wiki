@@ -225,7 +225,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 ```json
 {
-    "results": [
+    "results": [{
         "score": 100.0,
         "task": {
             "links": [
@@ -256,14 +256,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
             "status": "NotStarted",
             "created": "Thu, 07 Feb 2013 12:12:58 GMT",
             "updated": "Thu, 06 Dec 2012 17:43:40 GMT",
-            "workspace" {
+            "workspace": {
                 "title": "workspace title",
                 "links": [
                     { "rel": "self", "href": "..." }
                 ]
             }
         }
-    ],
+    }],
     "links": [
         { "rel": "self", "href": "..." }
     ]
