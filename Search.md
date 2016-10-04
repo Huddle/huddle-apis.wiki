@@ -174,7 +174,7 @@ The `workspaceids` parameter is optional. If you do not provide it search will r
 
 ## Searching for tasks ##
 
-When searching for tasks the response will be an array of results, each with a score, and the task that was found.
+When searching for tasks the response will be an array of results, each with a score, and the task that was found. The task's title, description and comments.
 
 ### Example ###
 
