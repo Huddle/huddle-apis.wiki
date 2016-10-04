@@ -203,7 +203,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
                		<links rel="avatar" href="https://..." type="image/jpeg" />
                		<links rel="alternate" href="https://..." type="text/html" />
                 </actor>
-                <actor name="Task Updater" email="task.updater@huddle.net" rel="updated-by">
+                <actor name="Task Updater" email="task.updater@huddle.net" rel="updater">
                		<links rel="self" href="https://..." />
                		<links rel="avatar" href="https://..." type="image/jpeg" />
                		<links rel="alternate" href="https://..." type="text/html" />
