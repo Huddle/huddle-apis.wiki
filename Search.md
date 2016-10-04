@@ -242,7 +242,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
             }, {
                 "name": "John Doe",
                 "email": "john.doe@example.com",
-                "rel": "updated-by",
+                "rel": "updater",
                 "links": [
                     { "rel": "self", "href": ".." },
                     { "rel": "avatar", "href": "..", "type": "image/jpeg" },
