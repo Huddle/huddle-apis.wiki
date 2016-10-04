@@ -128,7 +128,7 @@ When searching for folders the response will be an array of results, each with a
 #### Request ####
 
 ```http
-GET /files/search/folders?query=something&workspaceid=1&from=2015-05-31T19%3A00%3A17%2B00%3A00 HTTP/1.1
+GET /files/search/folders?query=something&workspaceids=1&from=2015-05-31T19%3A00%3A17%2B00%3A00 HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -181,7 +181,7 @@ When searching for tasks the response will be an array of results, each with a s
 #### Request ####
 
 ```http
-GET /tasks/events/search?query=something&workspaceid=1&from=2015-05-31T19%3A00%3A17%2B00%3A00 HTTP/1.1
+GET /tasks/events/search?query=something&workspaceids=1&from=2015-05-31T19%3A00%3A17%2B00%3A00 HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
