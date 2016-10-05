@@ -81,6 +81,7 @@ If the company settings has not been created for a Company then a default templa
 ```
 PUT /identity/companies/123/settings/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
+Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
