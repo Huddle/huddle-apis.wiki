@@ -202,7 +202,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
                		<links rel="avatar" href="https://..." type="image/jpeg" />
                		<links rel="alternate" href="https://..." type="text/html" />
                 </actor>
-                <actor name="Task Updater" email="task.updater@huddle.net" rel="updater">
+                <actor name="Task Updater" email="task.updater@huddle.net" rel="updated-by">
                		<links rel="self" href="https://..." />
                		<links rel="avatar" href="https://..." type="image/jpeg" />
                		<links rel="alternate" href="https://..." type="text/html" />
@@ -212,6 +212,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 		        <created>Thu, 06 Dec 2012 17:43:40 GMT</created>
 		        <workspace title="workspace title">
 		            <links rel="self" href="https://..." />
+		            <links rel="alternate" href="https://..." type="text/html" />
 	            </workspace>
             </task>
         </result>
@@ -242,7 +243,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
             }, {
                 "name": "John Doe",
                 "email": "john.doe@example.com",
-                "rel": "updater",
+                "rel": "updated-by",
                 "links": [
                     { "rel": "self", "href": ".." },
                     { "rel": "avatar", "href": "..", "type": "image/jpeg" },
@@ -257,7 +258,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
             "workspace": {
                 "title": "workspace title",
                 "links": [
-                    { "rel": "self", "href": "..." }
+                    { "rel": "self", "href": "..." },
+                    { "rel": "alternate", "href": "...", "type": "text/html }
                 ]
             }
         }
