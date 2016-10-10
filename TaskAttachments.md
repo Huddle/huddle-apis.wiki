@@ -113,11 +113,11 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "create", "href": "..." }
     ],
     "attachments": [{
-            "links": [
-                { "rel": "self", "href": "..." },
-                ... other attachment links ...
-            ],
-            ... other attachment elements ...
+        "links": [
+            { "rel": "self", "href": "..." },
+            ... other attachment links ...
+        ],
+        ... other attachment elements ...
     }]
 }
 ```
