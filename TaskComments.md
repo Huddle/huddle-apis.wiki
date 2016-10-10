@@ -31,9 +31,36 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response
+#### JSON Response
 If successful, this method will return a response with an OK status code.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+```json
+{
+    "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "parent", "href": "..." },
+        { "rel": "delete", "href": "..." }
+    ],
+    "content": "This is a comment for the task.",
+    "actors": [{
+        "name": "Peter Gibson",
+        "email": "peter.gibson@example.com",
+        "rel": "owner",
+        "links": [
+            { "rel": "self", "href": ".." },
+            { "rel": "avatar", "href": "..", "type": "image/jpeg" },
+            { "rel": "alternate", "href": "..", "type": "text/html" }
+        ]
+    }]
+}
+```
+
+#### XML Response
 
 ```http
 HTTP/1.1 200 OK
@@ -41,16 +68,16 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ```xml
 <comment>
-  <link rel="self" href="..." />
-  <link rel="parent" href="..." />
-  <link rel="delete" href="..." />
-  <content>This is a comment for the task.</content>
-  <created>2007-10-10T09:02:17Z</created>
-  <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
     <link rel="self" href="..." />
-    <link rel="avatar" href="..." type="image/jpeg" />
-    <link rel="alternate" href="..." type="text/html" />
-  </actor>  
+    <link rel="parent" href="..." />
+    <link rel="delete" href="..." />
+    <content>This is a comment for the task.</content>
+    <created>2007-10-10T09:02:17Z</created>
+    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+        <link rel="self" href="..." />
+        <link rel="avatar" href="..." type="image/jpeg" />
+        <link rel="alternate" href="..." type="text/html" />
+    </actor>  
 </comment>
 ```
 
@@ -86,25 +113,46 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response
+#### JSON Response
 If successful, this method will return a response with an OK status code.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+```json
+{
+    "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "parent", "href": "..." },
+        { "rel": "create", "href": "..." }
+    ],
+    "comments": [{
+        "links": [
+            { "rel": "self", "href": "..." },
+            ... other comment links ...
+        ],
+        ... other comment elements ...
+    }]
+}
+```
+#### XML Response
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 ```xml
 <comments>
-  <link rel="self" href="..." />
-  <link rel="parent" href="..." />
-  <link rel="create" href="..." />
-  <items>
-    <comment>
-      <link rel="self" href="..."/>
-      ... other comment elements ...
-    </comment>
-  </items>
+    <link rel="self" href="..." />
+    <link rel="parent" href="..." />
+    <link rel="create" href="..." />
+    <items>
+        <comment>
+            <link rel="self" href="..."/>
+            ... other comment elements ...
+        </comment>
+    </items>
 </comments>
 ```
 
@@ -124,7 +172,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ### Example
 
-#### Request
+#### JSON Request
 ```http
 POST /tasks/12345/comments HTTP/1.1
 Content-Type: application/json
@@ -132,8 +180,20 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
 {
-  "content": "This is a comment for the task.",
+    "content": "This is a comment for the task.",
 }
+```
+
+#### XML Request
+```http
+POST /tasks/12345/comments HTTP/1.1
+Content-Type: application/xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```xml
+<comment>
+    <content>This is a comment for the task.</content>
+</comment>
 ```
 
 #### Response
