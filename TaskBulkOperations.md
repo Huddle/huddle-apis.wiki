@@ -13,6 +13,11 @@ The Task Bulk Operations API is in Alpha
 
 # Operations
 ## Bulk create tasks
+This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Elements that are not supplied will have sensible defaults inferred by the server. 
+
+To specify an element value to be the same across all of the tasks it should be added to the `defaults` element. The `title` element cannot be specified in the `defaults` element.
+
+The `defaults` can be overriden on a per task basis. The validation is the same as [creating a file request](FileRequest#create-a-file-request).
 
 ### Example
 #### JSON Request
@@ -24,6 +29,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```json
 {
   "defaults": {
+    "type": "FileRequest",
     "status": "NotStarted",
     "dueDate": "2011-05-10",
     "links": [
@@ -79,6 +85,8 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```
 
 ### Error Response (invalid defaults)
+If the defaults are invalid, then the errors will be shown as below. If there are also invalid tasks, the erorrs for them will not be shown.
+
 ```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
@@ -92,14 +100,14 @@ Content-Type: application/json
   ],
   "errors": [
     {
-      "field": "status",
+      "element": "status",
       "errorCode": "Invalid",
       "errorMessages": [
         "The specified status is not valid."
       ]
     },
     {
-      "field": "workspace",
+      "element": "workspace",
       "errorCode": "WorkspaceMembershipRequired",
       "errorMessages": [
         "User 12453213 is not a member of the Workspace."
@@ -110,6 +118,8 @@ Content-Type: application/json
 ```
 
 ### Error Response (invalid tasks)
+If there are invalid individual tasks, then the errors will be shown as below. The index in the request collection and the proposed task title are returned to aid identifying the erroneous task(s).
+
 ```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
@@ -127,14 +137,14 @@ Content-Type: application/json
       "title": "My second task",
       "errors": [
         {
-          "field": "dueDate",
+          "element": "dueDate",
           "errorCode": "Invalid",
           "errorMessages": [
             "The specified due date is not valid."
           ]
         },
         {
-          "field": "destination-folder",
+          "element": "destination-folder",
           "errorCode": "Invalid",
           "errorMessages": [
             "The specified destination-folder uri is not valid."
