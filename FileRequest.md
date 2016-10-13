@@ -288,8 +288,8 @@ Location: /tasks/12345
 | Any date is malformed                                 | `400 Bad Request` |                    `BadRequest` |
 | User is not a member of the Workspace                 | `400 Bad Request` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
-| Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceArchived` |
-| Workspace is deleted                                  | `400 Bad Request` |                    `WorkspaceDeleted` |
+| Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
+| Workspace is deleted                                  | `400 Bad Request` |              `WorkspaceDeleted` |
 
 ---
 
