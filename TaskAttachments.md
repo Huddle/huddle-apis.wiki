@@ -196,7 +196,7 @@ Location: /tasks/12345/attachments/1
 |-------------------------------------------------------|-------------------|-------------------------------|
 | Task does not exist                                   | `404 Not Found`   | `TaskNotFound`              |
 | Task is deleted                                       | `404 Not Found`   | `TaskDeleted`              |
-| Not a Document URI                                    | `400 Bad Request` | `BadRequest`                  |
+| Not a Document URI                                    | `400 Bad Request` | `Invalid`                  |
 | User is not a member of the Workspace                 | `403 Forbidden`   | `WorkspaceMembershipRequired` |
 | Workspace is locked                                   | `403 Forbidden`   | `WorkspaceLocked`             |
 | Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
