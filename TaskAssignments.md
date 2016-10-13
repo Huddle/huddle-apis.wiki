@@ -231,7 +231,7 @@ Location: /tasks/12345/assignments
 |-------------------------------------------------------|-------------------|-------------------------------|
 | Task does not exist                                   | `404 Not Found`   | `TaskNotFound`              |
 | Task is deleted                                       | `404 Not Found`   | `TaskDeleted`              |
-| Not a user URI                                        | `400 Bad Request` | `BadRequest`                  |
+| Not a user URI                                        | `400 Bad Request` | `Invalid`                  |
 | Assignee is not a member of the Workspace             | `400 Bad Request`   | `AssigneeWorkspaceMembershipRequired` |
 | Assigner is not a member of the Workspace             | `403 Forbidden`   | `WorkspaceMembershipRequired` |
 | Workspace is locked                                   | `403 Forbidden`   | `WorkspaceLocked`             |
