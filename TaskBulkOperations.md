@@ -94,7 +94,7 @@ Content-Type: application/json
 
 ```json
 {
-  "errorCode": "BulkRequestDefaultsInvalid",
+  "errorCode": "BulkOperationDefaultsInvalid",
   "errorMessages": [
     "The specified defaults are not valid."
   ],
@@ -127,7 +127,7 @@ Content-Type: application/json
 
 ```json
 {
-  "errorCode": "BulkRequestTasksInvalid",
+  "errorCode": "BulkOperationTasksInvalid",
   "errorMessages": [
     "There are one or more tasks with invalid fields."
   ],
@@ -160,8 +160,120 @@ Content-Type: application/json
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
-| Any error with default values                         | `400 Bad Request` |    `BulkRequestDefaultsInvalid` |
-| Any error with values in tasks                        | `400 Bad Request` |       `BulkRequestTasksInvalid` |
+| Any error with default values                         | `400 Bad Request` |    `BulkOperationDefaultsInvalid` |
+| Any error with values in tasks                        | `400 Bad Request` |       `BulkOperationTasksInvalid` |
 
 Refer to the error code documentation on the [Create file request endpoint](FileRequest#create-a-file-request)
+for individual field error codes.
+
+## Bulk edit tasks
+This endpoint allows the editing of multiple tasks at once to have the same values supplied in the `editTask` element. Values that are not supplied will not be updated. The validation is the same as [editing a file request](FileRequest#edit-a-file-request).
+
+The Tasks to be updated are supplied in the `links` collection.
+
+### Example
+#### JSON Request
+```http
+POST /tasks/bulk-edit HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```json
+{
+  "links": [
+      {
+        "rel": "task",
+        "href": "..."
+      },
+      {
+        "rel": "task",
+        "href": "..."
+      }
+    ],
+  "editTask": {
+    "title": "My new task",
+    "status": "InProgress",
+    "dueDate": "2011-05-10"
+  }
+}
+```
+
+#### Success Response
+The server responds with a 202 Accepted, and provides a `Location` header with the URI
+of the progress endpoint for that operation. Values for the `processingStatus` are
+`InProgress` and `Complete`.
+
+```http
+HTTP/1.1 202 Accepted
+Location: /tasks/bulk-edit/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
+```
+```json
+{
+    "processingStatus": "Complete"
+}
+```
+
+### Error Response (invalid EditTask element)
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+```
+
+```json
+{
+  "errorCode": "BulkOperationEditTaskInvalid",
+  "errorMessages": [
+    "The specified editTask element is not valid."
+  ],
+  "errors": [
+    {
+      "element": "status",
+      "errorCode": "Invalid",
+      "errorMessages": [
+        "The specified status is not valid."
+      ]
+    },
+    {
+      "element": "title",
+      "errorCode": "Invalid",
+      "errorMessages": [
+        "The title is too long."
+      ]
+    }
+  ]
+}
+```
+
+### Error Response (permission errors)
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+```
+
+```json
+{
+  "errorCode": "BulkOperationInsufficientPermissions",
+  "errorMessages": [
+    "You do not have permissions to edit all of the specified tasks."
+  ],
+  "errors": [
+    {
+      "link": { "rel": "task", "href": "..." },
+      "errorCode": "TaskDeleted",
+      "errorMessages": [
+        "The Task has been deleted."
+      ]
+    }
+  ]
+}
+```
+
+### Error Responses ###
+
+| **Case**                                              | **Response Code** |                  **Error Code** |
+|-------------------------------------------------------|-------------------|---------------------------------|
+| Any error with EditTask values                        | `400 Bad Request` |         `BulkOperationEditTaskInvalid` |
+| Any permission errors                  | `400 Bad Request` | `BulkOperationInsufficientPermissions` |
+
+Refer to the error code documentation on the [Edit file request endpoint](FileRequest#edit-a-file-request)
 for individual field error codes.
