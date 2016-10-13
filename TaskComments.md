@@ -210,7 +210,7 @@ Location: /tasks/12345/comments/456
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
-| Content is missing or empty                           | `400 Bad Request` |                    `BadRequest` |
+| Content is missing or empty                           | `400 Bad Request` |                       `Invalid` |
 | Task does not exist                                   |   `404 Not Found` |                  `TaskNotFound` |
 | Task is deleted                                       |   `404 Not Found` |                   `TaskDeleted` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
