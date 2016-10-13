@@ -13,6 +13,8 @@ The Task Bulk Operations API is in Alpha
 
 # Operations
 ## Bulk create tasks
+Limited to 500 tasks at once.
+
 This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server. 
 
 To specify an element value to be the same across all of the tasks it should be added to the `defaults` element. The `title` element cannot be specified in the `defaults` element.
@@ -167,6 +169,8 @@ Refer to the error code documentation on the [Create file request endpoint](File
 for individual field error codes.
 
 ## Bulk edit tasks
+Limited to 500 tasks at once.
+
 This endpoint allows the editing of multiple tasks at once to have the same values supplied in the `editTask` element. Values that are not supplied will not be updated. The validation is the same as [editing a file request](FileRequest#edit-a-file-request).
 
 The Tasks to be updated are supplied in the `links` collection.
