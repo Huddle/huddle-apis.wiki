@@ -281,11 +281,11 @@ Location: /tasks/12345
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
-| Title is missing or empty                             | `400 Bad Request` |                    `BadRequest` |
-| Status is missing or empty                            | `400 Bad Request` |                    `BadRequest` |
-| Destination Folder URI is malformed                   | `400 Bad Request` |                    `BadRequest` |
-| Workspace URI is malformed                            | `400 Bad Request` |                    `BadRequest` |
-| Any date is malformed                                 | `400 Bad Request` |                    `BadRequest` |
+| Title is missing or empty                             | `400 Bad Request` |                       `Invalid` |
+| Status is missing or empty                            | `400 Bad Request` |                       `Invalid` |
+| Destination Folder URI is malformed                   | `400 Bad Request` |                       `Invalid` |
+| Workspace URI is malformed                            | `400 Bad Request` |                       `Invalid` |
+| Any date is malformed                                 | `400 Bad Request` |                       `Invalid` |
 | User is not a member of the Workspace                 | `400 Bad Request` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
 | Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
@@ -325,9 +325,9 @@ HTTP/1.1 204 No Content
 |-------------------------------------------------------|-------------------|---------------------------------|
 | Task does not exist                                   |   `404 Not Found` |                  `TaskNotFound` |
 | Task deleted                                          |   `404 Not Found` |                   `TaskDeleted` |
-| Title is missing or empty                             | `400 Bad Request` |                    `BadRequest` |
-| Status is missing or empty                            | `400 Bad Request` |                    `BadRequest` |
-| Any date is malformed                                 | `400 Bad Request` |                    `BadRequest` |
+| Title is missing or empty                             | `400 Bad Request` |                       `Invalid` |
+| Status is missing or empty                            | `400 Bad Request` |                       `Invalid` |
+| Any date is malformed                                 | `400 Bad Request` |                       `Invalid` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
 | Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
