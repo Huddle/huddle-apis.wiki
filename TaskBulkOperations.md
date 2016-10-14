@@ -162,8 +162,9 @@ Content-Type: application/json
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
-| Any error with default values                         | `400 Bad Request` |    `BulkOperationDefaultsInvalid` |
-| Any error with values in tasks                        | `400 Bad Request` |       `BulkOperationTasksInvalid` |
+| Any error with default values                         | `400 Bad Request` |  `BulkOperationDefaultsInvalid` |
+| Any error with values in tasks                        | `400 Bad Request` |     `BulkOperationTasksInvalid` |
+| Too many Tasks                                        | `400 Bad Request` |    `BulkOperationLimitExceeded` |
 
 Refer to the error code documentation on the [Create file request endpoint](FileRequest#create-a-file-request)
 for individual field error codes.
@@ -276,8 +277,9 @@ Content-Type: application/json
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
-| Any error with EditTask values                        | `400 Bad Request` |         `BulkOperationEditTaskInvalid` |
-| Any permission errors                  | `400 Bad Request` | `BulkOperationInsufficientPermissions` |
+| Any error with EditTask values                        | `400 Bad Request` |     `BulkOperationEditTaskInvalid` |
+| Any permission errors                                 | `400 Bad Request` | `BulkOperationInsufficientPermissions` |
+| Too many Tasks                                        | `400 Bad Request` |    `BulkOperationLimitExceeded` |
 
 Refer to the error code documentation on the [Edit file request endpoint](FileRequest#edit-a-file-request)
 for individual field error codes.
