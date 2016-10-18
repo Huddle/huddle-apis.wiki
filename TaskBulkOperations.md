@@ -7,8 +7,8 @@ The Task Bulk Operations API is in Alpha.
 # Status #
 | **Operation**                                                   | **Status** | **Location** |
 |:----------------------------------------------------------------|:-----------|--------------|
-| [Bulk create tasks](#bulk-create-tasks)                         |      Alpha | Advertised on [retrieving all tasks](FileRequest#retrieve-all-file-requests-for-the-current-user) with rel `bulk-create`|
-| [Bulk edit tasks](#bulk-edit-tasks)                             |      Alpha | Advertised on [retrieving all tasks](FileRequest#retrieve-all-file-requests-for-the-current-user) with rel `bulk-edit`||
+| [Bulk create tasks](#bulk-create-tasks)                         |      Alpha | Advertised on [retrieving all tasks](FileRequest#link-relations-2) with rel `bulk-create`|
+| [Bulk edit tasks](#bulk-edit-tasks)                             |      Alpha | Advertised on [retrieving all tasks](FileRequest#link-relations-2) with rel `bulk-edit`||
 
 
 # Operations
