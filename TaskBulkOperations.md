@@ -13,7 +13,7 @@ The Task Bulk Operations API is in Alpha.
 
 # Operations
 ## Bulk create tasks
-Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permission then no Tasks will be created.
+Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permission then no Tasks will be created. All tasks must be created in the same workspace.
 
 This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server. 
 
@@ -49,13 +49,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     {
       "title": "My first task",
       "status": "InProgress",
-      "dueDate": "2020-08-10",
-      "links": [
-        {
-          "rel": "workspace",
-          "href": "..."
-        }
-      ]
+      "dueDate": "2020-08-10"
     },
     {
       "title": "My second task",
@@ -160,17 +154,18 @@ Content-Type: application/json
 
 ### Error Responses ###
 
-| **Case**                                              | **Response Code** |                  **Error Code** |
-|-------------------------------------------------------|-------------------|---------------------------------|
-| Any error with default values                         | `400 Bad Request` |  `BulkOperationDefaultsInvalid` |
-| Any error with values in tasks                        | `400 Bad Request` |     `BulkOperationTasksInvalid` |
-| Too many Tasks                                        | `400 Bad Request` |    `BulkOperationLimitExceeded` |
+| **Case**                                              | **Response Code** |                   **Error Code** |
+|-------------------------------------------------------|-------------------|----------------------------------|
+| Any error with default values                         | `400 Bad Request` |   `BulkOperationDefaultsInvalid` |
+| Any error with values in tasks                        | `400 Bad Request` |      `BulkOperationTasksInvalid` |
+| Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
+| Not all Tasks in the same Workspace                   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
 
 Refer to the error code documentation on the [Create file request endpoint](FileRequest#create-a-file-request)
 for individual field error codes.
 
 ## Bulk edit tasks
-Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permissions then no Tasks will be updated.
+Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permissions then no Tasks will be updated. All Tasks to be updated must be in the same Workspace.
 
 This endpoint allows the editing of multiple tasks at once to have the same values supplied in the `editTask` element. Values that are not supplied will not be updated. The validation is the same as [editing a file request](FileRequest#edit-a-file-request).
 
@@ -279,7 +274,8 @@ Content-Type: application/json
 |-------------------------------------------------------|-------------------|---------------------------------|
 | Any error with EditTask values                        | `400 Bad Request` |     `BulkOperationEditTaskInvalid` |
 | Any permission errors                                 | `400 Bad Request` | `BulkOperationInsufficientPermissions` |
-| Too many Tasks                                        | `400 Bad Request` |    `BulkOperationLimitExceeded` |
+| Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
+| Not all Tasks in the same Workspace                   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
 
 Refer to the error code documentation on the [Edit file request endpoint](FileRequest#edit-a-file-request)
 for individual field error codes.
