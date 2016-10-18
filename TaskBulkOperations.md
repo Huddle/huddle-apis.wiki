@@ -1,19 +1,19 @@
 # Summary
 
 ## Alpha warning ##
-The Task Bulk Operations API is in Alpha
+The Task Bulk Operations API is in Alpha.
 
 
 # Status #
-| **Operation**                                                   | **Status** |
-|:----------------------------------------------------------------|:-----------|
-| [Bulk create tasks](#bulk-create-tasks)                         |      Alpha |
-| [Bulk edit tasks](#bulk-edit-tasks)                             |      Alpha |
+| **Operation**                                                   | **Status** | **Location** |
+|:----------------------------------------------------------------|:-----------|--------------|
+| [Bulk create tasks](#bulk-create-tasks)                         |      Alpha | Advertised on [retrieving all tasks](FileRequest#retrieve-all-file-requests-for-the-current-user) with rel `bulk-create`|
+| [Bulk edit tasks](#bulk-edit-tasks)                             |      Alpha | Advertised on [retrieving all tasks](FileRequest#retrieve-all-file-requests-for-the-current-user) with rel `bulk-edit`||
 
 
 # Operations
 ## Bulk create tasks
-Limited to 500 tasks at once.
+Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permission then no Tasks will be created.
 
 This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server. 
 
@@ -170,7 +170,7 @@ Refer to the error code documentation on the [Create file request endpoint](File
 for individual field error codes.
 
 ## Bulk edit tasks
-Limited to 500 tasks at once.
+Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permissions then no Tasks will be updated.
 
 This endpoint allows the editing of multiple tasks at once to have the same values supplied in the `editTask` element. Values that are not supplied will not be updated. The validation is the same as [editing a file request](FileRequest#edit-a-file-request).
 
