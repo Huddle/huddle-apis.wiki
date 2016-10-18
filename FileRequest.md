@@ -125,6 +125,9 @@ Use these links to navigate between pages.
 | `first`  | The URI of the first page, using the specified sort order and filters. | `GET` |
 | `next`   | The URI of the next page, using the specified sort order and filters. | `GET` |
 | `prev`   | The URI of the previous page, using the specified sort order and filters. | `GET` |
+| `create` | The URI to create Tasks | `POST` |
+| `bulk-create` | The URI to bulk create Tasks | `POST` |
+| `bulk-edit` | The URI to bulk edit Tasks | `POST` |
 
 ### Example
 
@@ -204,6 +207,9 @@ Use these links to navigate between pages.
 | `first`  | The URI of the first page, using the specified sort order and filters. | `GET` |
 | `next`   | The URI of the next page, using the specified sort order and filters. | `GET` |
 | `prev`   | The URI of the previous page, using the specified sort order and filters. | `GET` |
+| `create` | The URI to create Tasks | `POST` |
+| `bulk-create` | The URI to bulk create Tasks | `POST` |
+| `bulk-edit` | The URI to bulk edit Tasks | `POST` |
 
 ### Example
 
