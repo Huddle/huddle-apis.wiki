@@ -129,6 +129,7 @@ Content-Type: application/json
 |-------------------------------------------------------|-------------------|----------------------------------|
 | Any error with default values                         | `400 Bad Request` |   `BulkOperationDefaultsInvalid` |
 | Any error with values in tasks                        | `400 Bad Request` |      `BulkOperationTasksInvalid` |
+| No Tasks                                              | `400 Bad Request` |                        `Invalid` |
 | Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |    `WorkspaceMembershipRequired` |
 | Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceArchived` |
@@ -234,6 +235,7 @@ Content-Type: application/json
 | Any permission errors                                 |   `403 Forbidden` |        `InsufficientPermissions` |
 | Any Tasks deleted or do not exist                     |   `403 Forbidden` |                       `NotFound` |
 | Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
+| No Tasks                                              | `400 Bad Request` |                        `Invalid` |
 | Not all Tasks in the same Workspace                   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |    `WorkspaceMembershipRequired` |
 | Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceArchived` |
