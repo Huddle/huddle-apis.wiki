@@ -17,7 +17,7 @@ Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficie
 
 This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server. 
 
-To specify an element value to be the same across all of the tasks it should be added to the `defaults` element. The `title` element cannot be specified in the `defaults` element.
+To specify an element value to be the same across all of the tasks it should be added to the `defaults` element. The `workspace` link must be supplied in the `defaults` element. The `title` element cannot be specified in the `defaults` element.
 
 The `defaults` can be overriden on a per task basis. The validation is the same as [creating a file request](FileRequest#create-a-file-request).
 
@@ -81,34 +81,17 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```
 
 ### Error Response (invalid defaults)
-If the defaults are invalid, then the errors will be shown as below. If there are also invalid tasks, the erorrs for them will not be shown.
+If the defaults are invalid, then the errors will be shown as below using the [standard error responses](ErrorHandling) . If there are also invalid tasks, the errors for them will not be shown.
 
 ```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
 ```
-
 ```json
 {
   "errorCode": "BulkOperationDefaultsInvalid",
   "errorMessages": [
-    "The specified defaults are not valid."
-  ],
-  "errors": [
-    {
-      "element": "status",
-      "errorCode": "Invalid",
-      "errorMessages": [
-        "The specified status is not valid."
-      ]
-    },
-    {
-      "element": "workspace",
-      "errorCode": "WorkspaceMembershipRequired",
-      "errorMessages": [
-        "User 12453213 is not a member of the Workspace."
-      ]
-    }
+    "The specified status is not valid."
   ]
 }
 ```
@@ -131,21 +114,9 @@ Content-Type: application/json
     {
       "index": 1,
       "title": "My second task",
-      "errors": [
-        {
-          "element": "dueDate",
-          "errorCode": "Invalid",
-          "errorMessages": [
-            "The specified due date is not valid."
-          ]
-        },
-        {
-          "element": "destination-folder",
-          "errorCode": "Invalid",
-          "errorMessages": [
-            "The specified destination-folder uri is not valid."
-          ]
-        }
+      "errorCode": "Invalid",
+      "errorMessages": [
+        "The specified due date is not valid."
       ]
     }
   ]
@@ -159,7 +130,10 @@ Content-Type: application/json
 | Any error with default values                         | `400 Bad Request` |   `BulkOperationDefaultsInvalid` |
 | Any error with values in tasks                        | `400 Bad Request` |      `BulkOperationTasksInvalid` |
 | Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
-| Not all Tasks in the same Workspace                   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
+| User is not a member of the Workspace                 |   `403 Forbidden` |    `WorkspaceMembershipRequired` |
+| Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceArchived` |
+| Workspace is locked                                   |   `403 Forbidden` |                `WorkspaceLocked` |
+| Workspace is deleted                                  |   `404 Not Found` |               `WorkspaceDeleted` |
 
 Refer to the error code documentation on the [Create file request endpoint](FileRequest#create-a-file-request)
 for individual field error codes.
@@ -223,36 +197,20 @@ Content-Type: application/json
 {
   "errorCode": "BulkOperationEditTaskInvalid",
   "errorMessages": [
-    "The specified editTask element is not valid."
-  ],
-  "errors": [
-    {
-      "element": "status",
-      "errorCode": "Invalid",
-      "errorMessages": [
-        "The specified status is not valid."
-      ]
-    },
-    {
-      "element": "title",
-      "errorCode": "Invalid",
-      "errorMessages": [
-        "The title is too long."
-      ]
-    }
+    "The specified status is not valid."
   ]
 }
 ```
 
 ### Error Response (permission errors)
 ```http
-HTTP/1.1 400 Bad Request
+HTTP/1.1 403 Forbidden
 Content-Type: application/json
 ```
 
 ```json
 {
-  "errorCode": "BulkOperationInsufficientPermissions",
+  "errorCode": "NotFound",
   "errorMessages": [
     "You do not have permissions to edit all of the specified tasks."
   ],
@@ -270,12 +228,17 @@ Content-Type: application/json
 
 ### Error Responses ###
 
-| **Case**                                              | **Response Code** |                  **Error Code** |
-|-------------------------------------------------------|-------------------|---------------------------------|
-| Any error with EditTask values                        | `400 Bad Request` |     `BulkOperationEditTaskInvalid` |
-| Any permission errors                                 | `400 Bad Request` | `BulkOperationInsufficientPermissions` |
+| **Case**                                              | **Response Code** |                   **Error Code** |
+|-------------------------------------------------------|-------------------|----------------------------------|
+| Any error with EditTask values                        | `400 Bad Request` |   `BulkOperationEditTaskInvalid` |
+| Any permission errors                                 |   `403 Forbidden` |        `InsufficientPermissions` |
+| Any Tasks deleted or do not exist                     |   `403 Forbidden` |                       `NotFound` |
 | Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
 | Not all Tasks in the same Workspace                   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
+| User is not a member of the Workspace                 |   `403 Forbidden` |    `WorkspaceMembershipRequired` |
+| Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceArchived` |
+| Workspace is locked                                   |   `403 Forbidden` |                `WorkspaceLocked` |
+| Workspace is deleted                                  |   `404 Not Found` |               `WorkspaceDeleted` |
 
 Refer to the error code documentation on the [Edit file request endpoint](FileRequest#edit-a-file-request)
 for individual field error codes.
