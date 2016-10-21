@@ -79,7 +79,7 @@ Issue `GET` requests against the advertised progress endpoint to determine the s
 the bulk operation. Values for the `processingStatus` are `InProgress` and `Complete`.
 
 ```http
-HTTP/1.1 200 Ok
+HTTP/1.1 200 OK
 Content-Type: application/json
 ```
 ```json
@@ -195,7 +195,7 @@ Issue `GET` requests against the advertised progress endpoint to determine the s
 the bulk operation. Values for the `processingStatus` are `InProgress` and `Complete`.
 
 ```http
-HTTP/1.1 200 Ok
+HTTP/1.1 200 OK
 Content-Type: application/json
 ```
 ```json
