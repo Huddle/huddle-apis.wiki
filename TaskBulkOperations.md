@@ -15,7 +15,7 @@ The Task Bulk Operations API is in Alpha.
 ## Bulk create tasks
 Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permission then no Tasks will be created. All tasks must be created in the same workspace.
 
-This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server. 
+This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server.
 
 To specify an element value to be the same across all of the tasks it should be added to the `defaults` element. The `workspace` link must be supplied in the `defaults` element. The `title` element cannot be specified in the `defaults` element.
 
@@ -26,6 +26,7 @@ The `defaults` can be overriden on a per task basis. The validation is the same 
 ```http
 POST /tasks/bulk-create HTTP/1.1
 Accept: application/vnd.huddle.data+json
+Content-Type: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
@@ -67,12 +68,19 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Success Response
 The server responds with a 202 Accepted, and provides a `Location` header with the URI
-of the progress endpoint for that operation. Values for the `processingStatus` are
-`InProgress` and `Complete`.
+of the progress endpoint for that operation.
 
 ```http
 HTTP/1.1 202 Accepted
 Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
+```
+
+Issue `GET` requests against the advertised progress endpoint to determine the status of
+the bulk operation. Values for the `processingStatus` are `InProgress` and `Complete`.
+
+```http
+HTTP/1.1 200 Ok
+Content-Type: application/json
 ```
 ```json
 {
@@ -103,7 +111,6 @@ If there are invalid individual tasks, then the errors will be shown as below. T
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
 ```
-
 ```json
 {
   "errorCode": "BulkOperationTasksInvalid",
@@ -151,6 +158,7 @@ The Tasks to be updated are supplied in the `links` collection.
 ```http
 POST /tasks/bulk-edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
+Content-Type: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
@@ -182,6 +190,14 @@ of the progress endpoint for that operation. Values for the `processingStatus` a
 HTTP/1.1 202 Accepted
 Location: /tasks/bulk-edit/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```
+
+Issue `GET` requests against the advertised progress endpoint to determine the status of
+the bulk operation. Values for the `processingStatus` are `InProgress` and `Complete`.
+
+```http
+HTTP/1.1 200 Ok
+Content-Type: application/json
+```
 ```json
 {
     "processingStatus": "Complete"
@@ -193,7 +209,6 @@ Location: /tasks/bulk-edit/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
 ```
-
 ```json
 {
   "errorCode": "BulkOperationEditTaskInvalid",
@@ -208,7 +223,6 @@ Content-Type: application/json
 HTTP/1.1 403 Forbidden
 Content-Type: application/json
 ```
-
 ```json
 {
   "errorCode": "NotFound",
