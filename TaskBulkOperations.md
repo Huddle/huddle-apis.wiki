@@ -15,7 +15,7 @@ The Task Bulk Operations API is in Alpha.
 ## Bulk create tasks
 Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permission then no Tasks will be created. All tasks must be created in the same workspace.
 
-This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server.
+This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server. 
 
 To specify an element value to be the same across all of the tasks it should be added to the `defaults` element. The `workspace` link must be supplied in the `defaults` element. The `title` element cannot be specified in the `defaults` element.
 
@@ -26,7 +26,6 @@ The `defaults` can be overriden on a per task basis. The validation is the same 
 ```http
 POST /tasks/bulk-create HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Content-Type: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
@@ -64,28 +63,57 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   ]
 }
 ```
-
+#### XML Request
+```http
+POST /tasks/bulk-create HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```xml
+<bulkCreateTasksOperation>
+    <defaults>
+        <type>FileRequest</type>
+        <status>NotStarted</status>
+        <dueDate>2011-05-10</dueDate>
+        <link rel="workspace" href="..." />
+        <link rel="destination-folder" href="..." />
+    </defaults>
+    <tasks>
+        <task>
+            <title>My first task</title>
+            <status>InProgress</status>
+            <dueDate>2020-08-10</dueDate>
+        </task>
+        <task>
+            <title>My second task>
+            <link rel="destination-folder" href="..." />
+        </task>
+    </tasks>
+</bulkCreateTasksOperation>
+```
 
 #### Success Response
 The server responds with a 202 Accepted, and provides a `Location` header with the URI
-of the progress endpoint for that operation.
+of the progress endpoint for that operation. Values for the `processingStatus` are
+`InProgress` and `Complete`.
 
 ```http
 HTTP/1.1 202 Accepted
 Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```
 
-Issue `GET` requests against the advertised progress endpoint to determine the status of
-the bulk operation. Values for the `processingStatus` are `InProgress` and `Complete`.
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+##### Progress Endpoint JSON Response
 ```json
 {
     "processingStatus": "Complete"
 }
+```
+
+##### Progress Endpoint XML Response
+```xml
+<bulkCreateOperation>
+    <processingStatus>Complete</processingStatus>
+</bulkCreateTasksOperation>
 ```
 
 ### Error Response (invalid defaults)
@@ -107,10 +135,12 @@ Content-Type: application/json
 ### Error Response (invalid tasks)
 If there are invalid individual tasks, then the errors will be shown as below. The index in the request collection and the proposed task title are returned to aid identifying the erroneous task(s).
 
+#### JSON Response
 ```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
 ```
+
 ```json
 {
   "errorCode": "BulkOperationTasksInvalid",
@@ -130,13 +160,36 @@ Content-Type: application/json
 }
 ```
 
+#### XML Response
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/xml
+```
+
+```xml
+<errorResult>
+    <errorCode>BulkOperationTasksInvalid</errorCode>
+    <errorMessages>
+        <message>There are one or more tasks with invalid fields.</message>
+    </errorMessages>
+    <errors>
+        <error>
+            <link rel="task" href="..." />
+            <errorCode>TaskDeleted</errorCode>
+            <errorMessages>
+                <message>The Task has been deleted.</message>
+            </errorMessages>
+        </error>
+    </errors>
+</errorResult>
+```
+
 ### Error Responses ###
 
 | **Case**                                              | **Response Code** |                   **Error Code** |
 |-------------------------------------------------------|-------------------|----------------------------------|
 | Any error with default values                         | `400 Bad Request` |   `BulkOperationDefaultsInvalid` |
 | Any error with values in tasks                        | `400 Bad Request` |      `BulkOperationTasksInvalid` |
-| No Tasks                                              | `400 Bad Request` |                        `Invalid` |
 | Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |    `WorkspaceMembershipRequired` |
 | Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceArchived` |
@@ -158,7 +211,6 @@ The Tasks to be updated are supplied in the `links` collection.
 ```http
 POST /tasks/bulk-edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Content-Type: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
@@ -190,14 +242,6 @@ of the progress endpoint for that operation. Values for the `processingStatus` a
 HTTP/1.1 202 Accepted
 Location: /tasks/bulk-edit/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```
-
-Issue `GET` requests against the advertised progress endpoint to determine the status of
-the bulk operation. Values for the `processingStatus` are `InProgress` and `Complete`.
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
 ```json
 {
     "processingStatus": "Complete"
@@ -209,6 +253,7 @@ Content-Type: application/json
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
 ```
+
 ```json
 {
   "errorCode": "BulkOperationEditTaskInvalid",
@@ -223,11 +268,12 @@ Content-Type: application/json
 HTTP/1.1 403 Forbidden
 Content-Type: application/json
 ```
+
 ```json
 {
-  "errorCode": "NotFound",
+  "errorCode": "TasksNotFound",
   "errorMessages": [
-    "You do not have permissions to edit all of the specified tasks."
+    "One or more Tasks do not exist or have been deleted."
   ],
   "errors": [
     {
@@ -247,9 +293,8 @@ Content-Type: application/json
 |-------------------------------------------------------|-------------------|----------------------------------|
 | Any error with EditTask values                        | `400 Bad Request` |   `BulkOperationEditTaskInvalid` |
 | Any permission errors                                 |   `403 Forbidden` |        `InsufficientPermissions` |
-| Any Tasks deleted or do not exist                     |   `403 Forbidden` |                       `NotFound` |
+| Any Tasks deleted or do not exist                     |   `404 Not Found` |                  `TasksNotFound` |
 | Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
-| No Tasks                                              | `400 Bad Request` |                        `Invalid` |
 | Not all Tasks in the same Workspace                   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |    `WorkspaceMembershipRequired` |
 | Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceArchived` |
