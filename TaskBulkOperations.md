@@ -15,7 +15,7 @@ The Task Bulk Operations API is in Alpha.
 ## Bulk create tasks
 Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permission then no Tasks will be created. All tasks must be created in the same workspace.
 
-This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server. 
+This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server.
 
 To specify an element value to be the same across all of the tasks it should be added to the `defaults` element. The `workspace` link must be supplied in the `defaults` element. The `title` element cannot be specified in the `defaults` element.
 
@@ -226,9 +226,15 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       }
     ],
   "editTask": {
-    "title": "My new task",
-    "status": "InProgress",
-    "dueDate": "2011-05-10"
+    "title": {
+      "value": "My new task"
+    },
+    "status": {
+      "value": "InProgress"
+    },
+    "dueDate": {
+      "value": "2011-05-10"
+    }
   }
 }
 ```
