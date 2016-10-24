@@ -85,7 +85,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
             <dueDate>2020-08-10</dueDate>
         </task>
         <task>
-            <title>My second task>
+            <title>My second task</title>
             <link rel="destination-folder" href="..." />
         </task>
     </tasks>
