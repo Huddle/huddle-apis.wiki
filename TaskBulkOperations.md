@@ -111,7 +111,7 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 
 ##### Progress Endpoint XML Response
 ```xml
-<bulkCreateOperation>
+<bulkCreateTasksOperation>
     <processingStatus>Complete</processingStatus>
 </bulkCreateTasksOperation>
 ```
