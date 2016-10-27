@@ -202,9 +202,15 @@ for individual field error codes.
 ## Bulk edit tasks
 Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permissions then no Tasks will be updated. All Tasks to be updated must be in the same Workspace.
 
-This endpoint allows the editing of multiple tasks at once to have the same values supplied in the `editTask` element. Values that are not supplied will not be updated. The validation is the same as [editing a file request](FileRequest#edit-a-file-request).
-
 The Tasks to be updated are supplied in the `links` collection.
+
+This endpoint allows updating the details or assignments of all supplied tasks at once, by specifying the
+`editTask`, `addAssignees`, `removeAssignees` or `setAssignees` element. **Only one operation can be specified per request!**
+
+* `editTask`: Update all the specified tasks at once to have the same values supplied in the `editTask` element. Values that are not supplied will not be updated. The validation is the same as when [editing a file request](FileRequest#edit-a-file-request).
+* `addAssignees`: Add all assignments supplied in the `addAssignees` element to all specified tasks. If a user is already assigned to a task, the assignment remains unchanged. The validation is the same as when [adding assignees to a task](TaskAssignments#add-assignees-to-a-task).
+* `removeAssignees`: Remove the assignees supplied in the `removeAssignees` elemnt from all specified tasks, if they are assigned to the task.
+* `setAssignees`: Setting all specified tasks to have exactly the assignments supplied in the `setAssignees` element. This will add assignments if they don't already exist on the task and remove any assignments that are not contained in the `setAssignees` element. The validation is the same as when [adding assignees to a task](TaskAssignments#add-assignees-to-a-task).
 
 ### Example
 #### JSON Request
@@ -234,7 +240,47 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     },
     "dueDate": {
       "value": "2011-05-10"
-    }
+    },
+    "addAssignees": [
+      {
+        "links": [{
+          "rel": "assignee",
+          "href": "..."
+        }]
+      },
+      {
+        "links": [{
+            "rel": "assignee",
+            "href": "..."
+          }]
+      }
+    ],
+    "removeAssignees": {
+      "links": [
+        {
+          "rel": "assignee",
+          "href": "..."
+        },
+        {
+          "rel": "assignee",
+          "href": "..."
+        }
+      ]
+    },
+    "setAssignees": [
+      {
+        "links": [{
+          "rel": "assignee",
+          "href": "..."
+        }]
+      },
+      {
+        "links": [{
+            "rel": "assignee",
+            "href": "..."
+          }]
+      }
+    ]    
   }
 }
 ```
