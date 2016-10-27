@@ -222,15 +222,15 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```json
 {
   "links": [
-      {
-        "rel": "task",
-        "href": "..."
-      },
-      {
-        "rel": "task",
-        "href": "..."
-      }
-    ],
+    {
+      "rel": "task",
+      "href": "..."
+    },
+    {
+      "rel": "task",
+      "href": "..."
+    }
+  ],
   "editTask": {
     "title": {
       "value": "My new task"
@@ -240,20 +240,24 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     },
     "dueDate": {
       "value": "2011-05-10"
-    }  
+    }
   },
   "addAssignees": [
     {
-      "links": [{
-        "rel": "assignee",
-        "href": "..."
-      }]
-    },
-    {
-      "links": [{
+      "links": [
+        {
           "rel": "assignee",
           "href": "..."
-        }]
+        }
+      ]
+    },
+    {
+      "links": [
+        {
+          "rel": "assignee",
+          "href": "..."
+        }
+      ]
     }
   ],
   "removeAssignees": {
@@ -270,16 +274,20 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   },
   "setAssignees": [
     {
-      "links": [{
-        "rel": "assignee",
-        "href": "..."
-      }]
-    },
-    {
-      "links": [{
+      "links": [
+        {
           "rel": "assignee",
           "href": "..."
-        }]
+        }
+      ]
+    },
+    {
+      "links": [
+        {
+          "rel": "assignee",
+          "href": "..."
+        }
+      ]
     }
   ]
 }
