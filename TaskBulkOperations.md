@@ -240,48 +240,48 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     },
     "dueDate": {
       "value": "2011-05-10"
+    }  
+  },
+  "addAssignees": [
+    {
+      "links": [{
+        "rel": "assignee",
+        "href": "..."
+      }]
     },
-    "addAssignees": [
-      {
-        "links": [{
+    {
+      "links": [{
           "rel": "assignee",
           "href": "..."
         }]
+    }
+  ],
+  "removeAssignees": {
+    "links": [
+      {
+        "rel": "assignee",
+        "href": "..."
       },
       {
-        "links": [{
-            "rel": "assignee",
-            "href": "..."
-          }]
+        "rel": "assignee",
+        "href": "..."
       }
-    ],
-    "removeAssignees": {
-      "links": [
-        {
-          "rel": "assignee",
-          "href": "..."
-        },
-        {
-          "rel": "assignee",
-          "href": "..."
-        }
-      ]
+    ]
+  },
+  "setAssignees": [
+    {
+      "links": [{
+        "rel": "assignee",
+        "href": "..."
+      }]
     },
-    "setAssignees": [
-      {
-        "links": [{
+    {
+      "links": [{
           "rel": "assignee",
           "href": "..."
         }]
-      },
-      {
-        "links": [{
-            "rel": "assignee",
-            "href": "..."
-          }]
-      }
-    ]    
-  }
+    }
+  ]
 }
 ```
 
