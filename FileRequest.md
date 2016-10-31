@@ -305,6 +305,10 @@ Location: /tasks/12345
 
 ## Edit a file request
 
+To add or remove assignees, once a task is created, see [Task Assignments](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments).
+
+To add or remove attachments, once a task is created, see [Task Attachments](https://github.com/Huddle/huddle-apis/wiki/TaskAttachments).
+
 ### Example
 
 #### Request
