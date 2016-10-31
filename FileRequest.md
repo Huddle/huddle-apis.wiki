@@ -1,6 +1,10 @@
 # Summary
 Tasks represent work items to be completed by an arbitrary set of assignees. A File Request is a Task that is linked to a Folder location.
 
+To add or remove assignees, once a task is created, see [Task Assignments](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments).
+
+To add or remove attachments, once a task is created, see [Task Attachments](https://github.com/Huddle/huddle-apis/wiki/TaskAttachments).
+
 ## Alpha warning ##
 The File Request API is in Alpha
 
