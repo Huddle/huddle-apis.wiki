@@ -260,18 +260,16 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       ]
     }
   ],
-  "removeAssignees": {
-    "links": [
-      {
-        "rel": "assignee",
-        "href": "..."
-      },
-      {
-        "rel": "assignee",
-        "href": "..."
-      }
-    ]
-  },
+  "removeAssignees": [
+    {
+      "rel": "assignee",
+      "href": "..."
+    },
+    {
+      "rel": "assignee",
+      "href": "..."
+    }
+  ],
   "setAssignees": [
     {
       "links": [
