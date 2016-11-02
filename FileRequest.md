@@ -129,9 +129,9 @@ Use these links to navigate between pages.
 | `first`  | The URI of the first page, using the specified sort order and filters. | `GET` |
 | `next`   | The URI of the next page, using the specified sort order and filters. | `GET` |
 | `prev`   | The URI of the previous page, using the specified sort order and filters. | `GET` |
-| `create` | The URI to create Tasks | `POST` |
-| `bulk-create` | The URI to bulk create Tasks | `POST` |
-| `bulk-edit` | The URI to bulk edit Tasks | `POST` |
+| `create` | The URI to create Tasks                             |      `POST` |
+| `bulk-create` | The URI to bulk create Tasks                   |      `POST` |
+| `bulk-edit` | The URI to bulk edit Tasks                       |      `POST` |
 
 ### Example
 
@@ -158,6 +158,9 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="first" href="..." />
     <link rel="prev" href="..." />
     <link rel="next" href="..." />
+    <link rel="create" href="..." />
+    <link rel="bulk-create" href="..." />
+    <link rel="bulk-edit" href="..." />
     <items>
         <task title="A new task" type="FileRequest">
             <link rel="self" href="..."/>
@@ -211,9 +214,6 @@ Use these links to navigate between pages.
 | `first`  | The URI of the first page, using the specified sort order and filters. | `GET` |
 | `next`   | The URI of the next page, using the specified sort order and filters. | `GET` |
 | `prev`   | The URI of the previous page, using the specified sort order and filters. | `GET` |
-| `create` | The URI to create Tasks | `POST` |
-| `bulk-create` | The URI to bulk create Tasks | `POST` |
-| `bulk-edit` | The URI to bulk edit Tasks | `POST` |
 
 ### Example
 
@@ -257,7 +257,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 #### Request
 ```http
-POST /tasks HTTP/1.1
+POST /tasks/workspace/123 HTTP/1.1
 Content-Type: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -268,9 +268,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   "dueDate": "2011-05-10",
   "links":
     [{
-        "rel": "workspace",
-        "href": "..."
-    }, {
         "rel": "destination-folder",
         "href": "..."
     }]
@@ -290,16 +287,15 @@ Location: /tasks/12345
 ### Error Responses ###
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
-|-------------------------------------------------------|-------------------|---------------------------------|
-| Title is missing or empty                             | `400 Bad Request` |                       `Invalid` |
-| Status is missing or empty                            | `400 Bad Request` |                       `Invalid` |
-| Destination Folder URI is malformed                   | `400 Bad Request` |                       `Invalid` |
-| Workspace URI is malformed                            | `400 Bad Request` |                       `Invalid` |
-| Any date is malformed                                 | `400 Bad Request` |                       `Invalid` |
-| User is not a member of the Workspace                 | `400 Bad Request` |   `WorkspaceMembershipRequired` |
-| Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
-| Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
-| Workspace is deleted                                  | `400 Bad Request` |              `WorkspaceDeleted` |
+|-------------------------------------------|-------------------|---------------------------------|
+| Title is missing or empty                 | `400 Bad Request` |                       `Invalid` |
+| Status is missing or empty                | `400 Bad Request` |                       `Invalid` |
+| Destination Folder URI is malformed       | `400 Bad Request` |                       `Invalid` |
+| Any date is malformed                     | `400 Bad Request` |                       `Invalid` |
+| User is not a member of the Workspace     |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| Workspace is locked                       |   `403 Forbidden` |               `WorkspaceLocked` |
+| Workspace is archived                     |   `403 Forbidden` |             `WorkspaceArchived` |
+| Workspace is deleted                      |  `404 Not Found ` |              `WorkspaceDeleted` |
 
 ---
 
