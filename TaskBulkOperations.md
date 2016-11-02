@@ -15,16 +15,16 @@ The Task Bulk Operations API is in Alpha.
 ## Bulk create tasks
 Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permission then no Tasks will be created. All tasks must be created in the same workspace.
 
-This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`), `workspace` link and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server.
+This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`) and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server.
 
-To specify an element value to be the same across all of the tasks it should be added to the `defaults` element. The `workspace` link must be supplied in the `defaults` element. The `title` element cannot be specified in the `defaults` element.
+To specify an element value to be the same across all of the tasks it should be added to the `defaults` element. The `title` element cannot be specified in the `defaults` element.
 
-The `defaults` can be overriden on a per task basis. The validation is the same as [creating a file request](FileRequest#create-a-file-request).
+The `defaults` can be overridden on a per task basis. The validation is the same as [creating a file request](FileRequest#create-a-file-request).
 
 ### Example
 #### JSON Request
 ```http
-POST /tasks/bulk-create HTTP/1.1
+POST /tasks/workspace/123/bulk-create HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -35,10 +35,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "status": "NotStarted",
     "dueDate": "2011-05-10",
     "links": [
-      {
-        "rel": "workspace",
-        "href": "..."
-      },
       {
         "rel": "destination-folder",
         "href": "..."
@@ -65,7 +61,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### XML Request
 ```http
-POST /tasks/bulk-create HTTP/1.1
+POST /tasks/workspace/123/bulk-create HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -75,7 +71,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
         <type>FileRequest</type>
         <status>NotStarted</status>
         <dueDate>2011-05-10</dueDate>
-        <link rel="workspace" href="..." />
         <link rel="destination-folder" href="..." />
     </defaults>
     <tasks>
@@ -200,7 +195,7 @@ Refer to the error code documentation on the [Create file request endpoint](File
 for individual field error codes.
 
 ## Bulk edit tasks
-Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permissions then no Tasks will be updated. All Tasks to be updated must be in the same Workspace.
+Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permissions then no Tasks will be updated. All Tasks to be updated must be in the specified Workspace.
 
 The Tasks to be updated are supplied in the `links` collection.
 
@@ -215,7 +210,7 @@ This endpoint allows updating the details or assignments of all supplied tasks a
 ### Example
 #### JSON Request
 ```http
-POST /tasks/bulk-edit HTTP/1.1
+POST /tasks/workspace/123/bulk-edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
