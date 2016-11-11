@@ -220,9 +220,9 @@ Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficie
 The Tasks to be updated are supplied in the `links` collection.
 
 This endpoint allows updating the details or assignments of all supplied tasks at once, by specifying the
-`editTask`, `addAssignees`, `removeAssignees` or `setAssignees` element. **Only one operation can be specified per request!**
+`updateDetails`, `addAssignees`, `removeAssignees` or `setAssignees` element. **Only one operation can be specified per request!**
 
-* `editTask`: Update all the specified tasks at once to have the same values supplied in the `editTask` element. Values that are not supplied will not be updated. The validation is the same as when [editing a file request](FileRequest#edit-a-file-request).
+* `updateDetails`: Update all the specified tasks at once to have the same values supplied in the `updateDetails` element. Values that are not supplied will not be updated. The validation is the same as when [editing a file request](FileRequest#edit-a-file-request).
 * `addAssignees`: Add all assignments supplied in the `addAssignees` element to all specified tasks. If a user is already assigned to a task, the assignment remains unchanged. The validation is the same as when [adding assignees to a task](TaskAssignments#add-assignees-to-a-task).
 * `removeAssignees`: Remove the assignees supplied in the `removeAssignees` elemnt from all specified tasks, if they are assigned to the task.
 * `setAssignees`: Setting all specified tasks to have exactly the assignments supplied in the `setAssignees` element. This will add assignments if they don't already exist on the task and remove any assignments that are not contained in the `setAssignees` element. If the `setAssignees` collection is empty, all assignments will be removed. The validation is the same as when [adding assignees to a task](TaskAssignments#add-assignees-to-a-task).
@@ -246,7 +246,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       "href": "..."
     }
   ],
-  "editTask": {
+  "updateDetails": {
     "title": {
       "value": "My new task"
     },
@@ -321,7 +321,7 @@ Location: /tasks/bulk-edit/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 }
 ```
 
-### Error Response (invalid EditTask element)
+### Error Response (invalid operation element)
 ```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
@@ -364,7 +364,7 @@ Content-Type: application/json
 
 | **Case**                                              | **Response Code** |                   **Error Code** |
 |-------------------------------------------------------|-------------------|----------------------------------|
-| Any error with EditTask values                        | `400 Bad Request` |   `BulkOperationEditTaskInvalid` |
+| Any error with operation values                       | `400 Bad Request` |   `BulkOperationEditTaskInvalid` |
 | Any permission errors                                 |   `403 Forbidden` |        `InsufficientPermissions` |
 | Any Tasks deleted or do not exist                     |   `404 Not Found` |                  `TasksNotFound` |
 | Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
