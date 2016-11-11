@@ -13,13 +13,15 @@ The Task Bulk Operations API is in Alpha.
 
 # Operations
 ## Bulk create tasks
-Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permission then no Tasks will be created. All tasks must be created in the same workspace.
+Limited to 500 Tasks and 100 Assignees at once. If any of the Tasks or Assignees are invalid/have insufficient permission then no Tasks will be created.
 
-This endpoint allows the creation of multiple tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`) and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server.
+This endpoint allows the creation of multiple Tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`) and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server.
 
-To specify an element value to be the same across all of the tasks it should be added to the `defaults` element. The `title` element cannot be specified in the `defaults` element.
+To specify an element value to be the same across all of the Tasks it should be added to the `defaults` element.
+The `title` element cannot be specified in the `defaults` element.
+The `assignees` element can only be specified in the `defaults` element.
 
-The `defaults` can be overridden on a per task basis. The validation is the same as [creating a file request](FileRequest#create-a-file-request).
+The `defaults` can be overridden on a per Task basis. The validation is the same as [creating a file request](FileRequest#create-a-file-request).
 
 ### Example
 #### JSON Request
@@ -34,11 +36,29 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "type": "FileRequest",
     "status": "NotStarted",
     "dueDate": "2011-05-10",
+    "assignees": [
+      {
+        "links": [
+          {
+            "rel": "assignee",
+            "href": "..."
+          }
+        ]
+      },
+      {
+        "links": [
+          {
+            "rel": "assignee",
+            "href": "..."
+          }
+        ]
+      }
+    ],
     "links": [
       {
         "rel": "destination-folder",
         "href": "..."
-      }
+      },
     ]
   },
   "tasks": [
