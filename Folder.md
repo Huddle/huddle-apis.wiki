@@ -539,7 +539,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 If successful, this response will return a [folder](Folder#Syntax).
 
-If a folder with the same title already exists within the folder, you will receive a [409 Conflict](HttpStatusCodes).
+If a folder with the same title already exists within the folder, you will receive a [409 Conflict](HttpStatusCodes).  Additionally, the location header will be set to the URI for the conflicting folder.
 
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
