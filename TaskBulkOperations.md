@@ -58,7 +58,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       {
         "rel": "destination-folder",
         "href": "..."
-      },
+      }
     ]
   },
   "tasks": [
