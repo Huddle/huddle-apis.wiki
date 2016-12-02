@@ -15,8 +15,8 @@ The values returned are as follows:
 * `DisplayName` - Usually the display name of the person who did the activity
 * `Operation` - Varies by activity type. Can be e.g. "Create"
 * `TargetId` - The ID of the created or modified resource.
-* `TargetText` - Varies by activity type. Can be e.g. "Document Title" or "Meeting title"
-* `TargetType` - The type of resource that has been modified. e.g. Document, Task, Meeting
+* `TargetText` - Varies by activity type. Can be e.g. "Document Title"
+* `TargetType` - The type of resource that has been modified. e.g. Document, Task
 * `UpdatedItemDataType` - Usually same as Target Type, but can be different e.g. for comments, their updated item type is `document` or `whiteboard` depending on where the comment was made.
 * `Uri` - Only provided for documents. The API Uri where the resource can be queried or retrieved
 * `UserAvatar` - The link to the avatar of the user who created or modified the resource.
@@ -88,4 +88,3 @@ Content-Type: application/json
 * Task (create or update)
 * Whiteboard (create or update)
 * User (when added to workspace)
-* Meeting (create or update)
