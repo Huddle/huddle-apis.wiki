@@ -32,7 +32,6 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="alternate" type="text/html" href="..." />
   <link rel="avatar" type="image/jpg" href="..." />
   <link rel="self" href="..." />
-  <link rel="meetings" href="..." />
   <link rel="approvals" href="..."/>
   <link rel="friends" href="..."/>
   <link rel="recommendations" href="..."/>
@@ -107,7 +106,6 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="alternate" type="text/html" href="..." />
   <link rel="avatar" type="image/jpg" href="..." />
   <link rel="self" href="..." />
-  <link rel="meetings" href="..." />
   <link rel="approvals" href="..."/>
   <link rel="friends" href="..."/>
   <link rel="recommendations" href="..."/>
@@ -298,7 +296,6 @@ The contacts section comprises many contact whose @rel values are described belo
 | alternate | When used in a profile structure this link points to an alternative representation of the user profile. A type attribute "text/html" signifies the user's profile page in the web application. Other media types may follow. |
 | avatar   | The avatar chosen by the user. |
 | friends  | The URI to retrieve a list of friends for the user. |
-| meetings | This user has one or more meetings that they can attend. |
 | approvals | The URI to retrieve the [UserApprovals](UserApprovals) resource, which is a list of documents that require approval by the user. Note this link will only be present if the authenticated user matches the user represented by this resource. |
 | recommendations | The URI to retrieve a list of recommended [documents](Document) for the user |
 | notifications-unseen-count | The URI to retrieve the details about the current [Notifications](Notifications) unseen count for the user |
