@@ -26,7 +26,7 @@ GET
 
 http://api.huddle.net/v2/workspaces/{workspaceid}/members
 
-|{workspaceid}| The Id of the workspace to get the whiteboards for|
+|{workspaceid}| The Id of the workspace to get the file for|
 |:------------|:--------------------------------------------------|
 
 ### Example Request Body ###
