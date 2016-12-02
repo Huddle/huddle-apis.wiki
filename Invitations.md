@@ -26,7 +26,7 @@ POST
 
 https://api.huddle.net/v1/xml/workspaces/{workspaceId}/invite
 
-|{workspaceid}| The Id of the workspace to get the whiteboards for|
+|{workspaceid}| The Id of the workspace to get the files for|
 |:------------|:--------------------------------------------------|
 
 ### Example Request Body ###
