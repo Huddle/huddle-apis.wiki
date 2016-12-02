@@ -395,21 +395,6 @@ _anotherUser.Username + " is not a member of the workspace_
 |When\_restoring\_a\_folder\_and\_the\_id\_is\_omitted|404  |NotFound   |    | |
 |When\_restoring\_a\_permanently\_deleted\_folder|410  |Gone       |ObjectDeleted|The object has been permanently deleted|
 
-## Creating a discussion post ##
-|Case|Error|Description|Code|Error Message|
-|:---|:----|:----------|:---|:------------|
-|When\_the\_discussion\_is\_deleted|410  |Gone       |DiscussionDeleted|The discussion has been deleted|
-|When\_the\_workspace\_is\_locked|403  |Forbidden  |Authorisation|The workspace has been locked|
-|When\_the\_workspace\_is\_deleted|410  |Gone       |WorkspaceDeleted|The workspace has been deleted|
-|When\_the\_workspace\_is\_archived|403  |Forbidden  |Authorisation|The workspace has been finalised|
-|When\_the\_account\_is\_suspended|403  |Forbidden  |Authorisation|Account suspended|
-|When\_a\_new\_post\_is\_added\_to\_a\_payment\_failed\_account|403  |Forbidden  |Authorisation|Account payment failed|
-|When\_the\_account\_is\_deleted|403  |Forbidden  |Authorisation|Account deleted|
-|When\_a\_new\_post\_is\_added\_to\_a\_subscribing\_account|403  |Forbidden  |AccountStatus|Account not activated|
-|When\_the\_user\_is\_not\_a\_workspace\_member|403  |Forbidden  |Authorisation|User {0} is not a member of the workspace|
-|When\_the\_discussion\_post\_exceeds\_the\_limit|400  |BadRequest |BadDataFormat|The discussion post provided for discussion with ID 123 exceeded the character limit|
-
-
 ## Notification Headers ##
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
