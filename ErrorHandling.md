@@ -437,23 +437,6 @@ _anotherUser.Username + " is not a member of the workspace_
 |When\_a\_comment\_is\_posted\_with\_0\_chars|400  |BadRequest |Validation|Content: Must be between 1 and 2048 characters|
 |When\_a\_comment\_is\_posted\_with\_a\_stakeholder\_notification\_scope\_but\_no\_id|400  |BadRequest |BadRequest|No x-in-reply-to header specified|
 
-## Creating a new comment on a whiteboard ##
-|Case|Error|Description|Code|Error Message|
-|:---|:----|:----------|:---|:------------|
-|When\_a\_comment\_is\_posted\_with\_2049\_chars|400  |BadRequest |Validation|The whiteboard comment provided for whiteboard with ID 123 exceeded the character limit|
-|When\_a\_comment\_is\_posted\_with\_0\_chars|400  |BadRequest |Validation|Content: Must be between 1 and 2048 characters|
-|When\_a\_comment\_is\_posted\_with\_a\_stakeholder\_notification\_scope\_but\_no\_id|400  |BadRequest |BadRequest|No x-in-reply-to header specified|
-|When\_the\_whiteboard\_is\_deleted|410  |Gone       |WhiteboardDeleted|The whiteboard has been deleted|
-|When\_the\_workspace\_is\_locked|403  |Forbidden  |Authorisation|The workspace has been locked|
-|When\_the\_workspace\_is\_deleted|410  |Gone       |WorkspaceDeleted|The workspace has been deleted|
-|When\_the\_workspace\_is\_archived|403  |Forbidden  |Authorisation|The workspace has been finalised|
-|When\_the\_account\_is\_suspended|403  |Forbidden  |Authorisation|Account suspended|
-|When\_a\_new\_post\_is\_added\_to\_a\_payment\_failed\_account|403  |Forbidden  |Authorisation|Account payment failed|
-|When\_the\_account\_is\_deleted|403  |Forbidden  |Authorisation|Account deleted|
-|When\_a\_new\_post\_is\_added\_to\_a\_subscribing\_account|403  |Forbidden  |AccountStatus|Account not activated|
-|When\_the\_user\_is\_not\_a\_workspace\_member|403  |Forbidden  |Authorisation|User {0} is not a member of the workspace|
-|When\_the\_whiteboard\_id\_is\_invalid|404  |NotFound   |ObjectNotFound|Cannot add a comment for whiteboard id 123|
-
 ## Retrieving progress for a cascade folder permissions operation ##
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
