@@ -59,8 +59,8 @@ Content-Type: application/json
             "DisplayName": "Test User for Whats new Ip Restriction test",
             "TargetId": 382720,
             "TargetText": "I should appear in tests",
-            "TargetType": "Whiteboard",
-            "UpdatedItemDataType": "whiteboard",
+            "TargetType": "Comment",
+            "UpdatedItemDataType": "document",
             "Uri": null,
             "UserId": 382694,
             "UserAvatar": "https://api.huddle.net/files/users/89789/avatar?h=hdj8907sd89fe7f89",
@@ -83,8 +83,7 @@ Content-Type: application/json
 * `Null`
 
 ### Target types
-* Comment (either on Document or Whiteboard)
+* Comment (on Document)
 * Document (create or update)
 * Task (create or update)
-* Whiteboard (create or update)
 * User (when added to workspace)
