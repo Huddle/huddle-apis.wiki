@@ -2,7 +2,6 @@
 
 Notifications are alerts of changes to content in Huddle that the author chose to make the recipient aware of.
 
-Discussions are a Classic API See [Classic](Classic)
 
 |  |
 |:-|
