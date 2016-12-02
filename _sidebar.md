@@ -63,7 +63,6 @@
     * [MemberAutocomplete](memberautocomplete)
     * [Notifications](Notifications)
       * [Shares](ShareNotificationInformation)
-    * [Meeting](Meeting)
     * [Members Autocomplete](MembersAutocomplete)
     * [Offline item](OfflineItem)
     * [PeopleBulkProcess](PeopleBulkProcess)
