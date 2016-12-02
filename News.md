@@ -88,6 +88,4 @@ Content-Type: application/json
 * Task (create or update)
 * Whiteboard (create or update)
 * User (when added to workspace)
-* DiscussionPost (when someone comments on discussion)
-* Discussion (create or update)
 * Meeting (create or update)
