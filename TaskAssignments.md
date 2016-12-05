@@ -293,7 +293,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 If successful, this method will return an empty response with a 204 No Content status code and a `Location` header containing a link to the task assignments.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
-##### When multiple assignments are made
+##### When replace assignments are made
 ```http
 HTTP/1.1 204 No Content
 Location: /tasks/12345/assignments
