@@ -8,10 +8,11 @@ The Task Assignment API is in Alpha
 # Status #
 | **Operation**                                                   | **Status** |
 |:----------------------------------------------------------------|:-----------|
-| [Retrieve an assignment](#retrieve-an-assignment) | Alpha |
-| [Retrieve assignments for a task](#retrieve-assignments-for-a-task) | Alpha |
-| [Add assignee(s) to a task](#add-assignees-to-a-task) | Alpha |
-| [Un-assign task from user](#un-assign-task-from-user) | Alpha |
+| [Retrieve an assignment](#retrieve-an-assignment)                     | Alpha |
+| [Retrieve assignments for a task](#retrieve-assignments-for-a-task)   | Alpha |
+| [Add assignee(s) to a task](#add-assignees-to-a-task)                 | Alpha |
+| [Replacing assignees on a task](#replacing-assignees-on-a-task)         | Alpha |
+| [Un-assign task from user](#un-assign-task-from-user)                 | Alpha |
 
 
 # Operations
@@ -108,6 +109,7 @@ This is limited to your 500 most recent assignments.
 | `self`   | The URI of the Assignment on the Task.              |       `GET` |
 | `parent` | The URI of the [Task](Task).                        |       `GET` |
 | `create` | The URI to add an Assignment to the Task.           |      `POST` |
+| `replace`| The URI to replace the assignees on the Task        |      `POST` |
 
 ### Example
 #### Request
@@ -126,7 +128,8 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
-        { "rel": "create", "href": "..." }
+        { "rel": "create", "href": "..." },
+        { "rel": "replace", "href": "..." }
     ],
     "assignments": [{
         "links": [
@@ -147,6 +150,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="self" href=".." />
     <link rel="parent" href=".." />
     <link rel="create" href=".." />
+    <link rel="replace" href=".." />
     <items>
         <assignment>
             <link rel="self" href="..." />
@@ -238,6 +242,77 @@ Location: /tasks/12345/assignments
 | Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
 | User is not the Task Owner or Workspace Manager         | `403 Forbidden`   | `InsufficientPermissions` |
+
+## Replacing assignees on a task
+
+Replaces the current assignees with the new list of assignees. Adding and removing assignees as needed.
+
+### Example
+#### JSON Request
+```http
+POST /tasks/12345/assignments/replace HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```json
+[{
+  "links":
+    [{
+      "rel": "assignee",
+      "href": "..."
+    }]
+},
+{
+  "links":
+    [{
+      "rel": "assignee",
+      "href": "..."
+    }]
+}]
+```
+
+#### XML Request
+```http
+POST /tasks/12345/assignments/replace HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```xml
+<assignments>
+    <assignment>
+        <link rel="assignee" href=".." />
+    </assignment>
+    <assignment>
+        <link rel="assignee" href=".." />
+    </assignment>
+</assignments>
+
+```
+
+#### Response
+If successful, this method will return an empty response with a 204 No Content status code and a `Location` header containing a link to the task assignments.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+##### When multiple assignments are made
+```http
+HTTP/1.1 204 No Content
+Location: /tasks/12345/assignments
+```
+
+### Error Responses ###
+
+| **Case**                                              | **Response Code** |                **Error Code** |
+|-------------------------------------------------------|-------------------|-------------------------------|
+| Task does not exist                                   | `404 Not Found`   | `TaskNotFound`              |
+| Task is deleted                                       | `404 Not Found`   | `TaskDeleted`              |
+| Not a user URI                                        | `400 Bad Request` | `Invalid`                  |
+| Assignee is not a member of the Workspace             | `400 Bad Request` | `AssigneeWorkspaceMembershipRequired` |
+| Assigner is not a member of the Workspace             | `403 Forbidden`   | `WorkspaceMembershipRequired` |
+| Workspace is locked                                   | `403 Forbidden`   | `WorkspaceLocked`             |
+| Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
+| Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
+| User is not the Task Owner or Workspace Manager       | `403 Forbidden`   | `InsufficientPermissions` |
+
 
 ## Un-assign task from user
 
