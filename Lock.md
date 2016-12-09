@@ -1,54 +1,53 @@
 # Summary #
 
-Locks are resources attached to a [document](document) that indicate that the document has been placed in a read-only state by a [user](Actor). A locked [document](document) can't be edited by someone else than the current lock _owner_.
-
+Locks are resources attached to a document so that users can control the actions taken on a it.
+A locked [document](document) can only be edited by the participants of the lock.
 |  |
 |:-|
 
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
-|Locking a document|Beta        |
-|Unlocking a document|Beta        |
-|Retrieving a lock|Beta        |
+|Locking a document|Draft        |
+|Releasing a lock|Draft        |
+|Retrieving a lock|Draft        |
 |Retrieving locks by owner|Beta        |
 
+
 # Operations #
+## Locking a document (When no Lock exist on the document) ##
 
 
-## Locking a document ##
+When [retrieving a document](Document#Retrieve_a_document), the respone will advertise a link with a @rel value of _lock_, which you can use to lock the document.
+When locking a document, the caller may optionally include a  'lockType' in the request body. This field enables the user to specify what type of lock they want to acquire on the document When locking a document. The options are `Exclusive` or `CoAuth`. We would default to `Exclusive` if no response body is present.
 
-When [retrieving a document](Document#Retrieve_a_document), the response will advertise a link with a @rel value of _lock_, which you can use lock the document.
-
-When locking a document, the caller may optionally include a  'lockIntent' in the request body. This field enables state to convey the intent of the lock - currently only one value is valid `lockedForEdit`
-
-### Example ###
-
-In this example document 123 is locked.
 
 #### Request ####
 ```
 POST /files/documents/123/lock HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-Content-Length:38
+Authorization: OAuth2 peter.gibson-asdasdasdasdasdasdasd
 ```
+##### JSON
 ```
-<lockIntent>lockedForEdit</lockIntent>
+{
+	"lockType": "Exclusive"|"CoAuth"
+}
+```
+##### XML
+```
+<lockRequest>
+	<lockType>Exclusive|CoAuth</lockType>
+</lockRequest>
 ```
 
 #### Response ####
-
-If successful, this operation returns a 201 Created with a representation of the lock. The response will contain a _delete_ link which can be used to unlock the document.
-
-If the document is already locked, a 409 Conflict will be returned with a Location header giving the URI of the locked document.
-
-This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
-
+If successful, this operation returns a 201 Created with a representation of the lock.
 ```
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+xml
 ```
+##### XML
 ```
 <lock xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="/documents/123/lock" />
@@ -60,36 +59,296 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <lockIntent>lockedForEdit</lockIntent>
+  <participants>
+	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+		<link rel="self" href="..." />
+		<link rel="avatar" href="..." type="image/jpg" />
+		<link rel="alternate" href="..." type="text/html" />
+	</actor>
+  </participants>
+  <clientId>HuddleOfficeOnline</clientId>
+  <lockType>CoAuth</lockType>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
-
-## Unlocking a document ##
-
-When a document is locked, the response will contain a representation of the lock in the body of the response. The lock element will contain a link with a @rel value of _delete_, which can be used to remove the lock. The link for unlocking a document is also advertised within the lock element of a [locked document response](Document#A_locked_document_retrieved_by_the_owner_of_the_lock).
-
-### Example ###
-
-In the following example we will unlock document 123.
-
-#### Request ####
-
+##### JSON
 ```
-DELETE /files/documents/123/lock HTTP/1.1
+{
+  "Owner" : {
+    "name" : "Peter Gibson",
+    "email" : "peter.gibson@example.com",
+    "links" : [{
+      "rel" : "self",
+      "href": "..."
+    },{
+      "rel" : "avatar",
+      "href": "..."
+    },{
+      "rel" : "alternate",
+      "href": "..."
+    }]
+  },
+  "Participants" : [{
+    "name" : "Peter Gibson",
+    "email" : "peter.gibson@example.com",
+    "links" : [{
+      "rel" : "self",
+      "href": "..."
+    },{
+      "rel" : "avatar",
+      "href": "..."
+    },{
+      "rel" : "alternate",
+      "href": "..."
+    }]
+  }],
+  "clientId" : "HuddleOfficeOnline",
+  "lockType" : "CoAuth",
+  "lockDate" : "2007-10-10T09:02:17Z",
+  "links" : [{
+    "rel" : "self",
+    "href" : "..."
+  }, {
+    "rel" : "delete",
+    "href" : "..."
+  }, {
+    "rel" : "parent",
+    "href" : "..."
+  }]
+}
+```
+---
+## Locking a document (When a lock exist on the document)
+If a CoAuth lock already exists on a document, a user can join onto that lock by requesting a CoAuth lock.
+#### Request ####
+```
+POST /files/documents/123/lock HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: OAuth2 john.smith-asdasdasdasdasdasdasd
+```
+##### JSON
+```
+{
+	"lockType": "CoAuth"
+}
+```
+##### XML
+```
+<lockRequest>
+	<lockType>CoAuth</lockType>
+</lockRequest>
 ```
 
 #### Response ####
-
-If successful, this method will return an empty response with an OK status code and a [link header](Link#Header) to the document. If the document is not locked we will return a 404. If the current user does not have permission to delete the lock, the endpoint will return a 403.
-
 ```
-HTTP/1.1  200 OK
-Link: </documents/123>;rel="parent"
+HTTP/1.1 202 Accepted
+Content-Type: application/vnd.huddle.data+xml
 ```
+##### XML
+```
+<lock xmlns="http://schema.huddle.net/2011/02/">
+  <link rel="self" href="/documents/123/lock" />
+  <link rel="delete" href="..." />
+  <link rel="parent" href="..." />
 
+  <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>
+  <participants>
+	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+		<link rel="self" href="..." />
+		<link rel="avatar" href="..." type="image/jpg" />
+		<link rel="alternate" href="..." type="text/html" />
+	</actor>
+	<actor name="John Smith" email="john.smith@example.com" rel="owner">
+		<link rel="self" href="..." />
+		<link rel="avatar" href="..." type="image/jpg" />
+		<link rel="alternate" href="..." type="text/html" />
+	</actor>
+  </participants>
+  <clientId>HuddleOfficeOnline</clientId>
+  <lockType>CoAuth</lockType>
+  <lockDate>2007-10-10T09:02:17Z</lockDate>
+</lock>
+```
+##### JSON
+```
+{
+  "Owner" : {
+    "name" : "Peter Gibson",
+    "email" : "peter.gibson@example.com",
+    "links" : [{
+      "rel" : "self",
+      "href": "..."
+    },{
+      "rel" : "avatar",
+      "href": "..."
+    },{
+      "rel" : "alternate",
+      "href": "..."
+    }]
+  },
+  "Participants" : [{
+    "name" : "Peter Gibson",
+    "email" : "peter.gibson@example.com",
+    "links" : [{
+      "rel" : "self",
+      "href": "..."
+    },{
+      "rel" : "avatar",
+      "href": "..."
+    },{
+      "rel" : "alternate",
+      "href": "..."
+    }]
+  }, {
+    "name" : "John Smith",
+    "email" : "john.smith@example.com",
+    "links" : [{
+      "rel" : "self",
+      "href": "..."
+    },{
+      "rel" : "avatar",
+      "href": "..."
+    },{
+      "rel" : "alternate",
+      "href": "..."
+    }]
+  }],
+  "clientId" : "HuddleOfficeOnline",
+  "lockType" : "CoAuth",
+  "lockDate" : "2007-10-10T09:02:17Z",
+  "links" : [{
+    "rel" : "self",
+    "href" : "..."
+  }, {
+    "rel" : "delete",
+    "href" : "..."
+  }, {
+    "rel" : "parent",
+    "href" : "..."
+  }]
+}
+```
+#### Error Responses ####
+
+| **Case**                                                    | **Response Code** |
+|-------------------------------------------------------------|-------------------|
+| If the User is not Authorized                               |   `401`           |  
+| If the User is not allowed to take the lock on that document|   `403`           |  
+| Any data is malformed                                       |   `400`           |  
+| If the lockType is incompatible                             |   `409`           |  
+| If the Lock has been released                               |   `410`           |  
+
+---
+## Release a lock
+When a document is locked, the response will contain a representation of the lock in the body of the response.
+The lock element will contain a link with a @rel value of delete, which can be used to remove their lock on the document. The link for unlocking a document is also advertised within the lock element of a locked document response.
+If the document has an exclusive lock this would remove the lock on that document. If the document has a CoAuth lock then that user would removed from the participants of that lock.
+
+Example
+
+In the following example we will unlock document 123 which has a Exclusive lock.
+#### Request ####
+```
+DELETE /files/documents/123/lock
+Authorization: OAuth2 peter.gibson-asdasdasdasdasdasdasd
+```
+#### Response ####
+```
+HTTP/1.1 204 No Content
+Content-Type: application/vnd.huddle.data+xml
+```
+(Note this used to be 200)
+
+
+In the following example we will unlock document 123 which has a CoAuth lock.
+#### Response ####
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
+##### XML #####
+```
+<lock xmlns="http://schema.huddle.net/2011/02/">
+  <link rel="self" href="/documents/123/lock" />
+  <link rel="delete" href="..." />
+  <link rel="parent" href="..." />
+  
+  <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>
+  <participants>
+	<actor name="John Smith" email="john.smith@example.com" rel="owner">
+		<link rel="self" href="..." />
+		<link rel="avatar" href="..." type="image/jpg" />
+		<link rel="alternate" href="..." type="text/html" />
+	</actor>
+  </participants>
+  <clientId>HuddleOfficeOnline</clientId>
+  <lockType>CoAuth</lockType>
+  <lockDate>2007-10-10T09:02:17Z</lockDate>
+</lock>
+```
+##### JSON #####
+```
+{
+  "Owner" : {
+    "name" : "Peter Gibson",
+    "email" : "peter.gibson@example.com",
+    "links" : [{
+      "rel" : "self",
+      "href": "..."
+    },{
+      "rel" : "avatar",
+      "href": "..."
+    },{
+      "rel" : "alternate",
+      "href": "..."
+    }]
+  },
+  "Participants" : [ {
+    "name" : "John Smith",
+    "email" : "john.smith@example.com",
+    "links" : [{
+      "rel" : "self",
+      "href": "..."
+    },{
+      "rel" : "avatar",
+      "href": "..."
+    },{
+      "rel" : "alternate",
+      "href": "..."
+    }]
+  }],
+  "clientId" : "HuddleOfficeOnline",
+  "lockType" : "CoAuth",
+  "lockDate" : "2007-10-10T09:02:17Z",
+  "links" : [{
+    "rel" : "self",
+    "href" : "..."
+  }, {
+    "rel" : "delete",
+    "href" : "..."
+  }, {
+    "rel" : "parent",
+    "href" : "..."
+  }]
+}
+```
+#### Error Responses ####
+
+| **Case**                                                    | **Response Code** |
+|-------------------------------------------------------------|-------------------|
+| If the User is not Authorized                               |   `401`           |   
+| If the User is not in the lock                              |   `404`           |  
+| If the Lock has been released                               |   `410`           |  
+
+---
 ## Retrieving a lock ##
 
 When a document is locked, the response will contain a representation of the lock in the body of the response. The lock element will contain a link with a @rel value of _self_, which can be used to retrieve the lock. The link for retrieving a lock is also advertised within the lock element of a [locked document response](Document#A_locked_document_retrieved_by_the_owner_of_the_lock).
@@ -107,12 +366,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response ####
 
-If the document is not locked, the endpoint will return a 404.
-
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
+##### XML #####  
 ```
 <lock xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="/documents/123/lock" />
@@ -124,10 +382,83 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <lockIntent>lockedForEdit</lockIntent>
+  <participants>
+	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+		<link rel="self" href="..." />
+		<link rel="avatar" href="..." type="image/jpg" />
+		<link rel="alternate" href="..." type="text/html" />
+	</actor>
+	<actor name="John Smith" email="john.smith@example.com" rel="owner">
+		<link rel="self" href="..." />
+		<link rel="avatar" href="..." type="image/jpg" />
+		<link rel="alternate" href="..." type="text/html" />
+	</actor>
+  </participants>
+  <clientId>HuddleOfficeOnline</clientId>
+  <lockType>CoAuth</lockType>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
+##### JSON #####
+```
+{
+  "Owner" : {
+    "name" : "Peter Gibson",
+    "email" : "peter.gibson@example.com",
+    "links" : [{
+      "rel" : "self",
+      "href": "..."
+    },{
+      "rel" : "avatar",
+      "href": "..."
+    },{
+      "rel" : "alternate",
+      "href": "..."
+    }]
+  },
+  "Participants" : [{
+    "name" : "Peter Gibson",
+    "email" : "peter.gibson@example.com",
+    "links" : [{
+      "rel" : "self",
+      "href": "..."
+    },{
+      "rel" : "avatar",
+      "href": "..."
+    },{
+      "rel" : "alternate",
+      "href": "..."
+    }]
+  }, {
+    "name" : "John Smith",
+    "email" : "john.smith@example.com",
+    "links" : [{
+      "rel" : "self",
+      "href": "..."
+    },{
+      "rel" : "avatar",
+      "href": "..."
+    },{
+      "rel" : "alternate",
+      "href": "..."
+    }]
+  }],
+  "clientId" : "HuddleOfficeOnline",
+  "lockType" : "CoAuth",
+  "lockDate" : "2007-10-10T09:02:17Z",
+  "links" : [{
+    "rel" : "self",
+    "href" : "..."
+  }, {
+    "rel" : "delete",
+    "href" : "..."
+  }, {
+    "rel" : "parent",
+    "href" : "..."
+  }]
+}
+```
+---
 
 ## Retrieving locks by owner ##
 
