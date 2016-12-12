@@ -59,13 +59,11 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <participants>
-	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
-		<link rel="self" href="..." />
-		<link rel="avatar" href="..." type="image/jpg" />
-		<link rel="alternate" href="..." type="text/html" />
-	</actor>
-  </participants>
+  <actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>
   <clientId>HuddleOfficeOnline</clientId>
   <lockType>CoAuth</lockType>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
@@ -74,9 +72,10 @@ Content-Type: application/vnd.huddle.data+xml
 ##### JSON
 ```
 {
-  "Owner" : {
+  "actors" : [{
     "name" : "Peter Gibson",
     "email" : "peter.gibson@example.com",
+    "rel" : "owner",
     "links" : [{
       "rel" : "self",
       "href": "..."
@@ -87,10 +86,10 @@ Content-Type: application/vnd.huddle.data+xml
       "rel" : "alternate",
       "href": "..."
     }]
-  },
-  "Participants" : [{
+  },{
     "name" : "Peter Gibson",
     "email" : "peter.gibson@example.com",
+    "rel" : "participant",
     "links" : [{
       "rel" : "self",
       "href": "..."
@@ -156,18 +155,16 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <participants>
-	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
-		<link rel="self" href="..." />
-		<link rel="avatar" href="..." type="image/jpg" />
-		<link rel="alternate" href="..." type="text/html" />
+  <actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
 	</actor>
-	<actor name="John Smith" email="john.smith@example.com" rel="participant">
-		<link rel="self" href="..." />
-		<link rel="avatar" href="..." type="image/jpg" />
-		<link rel="alternate" href="..." type="text/html" />
-	</actor>
-  </participants>
+  <actor name="John Smith" email="john.smith@example.com" rel="participant">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>
   <clientId>HuddleOfficeOnline</clientId>
   <lockType>CoAuth</lockType>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
@@ -176,9 +173,10 @@ Content-Type: application/vnd.huddle.data+xml
 ##### JSON
 ```
 {
-  "Owner" : {
+  "actors" : [{
     "name" : "Peter Gibson",
     "email" : "peter.gibson@example.com",
+    "rel" : "owner",
     "links" : [{
       "rel" : "self",
       "href": "..."
@@ -189,10 +187,10 @@ Content-Type: application/vnd.huddle.data+xml
       "rel" : "alternate",
       "href": "..."
     }]
-  },
-  "Participants" : [{
+  },{
     "name" : "Peter Gibson",
     "email" : "peter.gibson@example.com",
+    "rel" : "participant",
     "links" : [{
       "rel" : "self",
       "href": "..."
@@ -206,6 +204,7 @@ Content-Type: application/vnd.huddle.data+xml
   }, {
     "name" : "John Smith",
     "email" : "john.smith@example.com",
+    "rel" : "participant",
     "links" : [{
       "rel" : "self",
       "href": "..."
@@ -281,13 +280,11 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <participants>
-	<actor name="John Smith" email="john.smith@example.com" rel="participant">
-		<link rel="self" href="..." />
-		<link rel="avatar" href="..." type="image/jpg" />
-		<link rel="alternate" href="..." type="text/html" />
-	</actor>
-  </participants>
+  <actor name="John Smith" email="john.smith@example.com" rel="participant">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>
   <clientId>HuddleOfficeOnline</clientId>
   <lockType>CoAuth</lockType>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
@@ -296,9 +293,10 @@ Content-Type: application/vnd.huddle.data+xml
 ##### JSON #####
 ```
 {
-  "Owner" : {
+  "actors" : [{
     "name" : "Peter Gibson",
     "email" : "peter.gibson@example.com",
+    "rel : "owner",
     "links" : [{
       "rel" : "self",
       "href": "..."
@@ -309,10 +307,10 @@ Content-Type: application/vnd.huddle.data+xml
       "rel" : "alternate",
       "href": "..."
     }]
-  },
-  "Participants" : [ {
+  }, {
     "name" : "John Smith",
     "email" : "john.smith@example.com",
+    "rel" : "participant",
     "links" : [{
       "rel" : "self",
       "href": "..."
@@ -381,18 +379,16 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <participants>
-	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
-		<link rel="self" href="..." />
-		<link rel="avatar" href="..." type="image/jpg" />
-		<link rel="alternate" href="..." type="text/html" />
-	</actor>
-	<actor name="John Smith" email="john.smith@example.com" rel="participant">
-		<link rel="self" href="..." />
-		<link rel="avatar" href="..." type="image/jpg" />
-		<link rel="alternate" href="..." type="text/html" />
-	</actor>
-  </participants>
+  <actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>
+  <actor name="John Smith" email="john.smith@example.com" rel="participant">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
+  </actor>
   <clientId>HuddleOfficeOnline</clientId>
   <lockType>CoAuth</lockType>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
@@ -401,9 +397,10 @@ Content-Type: application/vnd.huddle.data+xml
 ##### JSON #####
 ```
 {
-  "Owner" : {
+  "actors" : [{
     "name" : "Peter Gibson",
     "email" : "peter.gibson@example.com",
+    "rel" : "owner",
     "links" : [{
       "rel" : "self",
       "href": "..."
@@ -414,10 +411,10 @@ Content-Type: application/vnd.huddle.data+xml
       "rel" : "alternate",
       "href": "..."
     }]
-  },
-  "Participants" : [{
+  },{
     "name" : "Peter Gibson",
     "email" : "peter.gibson@example.com",
+    "rel" : "participant",
     "links" : [{
       "rel" : "self",
       "href": "..."
@@ -431,6 +428,7 @@ Content-Type: application/vnd.huddle.data+xml
   }, {
     "name" : "John Smith",
     "email" : "john.smith@example.com",
+    "rel" : "participant",
     "links" : [{
       "rel" : "self",
       "href": "..."
@@ -496,18 +494,16 @@ Content-Type: application/vnd.huddle.data+xml
          <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
        </workspace>	
      </document> 
-    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+     <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
        <link rel="self" href="..." />
        <link rel="avatar" href="..." type="image/jpg" />
        <link rel="alternate" href="..." type="text/html" />
      </actor> 
-     <participants>
-        <actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
-          <link rel="self" href="..." />
-          <link rel="avatar" href="..." type="image/jpg" />
-          <link rel="alternate" href="..." type="text/html" />
-        </actor>
-     </participants>  
+     <actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
+       <link rel="self" href="..." />
+       <link rel="avatar" href="..." type="image/jpg" />
+       <link rel="alternate" href="..." type="text/html" />
+     </actor>
      <clientId>HuddleOfficeOnline</clientId>
      <lockType>CoAuth</lockType>
      <lockDate>2007-10-10T09:02:17Z</lockDate>
