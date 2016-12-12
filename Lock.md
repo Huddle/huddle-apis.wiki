@@ -60,7 +60,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="alternate" href="..." type="text/html" />
   </actor>
   <participants>
-	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
 		<link rel="self" href="..." />
 		<link rel="avatar" href="..." type="image/jpg" />
 		<link rel="alternate" href="..." type="text/html" />
@@ -157,12 +157,12 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="alternate" href="..." type="text/html" />
   </actor>
   <participants>
-	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
 		<link rel="self" href="..." />
 		<link rel="avatar" href="..." type="image/jpg" />
 		<link rel="alternate" href="..." type="text/html" />
 	</actor>
-	<actor name="John Smith" email="john.smith@example.com" rel="owner">
+	<actor name="John Smith" email="john.smith@example.com" rel="participant">
 		<link rel="self" href="..." />
 		<link rel="avatar" href="..." type="image/jpg" />
 		<link rel="alternate" href="..." type="text/html" />
@@ -282,7 +282,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="alternate" href="..." type="text/html" />
   </actor>
   <participants>
-	<actor name="John Smith" email="john.smith@example.com" rel="owner">
+	<actor name="John Smith" email="john.smith@example.com" rel="participant">
 		<link rel="self" href="..." />
 		<link rel="avatar" href="..." type="image/jpg" />
 		<link rel="alternate" href="..." type="text/html" />
@@ -344,7 +344,7 @@ Content-Type: application/vnd.huddle.data+xml
 | **Case**                                                    | **Response Code** |
 |-------------------------------------------------------------|-------------------|
 | If the User is not Authorized                               |   `401`           |   
-| If the User is not in the lock                              |   `404`           |  
+| If the User is not a participant of the lock                |   `404`           |  
 | If the Lock has been released                               |   `410`           |  
 
 ---
@@ -382,12 +382,12 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="alternate" href="..." type="text/html" />
   </actor>
   <participants>
-	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+	<actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
 		<link rel="self" href="..." />
 		<link rel="avatar" href="..." type="image/jpg" />
 		<link rel="alternate" href="..." type="text/html" />
 	</actor>
-	<actor name="John Smith" email="john.smith@example.com" rel="owner">
+	<actor name="John Smith" email="john.smith@example.com" rel="participant">
 		<link rel="self" href="..." />
 		<link rel="avatar" href="..." type="image/jpg" />
 		<link rel="alternate" href="..." type="text/html" />
@@ -495,9 +495,14 @@ Content-Type: application/vnd.huddle.data+xml
          <link rel="self" href="/workspaces/555" />
          <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
        </workspace>	
-     </document>    
+     </document> 
+    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+       <link rel="self" href="..." />
+       <link rel="avatar" href="..." type="image/jpg" />
+       <link rel="alternate" href="..." type="text/html" />
+     </actor> 
      <participants>
-        <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+        <actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
           <link rel="self" href="..." />
           <link rel="avatar" href="..." type="image/jpg" />
           <link rel="alternate" href="..." type="text/html" />
@@ -519,6 +524,11 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/444" />
          </workspace>	
      </document>  
+     <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+       <link rel="self" href="..." />
+       <link rel="avatar" href="..." type="image/jpg" />
+       <link rel="alternate" href="..." type="text/html" />
+     </actor> 
      <clientId>huddle-pc2</clientId>
      <lockType>Exclusive</lockType>
      <lockDate>2007-10-10T09:02:17Z</lockDate>
@@ -527,37 +537,6 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 # Syntax #
-
-## Example ##
-
-```
-<lock>
-  <link rel="self" href="..." />
-  <link rel="delete" href="..." />
-  <link rel="parent" href="..." />
-
-  <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
-    <link rel="self" href="..." />
-    <link rel="avatar" href="..." type="image/jpg" />
-    <link rel="alternate" href="..." type="text/html" />
-  </actor>
-  <participants>
-	  <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
-		  <link rel="self" href="..." />
-		  <link rel="avatar" href="..." type="image/jpg" />
-		  <link rel="alternate" href="..." type="text/html" />
-	  </actor>
-	  <actor name="John Smith" email="john.smith@example.com" rel="owner">
-		  <link rel="self" href="..." />
-		  <link rel="avatar" href="..." type="image/jpg" />
-		  <link rel="alternate" href="..." type="text/html" />
-	  </actor>
-  </participants>
-  <clientId>HuddleOfficeOnline</clientId>
-  <lockType>CoAuth</lockType>
-  <lockDate>2007-10-10T09:02:17Z</lockDate>
-</lock>
-```
 
 ## Link relations ##
 
