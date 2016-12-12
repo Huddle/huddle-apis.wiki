@@ -23,19 +23,19 @@ When locking a document, the caller may optionally include a 'lockType' in the r
 
 
 #### Request ####
-```
+```http
 POST /files/documents/123/lock HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 peter.gibson-asdasdasdasdasdasdasd
 ```
 ##### JSON
-```
+```json
 {
 	"lockType": "Exclusive"|"CoAuth"
 }
 ```
 ##### XML
-```
+```xml
 <lockRequest>
 	<lockType>Exclusive|CoAuth</lockType>
 </lockRequest>
@@ -43,12 +43,12 @@ Authorization: OAuth2 peter.gibson-asdasdasdasdasdasdasd
 
 #### Response ####
 If successful, this operation returns a 201 Created with a representation of the lock.
-```
+```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+xml
 ```
 ##### XML
-```
+```xml
 <lock xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="/documents/123/lock" />
   <link rel="delete" href="..." />
@@ -70,7 +70,7 @@ Content-Type: application/vnd.huddle.data+xml
 </lock>
 ```
 ##### JSON
-```
+```json
 {
   "actors" : [{
     "name" : "Peter Gibson",
@@ -120,31 +120,31 @@ Content-Type: application/vnd.huddle.data+xml
 ## Locking a document (When a lock exist on the document)
 If a CoAuth lock already exists on a document, a user can join the lock by requesting a CoAuth lock.
 #### Request ####
-```
+```http
 POST /files/documents/123/lock HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 john.smith-asdasdasdasdasdasdasd
 ```
 ##### JSON
-```
+```json
 {
 	"lockType": "CoAuth"
 }
 ```
 ##### XML
-```
+```xml
 <lockRequest>
 	<lockType>CoAuth</lockType>
 </lockRequest>
 ```
 
 #### Response ####
-```
+```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
 ```
 ##### XML
-```
+```xml
 <lock xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="/documents/123/lock" />
   <link rel="delete" href="..." />
@@ -171,7 +171,7 @@ Content-Type: application/vnd.huddle.data+xml
 </lock>
 ```
 ##### JSON
-```
+```json
 {
   "actors" : [{
     "name" : "Peter Gibson",
@@ -250,12 +250,12 @@ Example
 
 In the following example we will unlock document 123 which has a Exclusive lock.
 #### Request ####
-```
+```http
 DELETE /files/documents/123/lock
 Authorization: OAuth2 peter.gibson-asdasdasdasdasdasdasd
 ```
 #### Response ####
-```
+```http
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+xml
 ```
@@ -264,12 +264,12 @@ Content-Type: application/vnd.huddle.data+xml
 
 In the following example we will unlock document 123 which has a CoAuth lock.
 #### Response ####
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 ##### XML #####
-```
+```xml
 <lock xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="/documents/123/lock" />
   <link rel="delete" href="..." />
@@ -291,12 +291,12 @@ Content-Type: application/vnd.huddle.data+xml
 </lock>
 ```
 ##### JSON #####
-```
+```json
 {
   "actors" : [{
     "name" : "Peter Gibson",
     "email" : "peter.gibson@example.com",
-    "rel : "owner",
+    "rel" : "owner",
     "links" : [{
       "rel" : "self",
       "href": "..."
@@ -363,12 +363,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 ##### XML #####  
-```
+```xml
 <lock xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="/documents/123/lock" />
   <link rel="delete" href="..." />
@@ -395,7 +395,7 @@ Content-Type: application/vnd.huddle.data+xml
 </lock>
 ```
 ##### JSON #####
-```
+```json
 {
   "actors" : [{
     "name" : "Peter Gibson",
@@ -467,7 +467,7 @@ In this example, we request locks owned by user 789.
 
 #### Request ####
 
-```
+```http
 GET /files/lockowner/789/locks HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -475,11 +475,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response ####
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```xml
 <locks>
    <link rel="self" href="/files/lockowner/789/locks" />
    <lock>
