@@ -1,6 +1,6 @@
 # Summary #
 
-Locks are resources attached to a document so that users can control the actions taken on a it.
+Locks are resources attached to a document so that users can control the actions taken on it.
 A locked [document](document) can only be edited by the participants of the lock.
 |  |
 |:-|
@@ -15,11 +15,11 @@ A locked [document](document) can only be edited by the participants of the lock
 
 
 # Operations #
-## Locking a document (When no Lock exist on the document) ##
+## Locking a document (When no Lock exists on the document) ##
 
 
-When [retrieving a document](Document#Retrieve_a_document), the respone will advertise a link with a @rel value of _lock_, which you can use to lock the document.
-When locking a document, the caller may optionally include a  'lockType' in the request body. This field enables the user to specify what type of lock they want to acquire on the document When locking a document. The options are `Exclusive` or `CoAuth`. We would default to `Exclusive` if no response body is present.
+When [retrieving a document](Document#Retrieve_a_document), the response will advertise a link with a @rel value of _lock_, which you can use to lock the document.
+When locking a document, the caller may optionally include a 'lockType' in the request body. This field enables the user to specify what type of lock they want to acquire on the document when locking a document. The options are `Exclusive` or `CoAuth`. We default to `Exclusive` if no request body is present.
 
 
 #### Request ####
@@ -119,7 +119,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ---
 ## Locking a document (When a lock exist on the document)
-If a CoAuth lock already exists on a document, a user can join onto that lock by requesting a CoAuth lock.
+If a CoAuth lock already exists on a document, a user can join the lock by requesting a CoAuth lock.
 #### Request ####
 ```
 POST /files/documents/123/lock HTTP/1.1
@@ -240,13 +240,12 @@ Content-Type: application/vnd.huddle.data+xml
 | If the User is not allowed to take the lock on that document|   `403`           |  
 | Any data is malformed                                       |   `400`           |  
 | If the lockType is incompatible                             |   `409`           |  
-| If the Lock has been released                               |   `410`           |  
 
 ---
 ## Release a lock
 When a document is locked, the response will contain a representation of the lock in the body of the response.
-The lock element will contain a link with a @rel value of delete, which can be used to remove their lock on the document. The link for unlocking a document is also advertised within the lock element of a locked document response.
-If the document has an exclusive lock this would remove the lock on that document. If the document has a CoAuth lock then that user would removed from the participants of that lock.
+The lock element will contain a link with a @rel value of delete, which can be used to remove the user's lock on the document. The link for unlocking a document is also advertised within the lock element of a locked document response.
+If the document has an exclusive lock this would remove the lock on that document. If the document has a CoAuth lock then that user would removed from the participants of that lock. However if the document has a CoAuth lock and the user is the last participant of the lock, that lock is removed. 
 
 Example
 
@@ -489,14 +488,24 @@ Content-Type: application/vnd.huddle.data+xml
      <link rel="self" href="/files/documents/123/lock" />
      <link rel="delete" href="/files/documents/123/lock" />
      <createdDate>2013-11-23T09:02:17Z</createdDate>
-      <document title="My Cat" content-type="image/jpg">
-         <link rel="self" href="/files/documents/123" />
-         <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555/files/123" />
-         <workspace title="Don't Edit My Cats">
-	    <link rel="self" href="/workspaces/555" />
-            <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
-         </workspace>	
-      </document>  
+     <document title="My Cat" content-type="image/jpg">
+       <link rel="self" href="/files/documents/123" />
+       <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555/files/123" />
+       <workspace title="Don't Edit My Cats">
+         <link rel="self" href="/workspaces/555" />
+         <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
+       </workspace>	
+     </document>    
+     <participants>
+        <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+          <link rel="self" href="..." />
+          <link rel="avatar" href="..." type="image/jpg" />
+          <link rel="alternate" href="..." type="text/html" />
+        </actor>
+     </participants>  
+     <clientId>HuddleOfficeOnline</clientId>
+     <lockType>CoAuth</lockType>
+     <lockDate>2007-10-10T09:02:17Z</lockDate>
    </lock>
    <lock>
      <link rel="self" href="/files/documents/322/lock" />
@@ -510,6 +519,9 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/444" />
          </workspace>	
      </document>  
+     <clientId>huddle-pc2</clientId>
+     <lockType>Exclusive</lockType>
+     <lockDate>2007-10-10T09:02:17Z</lockDate>
    </lock>
 </locks>
 ```
@@ -529,6 +541,21 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
+  <participants>
+	  <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+		  <link rel="self" href="..." />
+		  <link rel="avatar" href="..." type="image/jpg" />
+		  <link rel="alternate" href="..." type="text/html" />
+	  </actor>
+	  <actor name="John Smith" email="john.smith@example.com" rel="owner">
+		  <link rel="self" href="..." />
+		  <link rel="avatar" href="..." type="image/jpg" />
+		  <link rel="alternate" href="..." type="text/html" />
+	  </actor>
+  </participants>
+  <clientId>HuddleOfficeOnline</clientId>
+  <lockType>CoAuth</lockType>
+  <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
 
