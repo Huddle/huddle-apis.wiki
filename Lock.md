@@ -65,7 +65,6 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="alternate" href="..." type="text/html" />
   </actor>
   <lockType>CoAuth</lockType>
-  <lockLimit>25</lockLimit>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -102,7 +101,6 @@ Content-Type: application/vnd.huddle.data+xml
     }]
   }],
   "lockType" : "CoAuth",
-  "lockLimit" : "25",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -166,7 +164,6 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="alternate" href="..." type="text/html" />
   </actor>
   <lockType>CoAuth</lockType>
-  <lockLimit>25</lockLimit>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -217,7 +214,6 @@ Content-Type: application/vnd.huddle.data+xml
     }]
   }],
   "lockType" : "CoAuth",
-  "lockLimit" : "25",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -286,7 +282,6 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="alternate" href="..." type="text/html" />
   </actor>
   <lockType>CoAuth</lockType>
-  <lockLimit>25</lockLimit>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -323,7 +318,6 @@ Content-Type: application/vnd.huddle.data+xml
     }]
   }],
   "lockType" : "CoAuth",
-  "lockLimit" : "25",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -390,7 +384,6 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="alternate" href="..." type="text/html" />
   </actor>
   <lockType>CoAuth</lockType>
-  <lockLimit>25</lockLimit>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -441,7 +434,6 @@ Content-Type: application/vnd.huddle.data+xml
     }]
   }],
   "lockType" : "CoAuth",
-  "lockLimit" : "25",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -505,7 +497,6 @@ Content-Type: application/vnd.huddle.data+xml
        <link rel="alternate" href="..." type="text/html" />
      </actor>
      <lockType>CoAuth</lockType>
-     <lockLimit>25</lockLimit>
      <lockDate>2007-10-10T09:02:17Z</lockDate>
    </lock>
    <lock>
