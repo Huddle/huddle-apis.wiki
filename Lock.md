@@ -31,13 +31,13 @@ Authorization: OAuth2 peter.gibson-asdasdasdasdasdasdasd
 ##### JSON
 ```json
 {
-	"lockType": "Exclusive"|"CoAuth"
+	"lockType": "CoAuth"
 }
 ```
 ##### XML
 ```xml
 <lockRequest>
-	<lockType>Exclusive|CoAuth</lockType>
+	<lockType>CoAuth</lockType>
 </lockRequest>
 ```
 
@@ -64,8 +64,8 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <clientId>HuddleOfficeOnline</clientId>
   <lockType>CoAuth</lockType>
+  <lockLimit>25</lockLimit>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -101,8 +101,8 @@ Content-Type: application/vnd.huddle.data+xml
       "href": "..."
     }]
   }],
-  "clientId" : "HuddleOfficeOnline",
   "lockType" : "CoAuth",
+  "lockLimit" : "25",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -140,7 +140,7 @@ Authorization: OAuth2 john.smith-asdasdasdasdasdasdasd
 
 #### Response ####
 ```http
-HTTP/1.1 202 Accepted
+HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 ##### XML
@@ -165,8 +165,8 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <clientId>HuddleOfficeOnline</clientId>
   <lockType>CoAuth</lockType>
+  <lockLimit>25</lockLimit>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -216,8 +216,8 @@ Content-Type: application/vnd.huddle.data+xml
       "href": "..."
     }]
   }],
-  "clientId" : "HuddleOfficeOnline",
   "lockType" : "CoAuth",
+  "lockLimit" : "25",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -285,8 +285,8 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <clientId>HuddleOfficeOnline</clientId>
   <lockType>CoAuth</lockType>
+  <lockLimit>25</lockLimit>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -322,8 +322,8 @@ Content-Type: application/vnd.huddle.data+xml
       "href": "..."
     }]
   }],
-  "clientId" : "HuddleOfficeOnline",
   "lockType" : "CoAuth",
+  "lockLimit" : "25",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -389,8 +389,8 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <clientId>HuddleOfficeOnline</clientId>
   <lockType>CoAuth</lockType>
+  <lockLimit>25</lockLimit>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -440,8 +440,8 @@ Content-Type: application/vnd.huddle.data+xml
       "href": "..."
     }]
   }],
-  "clientId" : "HuddleOfficeOnline",
   "lockType" : "CoAuth",
+  "lockLimit" : "25",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -504,8 +504,8 @@ Content-Type: application/vnd.huddle.data+xml
        <link rel="avatar" href="..." type="image/jpg" />
        <link rel="alternate" href="..." type="text/html" />
      </actor>
-     <clientId>HuddleOfficeOnline</clientId>
      <lockType>CoAuth</lockType>
+     <lockLimit>25</lockLimit>
      <lockDate>2007-10-10T09:02:17Z</lockDate>
    </lock>
    <lock>
@@ -525,7 +525,6 @@ Content-Type: application/vnd.huddle.data+xml
        <link rel="avatar" href="..." type="image/jpg" />
        <link rel="alternate" href="..." type="text/html" />
      </actor> 
-     <clientId>huddle-pc2</clientId>
      <lockType>Exclusive</lockType>
      <lockDate>2007-10-10T09:02:17Z</lockDate>
    </lock>
