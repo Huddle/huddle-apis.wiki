@@ -227,6 +227,10 @@ Content-Type: application/vnd.huddle.data+xml
   }]
 }
 ```
+
+If the existing lock is `Exclusive` and the user request a `CoAuth` lock we respond with a `409`.
+Similarly if the existing lock is `CoAuth` and the user request a `Exclusive` lock we respond with a `409`.
+
 #### Error Responses ####
 
 | **Case**                                                    | **Response Code** |
@@ -361,7 +365,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-##### XML #####  
+##### XML #####
 ```xml
 <lock xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="/documents/123/lock" />
