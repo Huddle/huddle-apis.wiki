@@ -14,6 +14,7 @@ The File Request API is in Alpha
 | [Retrieve a file request](#retrieve-a-file-request)             |      Alpha |
 | [Retrieve all file requests in a workspace](#retrieve-all-file-requests-in-a-workspace) | Alpha |
 | [Retrieve all file requests for the current user](#retrieve-all-file-requests-for-the-current-user) | Alpha |
+| [Retrieve workspace task stats](#retrieve-workspace-task-stats) |      Alpha |
 | [Create a file request](#create-a-file-request)                 |      Alpha |
 | [Edit a file request](#edit-a-file-request)                     |      Alpha |
 | [Delete a file request](#delete-a-file-request)                 |      Alpha |
@@ -97,7 +98,7 @@ Content-Type: application/vnd.huddle.data+xml
 ---
 
 ## Retrieve all file requests in a workspace
-This endpoints returns all the tasks in a [Workspace](Workspace).
+This endpoint returns all the tasks in a [Workspace](Workspace).
 
 ### Filters ###
 Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
@@ -126,6 +127,7 @@ Use these links to navigate between pages.
 |:---------|:----------------------------------------------------|:------------|
 | `self`   | The URI of the Task collection.                     |       `GET` |
 | `parent` | The URI of the [Workspace](Workspace).              |       `GET` |
+| `stats`  | The URI of the [Workspace stats](#retrieve-workspace-task-stats), using the specified filters. | `GET` |
 | `current`| The URI of the current page, using the specified sort order and filters. | `GET` |
 | `first`  | The URI of the first page, using the specified sort order and filters. | `GET` |
 | `next`   | The URI of the next page, using the specified sort order and filters. | `GET` |
@@ -177,12 +179,12 @@ Content-Type: application/vnd.huddle.data+xml
 |-------------------------------------------------------|-------------------|---------------------------------|
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
-| Workspace is deleted                                  |   `404 Not Found` |                `WorkspaceDeleted` |
+| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
 
 ---
 
 ## Retrieve all file requests for the current user
-This endpoints returns all the tasks visible to the current [User](User),
+This endpoint returns all the tasks visible to the current [User](User),
 regardless of [Workspace](Workspace).
 
 ### Filters ###
@@ -250,6 +252,103 @@ Content-Type: application/vnd.huddle.data+xml
     </items>
 </tasks>
 ```
+
+---
+
+## Retrieve workspace task stats
+
+This endpoint returns task statistics of the selected [Workspace](Workspace).
+
+### Filters ###
+This endpoint supports the same filters as the [Retrieve all file requests in a workspace](#retrieve-all-file-requests-in-a-workspace) endpoint.
+
+### Link relations ###
+| **Name** | **Description**                                     | **Methods** |
+|:---------|:----------------------------------------------------|:------------|
+| `self`   | The URI of the Task collection.                     |       `GET` |
+| `parent` | The URI of the [Workspace](Workspace).              |       `GET` |
+
+### JSON Example
+
+#### Request
+```http
+GET /tasks/workspace/123/stats?type=filerequest HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response
+If successful, this method will return a response with an OK status code.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "counts": {
+    "notStarted": {
+      "total": 100,
+      "late": 12
+    },
+    "inProgress": {
+      "total": 100,
+      "late": 50
+    },
+    "complete": {
+      "total": 1337
+    }
+  },
+  "links":
+    [{
+        "rel": "self",
+        "href": "..."
+    }, {
+        "rel": "parent",
+        "href": "..."
+    }]
+}
+```
+
+### XML Example
+
+#### Request
+```http
+GET /tasks/workspace/123/stats?type=filerequest HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response
+If successful, this method will return a response with an OK status code.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+```
+
+```xml
+<workspaceStats>
+    <link rel="self" href="..." />
+    <link rel="parent" href="..."/>
+    <counts>
+        <notStarted total="100" late="12">
+        <inProgress total="100" late="50">
+        <complete total="1337">
+    </counts>
+</workspaceStats>
+```
+
+### Error Responses ###
+
+| **Case**                                              | **Response Code** |                  **Error Code** |
+|-------------------------------------------------------|-------------------|---------------------------------|
+| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
+| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
 
 ---
 
