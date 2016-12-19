@@ -19,7 +19,7 @@ A locked [document](document) can only be edited by the participants of the lock
 
 
 When [retrieving a document](Document#Retrieve_a_document), the response will advertise a link with a @rel value of _lock_, which you can use to lock the document.
-When locking a document, the caller may optionally include a 'lockType' in the request body. This field enables the user to specify what type of lock they want to acquire on the document when locking a document. The options are `Exclusive` or `CoAuth`. We default to `Exclusive` if no request body is present.
+When locking a document, the caller may optionally include a 'lockType' in the request body. This field enables the user to specify what type of lock they want to acquire on the document when locking a document. The options are `Exclusive` or `CoAuthoring`. We default to `Exclusive` if no request body is present.
 
 
 #### Request ####
@@ -31,13 +31,13 @@ Authorization: OAuth2 peter.gibson-asdasdasdasdasdasdasd
 ##### JSON
 ```json
 {
-	"lockType": "CoAuth"
+	"lockType": "CoAuthoring"
 }
 ```
 ##### XML
 ```xml
 <lockRequest>
-	<lockType>CoAuth</lockType>
+	<lockType>CoAuthoring</lockType>
 </lockRequest>
 ```
 
@@ -64,7 +64,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <lockType>CoAuth</lockType>
+  <lockType>CoAuthoring</lockType>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -100,7 +100,7 @@ Content-Type: application/vnd.huddle.data+xml
       "href": "..."
     }]
   }],
-  "lockType" : "CoAuth",
+  "lockType" : "CoAuthoring",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -116,7 +116,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ---
 ## Locking a document (When a lock exist on the document)
-If a CoAuth lock already exists on a document, a user can join the lock by requesting a CoAuth lock.
+If a CoAuthoring lock already exists on a document, a user can join the lock by requesting a CoAuthoring lock.
 #### Request ####
 ```http
 POST /files/documents/123/lock HTTP/1.1
@@ -126,13 +126,13 @@ Authorization: OAuth2 john.smith-asdasdasdasdasdasdasd
 ##### JSON
 ```json
 {
-	"lockType": "CoAuth"
+	"lockType": "CoAuthoring"
 }
 ```
 ##### XML
 ```xml
 <lockRequest>
-	<lockType>CoAuth</lockType>
+	<lockType>CoAuthoring</lockType>
 </lockRequest>
 ```
 
@@ -163,7 +163,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <lockType>CoAuth</lockType>
+  <lockType>CoAuthoring</lockType>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -213,7 +213,7 @@ Content-Type: application/vnd.huddle.data+xml
       "href": "..."
     }]
   }],
-  "lockType" : "CoAuth",
+  "lockType" : "CoAuthoring",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -228,8 +228,8 @@ Content-Type: application/vnd.huddle.data+xml
 }
 ```
 
-If the existing lock is `Exclusive` and the user request a `CoAuth` lock we respond with a `409`.
-Similarly if the existing lock is `CoAuth` and the user request a `Exclusive` lock we respond with a `409`.
+If the existing lock is `Exclusive` and the user request a `CoAuthoring` lock we respond with a `409`.
+Similarly if the existing lock is `CoAuthoring` and the user request a `Exclusive` lock we respond with a `409`.
 
 #### Error Responses ####
 
@@ -244,7 +244,7 @@ Similarly if the existing lock is `CoAuth` and the user request a `Exclusive` lo
 ## Release a lock
 When a document is locked, the response will contain a representation of the lock in the body of the response.
 The lock element will contain a link with a @rel value of delete, which can be used to remove the user's lock on the document. The link for unlocking a document is also advertised within the lock element of a locked document response.
-If the document has an exclusive lock this would remove the lock on that document. If the document has a CoAuth lock then that user would removed from the participants of that lock. However if the document has a CoAuth lock and the user is the last participant of the lock, that lock is removed. 
+If the document has an exclusive lock this would remove the lock on that document. If the document has a CoAuthoring lock then that user would removed from the participants of that lock. However if the document has a CoAuthoring lock and the user is the last participant of the lock, that lock is removed. 
 
 Example
 
@@ -262,7 +262,7 @@ Content-Type: application/vnd.huddle.data+xml
 (Note this used to be 200)
 
 
-In the following example we will unlock document 123 which has a CoAuth lock.
+In the following example we will unlock document 123 which has a CoAuthoring lock.
 #### Response ####
 ```http
 HTTP/1.1 200 OK
@@ -285,7 +285,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <lockType>CoAuth</lockType>
+  <lockType>CoAuthoring</lockType>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -321,7 +321,7 @@ Content-Type: application/vnd.huddle.data+xml
       "href": "..."
     }]
   }],
-  "lockType" : "CoAuth",
+  "lockType" : "CoAuthoring",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -387,7 +387,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
   </actor>
-  <lockType>CoAuth</lockType>
+  <lockType>CoAuthoring</lockType>
   <lockDate>2007-10-10T09:02:17Z</lockDate>
 </lock>
 ```
@@ -437,7 +437,7 @@ Content-Type: application/vnd.huddle.data+xml
       "href": "..."
     }]
   }],
-  "lockType" : "CoAuth",
+  "lockType" : "CoAuthoring",
   "lockDate" : "2007-10-10T09:02:17Z",
   "links" : [{
     "rel" : "self",
@@ -500,7 +500,7 @@ Content-Type: application/vnd.huddle.data+xml
        <link rel="avatar" href="..." type="image/jpg" />
        <link rel="alternate" href="..." type="text/html" />
      </actor>
-     <lockType>CoAuth</lockType>
+     <lockType>CoAuthoring</lockType>
      <lockDate>2007-10-10T09:02:17Z</lockDate>
    </lock>
    <lock>
