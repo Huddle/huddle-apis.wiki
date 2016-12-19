@@ -265,8 +265,8 @@ This endpoint supports the same filters as the [Retrieve all file requests in a 
 ### Link relations ###
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
-| `self`   | The URI of the Task collection.                     |       `GET` |
-| `parent` | The URI of the [Workspace](Workspace).              |       `GET` |
+| `self`   | The URI of the Workspace stats.                     |       `GET` |
+| `parent` | The URI of the [Tasks in the Workspace collection](#retrieve-all-file-requests-in-a-workspace). | `GET` |
 
 ### JSON Example
 
