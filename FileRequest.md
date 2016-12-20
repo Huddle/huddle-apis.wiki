@@ -65,7 +65,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="delete" href="..."/>
     <link rel="audit-trail" href="..."/>
     <link rel="comments" href="..." count="2"/>
-    <link rel="attachments" href="..." count="2"/>
+    <link rel="attachments" href="..." count="2" latestUpdatedDate="2011-05-05T09:48:35.1577000Z"/>
     <link rel="assignments" href="..." count="2"/>
     <created>2011-05-05T09:48:35.0151000Z</created>
     <updated>2011-05-05T09:48:35.1577000Z</updated>
