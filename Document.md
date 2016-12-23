@@ -20,6 +20,7 @@ Documents have a locking mechanism which prevents others from modifying them. Se
 |Moving a document|Beta        |
 |Difference between document versions |Beta        |
 |Last viewed version of document |Beta  |
+|Tagging a document|Draft        |
 
 # Operations #
 
@@ -70,6 +71,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   <link rel="edit" href="..." />
   <link rel="move" href="..." />
   <link rel="delete" href="..." />
+  <link rel="tags" href="..." />
   <link rel="content" href="..." title="..." type="..." />
   <link rel="lock" href="..." />
   <link rel="version-history" href="..." />
@@ -135,6 +137,10 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
         <link rel="alternate" href="..." type="text/html" />
      </actor>
   </approval>
+  <tags>
+     <tag>documentation</tag>
+     <tag>api</tag>
+  <tags>
 </document>
 ```
 
@@ -515,6 +521,61 @@ Content-Length: 930
 A stream that makes up the image...
 ```
 
+---
+
+## Tagging a document ##
+
+This resource supports adding and removing tags from a document. If the authenticated user can tag a document, the document resource will advertise a link with a @rel of _tags_.
+
+### Example ###
+
+In this example, the user wishes to tag a document which has a _self_ uri of `.../files/documents/`**1**.
+
+#### Request ####
+
+```
+POST .../files/documents/1/tags HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```
+<tag>
+  <value>documentation</value>
+</tag>
+```
+
+#### Response ####
+
+```
+HTTP/1.1 201 OK
+Content-Type: application/vnd.huddle.data+xml
+Location: ../files/documents/1/tags/documentation
+```
+
+If a document already has the supplied tag you will receive a [409 Conflict](HttpStatusCodes).
+
+## Removing a tag from a document ##
+
+Removing a tag from a document. If the authenticated user can remove a tag from the document, the document resource will advertise a link with a @rel of _tags_.
+
+### Example ###
+
+In this example, the user wishes to tag a document which has a _self_ uri of `.../files/documents/`**1**.
+
+#### Request ####
+
+```
+DELETE .../files/documents/1/tags/documentation HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+```
+HTTP/1.1 204 No Content
+Content-Type: application/vnd.huddle.data+xml
+```
 
 ---
 
@@ -678,6 +739,7 @@ The document resource will advertise a link "last-viewed". Follow this link to d
   </lock>
 </document>
 ```
+
 
 ## Properties ##
 
