@@ -71,6 +71,8 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
         <link rel="alternate" href="..." type="text/html" />      
         <link rel="audittrail" href="..." />
         <link rel="printed" href="..." />
+        <link rel="mimetype" href="..." />
+        <link rel="extension" href="..." />
         <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
           <link rel="self" href="..." />
           <link rel="avatar" href="..." type="image/jpg" />
@@ -189,6 +191,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       "document": {
           "title": "TPS report May 2010",
           "description": "relentlessly mundane and enervating.",
+          "mimetype" : "application/pdf",
+          "extension" : "pdf",
            ... 
       }
     }
@@ -206,6 +210,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     },
     "target": {
       "document": {
+          "mimetype" : "application/pdf",
+          "extension" : "pdf",
           "links": [
             {
               "rel": "self",
