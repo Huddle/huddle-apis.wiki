@@ -59,7 +59,8 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
     <link rel="delete" href="..." />
     <available>true</available>
     <target>
-      <document title="TPS Report May 2010" description="relentlessly mundane and enervating">
+      <document title="TPS Report May 2010" description="relentlessly mundane and enervating" mimetype="application/pdf" extension="pdf">
+        <link rel="extension" href="..." />>
         <link rel="self" href="..." />    
         <link rel="content" href="..." title="..." type="..." />      
         <link rel="version-history" href="..." />      
@@ -67,12 +68,9 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
         <link rel="approvals" href="..." />
         <link rel="permissions" href="..." />      
         <link rel="previews" href="..." />
-        <link rel="alternate" href="..." />
         <link rel="alternate" href="..." type="text/html" />      
         <link rel="audittrail" href="..." />
         <link rel="printed" href="..." />
-        <link rel="mimetype" href="..." />
-        <link rel="extension" href="..." />
         <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
           <link rel="self" href="..." />
           <link rel="avatar" href="..." type="image/jpg" />
@@ -119,7 +117,6 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
         <link rel="self" href="files/folders/12345" />
         <link rel="parent" href="..." />
         <link rel="workspace-summary" href="..." />
-
         <actors>
           <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
             <link rel="self" href="..." />
@@ -191,9 +188,65 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       "document": {
           "title": "TPS report May 2010",
           "description": "relentlessly mundane and enervating.",
-          "mimetype" : "application/pdf",
+          "mimetype" : "application/pdf",          
+          "size": 784571,
+          "version": 1,
+          "created": "Tue, 10 Jan 2017 17:44:19 GMT",
+          "updated": "Tue, 10 Jan 2017 17:44:19 GMT",
+          "processingStatus": "Complete",
+          "views": -1,
           "extension" : "pdf",
-           ... 
+          "links" : [
+            {
+              "rel": "self",
+              "href": "..."
+            },
+            {
+              "rel": "content",
+              "href": "...",
+              "type": "application/pdf",
+              "title": "Huddle apps for desktop and mobile.pdf"
+            },
+            {
+              "rel": "version-history",
+              "href": "..."
+            },
+            {
+              "rel": "comments",
+              "href": "...",
+              "count": "0"
+            },
+            {
+              "rel": "approvals",
+              "href": "..."
+            },
+            {
+              "rel": "permissions",
+              "href": "..."
+            },
+            {
+              "rel": "previews",
+              "href": "..."
+            },
+            {
+              "rel": "printed",
+              "href": "..."
+            },
+            {
+              "rel": "alternate",
+              "href": "huddle://files/documents/39294"
+            },
+            {
+              "rel": "alternate",
+              "href": "...",
+              "type": "text/html"
+            },
+            {
+              "rel": "audittrail",
+              "href": "..."
+            }
+
+          ]
       }
     }
   },{
