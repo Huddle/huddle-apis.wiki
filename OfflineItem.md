@@ -17,7 +17,7 @@ The offline items API is in Beta
 
 ## Retrieve a user's offline items ##
 
-You can GET the offline items for a user. Currently, the only type of offlineitem being returned is one referencing a document, but clients should aim to be compatible with an offlinteitems resource that references other types.
+You can GET the offline items for a user. Currently, the only type of offline item being returned is one referencing a document, but clients should aim to be compatible with an offline items resource that references other types.
 
 The maximum number of offline items returned is 50, and a user can only access their own offline items list.
 
@@ -30,7 +30,7 @@ Please Note:
 - offline items returned represent a subset of a standard document response, with some permission-based action links and metadata (move, create-version, delete) removed for implementation efficiency.
 
 
-- when a document has been deleted, the corresponding offline item's `availabile` element will contain the value 'false', and the element's `reason` attribute will contain the value 'deleted'. In this case, the only information returned about the document is its self link.
+- when a document has been deleted, the corresponding offline item's `available` element will contain the value 'false', and the element's `reason` attribute will contain the value 'deleted'. In this case, the only information returned about the document is its self link.
 
 ### Example ###
 
