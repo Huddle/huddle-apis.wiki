@@ -157,7 +157,7 @@ It is also possible to mention specific users, teams and everyone within a works
 Users that have been mentioned will be rendered in as a link using markdown in the response: 
 
 ```
-* [User Name](https://<domain>.huddle.net/apigateway/users/<id>)
+* [User Name](https://<domain>.huddle.net/user/id/<id>)
 ```
 
 Only users that have read access to the document will be notified of the comment.  The mentioned users will only receive be notified about this comment.  They will not be added to the subscribers list from this action.
@@ -211,7 +211,7 @@ Content-Type: application/vnd.huddle.data+xml
       <link rel="self" href="documents/123/comments/987" />
       <link rel="delete" href="documents/123/comments/987" />
       <content>Hey John Smith, This is a comment for the document.  This will be owned by Team A.</content>
-      <contentMarkdown>Hey [John Smith](https://my.huddle.net/apigateway/users/111), this is a comment for the document. This will be owned by Team A.
+      <contentMarkdown>Hey [John Smith](https://my.huddle.net/apigateway/user/id/111), this is a comment for the document. This will be owned by Team A.
       </contentMarkdown>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
