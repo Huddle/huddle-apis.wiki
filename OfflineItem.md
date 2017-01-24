@@ -30,7 +30,9 @@ Please Note:
 - offline items returned represent a subset of a standard document response, with some permission-based action links and metadata (move, create-version, delete) removed for implementation efficiency.
 
 
-- when a document has been deleted, the corresponding offline item's `available` element will contain the value 'false', and the element's `reason` attribute will contain the value 'deleted'. In this case, the only information returned about the document is its self link.
+- when a document has been deleted, the corresponding offline item's `available` element will contain the value 'false', and the element's `reason` attribute will contain the value 'Deleted'. In this case, the only information returned about the document is its self link.
+
+- similarly, when permission has been removed from user, the corresponding offline item's `available` element will contain the value 'false', and the element's `reason` attribute will contain the value 'Permission'. In this case, the only information returned about the document is its self link.
 
 ### Example ###
 
