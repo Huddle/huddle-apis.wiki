@@ -8,8 +8,8 @@ It is possible for a user to share a resource with a set of specified recipients
 |Sharing a resource|Live        |
 
 # Resources that support Sharing #
-  * [Document](http://code.google.com/p/huddle-apis-dev/wiki/Document#Sharing_a_Document)
-  * [Folder](http://code.google.com/p/huddle-apis-dev/wiki/Folder#Share_a_folder)
+  * [Document](https://github.com/Huddle/huddle-apis/wiki/Document#sharing-a-document)
+  * [Folder](https://github.com/Huddle/huddle-apis/wiki/Folder#sharing-a-folder)
 
 # Operations #
 
