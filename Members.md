@@ -343,12 +343,12 @@ HTTP/1.1 204 No Content
 
 ## Make member a company manager ##
 
-To make a member a manager of a company see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#assign-company-manager-permissions
+To make a member a manager of a company see [Assign-company-manager-permissions](https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#assign-company-manager-permissions)
 
 
 ## Remove company manager permission ##
 
-For removing manager permissions for a member see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#revoke-company-manager-permissions
+For removing manager permissions for a member see [Revoke-company-manager-permissions](https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#revoke-company-manager-permissions)
 
 
 ---
