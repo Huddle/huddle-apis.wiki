@@ -116,10 +116,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     <link rel="recipient" href="..." />
     <message>Hey, take a look at this exhilarating TPS report!</message>
     <invite>
-       <link rel="self" href="..." />
-       <link rel="self" href="..." />
-       <email>newuser@huddle.com</email>
-       <email>existinguser@huddle.com</email>
+       <teams>
+         <link rel="self" href="..." />
+         <link rel="self" href="..." />
+       </teams>
+       <emails>
+         <email>newuser@huddle.com</email>
+         <email>existinguser@huddle.com</email>
+       </emails>
     </invite>
 </share>
 ```
@@ -140,10 +144,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "invite" : {
         "teams" : [
         {
-            "rel" : "recipient",
+            "rel" : "self",
             "href" : "..."
         },{
-            "rel" : "recipient",
+            "rel" : "self",
             "href" : "..."
         }],
         "emails": [ "newuser@huddle.com", "existinguser@huddle.com" ]
