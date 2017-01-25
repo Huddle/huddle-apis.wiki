@@ -99,6 +99,60 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 }
 ```
 
+#### Request (with invites to new users) ####
+
+```
+POST /documents/123/share HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+##### XML
+
+```xml
+<share>
+    <link rel="recipient" href="..." />
+    <link rel="recipient" href="..." />
+    <link rel="recipient" href="..." />
+    <message>Hey, take a look at this exhilarating TPS report!</message>
+    <shareToInviteTeams>
+        <link rel="self" href="..." />
+        <link rel="self" href="..." />
+    </shareToInviteTeams>
+    <shareToInviteEmails>
+       <email>newuser@huddle.com</email>
+       <email>existinguser@huddle.com</email>
+    </shareToInviteEmails>
+</share>
+```
+
+##### JSON
+
+```json
+{
+    "recipients" : [
+        {
+            "rel" : "self",
+            "href" : "..."
+        },{
+            "rel" : "self",
+            "href" : "..."
+        }
+    ],
+    "shareToInviteTeams" : [
+        {
+            "rel" : "recipient",
+            "href" : "..."
+        },{
+            "rel" : "recipient",
+            "href" : "..."
+        }
+    ],
+    "shareToInviteEmails": [ "newuser@huddle.com", "existinguser@huddle.com" ],
+    "message" : "Hey, take a look at this exhilarating TPS report!"
+}
+```
+
 #### Request (optional header) ####
 
 ```
