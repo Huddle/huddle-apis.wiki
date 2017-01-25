@@ -115,14 +115,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     <link rel="recipient" href="..." />
     <link rel="recipient" href="..." />
     <message>Hey, take a look at this exhilarating TPS report!</message>
-    <shareToInviteTeams>
-        <link rel="self" href="..." />
-        <link rel="self" href="..." />
-    </shareToInviteTeams>
-    <shareToInviteEmails>
+    <invite>
+       <link rel="self" href="..." />
+       <link rel="self" href="..." />
        <email>newuser@huddle.com</email>
        <email>existinguser@huddle.com</email>
-    </shareToInviteEmails>
+    </invite>
 </share>
 ```
 
@@ -139,16 +137,17 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
             "href" : "..."
         }
     ],
-    "shareToInviteTeams" : [
+    "invite" : {
+        "teams" : [
         {
             "rel" : "recipient",
             "href" : "..."
         },{
             "rel" : "recipient",
             "href" : "..."
-        }
-    ],
-    "shareToInviteEmails": [ "newuser@huddle.com", "existinguser@huddle.com" ],
+        }],
+        "emails": [ "newuser@huddle.com", "existinguser@huddle.com" ]
+    },   
     "message" : "Hey, take a look at this exhilarating TPS report!"
 }
 ```
