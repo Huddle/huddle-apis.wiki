@@ -1,6 +1,8 @@
 # Summary #
 
-It is possible for a user to share a resource with a set of specified recipients. The user can also optionally share the document by email address to users who may not be in Huddle and specify which team(s) that are invited to. 
+It is possible for a user to share a resource with a set of specified recipients. 
+
+The user can also optionally share documents by email address to users who may not be in Huddle and specify which team(s) that are invited to. 
 
 # Status #
 | **Operation** | **Status** |
