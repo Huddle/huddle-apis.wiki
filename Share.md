@@ -1,6 +1,6 @@
 # Summary #
 
-It is possible for a user to share a resource with a set of specified recipients.
+It is possible for a user to share a resource with a set of specified recipients. The user can also optionally share the document by email address to users who may not be in Huddle and specify which team(s) that are invited to. 
 
 # Status #
 | **Operation** | **Status** |
@@ -181,9 +181,10 @@ If the resource could not be shared with any of the recipients, the share will n
 
 If the message is longer than 5000 characters then the share will not take place and the response will return a 400 BAD REQUEST.
 
-The request will also return a 400 BAD REQUEST if any of the email addresses in the request are invalid. 
-
-If any of the team ids supplied do not have read or retricted access to the document the response is also a 400 BAD REQUEST.
+When email addresses are supplied in the request a 400 BAD REQUEST response is sent if: 
+* any of the email addresses in the request are invalid 
+* no teams are supplied
+* any of the team ids supplied do not have read or retricted access to the document 
 
 You will receive a link header to the share information resource.
 
