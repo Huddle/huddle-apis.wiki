@@ -173,6 +173,7 @@ X-Allow-Invalid-Recipients: true
 | **Name** | **Description** |
 |:---------|:----------------|
 | message  | An optional message to attach to the share which the recipients will see. Max length is 5000 characters. |
+| invite  | An optional element that allows the user to share and invite new users into Huddle. The element contains the email addresses of the recipients and the team ids they will be invited to.  |
 
 ## Link relations ##
 
