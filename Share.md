@@ -189,8 +189,9 @@ If the message is longer than 5000 characters then the share will not take place
 
 When email addresses are supplied in the request a 400 BAD REQUEST response is sent if: 
 * any of the email addresses in the request are invalid 
+* more than 300 email addresses are supplied 
 * no teams are supplied
-* any of the team ids supplied do not have read or retricted access to the document 
+* none of the invitation team ids supplied do not have read or retricted access to the document 
 
 You will receive a link header to the share information resource.
 
