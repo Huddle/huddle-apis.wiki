@@ -192,7 +192,7 @@ When email addresses are supplied in the request a 400 BAD REQUEST response is s
 * any of the email addresses in the request are invalid 
 * more than 300 email addresses are supplied 
 * no teams are supplied
-* none of the invitation team ids supplied do not have read or retricted access to the document 
+* at least one of the teams provided must have permission to view the document
 
 You will receive a link header to the share information resource.
 
