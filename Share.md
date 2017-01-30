@@ -2,7 +2,7 @@
 
 It is possible for a user to share a resource with a set of specified recipients. 
 
-The user can also optionally share documents by email address to users who may not be in Huddle and specify which team(s) that are invited to. 
+The user can optionally share a resource directly with a list of email users, those email users will be invited to join Huddle if they are not already in Huddle. To use this feature you must also specify which team(s) the new email users should be invited to.
 
 # Status #
 | **Operation** | **Status** |
@@ -173,7 +173,7 @@ X-Allow-Invalid-Recipients: true
 | **Name** | **Description** |
 |:---------|:----------------|
 | message  | An optional message to attach to the share which the recipients will see. Max length is 5000 characters. |
-| invite  | An optional element that allows the user to share and invite new users into Huddle. The element contains the email addresses of the recipients and the team ids they will be invited to.  |
+| invite  | An optional element that allows the requester to share and invite new users into Huddle by email. The element contains the email addresses of the recipients and the team ids they will be invited to.  |
 
 ## Link relations ##
 
