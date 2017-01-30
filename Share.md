@@ -23,7 +23,7 @@ The request may optionally include an X-Allow-Invalid-Recipients header, which s
 
 See the response details below for more information on what information is included in a 400 BAD REQUEST response.
 
-For share document, once it has been processed, the share information is available from the [audit trail](AuditTrail).
+All shared documents are audited and stored within the [audit trail](AuditTrail).
 
 ### Example ###
 
