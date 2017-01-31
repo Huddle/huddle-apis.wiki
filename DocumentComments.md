@@ -193,8 +193,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 If successful, this method will return a 201 Created status code and a representation of the [comments](DocumentComments) resource for the relevant document.
 
-Note that comments that are returned will not contain the links but will contain the link text.
-
 ```
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+xml
