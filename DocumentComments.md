@@ -209,7 +209,7 @@ Content-Type: application/vnd.huddle.data+xml
       <link rel="self" href="documents/123/comments/987" />
       <link rel="delete" href="documents/123/comments/987" />
       <content>Hey John Smith, This is a comment for the document.  This will be owned by Team A.</content>
-      <contentMarkdown>Hey [John Smith](https://my.huddle.net/apigateway/user/id/111), this is a comment for the document. This will be owned by Team A.
+      <contentMarkdown>Hey [John Smith](https://my.huddle.net/user/id/111), this is a comment for the document. This will be owned by Team A.
       </contentMarkdown>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
