@@ -219,16 +219,13 @@ Content-Type: application/vnd.huddle.data+xml
 			<link rel="self" href="..." />
 			<link rel="avatar" href="..." type="image/jpg" />
 			<link rel="alternate" href="..." type="text/html" />
-		  </actor>
-	  </actors>
-	  
-	  <mentionedActors>
-		<actor name="John Smith" email="john.smith@example.com">
+		  </actor>	  
+		<actor name="John Smith" email="john.smith@example.com" rel="mentioned">
 			<link rel="self" href="..." />
 			<link rel="avatar" href="..." type="image/jpg" />
 			<link rel="alternate" href="..." type="text/html" />
 		</actor>        
-      </mentionedActors>
+	  </actors>
 	  
     </comment>
 
