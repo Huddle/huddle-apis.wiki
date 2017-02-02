@@ -41,6 +41,7 @@ Content-Type: application/vnd.huddle.data+xml
     <members>
         <actor rel="member" name="Isidore McHohenheim" email="isidore.mchohenheim@example.com">
             <link rel="avatar" href="..." type="image/jpg" />
+            <link rel ="profile" href="..." type="..." />
             <identity email="isidore.mchohenheim@example.com" />
         </actor>
     </members>
@@ -57,7 +58,8 @@ Content-Type: application/vnd.huddle.data+json
   ],
   "members": [{
     "links": [
-        { "rel": "avatar", "href" : "...", "type" : "..." }
+        { "rel": "avatar", "href" : "...", "type" : "..." },
+        {"rel": "profile", "href": "...", "type":"..."}
     ],
     "name": "Isidore McHohenheim",
     "email": "isidore.mchohenheim@example.com",
