@@ -36,7 +36,7 @@ Content-Type: application/vnd.huddle.data+xml
     <members>
         <actor rel="member" name="Dominic Green" email="dominic.green@huddle.com">
             <link rel="avatar" href="..." type="image/jpg" />
-            <link rel ="profile" href="..." type="...">
+            <link rel ="profile" href="..." type="..." />
             <identity email="dominic.green@huddle.com" />
         </actor>
     </members>
