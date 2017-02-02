@@ -2,18 +2,14 @@
 
 The Member Search API provides a list of Members filtered by a query when a given First name, Last name or email address is provided.
 
-|  |
-|:-|
-
-
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
-|Members|200         |
+|Search Members|200         |
 
 # Operations #
 
-## Autocomplete Members ##
+## Search Members ##
 
 When searching for Members, the response will contain a list of Members that match the query across the start of firstname, lastname or email. Members are filtered by the Companies of which the authenticated Identity is a Member. Actor is an abbreviated Member resource.
 
@@ -35,7 +31,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 ```
-<membersAutocomplete>
+<members>
     <link rel="self" href="..." />
     <members>
         <actor rel="member" name="Dominic Green" email="dominic.green@huddle.com">
@@ -43,7 +39,7 @@ Content-Type: application/vnd.huddle.data+xml
             <identity email="dominic.green@huddle.com" />
         </actor>
     </members>
-</membersAutocomplete>
+</members>
 ```
 ```
 HTTP/1.1 200 OK
@@ -87,7 +83,7 @@ Note: Unlike elsewhere in the API, the Actor links do not currently include self
 |:---|:-------|
 |q is empty or whitespaces|400 Bad request|
 |Actor is not found | 404 Not Found|
-|No company ids found for that user | 404 Not Found|
+|No company ids found for that actor| 404 Not Found|
 |Hits less than 1 |400 Bad request|
 |Hits more than 20|400 Bad request|
 |POST, DELETE, PUT used|405 Method not allowed|
