@@ -59,7 +59,7 @@ Content-Type: application/vnd.huddle.data+json
   "members": [{
     "links": [
         { "rel": "avatar", "href" : "...", "type" : "..." },
-        {"rel": "profile", "href": "...", "type":"..."}
+        { "rel": "profile", "href": "...", "type":"..."}
     ],
     "name": "Isidore McHohenheim",
     "email": "isidore.mchohenheim@example.com",
