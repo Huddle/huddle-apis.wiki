@@ -61,6 +61,7 @@
     * [Folder Lock](FolderLock)
     * [Localisation](Localisation)
     * [MemberAutocomplete](memberautocomplete)
+      * [Member Search](member-search)
     * [Notifications](Notifications)
       * [Shares](ShareNotificationInformation)
     * [Members Autocomplete](MembersAutocomplete)
