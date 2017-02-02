@@ -11,7 +11,7 @@ The Member Search API provides a list of Members filtered by a query when a give
 
 ## Search Members ##
 
-When searching for Members, the response will contain a list of Members that match the query across the start of firstname, lastname or email. Members are filtered by the Companies of which the authenticated Identity is a Member. Actor is an abbreviated Member resource.
+When searching for Members, the response will contain a list of Members that match the query across the start of firstname, lastname or email. Members are filtered by the Companies of which the authenticated Identity is a Member. Actor is an abbreviated Member resource. In the current version, actor users can not search for themselves.
 
 The API is hosted on its own website 'member'
 
