@@ -5,6 +5,8 @@ To add or remove assignees, once a task is created, see [Task Assignments](https
 
 To add or remove attachments, once a task is created, see [Task Attachments](https://github.com/Huddle/huddle-apis/wiki/TaskAttachments).
 
+To add or remove comments, once a task is created, see [Task Comments](https://github.com/Huddle/huddle-apis/wiki/TaskComments).
+
 ## Alpha warning ##
 The File Request API is in Alpha
 
