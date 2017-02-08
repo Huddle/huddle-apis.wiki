@@ -39,6 +39,7 @@ Content-Type: application/xml
   <link rel="edit" href="..." />
   <link rel="internal-domains" href="..." />
   <link rel="settings" href="..." />
+  <link rel="bulkemailvalidation" herf="..." />
   <name>Huddle</name>
 </company>
 ```
@@ -72,6 +73,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     { "rel": "edit", "href": "..."},
     { "rel": "internal-domains", "href": "..." },
     { "rel": "settings", "href": "..." },
+    { "rel": "bulkemailvalidation", "href": "..."}
   ],
   "name" : "Huddle"
 }
