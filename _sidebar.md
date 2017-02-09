@@ -24,6 +24,7 @@
       * [Bulk Download](BulkProcess#Bulk_Download)
     * [Calendar](Calendar)
     * [Company](Company)
+      * [Bulk Email Validation](Bulk Email Validation)
       * [BusinessUnits](BusinessUnits)
       * [Clients](Managing Permitted Clients)
       * [Editable Company](Editable Company)
