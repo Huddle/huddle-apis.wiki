@@ -1,5 +1,5 @@
 # Summary #
-The Bulk Email Validation API validates a given list of emails by returning a valid, invalid or whitelisted value for each of them.
+The Bulk Email Validation API validates a given list of emails for a given workspace in a company, and creates a valid, an invalid and a whitelisted list from these emails.
 
 ### JSON Example ###
 #### Request ####
@@ -9,11 +9,10 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```
-<bulkemailvalidation>
-   <email> foo@bar.com </email>
-   <email> foo@something.com </email>
-   <email> someone@huddle.com </email> 
-</bulkemailvalidation>
+<workspaceId>123</workspaceId>
+<emails>foo@bar.com</emails>
+<emails>foo@something.com</emails>
+<emails>someone@huddle.com</emails>
 ```
 #### Response ####
 ```
@@ -22,9 +21,10 @@ Content-Type: application/xml
 ```
 
 ```
-  <email foo@bar.com="valid" />
-  <email foo@something.com="invalid"/>
-  <email huddle.com="whitelisted"/>
+<valid>someone@huddle.com</valid>
+<valid>another@huddle.com</valid>
+<invalid>foobar.com</invalid>
+<notwhitelist>foo@something.com</notwhitelist>
 ```
 ### JSON Example ###
 #### Request ####
@@ -34,11 +34,14 @@ Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```
-{"bulkemailvalidation": [
-    "email":"foo@bar.com",
-    "email":"foo@something.com",
-    "email":"someone@huddle.com"
- ]}
+{
+    "workspaceId":"123",
+    "emails":[
+        "foo@bar.com",
+        "foo@something.com",
+        "someone@huddle.com"
+    ]
+}
 ```
 #### Response ####
 ```
@@ -47,9 +50,16 @@ Content-Type: application/json
 ```
 ```
 {
-   "foo@bar.com" : "valid",
-   "foo@something.com" : "invalid",
-   "someone@huddle.com": "whitelisted"
+    "valid":[
+           "someone@huddle.com",
+           "another@huddle.com"
+     ],
+    "invalid":[
+           "foobar.com" 
+     ],
+    "notwhitelist":[
+            "foo@something.com" 
+     ]
 }
 ```
 
@@ -57,4 +67,5 @@ Content-Type: application/json
 |Case|Response|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|
+|400 Bad request |Invalid request body|
 ---
