@@ -35,15 +35,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```
 {"bulkemailvalidation": [
-    {
-        "email":"foo@bar.com"
-    },
-    {
-        "email":"foo@something.com"
-    },
-    {
-        "email":"someone@huddle.com"
-    }
+    "email":"foo@bar.com",
+    "email":"foo@something.com",
+    "email":"someone@huddle.com"
  ]}
 ```
 #### Response ####
