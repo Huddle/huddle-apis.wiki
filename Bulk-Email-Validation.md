@@ -68,4 +68,5 @@ Content-Type: application/json
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|
 |400 Bad request |Invalid request body|
+|404 Not Found |User doesn't belong to company/workspace|
 ---
