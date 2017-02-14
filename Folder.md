@@ -104,7 +104,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 
 ### Optional projections ###
 
-When retrieving a Folder, a `projection` query string can be added to the request URL in order to retrieve additional information about the Folder. Currently supported are `permissions`, `ancestry` and `subfolderChildCount`, which are described below.
+When retrieving a Folder, a `projection` query string can be added to the request URL in order to retrieve additional information about the Folder. Currently supported are `permissions` and `ancestry`, which are described below.
 
 #### Permissions summary ####
 
@@ -196,34 +196,6 @@ The limit of the amount of ancestors returned for a given folder is 52, so in or
 Each folder includes the title (as an attribute) and a link to itself and its parent.
 
 Finally, the root `<ancestry>` element includes a UNIX-style path from the root folder to the current folder.
-
-#### Subfolder child count ####
-
-You can retrieve the subfolders' child count (both folders and files) by adding the `subfolderChildCount` projection as demonstrated below.
-
-```http
-GET /files/folders/12345?projection=subfolderChildCount HTTP/1.1
-Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
-```
-
-In addition to the information above, the `<folder>` elements will also contain `folderCount` and `documentCount` attributes like so:
-
-```xml
-<folder itemType="folder" title="My folder" displayName="My folder" description="Folder description">
-  ... other folder elements ...
-  <folders>
-    <folder title="sub folder" description="my subfolder" folderCount="5" documentCount="8">
-        <link rel="self" href="..." />
-        <link rel="collection" href="files/pagedfolders/12345" />
-        ... other folder elements ...
-    </folder>
-  </folders>
-```
-
-The information returned only counts the **immediate** children of the folders and not their subsequent content. If a folder has subfolders which contain documents and folders these will not be included in the tally.
-
 
 ---
 
