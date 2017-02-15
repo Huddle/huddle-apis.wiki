@@ -67,6 +67,6 @@ Content-Type: application/json
 |Case|Response|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|
-|400 Bad request |Invalid request body|
+|400 Bad request |Invalid request body/ Exceeds the accepted emails limit|
 |404 Not Found |User doesn't belong to company/workspace|
 ---
