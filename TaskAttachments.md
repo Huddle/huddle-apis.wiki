@@ -8,7 +8,7 @@ The Task Attachments API is in Alpha
 |:----------------------------------------------------------------|:-----------|
 | [Retrieve an attachment](#retrieve-an-attachment) | Alpha |
 | [Retrieve all attachments on a task](#retrieve-all-attachments-on-a-task) | Alpha |
-| [Attach a document to a task](#attach-a-document-to-a-task) | Alpha |
+| [Attach documents to a task](#attach-documents-to-a-task) | Alpha |
 | [Delete an attachment](#delete-an-attachment) | Alpha |
 
 
@@ -147,8 +147,7 @@ Content-Type: application/vnd.huddle.data+xml
 | Workspace is locked                                   | `403 Forbidden`   | `WorkspaceLocked`             |
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
 
-## Attach a document to a task
-Currently only attaching a single Document at once is supported.
+## Attach documents to a task
 ### Example
 #### JSON Request
 ```http
@@ -158,6 +157,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
 [{
+  "links":
+    [{
+      "href": "...",
+      "rel": "document"
+    }]
+},{
   "links":
     [{
       "href": "...",
@@ -177,17 +182,20 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     <attachment>
         <link rel="document" href=".." />
     </attachment>
+    <attachment>
+        <link rel="document" href=".." />
+    </attachment>
 </attachments>
 
 ```
 
 #### Response
-If successful, this method will return an empty response with a Created status code and a `Location` header containing the URI of the created Attachment.
+If successful, this method will return an empty response with a Created status code and a `Location` header containing the URI of the Attachments collection.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
 ```http
 HTTP/1.1 201 Created
-Location: /tasks/12345/attachments/1
+Location: /tasks/12345/attachments
 ```
 
 ### Error Responses ###
