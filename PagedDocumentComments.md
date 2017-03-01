@@ -33,7 +33,11 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="self" href="documents/123/comments" />
   <link rel="parent" href="documents/123" />
   <link rel="create" href="..." />
-  
+  <link rel="current" href="..." />
+  <link rel="prev" href="..." />
+  <link rel="next" href="..." />
+  <link rel="first" href="" />
+
   <comments>
     <comment>
       <link rel="self" href="documents/123/comments/987" />
