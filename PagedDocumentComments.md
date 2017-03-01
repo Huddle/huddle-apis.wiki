@@ -40,20 +40,24 @@ Content-Type: application/vnd.huddle.data+xml
       <link rel="delete" href="documents/123/comments/987" />
       <content>Hey [John Hunter] could you help [Team A] with their work</content>
       <contentsubstitutions>
-        <contentsubstitution>
-           <key>John Hunter</key>
-           <value>
-             <DisplayName>John Hunter</DisplayName>
-             <link rel="self" href="..." />
-             <link rel="alternate" href="..." />
-           </value>
-        </contentsubstitution>
-        <contentsubstitution>
-           <key>Team A</key>
-           <value>
-             <link rel="self" href="..." />
-           </value>
-        </contentsubstitution>
+        <people>
+           <user>
+             <key>Joe Bloggs</key>
+             <value>
+               <DisplayName>John Hunter</DisplayName>
+               <link rel="self" href="..." />
+               <link rel="alternate" href="..." />
+             </value>
+           </user>
+        </people>
+        <teams>
+           <team>
+             <key>Team A</key>
+             <value>
+               <link rel="self" href="..." />
+             </value>
+           <team>
+        </teams>
       </contentsubstitutions>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
