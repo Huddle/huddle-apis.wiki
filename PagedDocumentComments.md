@@ -9,7 +9,7 @@ The DocumentComments resource represents the paged collection of comments for a 
 
 ## Retrieving document comments ##
 
-The [document](Document) resource will advertise a link with @rel value of _comments_. To retrieve the document comments, GET the _comments_ URI which will return a DocumentComments resource.
+The [document](Document) resource will advertise a link with @rel value for paged comments. To retrieve the document comments, GET the _comments_ URI which will return a DocumentComments resource.
 
 Each page will return x (still TBC) comments
 
