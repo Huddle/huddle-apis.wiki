@@ -17,7 +17,7 @@ Each page will return x (still TBC) comments
 
 #### Request ####
 ```
-GET /documents/123/paged/comments/1 HTTP/1.1
+GET /documents/123/pagedcomments/1 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
