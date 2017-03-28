@@ -42,16 +42,18 @@ Content-Type: application/vnd.huddle.data+xml
     <comment>
       <link rel="self" href="documents/123/comments/987" />
       <link rel="delete" href="documents/123/comments/987" />
-      <content>Hey [John Hunter] could you help [Team A] with their work</content>
+      <content>Hey [http://user/1] could you help [Team A] and [http://user/2] with their work</content>
       <contentsubstitutions>
         <people>
            <user>
-             <key>Joe Bloggs</key>
-             <value>
-               <DisplayName>John Hunter</DisplayName>
-               <link rel="self" href="..." />
-               <link rel="alternate" href="..." />
-             </value>
+             <DisplayName>John Hunter</DisplayName>
+             <link rel="self" href="http://user/1" />
+             <link rel="alternate" href="..." />
+           </user>
+           <user>
+             <DisplayName>John Hunter</DisplayName>
+             <link rel="self" href="http://user/1" />
+             <link rel="alternate" href="..." />
            </user>
         </people>
         <teams>
