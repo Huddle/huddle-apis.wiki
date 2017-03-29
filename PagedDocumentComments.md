@@ -17,7 +17,7 @@ The default paging for comments is to return the first 50 items sorted by its cr
 
 #### Request ####
 ```
-GET /documents/123/pagedcomments/1 HTTP/1.1
+GET /documents/123/pagedcomments HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -83,7 +83,7 @@ The @mentions in the text are denoted by a unique identifier wrapped with square
 
 #### Request ####
 ```
-GET /documents/123/pagedcomments/1?projection=true HTTP/1.1
+GET /documents/123/pagedcomments?projection=true HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
