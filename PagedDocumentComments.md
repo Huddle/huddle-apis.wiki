@@ -69,14 +69,13 @@ Content-Type: application/vnd.huddle.data+xml
       <content>This is another comment for the document</content>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
-  
-      <actors>
-        <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="owner">
-          <link rel="self" href="..." />
-          <link rel="avatar" href="..." type="image/jpg" />
-          <link rel="alternate" href="..." type="text/html" />
-        </actor>
-      </actors>   
+
+      <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="owner">
+        <link rel="self" href="..." />
+        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="alternate" href="..." type="text/html" />
+      </actor>
+
     </comment>
   </comments>
 </documentComments>
