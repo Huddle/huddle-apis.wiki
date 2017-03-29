@@ -2,8 +2,9 @@
 
 The DocumentComments resource represents the paged collection of comments for a specific [document](Document) resource. Comments can have mentioned entities including users, teams and everyone. 
 
-## Include Projections ##
-When retrieving the comments, a projection query string can be added to the request URL in order to obtain additional information about the @mentioned, users and teams. Without the project the content will contain plain text without the @mentioned metadata to do the necessary substitutions
+The [document](Document) resource will advertise a link with @rel value for paged comments. To retrieve the document comments, GET the _comments_ URI which will return a DocumentComments resource.
+
+Each page will return x (still TBC) comments
 
 |  |
 |:-|
@@ -70,11 +71,10 @@ Content-Type: application/vnd.huddle.data+xml
 </documentComments>
 ```
 
+## Include Projections ##
+When retrieving the comments, a projection query string can be added to the request URL in order to obtain additional information about the @mentioned, users and teams. Without the project the content will contain plain text without the @mentioned metadata to do the necessary substitutions.
+
 ## Retrieving document comments with projection ##
-
-The [document](Document) resource will advertise a link with @rel value for paged comments. To retrieve the document comments, GET the _comments_ URI which will return a DocumentComments resource.
-
-Each page will return x (still TBC) comments
 
 ### Example ###
 
