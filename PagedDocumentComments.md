@@ -141,9 +141,10 @@ and [../user/id/2] with their work</content>
         </people>
         <teams>
            <team>
-             <key>Team A</key>
+             <key>../team/1</key>
              <value>
                <link rel="self" href="..." />
+               <name>The Media Team</sname>
              </value>
            <team>
         </teams>
