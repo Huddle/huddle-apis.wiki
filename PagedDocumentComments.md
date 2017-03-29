@@ -57,7 +57,7 @@ Content-Type: application/vnd.huddle.data+xml
           <link rel="avatar" href="..." type="image/jpg" />
           <link rel="alternate" href="..." type="text/html" />
         </actor> 
-        <actor name="Jimmy Boy" email="Jimmy.Boy@example.com" rel="mentioned-actor">
+        <actor name="Jim Taylor" email="Jim.Taylor@example.com" rel="mentioned-actor">
           <link rel="self" href="http://user/2" />
           <link rel="avatar" href="..." type="image/jpg" />
           <link rel="alternate" href="..." type="text/html" />
