@@ -7,9 +7,9 @@ The DocumentComments resource represents the paged collection of comments for a 
 The default paging for comments is to return the first 50 items sorted by its created date (with the most recent appearing first). The next and prev links are used to navigate through the pagination. 
 
 ### Parameters ###
-| **Name** | **Description** | **Methods** | **Optional** | **Default** | **Notes** |
-|:---------|:----------------|:------------|:-------------|:------------|:----------|
-| `projection` | The response the metadata for @mentions | GET         | Yes          | Content is plain text without @mention metadata  | NA |
+| **Name** | **Description** | **Methods** | **Optional** | **Default** | 
+|:---------|:----------------|:------------|:-------------|:------------|
+| `projection` | The response the metadata for @mentions | GET         | Yes          | Content is plain text without @mention metadata  | 
 
 # Operations #
 
