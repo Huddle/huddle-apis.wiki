@@ -30,7 +30,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="current" href="..." />
   <link rel="prev" href="..." />
   <link rel="next" href="..." />
-  <link rel="first" href="" />
+  <link rel="first" href="..." />
 
   <comments>
     <comment>
