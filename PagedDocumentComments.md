@@ -40,52 +40,47 @@ Content-Type: application/vnd.huddle.data+xml
 
   <comments>
     <comment>
-      <link rel="self" href="documents/123/comments/987" />
-      <link rel="delete" href="documents/123/comments/987" />
-      <content>Hey [http://user/1] could you help [Team A] and [http://user/2] with their work</content>
-      <contentsubstitutions>
-        <people>
-           <user>
-             <DisplayName>John Hunter</DisplayName>
-             <link rel="self" href="http://user/1" />
-             <link rel="alternate" href="..." />
-           </user>
-           <user>
-             <DisplayName>John Hunter</DisplayName>
-             <link rel="self" href="http://user/1" />
-             <link rel="alternate" href="..." />
-           </user>
-        </people>
-        <teams>
-           <team>
-             <key>Team A</key>
-             <value>
-               <link rel="self" href="..." />
-             </value>
-           <team>
-        </teams>
-      </contentsubstitutions>
-      <created>2007-10-10T09:02:17Z</created>
+			<link rel="self" href="documents/123/pagedcomments/987" />
+      <link rel="delete" href="documents/123/comments/987" />	  
+      <content>Hey [actor:http://user/id/1] could you help [team:http://team/1] and [actor:http://user/id/2] with their work</content>
+         <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
-
-      <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
-        <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
-        <link rel="alternate" href="..." type="text/html" />
-      </actor>  
-    </comment>
+			
+      <actors>  
+				<actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+					<link rel="self" href="..." />
+					<link rel="avatar" href="..." type="image/jpg" />
+					<link rel="alternate" href="..." type="text/html" />
+				</actor>	  
+				<actor name="John Smith" email="john.smith@example.com" rel="mentioned-actor">
+					<link rel="self" href="http://user/1" />
+					<link rel="avatar" href="..." type="image/jpg" />
+					<link rel="alternate" href="..." type="text/html" />
+				</actor> 
+				<actor name="Jimmy Boy" email="Jimmy.Boy@example.com" rel="mentioned-actor">
+					<link rel="self" href="http://user/2" />
+					<link rel="avatar" href="..." type="image/jpg" />
+					<link rel="alternate" href="..." type="text/html" />
+				</actor> 
+			</actors>			
+			<team name="Team 1" rel="mentioned-team">
+				<link rel="self" href="http://team/1]" />        
+      </team> 
+    </comment>    
 
     <comment>
       <link rel="self" href="documents/123/comments/986" />
       <content>This is another comment for the document</content>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
-
-      <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="owner">
-        <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
-        <link rel="alternate" href="..." type="text/html" />
-      </actor>     
+	
+			<actors>
+				<actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="owner">
+					<link rel="self" href="..." />
+					<link rel="avatar" href="..." type="image/jpg" />
+					<link rel="alternate" href="..." type="text/html" />
+				</actor>
+			</actors>	  
     </comment>
   </comments>
 </documentComments>
