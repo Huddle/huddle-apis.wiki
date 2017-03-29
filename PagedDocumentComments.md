@@ -36,7 +36,7 @@ Content-Type: application/vnd.huddle.data+xml
     <comment>
       <link rel="self" href="documents/123/pagedcomments/987" />
       <link rel="delete" href="documents/123/comments/987" />   
-      <content>Hey John Smith could you help Team Comments and Jim Taylor with their work</content>
+      <content>Hey Everyone and John Smith could you help Team Comments and Jim Taylor with their work</content>
          <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
       
@@ -101,7 +101,7 @@ Content-Type: application/vnd.huddle.data+xml
     <comment>
       <link rel="self" href="documents/123/pagedcomments/987" />
       <link rel="delete" href="documents/123/comments/987" />   
-      <content>Hey [actor:http://user/id/1] could you help [team:http://team/1] and [actor:http://user/id/2] with their work</content>
+      <content>Hey [Everyone:Everyone] and [actor:http://user/id/1] could you help [team:http://team/1] and [actor:http://user/id/2] with their work</content>
          <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
       
