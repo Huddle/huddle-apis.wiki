@@ -2,7 +2,7 @@
 
 The DocumentComments resource represents the paged collection of comments for a specific [document](Document) resource. Comments can have mentioned entities including users, teams and everyone. 
 
-# Controlling Paging #
+## Controlling Paging ##
 
 The default paging for comments is to return the first 50 items sorted by its created date (with the most recent appearing first). The next and prev links are used to navigate through the pagination. 
 
