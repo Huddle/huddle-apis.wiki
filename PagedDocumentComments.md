@@ -75,7 +75,6 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
       </actor>
-
     </comment>
   </comments>
 </documentComments>
