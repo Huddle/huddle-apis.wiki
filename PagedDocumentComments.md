@@ -4,7 +4,16 @@ The DocumentComments resource represents the paged collection of comments for a 
 
 ## Keyset Pagination ##
 
-The default paging for comments is to return the first 50 items sorted by its created date (with the most recent appearing first). The next and prev links are used to navigate through the pagination. 
+This a lazy loading technique to calculate pagination which is performant on large datasets. On each request the client is provided with a subset of the comments with a set of links to help navigate to the next or previous set of data. Therefore the client never makes an unbounded call to the API and data can be retrieved incrementally which improves the user experience. 
+
+The default paging for comments is to return the first 50 items sorted by its created date (with the most recent appearing first). The next and prev links are used to navigate through the pagination and bring the next/previous set of 50 comments. 
+
+### Examples of pagination links ### 
+| **Link** | **Description** |
+| <link rel="current" href="../documents/123/pagedcomments?commentId=150" /> | Current results showing comments 150-199 |
+| <link rel="prev" href="../documents/123/pagedcomments?commentId=100" /> | Previous page of results showing comments 100-149 |
+| <link rel="next" href="../documents/123/pagedcomments?commentId=200" /> | Next page of results showing comments 150-199 |
+| <link rel="first" href="../documents/123/pagedcomments" /> | First page of results showing comments 0-49 |
 
 ### Parameters ###
 | **Name** | **Description** | **Methods** | **Optional** | **Default** | 
