@@ -151,3 +151,10 @@ Content-Type: application/vnd.huddle.data+xml
   </comments>
 </documentComments>
 ```
+
+### Error Responses ###
+
+|Case|Response|
+|:---|:-------|
+|Document does not exist|404 Not Found|
+|User does not have permission to document|403 Forbidden|
