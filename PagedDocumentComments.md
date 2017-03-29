@@ -72,8 +72,10 @@ Content-Type: application/vnd.huddle.data+xml
 </documentComments>
 ```
 
-## Include Projections for Enriched @Mentions ##
+## Include Projection for Enriched @Mentions ##
 When retrieving the comments, a projection query string can be added to the request URL in order to obtain additional information about the @mentioned, users and teams. Without the project the content will contain plain text without the @mentioned metadata to do the necessary substitutions.
+
+The @mentions in the text are denoted by a unique identifier wrapped with square brackets. The identifiers are in the format of "resourcetype:selflink" which the client will parse and search for the information with the list of actors or teams that is provided in the response. This provides greater flexiblity for the client to render or style the @mentions without changing the API response. 
 
 ## Retrieving document comments with projection ##
 
