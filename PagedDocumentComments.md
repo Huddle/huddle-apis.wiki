@@ -2,9 +2,9 @@
 
 The DocumentComments resource represents the paged collection of comments for a specific [document](Document) resource. Comments can have mentioned entities including users, teams and everyone. 
 
-The [document](Document) resource will advertise a link with @rel value for paged comments. To retrieve the document comments, GET the _comments_ URI which will return a DocumentComments resource.
+# Controlling Paging #
 
-Each page will return x (still TBC) comments
+The default paging for comments is to return the first 50 items sorted by its created date (with the most recent appearing first). The next and prev links are used to navigate through the pagination. 
 
 |  |
 |:-|
@@ -30,7 +30,6 @@ Content-Type: application/vnd.huddle.data+xml
 <documentComments xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="documents/123/comments" />
   <link rel="parent" href="documents/123" />
-  <link rel="create" href="..." />
   <link rel="current" href="..." />
   <link rel="prev" href="..." />
   <link rel="next" href="..." />
