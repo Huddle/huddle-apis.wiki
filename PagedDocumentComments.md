@@ -85,6 +85,8 @@ When retrieving the comments, a projection query string can be added to the requ
 
 The @mentions in the text are denoted by a unique identifier wrapped with square brackets. The identifiers are in the format of "resourcetype:selflink" which the client will parse and search for the information with the list of actors or teams that is provided in the response. This provides greater flexiblity for the client to render or style the @mentions without changing the API response. 
 
+The alternate links for @mentions of everyone and teams are links to the teams page under the People tab.
+
 ## Retrieving document comments with projection ##
 
 ### Example ###
@@ -116,7 +118,7 @@ Content-Type: application/vnd.huddle.data+xml
     <comment>
       <link rel="self" href="documents/123/pagedcomments/987" />
       <link rel="delete" href="documents/123/comments/987" />   
-      <content>Hey [Everyone:Everyone] and [../user/id/1] could you help [../team/1] 
+      <content>Hey [Everyone] and [../user/id/1] could you help [../team/1] 
 and [../user/id/2] with their work</content>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>      
@@ -144,9 +146,16 @@ and [../user/id/2] with their work</content>
              <key>../team/1</key>
              <value>
                <link rel="self" href="..." />
+               <link rel="alt" href="..." />
                <name>The Media Team</sname>
              </value>
            <team>
+           <everyone>
+             <key>everyone</key>
+             <value>
+               <link rel="alt" href="..." />
+             </value>
+           <everyone>
         </teams>
       </contentsubstitutions>
       <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
