@@ -118,30 +118,42 @@ Content-Type: application/vnd.huddle.data+xml
     <comment>
       <link rel="self" href="documents/123/pagedcomments/987" />
       <link rel="delete" href="documents/123/comments/987" />   
-      <content>Hey [Everyone:Everyone] and [actor:http://user/id/1] could you help [team:http://team/1] and [actor:http://user/id/2] with their work</content>
-         <created>2007-10-10T09:02:17Z</created>
-      <version>12</version>
-      
-      <actors>  
-        <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
-          <link rel="self" href="..." />
-          <link rel="avatar" href="..." type="image/jpg" />
-          <link rel="alternate" href="..." type="text/html" />
-        </actor>    
-        <actor name="John Smith" email="john.smith@example.com" rel="mentioned-actor">
-          <link rel="self" href="http://user/1" />
-          <link rel="avatar" href="..." type="image/jpg" />
-          <link rel="alternate" href="..." type="text/html" />
-        </actor> 
-        <actor name="Jim Taylor" email="Jim.Taylor@example.com" rel="mentioned-actor">
-          <link rel="self" href="http://user/2" />
-          <link rel="avatar" href="..." type="image/jpg" />
-          <link rel="alternate" href="..." type="text/html" />
-        </actor> 
-      </actors>     
-      <team name="Team 1" rel="mentioned-team">
-        <link rel="self" href="http://team/1]" />        
-      </team> 
+      <content>Hey [Everyone:Everyone] and [../user/id/1] could you help [../team/1] and [../user/id/2] with their work</content>
+      <created>2007-10-10T09:02:17Z</created>
+      <version>12</version>      
+      <contentsubstitutions>
+        <people>
+           <user>
+             <key>../user/id/1</key>
+             <value>
+               <DisplayName>John Snow</DisplayName>
+               <link rel="self" href="..." />
+               <link rel="alternate" href="..." />
+             </value>
+           </user>
+           <user>
+             <key>../user/id/2</key>
+             <value>
+               <DisplayName>Taylor Swift</DisplayName>
+               <link rel="self" href="..." />
+               <link rel="alternate" href="..." />
+             </value>
+           </user>
+        </people>
+        <teams>
+           <team>
+             <key>Team A</key>
+             <value>
+               <link rel="self" href="..." />
+             </value>
+           <team>
+        </teams>
+      </contentsubstitutions>
+      <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+        <link rel="self" href="..." />
+        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="alternate" href="..." type="text/html" />
+      </actor>           
     </comment>    
 
     <comment>
