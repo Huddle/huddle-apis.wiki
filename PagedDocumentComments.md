@@ -13,7 +13,7 @@ The default paging for comments is to return the first 50 items sorted by its cr
 |:---------|:----------------|
 | `rel="current" href="../documents/123/pagedcomments?fromCommandId=150" ` | Gets 50 comments from comment id 150 and after |
 | `rel="prev" href="../documents/123/pagedcomments?fromCommandId=100"` | Gets 50 comments from comment id 150 and before |
-| `rel="next" href="../documents/123/pagedcomments?fromCommandId=200"` | Gets 50 comments from comment id 150 and after|
+| `rel="next" href="../documents/123/pagedcomments?fromCommandId=200"` | Gets 50 comments from comment id 200 and after|
 | `rel="first" href="../documents/123/pagedcomments"` | First 50 comments |
 
 ### Parameters ###
