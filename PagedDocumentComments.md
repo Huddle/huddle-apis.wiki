@@ -1,10 +1,15 @@
 # BETA Summary #
 
-The DocumentComments resource represents the paged collection of comments for a specific [document](Document) resource. Comments can have mentioned entities including users, teams and everyone. 
+The DocumentComments resource represents the paged collection of comments for a specific document resource. Comments can have mentioned entities including users, teams and everyone. 
 
 ## Keyset Pagination ##
 
 The default paging for comments is to return the first 50 items sorted by its created date (with the most recent appearing first). The next and prev links are used to navigate through the pagination. 
+
+### Parameters ###
+| **Name** | **Description** | **Methods** | **Optional** | **Default** | **Notes** |
+|:---------|:----------------|:------------|:-------------|:------------|:----------|
+| `projection` | The response the metadata for @mentions | GET         | Yes          | Content is plain text without @mention metadata  | NA |
 
 # Operations #
 
@@ -67,7 +72,7 @@ Content-Type: application/vnd.huddle.data+xml
 </documentComments>
 ```
 
-## Include Projections ##
+## Include Projections for Enriched @Mentions ##
 When retrieving the comments, a projection query string can be added to the request URL in order to obtain additional information about the @mentioned, users and teams. Without the project the content will contain plain text without the @mentioned metadata to do the necessary substitutions.
 
 ## Retrieving document comments with projection ##
