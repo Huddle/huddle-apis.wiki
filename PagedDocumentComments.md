@@ -11,9 +11,9 @@ The default paging for comments is to return the first 50 items sorted by its cr
 ### Examples of pagination links ### 
 | **Link** | **Description** |
 |:---------|:----------------|
-| `rel="current" href="../documents/123/pagedcomments?fromCommentId=150" ` | Gets 50 comments from comment id 150 and after |
-| `rel="prev" href="../documents/123/pagedcomments?fromCommentId=100"` | Gets 50 comments from comment id 150 and before |
-| `rel="next" href="../documents/123/pagedcomments?fromCommentId=200"` | Gets 50 comments from comment id 200 and after|
+| `rel="current" href="../documents/123/pagedcomments?fromCommentId=147" ` | Gets 50 comments from comment id 147 and after |
+| `rel="prev" href="../documents/123/pagedcomments?fromCommentId=88"` | Gets 50 comments from comment id 147 and before |
+| `rel="next" href="../documents/123/pagedcomments?fromCommentId=199"` | Gets 50 comments from comment id 147 and after |
 | `rel="first" href="../documents/123/pagedcomments"` | First 50 comments |
 
 ### Parameters ###
@@ -118,7 +118,7 @@ Content-Type: application/vnd.huddle.data+xml
     <comment>
       <link rel="self" href="documents/123/pagedcomments/987" />
       <link rel="delete" href="documents/123/comments/987" />   
-      <content>Hey [Everyone] and [../user/id/1] could you help [../team/1] 
+      <content>Hey [../workspace/everyone] and [../user/id/1] could you help [../team/1] 
 and [../user/id/2] with their work</content>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>      
@@ -151,7 +151,7 @@ and [../user/id/2] with their work</content>
              </value>
            <team>
            <everyone>
-             <key>everyone</key>
+             <key>../workspace/everyone</key>
              <value>
                <link rel="alt" href="..." />
              </value>
