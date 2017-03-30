@@ -4,16 +4,16 @@ The DocumentComments resource represents the paged collection of comments for a 
 
 ## Keyset Pagination ##
 
-This a lazy loading technique to perform pagination which is more performant on large datasets. On each request the client is provided with a subset of the comments with a set of links to help navigate to the next or previous set of data. Therefore the client never makes an unbounded call to the API and data can be retrieved incrementally which improves the user experience. 
+This a continuous loading technique to perform pagination which is more performant on large datasets. On each request the client is provided with a subset of the comments with a set of links to help navigate to the next or previous set of data. Therefore the client never makes an unbounded call to the API and data can be retrieved incrementally which improves the user experience. 
 
 The default paging for comments is to return the first 50 items sorted by its created date (with the most recent appearing first). The next and prev links are used to navigate through the pagination and bring the next/previous set of 50 comments. 
 
 ### Examples of pagination links ### 
 | **Link** | **Description** |
 |:---------|:----------------|
-| `rel="current" href="../documents/123/pagedcomments?fromCommandId=150" ` | Gets 50 comments from comment id 150 and after |
-| `rel="prev" href="../documents/123/pagedcomments?fromCommandId=100"` | Gets 50 comments from comment id 150 and before |
-| `rel="next" href="../documents/123/pagedcomments?fromCommandId=200"` | Gets 50 comments from comment id 200 and after|
+| `rel="current" href="../documents/123/pagedcomments?fromCommentId=150" ` | Gets 50 comments from comment id 150 and after |
+| `rel="prev" href="../documents/123/pagedcomments?fromCommentId=100"` | Gets 50 comments from comment id 150 and before |
+| `rel="next" href="../documents/123/pagedcomments?fromCommentId=200"` | Gets 50 comments from comment id 200 and after|
 | `rel="first" href="../documents/123/pagedcomments"` | First 50 comments |
 
 ### Parameters ###
