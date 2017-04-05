@@ -16,11 +16,6 @@ The default paging for comments is to return the first 50 items sorted by its cr
 | `rel="next" href="../documents/123/pagedcomments?fromCommentId=199"` | Gets 50 comments from comment id 147 and after |
 | `rel="first" href="../documents/123/pagedcomments"` | First 50 comments |
 
-### Parameters ###
-| **Name** | **Description** | **Methods** | **Optional** | **Default** | 
-|:---------|:----------------|:------------|:-------------|:------------|
-| `projection` | The response the metadata for @mentions | GET         | Yes          | Content is plain text without @mention metadata  | 
-
 # Operations #
 
 ### Example ###
@@ -80,7 +75,9 @@ Content-Type: application/vnd.huddle.data+xml
 </documentComments>
 ```
 
-## Include Projection for Enriched @Mentions ##
+## Optional projections ##
+
+## @Mentions summary ##
 When retrieving the comments, a projection query string can be added to the request URL in order to obtain additional information about the @mentioned, users and teams. Without the project the content will contain plain text without the @mentioned metadata to do the necessary substitutions.
 
 The @mentions in the text are denoted by a unique identifier wrapped with square brackets. The identifiers are in the format of "resourcetype:selflink" which the client will parse and search for the information with the list of actors or teams that is provided in the response. This provides greater flexiblity for the client to render or style the @mentions without changing the API response. 
@@ -89,11 +86,13 @@ The alternate links for @mentions of everyone and teams are links to the teams p
 
 ## Retrieving document comments with projection ##
 
+You can retrieve enriched mentions by adding the `mentions` projection option as demonstrated below.
+
 ### Example ###
 
 #### Request ####
 ```
-GET /documents/123/pagedcomments?projection=true HTTP/1.1
+GET /documents/123/pagedcomments?projection=mentions HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
