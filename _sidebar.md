@@ -38,7 +38,7 @@
         * [Authentication Editable Company Settings](Authentication-Editable-Company-Settings)
       * [Membership Company Settings](Membership-Company-Settings)
         * [Editable Company Settings](Editable-Company-Settings)
-      * [Scim] (Integrating with SCIM)
+      * [Scim](Integrating-with-SCIM)
       * [Whitelist](Whitelist)
         * [Editable Whitelist](EditableWhitelist)
       * [Workspaces](CompanyWorkspaces)
