@@ -118,45 +118,45 @@ Content-Type: application/vnd.huddle.data+xml
     <comment>
       <link rel="self" href="documents/123/pagedcomments/987" />
       <link rel="delete" href="documents/123/comments/987" />   
-      <content>Hey [../workspace/everyone] and [../user/id/1] could you help [../team/1] 
-and [../user/id/2] with their work</content>
+      <content>Hey [everyone:everyone] and [user:1] could you help [team:1] 
+and [user:2] with their work</content>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>      
       <contentsubstitutions>
-        <people>
-           <user>
-             <key>../user/id/1</key>
+           <mentioned>
+             <type>user</type>
+             <key>user:1</key>
              <value>
                <DisplayName>John Snow</DisplayName>
                <link rel="self" href="..." />
                <link rel="alternate" href="..." />
              </value>
-           </user>
-           <user>
-             <key>../user/id/2</key>
+           </mentioned>
+           <mentioned>
+             <type>user</type>
+             <key>user:2</key>
              <value>
                <DisplayName>Taylor Swift</DisplayName>
                <link rel="self" href="..." />
                <link rel="alternate" href="..." />
              </value>
-           </user>
-        </people>
-        <teams>
-           <team>
-             <key>../team/1</key>
+           </mentioned>
+           <mentioned>
+             <type>team</type>
+             <key>team:1</key>
              <value>
                <link rel="self" href="..." />
                <link rel="alt" href="..." />
                <name>The Media Team</sname>
              </value>
-           <team>
-           <everyone>
-             <key>../workspace/everyone</key>
+           <mentioned>
+           <mentioned>
+             <type>team</type>
+             <key>everyone:everyone</key>
              <value>
                <link rel="alt" href="..." />
              </value>
-           <everyone>
-        </teams>
+           <mentioned>
       </contentsubstitutions>
       <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
         <link rel="self" href="..." />
