@@ -9,11 +9,11 @@ Keyset pagination is a continuous loading technique to perform pagination which 
 The default paging for comments is to return the first 50 items sorted by its created date (with the most recent appearing first). The next and prev links are used to navigate through the pagination and bring the next/previous set of 50 comments. 
 
 ### Examples of pagination links ### 
-| **Link** | **Description** |
-|:---------|:----------------|
-| `rel="current" href="../documents/123/pagedcomments?fromCommentId=147" ` | The current comment id is 147, this gets 50 comments from that id |
-| `rel="prev" href="../documents/123/pagedcomments?fromCommentId=88"` | The 50th comment before comment 147 has id 88, this gets 50 comments after 88 |
-| `rel="next" href="../documents/123/pagedcomments?fromCommentId=197"` | GThe 50th comment after comment 147 has id 197, this gets 50 comments after 197  |
+| **Link** | **Function** |**Description** |
+|:---------|:----------------|:----------------|
+| `rel="current" href="../documents/123/pagedcomments?fromCommentId=147" ` | Gets the first 50 comments from the current comment id | The current comment id is 147, this gets 50 comments from that id |
+| `rel="prev" href="../documents/123/pagedcomments?fromCommentId=88"`| Gets the previous 50 comments from the current comment id  | The 50th comment before comment 147 has id 88, this gets 50 comments after 88 |
+| `rel="next" href="../documents/123/pagedcomments?fromCommentId=197"` | Gets the next 50 comments from the current set of comments | The 50th comment after comment 147 has id 197, this gets 50 comments after 197  |
 | `rel="first" href="../documents/123/pagedcomments"` | First 50 comments |
 
 ### Parameters ###
