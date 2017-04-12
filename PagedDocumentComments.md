@@ -126,7 +126,7 @@ and [user:2] with their work</content>
              <type>user</type>
              <key>user:1</key>
              <value>
-               <DisplayName>John Snow</DisplayName>
+               <DisplayName>John Smith</DisplayName>
                <link rel="self" href="..." />
                <link rel="alternate" href="..." />
              </value>
@@ -135,7 +135,7 @@ and [user:2] with their work</content>
              <type>user</type>
              <key>user:2</key>
              <value>
-               <DisplayName>Taylor Swift</DisplayName>
+               <DisplayName>Bob Smith</DisplayName>
                <link rel="self" href="..." />
                <link rel="alternate" href="..." />
              </value>
