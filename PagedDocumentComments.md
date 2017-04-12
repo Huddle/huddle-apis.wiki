@@ -16,6 +16,11 @@ The default paging for comments is to return the first 50 items sorted by its cr
 | `rel="next" href="../documents/123/pagedcomments?fromCommentId=197"` | Gets the next 50 comments which starts from comment id 197 |
 | `rel="first" href="../documents/123/pagedcomments"` | First 50 comments |
 
+### Parameters ###
+| **Name** | **Description** | **Methods** | **Optional** | **Default** | **Notes** |
+|:---------|:----------------|:------------|:-------------|:------------|:----------|
+| `size`   | Number of items to retrieve on a page | GET         | Yes          | 50          | Maximum is 250 |
+
 # Operations #
 
 ### Example ###
@@ -197,11 +202,6 @@ Content-Type: application/vnd.huddle.data+xml
   </collection>
 </documentComments>
 ```
-
-### Parameters ###
-| **Name** | **Description** | **Methods** | **Optional** | **Default** | **Notes** |
-|:---------|:----------------|:------------|:-------------|:------------|:----------|
-| `size`   | Number of items to retrieve on a page | GET         | Yes          | 50          | Maximum is 250 |
 
 ### Error Responses ###
 
