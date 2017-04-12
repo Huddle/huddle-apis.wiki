@@ -35,47 +35,92 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```
 <documentComments xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/comments" />
+  <link rel="self" href="documents/123/comments?projection=mentions" />  
   <link rel="parent" href="documents/123" />
-	
-	<collection>
-		<links>
-			<link rel="current" href="..." />
-			<link rel="prev" href="..." />
-			<link rel="next" href="..." />
-			<link rel="first" href="..." />
-		</links>
-		<items>
-			<comment>
-				<link rel="self" href="documents/123/pagedcomments/987" />
-				<link rel="delete" href="documents/123/comments/987" />   
-				<content>Hey Everyone and John Smith could you help Team Comments and Jim Taylor with their work</content>
-					 <created>2007-10-10T09:02:17Z</created>
-				<version>12</version>
-				
-				<actors>
-					<actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
-						<link rel="self" href="..." />
-						<link rel="avatar" href="..." type="image/jpg" />
-						<link rel="alternate" href="..." type="text/html" />
-					</actor>    
-				</actors>           
-			</comment>    
+  
+  <collection>
+    <links>
+      <link rel="current" href="..." />
+      <link rel="prev" href="..." />
+      <link rel="next" href="..." />
+      <link rel="first" href="..." />
+    </links>
+    <items>
+      <comment>
+        <link rel="self" href="documents/123/pagedcomments/987" />
+        <link rel="delete" href="documents/123/comments/987" />   
+        <content>Hey [everyone:everyone] and [user:1] could you help [team:1] 
+  and [user:2] with their work</content>
+        <created>2007-10-10T09:02:17Z</created>
+        <version>12</version>      
+        <contentsubstitutions>
+             <mentioned>
+               <type>user</type>
+               <key>user:1</key>
+               <value>
+                 <DisplayName>John Smith</DisplayName>
+                 <link rel="self" href="..." />
+                 <link rel="alternate" href="..." />
+               </value>
+             </mentioned>
+             <mentioned>
+               <type>user</type>
+               <key>user:2</key>
+               <value>
+                 <DisplayName>Bob Smith</DisplayName>
+                 <link rel="self" href="..." />
+                 <link rel="alternate" href="..." />
+               </value>
+             </mentioned>
+             <mentioned>
+               <type>team</type>
+               <key>team:1</key>
+               <value>
+                 <link rel="self" href="..." />
+                 <link rel="alt" href="..." />
+                 <name>The Media Team</sname>
+               </value>
+             <mentioned>
+             <mentioned>
+               <type>team</type>
+               <key>everyone:everyone</key>
+               <value>
+                 <link rel="alt" href="..." />
+               </value>
+             <mentioned>
+        </contentsubstitutions>
+        <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+          <link rel="self" href="..." />
+          <link rel="avatar" href="..." type="image/jpg" />
+          <link rel="alternate" href="..." type="text/html" />
+        </actor>           
+      </comment>    
 
-			<comment>
-				<link rel="self" href="documents/123/comments/986" />
-				<content>This is another comment for the document</content>
-				<created>2007-10-10T09:02:17Z</created>
-				<version>12</version>
-
-				<actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="owner">
-					<link rel="self" href="..." />
-					<link rel="avatar" href="..." type="image/jpg" />
-					<link rel="alternate" href="..." type="text/html" />
-				</actor>
-			</comment>
-		</items>
-	</collection>	 
+      <comment>
+        <link rel="self" href="documents/123/comments/986" />
+        <content>This is another comment for the document</content>
+        <created>2007-10-10T09:02:17Z</created>
+        <version>12</version>
+    
+        <actors>
+          <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="owner">
+            <link rel="self" href="..." />
+            <link rel="avatar" href="..." type="image/jpg" />
+            <link rel="alternate" href="..." type="text/html" />
+          </actor>
+        </actors>   
+      </comment>
+     </items>
+     <queries>
+      <query>
+        <link href="/files/pagedfolders/12345" rel="paging"/>
+        <prompt>Enter paging choices</prompt>
+        <data>          
+          <parameter name="size" value="50" />                  
+        </data>
+      </query>
+    </queries>
+  </collection>
 </documentComments>
 ```
 
