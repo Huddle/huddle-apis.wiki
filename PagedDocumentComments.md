@@ -105,7 +105,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```
 <documentComments xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/comments" />
+  <link rel="self" href="documents/123/comments?projection=mentions" />
   <link rel="parent" href="documents/123" />
   <link rel="create" href="..." />
   <link rel="current" href="..." />
