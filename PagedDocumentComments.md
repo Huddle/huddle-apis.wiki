@@ -2,7 +2,7 @@
 
 The DocumentComments resource represents the paged collection of comments for a specific document resource. Comments can have mentioned entities including users, teams and everyone. 
 
-## Keyset Pagination ##
+## Controlling Paging (Keyset Pagination) ##
 
 This a continuous loading technique to perform pagination which is more performant on large datasets. On each request the client is provided with a subset of the comments with a set of links to help navigate to the next or previous set of data. Therefore the client never makes an unbounded call to the API and data can be retrieved incrementally which improves the user experience. 
 
