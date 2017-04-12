@@ -75,7 +75,7 @@ Content-Type: application/vnd.huddle.data+xml
 </documentComments>
 ```
 
-## Optional projections ##
+## Included projections ##
 
 ## @Mentions summary ##
 When retrieving the comments, a projection query string can be added to the request URL in order to obtain additional information about the @mentioned, users and teams. Without the project the content will contain plain text without the @mentioned metadata to do the necessary substitutions.
