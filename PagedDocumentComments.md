@@ -133,7 +133,7 @@ Content-Type: application/vnd.huddle.data+xml
         <created>2007-10-10T09:02:17Z</created>
         <version>12</version>      
         <contentsubstitutions>
-             <mentioned>
+             <mention>
                <type>user</type>
                <key>user:1</key>
                <value>
@@ -141,8 +141,8 @@ Content-Type: application/vnd.huddle.data+xml
                  <link rel="self" href="..." />
                  <link rel="alternate" href="..." />
                </value>
-             </mentioned>
-             <mentioned>
+             </mention>
+             <mention>
                <type>user</type>
                <key>user:2</key>
                <value>
@@ -150,8 +150,8 @@ Content-Type: application/vnd.huddle.data+xml
                  <link rel="self" href="..." />
                  <link rel="alternate" href="..." />
                </value>
-             </mentioned>
-             <mentioned>
+             </mention>
+             <mention>
                <type>team</type>
                <key>team:1</key>
                <value>
@@ -159,14 +159,14 @@ Content-Type: application/vnd.huddle.data+xml
                  <link rel="alt" href="..." />
                  <name>The Media Team</sname>
                </value>
-             <mentioned>
-             <mentioned>
+             <mention>
+             <mention>
                <type>team</type>
                <key>everyone:everyone</key>
                <value>
                  <link rel="alt" href="..." />
                </value>
-             <mentioned>
+             <mention>
         </contentsubstitutions>
         <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
           <link rel="self" href="..." />
