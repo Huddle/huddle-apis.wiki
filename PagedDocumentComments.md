@@ -40,7 +40,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```
 <documentComments xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/comments" />
+  <link rel="self" href="documents/123/pagedcomments" />
   <link rel="parent" href="documents/123" />
   
   <collection>
@@ -114,7 +114,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```
 <documentComments xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/comments?projection=mentions" />  
+  <link rel="self" href="documents/123/pagedcomments?projection=mentions" />  
   <link rel="parent" href="documents/123" />
   
   <collection>
@@ -192,7 +192,7 @@ Content-Type: application/vnd.huddle.data+xml
      </items>
      <queries>
       <query>
-        <link href="/files/pagedfolders/12345" rel="paging"/>
+        <link href="documents/123/pagedcomments" rel="paging"/>
         <prompt>Enter paging choices</prompt>
         <data>          
           <parameter name="size" value="50" />                  
