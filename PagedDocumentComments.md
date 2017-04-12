@@ -80,7 +80,16 @@ Content-Type: application/vnd.huddle.data+xml
         </actor>
       </comment>
     </items>
-  </collection>  
+  </collection>
+  <queries>
+      <query>
+        <link href="documents/123/pagedcomments" rel="paging"/>
+        <prompt>Enter paging choices</prompt>
+        <data>          
+          <parameter name="size" value="50" />                  
+        </data>
+      </query>
+    </queries>
 </documentComments>
 ```
 
