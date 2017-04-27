@@ -26,7 +26,7 @@
     * [Company](Company)
       * [Bulk Email Validation](Bulk Email Validation)
       * [BusinessUnits](BusinessUnits)
-      * [Clients](Managing Permitted Clients)
+      * [Clients](Managing-Permitted-Clients)
       * [Editable Company](Editable Company)
       * [Internal Domain List](Internal Domain List)
         * [Editable Internal Domain List](Editable Internal Domain List)
