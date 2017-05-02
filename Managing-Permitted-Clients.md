@@ -237,7 +237,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```json
 {
 	"rel": "client",
-	"href": "..."
+	"href": "http://login.huddle.local/clients/:clientId"
 }
 ```
 
@@ -254,7 +254,7 @@ Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```xml
-<link rel="client" href="..." />
+<link rel="client" href="http://login.huddle.local/clients/:clientId" />
 ```
 
 #### Response ####
