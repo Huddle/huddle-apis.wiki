@@ -91,3 +91,19 @@ Content-Type: application/vnd.huddle.data+json
 |:------------|:-------|
 | 401         | Invalid authorization token |
 | 404         | Folder not found |
+
+### Error Codes - CannotEditReasons ###
+| Code | Reason |
+|:------------|:-------|
+| UNSUPPORTED_MIMETYPE | - |
+| DOCUMENT_TOO_LARGE | The document is bigger than the maximum permitted size |
+| EXCLUSIVELY_LOCKED| User cannot join current lock |
+| EDIT_PERMISSION_DENIED| User does not have permissions to edit the document |
+
+
+### Error Codes - DisabledReasons ###
+| Code | Reason |
+|:------------|:-------|
+| ACCOUNT_SETTING_DISABLED | - |
+| DOC_LIB_SETTING_DISABLED| Document library setting disabled |
+| UNSUPPORTED_MIMETYPE | - |
