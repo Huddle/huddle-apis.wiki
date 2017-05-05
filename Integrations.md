@@ -92,7 +92,7 @@ Content-Type: application/vnd.huddle.data+json
 | 401         | Invalid authorization token |
 | 404         | Folder not found |
 
-### Error Codes - CannotEditReasons ###
+#### Error Codes - CannotEditReasons ####
 | Code | Reason |
 |:------------|:-------|
 | UNSUPPORTED_MIMETYPE | - |
@@ -101,7 +101,7 @@ Content-Type: application/vnd.huddle.data+json
 | EDIT_PERMISSION_DENIED| User does not have permissions to edit the document |
 
 
-### Error Codes - DisabledReasons ###
+#### Error Codes - DisabledReasons ####
 | Code | Reason |
 |:------------|:-------|
 | ACCOUNT_SETTING_DISABLED | - |
