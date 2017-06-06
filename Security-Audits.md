@@ -38,7 +38,7 @@ Note: The api supports pagination which provides links to the first, next, previ
 | first    | The URI of the first page of security audits. | GET |
 | last     | The URI of the last page of security audits. | GET |
 
-The 'prev' link is not present on the first page of security audits.
+The 'prev' and 'first' link is not present on the first page of security audits.
 
 The 'next' link is not present on the last page of security audits.
 
