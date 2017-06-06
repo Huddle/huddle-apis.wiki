@@ -39,6 +39,7 @@
       * [Membership Company Settings](Membership-Company-Settings)
         * [Editable Company Settings](Editable-Company-Settings)
       * [Scim](Integrating-with-SCIM)
+      * [Security Audits](Security-Audits)
       * [Whitelist](Whitelist)
         * [Editable Whitelist](EditableWhitelist)
       * [Workspaces](CompanyWorkspaces)
