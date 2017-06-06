@@ -16,9 +16,9 @@ HTTP/1.1 200 OK
 Cache-Control: private
 Content-Type: application/json
 
-{"security_audits":[{"email":"user@huddle.local","ip_address":"127.0.0.1","client_id":"my.huddle","type":"SecurityAuditType","timestamp":"2017-06-01T09:37:13.0000000"},{"email":"user@huddle.local","ip_address":"127.0.0.1","client_id":"my.huddle","type":"SecurityAuditType","timestamp":"2017-05-31T14:55:57.0000000"},"links":[links to first/next/previous/last page]}
+{"security_audits":[{"email":"user@huddle.local","ip_address":"127.0.0.1","client_id":"my.huddle","type":"SecurityAuditType","timestamp":"2017-06-01T09:37:13.0000000"},....,"links":[links to first/next/previous/last page]}
 ```
-Note: The api supports pagination which provides links to the next, previous and last page of the retrieved results with the page size set to 100. 
+Note: The api supports pagination which provides links to the first, next, previous and last page of the retrieved results with the page size set to 100. 
 
 ## Link relations ##
 
@@ -39,14 +39,14 @@ The 'last' and 'first' links are not present if there is only a single page.
 |Case|Response|
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
-|Actor does not have company manager or admin permissions|403 Forbidden|
+|Not a manager of company or an admin|403 Forbidden|
 |Requested page does not exist (greater than last page)|404 Not Found|
 
 ## Export all security audits of a Company to a CSV file ##
 This resource supports the creation of a CSV file containing all security audits of a company. As this can take some time, it is treated as an asynchronous process.
 
 A successful POST will initiate this process and return a 202 Accepted response containing a link header with a URI to GET the progress of the action.
-#### POST Request ####
+#### Request ####
 
 ```
 POST login.huddle.local/companies/{companyId}/securityaudits
@@ -73,8 +73,84 @@ Due to the processing cost, this API is limited to 10,000 security audits per co
 #### Other Responses ####
 |Case|Response|
 |:----------|:-----|
-|Not a manager of company or admin|403|
+|Not a manager of company or an admin|403|
 |Company Not Found|404|
 
-####GET Request ####
+## Get Progress ##
+This resource returns the progress of the action. Clients are expected to poll the progress endpoint to retrieve the current status of the operation. On completion, it will return a link header with a URI to download the CSV file.
 
+#### Request ####
+```
+GET login.huddle.local/companies/{companyId}/securityaudits/{securityauditsGUID}
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+#### Response - In Progress ####
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+
+{
+  "links": [
+    { "rel": "self", "href": "..." }
+  ],
+  "status": "InProgress"
+}
+```
+#### Response - Finished ####
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+Link: <...>;rel="content"
+
+{
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "content", "href": "..." }
+  ],
+  "status": "Finished"
+}
+```
+#### Response - Error ####
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+
+{
+  "links": [
+    { "rel": "self", "href": "..." }
+  ],
+  "status": "Error"
+}
+```
+#### Response - Other (no body) ####
+|Case|Response|
+|:----------|:-----|
+|Not a Manager of Company or an admin|403|
+|Progress Not Found|404|
+
+## Download CSV ##
+The endpoint to download the CSV file once it has been created.
+#### Request ####
+
+```
+GET /companies/10584/securityaudits/50484e65-8f1b-47ee-84fa-d433e073e532/content HTTP/1.1
+Accept: text/html
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+#### Response ####
+**CSV**
+The first row of the CSV contains the field names
+```
+HTTP/1.1 200 OK
+Content-Type: text/csv
+
+Email,Type,ClientId,IP Address,Timestamp
+user@huddle.local,Identity.SecurityAuditType,my.huddle,127.0.0.1,01/06/2017 09:37:13
+...
+```
+#### Response - Other (no body) ####
+|Case|Response|
+|:----------|:-----|
+|Not a Manager of Company or an admin|403|
+|Company or Progress Not Found|404|
