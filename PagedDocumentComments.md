@@ -10,7 +10,7 @@ The default paging for comments is to return the first 50 items sorted by its cr
 
 ### Examples of pagination links ### 
 | **Link** |**Description** |
-|:---------|:----------------|:----------------|
+|:---------|:----------------|
 | `rel="self" href="../documents/123/pagedcomments?fromCommentId=147" ` | The current comment id is 147, this gets 50 comments from that id |
 | `rel="first" href="../documents/123/pagedcomments?size=50"` | First 50 comments |
 | `rel="next" href="../documents/123/pagedcomments?fromCommentId=147&direction=forwards&size=50"` | The current comment id is 147, this gets 50 comments from that id  |
