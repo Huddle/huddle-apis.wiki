@@ -11,10 +11,10 @@ The default paging for comments is to return the first 50 items sorted by its cr
 ### Examples of pagination links ### 
 | **Link** | **Function** |**Description** |
 |:---------|:----------------|:----------------|
-| `rel="current" href="../documents/123/pagedcomments?fromCommentId=147" ` | Gets the first 50 comments from the current comment id | The current comment id is 147, this gets 50 comments from that id |
-| `rel="prev" href="../documents/123/pagedcomments?fromCommentId=88"`| Gets the previous 50 comments from the current comment id  | The 50th comment before comment 147 has id 88, this gets 50 comments after 88 |
-| `rel="next" href="../documents/123/pagedcomments?fromCommentId=197"` | Gets the next 50 comments from the current set of comments | The 50th comment after comment 147 has id 197, this gets 50 comments after 197  |
-| `rel="first" href="../documents/123/pagedcomments"` | First 50 comments |
+| `rel="self" href="../documents/123/pagedcomments?fromCommentId=147" ` | Gets the first 50 comments from the current comment id | The current comment id is 147, this gets 50 comments from that id |
+| `rel="prev" href="../documents/123/pagedcomments?fromCommentId=147&direction=backwards&size=50"`| Gets the previous 50 comments from the current comment id  | The current comment id is 147, this gets 50 comments before that id |
+| `rel="next" href="../documents/123/pagedcomments?fromCommentId=147&direction=forwards&size=50"` | Gets the next 50 comments from the current set of comments | The current comment id is 147, this gets 50 comments from that id  |
+| `rel="first" href="../documents/123/pagedcomments?size=50"` | First 50 comments |
 
 ### Parameters ###
 | **Name** | **Description** | **Methods** | **Optional** | **Default** | **Notes** |
