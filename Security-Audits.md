@@ -6,17 +6,26 @@ Company managers and admins are able to view and export security audits related 
 #### Request ####
 
 ```
-GET /companies/{companyId}/securityaudits
+GET identity/companies/{companyId}/securityaudits
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response ####
 ```
 HTTP/1.1 200 OK
-Cache-Control: private
 Content-Type: application/json
 
-{"security_audits":[{"email":"user@huddle.local","ip_address":"127.0.0.1","client_id":"my.huddle","type":"SecurityAuditType","timestamp":"2017-06-01T09:37:13.0000000"},....,"links":[links to first/next/previous/last page]}
+{"security_audits":
+ [{
+  "email":"user@huddle.local",
+  "ip_address":"127.0.0.1", 
+  "client_id":"my.huddle",
+  "type":"SecurityAuditType",
+  "timestamp":"2017-06-01T09:37:13.0000000"
+  },
+  ....,
+  "links":[links to first/next/previous/last page]
+}
 ```
 Note: The api supports pagination which provides links to the first, next, previous and last page of the retrieved results with the page size set to 100. 
 
@@ -49,14 +58,13 @@ A successful POST will initiate this process and return a 202 Accepted response 
 #### Request ####
 
 ```
-POST /companies/{companyId}/securityaudits
+POST identity/companies/{companyId}/securityaudits
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 #### Response ####
 ```
 HTTP/1.1 202 Accepted
-Cache-Control: private
 Content-Type: application/json
 
 {
@@ -81,7 +89,7 @@ This resource returns the progress of the action. Clients are expected to poll t
 
 #### Request ####
 ```
-GET /companies/{companyId}/securityaudits/{securityauditsGUID}
+GET identity/companies/{companyId}/securityaudits/{securityauditsGUID}
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -134,7 +142,7 @@ The endpoint to download the CSV file once it has been created.
 #### Request ####
 
 ```
-GET /companies/10584/securityaudits/50484e65-8f1b-47ee-84fa-d433e073e532/content HTTP/1.1
+GET identity/companies/10584/securityaudits/50484e65-8f1b-47ee-84fa-d433e073e532/content HTTP/1.1
 Accept: text/html
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
