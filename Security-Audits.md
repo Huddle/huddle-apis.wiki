@@ -6,7 +6,7 @@ Company managers and admins are able to view and export security audits related 
 #### Request ####
 
 ```
-GET login.huddle.local/companies/{companyId}/securityaudits
+GET /companies/{companyId}/securityaudits
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -49,7 +49,7 @@ A successful POST will initiate this process and return a 202 Accepted response 
 #### Request ####
 
 ```
-POST login.huddle.local/companies/{companyId}/securityaudits
+POST /companies/{companyId}/securityaudits
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -81,7 +81,7 @@ This resource returns the progress of the action. Clients are expected to poll t
 
 #### Request ####
 ```
-GET login.huddle.local/companies/{companyId}/securityaudits/{securityauditsGUID}
+GET /companies/{companyId}/securityaudits/{securityauditsGUID}
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
