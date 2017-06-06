@@ -42,7 +42,7 @@ The 'prev' link is not present on the first page of security audits.
 
 The 'next' link is not present on the last page of security audits.
 
-The 'last' and 'first' links are not present if there is only a single page.
+No links are present if there is only a single page.
 
 #### Other Responses ####
 |Case|Response|
