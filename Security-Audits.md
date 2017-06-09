@@ -24,7 +24,7 @@ Content-Type: application/json
   "timestamp":"2017-06-01T09:37:13.0000000"
   },
   ....,
-  "links":[links to first/next/previous/last page]
+  "links":[links to self/first/next/previous/last page]
 }
 ```
 Note: The api supports pagination which provides links to the first, next, previous and last page of the retrieved results with the page size set to 100. 
@@ -42,7 +42,7 @@ The 'prev' and 'first' link is not present on the first page of security audits.
 
 The 'next' link is not present on the last page of security audits.
 
-No links are present if there is only a single page.
+No links (except the self link) are present if there is only a single page.
 
 #### Other Responses ####
 |Case|Response|
