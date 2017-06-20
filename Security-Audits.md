@@ -77,7 +77,7 @@ Content-Type: application/json
 }
 ```
 #### Response - Member Limit Exceeded ####
-Due to the processing cost, this API is limited to 10,000 security audits per company.
+Due to the processing cost, this API is limited to 50,000 security audits per company.
 
 #### Other Responses ####
 |Case|Response|
