@@ -47,6 +47,7 @@ No links (except the self link) are present if there is only a single page.
 #### Other Responses ####
 |Case|Response|
 |:---|:-------|
+|Invalid Input|400 Bad Request|
 |Invalid authorization token|401 Unauthorized|
 |Not a manager of company or an admin|403 Forbidden|
 |Requested page does not exist (greater than last page)|404 Not Found|
