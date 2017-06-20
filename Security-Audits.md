@@ -6,7 +6,7 @@ Company managers and admins are able to view and export security audits related 
 #### Request ####
 
 ```
-GET identity/companies/{companyId}/securityaudits
+GET identity/companies/{companyId}/securityaudits?page={page}
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -27,7 +27,7 @@ Content-Type: application/json
   "links":[links to self/first/next/previous/last page]
 }
 ```
-Note: The api supports pagination which provides links to the first, next, previous and last page of the retrieved results with the page size set to 100. 
+Note: The api supports pagination which provides links to the first, next, previous and last page of the retrieved results with the page size set to 100. If the page is not provided in the request it's by default set to 1.
 
 ## Link relations ##
 
@@ -47,7 +47,7 @@ No links (except the self link) are present if there is only a single page.
 #### Other Responses ####
 |Case|Response|
 |:---|:-------|
-|Invalid Input|400 Bad Request|
+|Invalid page|400 Bad Request|
 |Invalid authorization token|401 Unauthorized|
 |Not a manager of company or an admin|403 Forbidden|
 |Requested page does not exist (greater than last page)|404 Not Found|
