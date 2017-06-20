@@ -33,6 +33,7 @@ Note: The api supports pagination which provides links to the first, next, previ
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
+| self     | The URI of the cuurent page of security audits. | GET |
 | next     | The URI of the next page of security audits. | GET |
 | prev     | The URI of the previous page of security audits. | GET |
 | first    | The URI of the first page of security audits. | GET |
