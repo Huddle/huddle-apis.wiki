@@ -21,7 +21,7 @@ Content-Type: application/json
   "ip_address":"127.0.0.1", 
   "client_id":"my.huddle",
   "type":"SecurityAuditType",
-  "timestamp":"2017-06-01T09:37:13.0000000"
+  "timestamp":"Wed, 21 Jun 2017 11:01:27 GMT"
   },
   ....,
   "links":[links to self/first/next/previous/last page]
