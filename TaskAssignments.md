@@ -253,7 +253,7 @@ Location: /tasks/12345/assignments
 | Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
 | User is not the Task Owner or Workspace Manager         | `403 Forbidden`   | `InsufficientPermissions` |
-| Team not found                                        | `400 Bad request`   | `TeamNotFound` |
+| Team not found                                        | `404 Not Found`   | `TeamNotFound` |
 
 ## Replacing assignees on a task
 
@@ -334,7 +334,7 @@ Location: /tasks/12345/assignments
 | Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
 | User is not the Task Owner or Workspace Manager       | `403 Forbidden`   | `InsufficientPermissions` |
-| Team not found                                        | `400 Bad request`   | `TeamNotFound` |
+| Team not found                                        | `404 Not Found`   | `TeamNotFound` |
 
 
 ## Un-assign task from user
