@@ -170,7 +170,8 @@ Content-Type: application/vnd.huddle.data+xml
 
 ## Add assignees to a task
 
-Adds one or more assignees to the  task
+Adds one or more assignees to the  task, you can also add all the members of a team to a task. If a user exists in multiple teams, only one task is created.
+
 ### Example
 #### JSON Request
 ```http
@@ -192,6 +193,13 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       "rel": "assignee",
       "href": "..."
     }]
+},
+{
+  "links":
+    [{
+      "rel": "team",
+      "href": "..."
+    }]
 }]
 ```
 
@@ -208,6 +216,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     </assignment>
     <assignment>
         <link rel="assignee" href=".." />
+    </assignment>
+    <assignment>
+        <link rel="team" href=".." />
     </assignment>
 </assignments>
 
@@ -242,10 +253,11 @@ Location: /tasks/12345/assignments
 | Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
 | User is not the Task Owner or Workspace Manager         | `403 Forbidden`   | `InsufficientPermissions` |
+| Team not found                                        | `400 Bad request`   | `TeamNotFound` |
 
 ## Replacing assignees on a task
 
-Replaces the current assignees with the new list of assignees. Adding and removing assignees as needed.
+Replaces the current assignees with the new list of assignees. Adding and removing assignees as needed. Assignees can be provided explicitly or from a team. 
 
 ### Example
 #### JSON Request
@@ -268,6 +280,13 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       "rel": "assignee",
       "href": "..."
     }]
+},
+{
+  "links":
+    [{
+      "rel": "team",
+      "href": "..."
+    }]
 }]
 ```
 
@@ -284,6 +303,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     </assignment>
     <assignment>
         <link rel="assignee" href=".." />
+    </assignment>
+    <assignment>
+        <link rel="team" href=".." />
     </assignment>
 </assignments>
 
@@ -312,6 +334,7 @@ Location: /tasks/12345/assignments
 | Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
 | User is not the Task Owner or Workspace Manager       | `403 Forbidden`   | `InsufficientPermissions` |
+| Team not found                                        | `400 Bad request`   | `TeamNotFound` |
 
 
 ## Un-assign task from user
