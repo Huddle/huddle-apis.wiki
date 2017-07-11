@@ -170,7 +170,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ## Add assignees to a task
 
-Adds one or more assignees to the  task, you can also add all the members of a team to a task. If a user exists in multiple teams, only one task is created per user.
+Adds one or more assignees to the  task, you can also add all the members of a team to a task. If a user exists in multiple teams, only one assignment is added per user.
 
 ### Example
 #### JSON Request
