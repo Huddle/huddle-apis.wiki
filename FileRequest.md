@@ -199,7 +199,7 @@ GET /tasks?pagesize=50&skip=50&sort=title,asc&earliestduedate=2016-08-13&latestd
 |:--------------|:--------------------------------------|:---------------------|
 | `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
 | `skipitems`   | `0`                                   |                      |
-| `sort`        | `duedate,desc` | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`; Available directions: `asc`, `desc` |
+| `sort`        | `duedate,desc` | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `lastupdated`; Available directions: `asc`, `desc` |
 | `earliestduedate` | | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `latestduedate` |   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `attacheddocuments` | | `none`, `any`, or a comma separated list of document ids, e.g. `10,20,30` |
