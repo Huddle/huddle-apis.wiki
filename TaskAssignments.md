@@ -254,6 +254,7 @@ Location: /tasks/12345/assignments
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
 | User is not the Task Owner or Workspace Manager         | `403 Forbidden`   | `InsufficientPermissions` |
 | Team not found                                        | `404 Not Found`   | `TeamNotFound` |
+| Number of assignments for task exceeded (Max 500)    | `404 Not Found`   | `TaskAssignmentLimitExceeded` |
 
 ## Replacing assignees on a task
 
@@ -335,7 +336,7 @@ Location: /tasks/12345/assignments
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
 | User is not the Task Owner or Workspace Manager       | `403 Forbidden`   | `InsufficientPermissions` |
 | Team not found                                        | `404 Not Found`   | `TeamNotFound` |
-
+| Number of assignments for task exceeded (Max 500)    | `404 Not Found`   | `TaskAssignmentLimitExceeded` |
 
 ## Un-assign task from user
 
