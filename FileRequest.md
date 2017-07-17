@@ -190,12 +190,11 @@ This endpoint returns all the tasks for a particular destination [Folder](Folder
 ### Filters ###
 Filters are query string parameters that are used to filter the tasks in your folder, e.g.
 ```http
-GET /tasks/filerequests/?destinationFolderId=123&pagesize=50&skip=50&sort=title,asc&earliestduedate=2016-08-13&latestduedate=2016-09-01&statuses=NotStarted,Complete
+GET /tasks/filerequests/folder/123?pagesize=50&skip=50&sort=title,asc&earliestduedate=2016-08-13&latestduedate=2016-09-01&statuses=NotStarted,Complete
 ```
 
 | **Parameter** | **Default value**                     | **Additional notes** |
 |:--------------|:--------------------------------------|:---------------------|
-| `destinationFolderId`    | NA                  | Mandatory projection |
 | `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
 | `skipitems`   | `0`                                   |                      |
 | `sort`        | `duedate,desc` | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `lastupdated`; Available directions: `asc`, `desc` |
@@ -205,7 +204,7 @@ GET /tasks/filerequests/?destinationFolderId=123&pagesize=50&skip=50&sort=title,
 | `assignedtousers` | | `me`, `none`, `any`, or a comma separated list of user ids, e.g. `10,20,30` |
 | `statuses`    | | Comma separated list of statuses. Available statuses: `NotStarted`, `InProgress`, `Complete` |
 
-All filters apart from destinationFolderId are disabled by default.
+All filters are disabled by default.
 If there are more tasks than the current page size, the link collection will contain a `next` link.
 If there are one or more previous pages, the link collection will return a `prev` and a `first` link.
 Use these links to navigate between pages.
@@ -226,7 +225,7 @@ Use these links to navigate between pages.
 
 #### Request
 ```http
-GET /tasks/filerequests?destinationFolderId=123 HTTP/1.1
+GET /tasks/filerequests/folder/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
