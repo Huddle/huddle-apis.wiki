@@ -184,8 +184,7 @@ Content-Type: application/vnd.huddle.data+xml
 | Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
 
 ---
-## ALPHA
-## Retrieve all file requests in a folder
+## ALPHA Retrieve all file requests in a folder
 This endpoint returns all the tasks in a [Folder](Folder).
 
 ### Filters ###
