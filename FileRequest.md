@@ -190,11 +190,12 @@ This endpoint returns all the tasks in a [Folder](Folder).
 ### Filters ###
 Filters are query string parameters that are used to filter the tasks in your folder, e.g.
 ```http
-GET /tasks/filerequests/folder/123?pagesize=50&skip=50&sort=title,asc&earliestduedate=2016-08-13&latestduedate=2016-09-01&statuses=NotStarted,Complete
+GET /tasks/filerequests/?destinationFolderId=123&pagesize=50&skip=50&sort=title,asc&earliestduedate=2016-08-13&latestduedate=2016-09-01&statuses=NotStarted,Complete
 ```
 
 | **Parameter** | **Default value**                     | **Additional notes** |
 |:--------------|:--------------------------------------|:---------------------|
+| `destinationFolderId`    | NA                  | Mandatory projection |
 | `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
 | `skipitems`   | `0`                                   |                      |
 | `sort`        | `duedate,desc` | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `lastupdated`; Available directions: `asc`, `desc` |
@@ -204,7 +205,7 @@ GET /tasks/filerequests/folder/123?pagesize=50&skip=50&sort=title,asc&earliestdu
 | `assignedtousers` | | `me`, `none`, `any`, or a comma separated list of user ids, e.g. `10,20,30` |
 | `statuses`    | | Comma separated list of statuses. Available statuses: `NotStarted`, `InProgress`, `Complete` |
 
-All filters are disabled by default.
+All filters apart from destinationFolderId are disabled by default.
 If there are more tasks than the current page size, the link collection will contain a `next` link.
 If there are one or more previous pages, the link collection will return a `prev` and a `first` link.
 Use these links to navigate between pages.
@@ -213,7 +214,6 @@ Use these links to navigate between pages.
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
 | `self`   | The URI of the Task collection.                     |       `GET` |
-| `parent` | The URI of the [Folder](Folder).              |       `GET` |
 | `current`| The URI of the current page, using the specified sort order and filters. | `GET` |
 | `first`  | The URI of the first page, using the specified sort order and filters. | `GET` |
 | `next`   | The URI of the next page, using the specified sort order and filters. | `GET` |
@@ -226,7 +226,7 @@ Use these links to navigate between pages.
 
 #### Request
 ```http
-GET /tasks/filerequests/folder/123 HTTP/1.1
+GET /tasks/filerequests?destinationFolderId=123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -242,7 +242,6 @@ Content-Type: application/vnd.huddle.data+xml
 ```xml
 <tasks>
     <link rel="self" href="..." />
-    <link rel="parent" href="..."/>
     <link rel="current" href="..." />
     <link rel="first" href="..." />
     <link rel="prev" href="..." />
@@ -263,10 +262,6 @@ Content-Type: application/vnd.huddle.data+xml
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
-| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
-| Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
-| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
-| Folder is deleted                                     |   `404 Not Found` |              `FolderDeleted`    |
 
 ---
 
