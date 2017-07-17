@@ -184,8 +184,8 @@ Content-Type: application/vnd.huddle.data+xml
 | Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
 
 ---
-## ALPHA Retrieve all file requests in a folder
-This endpoint returns all the tasks in a [Folder](Folder).
+## ALPHA Retrieve all file requests for a destination folder
+This endpoint returns all the tasks for a particular destination [Folder](Folder).
 
 ### Filters ###
 Filters are query string parameters that are used to filter the tasks in your folder, e.g.
