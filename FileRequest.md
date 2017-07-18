@@ -15,7 +15,7 @@ The File Request API is in Alpha
 |:----------------------------------------------------------------|:-----------|
 | [Retrieve a file request](#retrieve-a-file-request)             |      Alpha |
 | [Retrieve all file requests in a workspace](#retrieve-all-file-requests-in-a-workspace) | Alpha |
-| [Retrieve all file requests for a folder](#Retrieve-all-file-requests-for-a-folder) | Alpha |
+| [Retrieve all file requests for a folder](#retrieve-all-file-requests-for-a-folder) | Alpha |
 | [Retrieve all file requests for the current user](#retrieve-all-file-requests-for-the-current-user) | Alpha |
 | [Retrieve workspace task stats](#retrieve-workspace-task-stats) |      Alpha |
 | [Create a file request](#create-a-file-request)                 |      Alpha |
