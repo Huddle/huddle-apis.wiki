@@ -276,65 +276,16 @@ Content-Type: application/json
       "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "...", "title": "..."      },
-        {
-          "rel": "audit-trail",
-          "href": "..."
-        },
-        {
-          "rel": "comments",
-          "href": "...",
-          "count": 0
-        },
-        {
-          "rel": "attachments",
-          "href": "...",
-          "count": 0
-        },
-        {
-          "rel": "assignments",
-          "href": "...",
-          "count": 1
-        },
-        {
-          "rel": "edit",
-          "href": "..."
-        },
-        {
-          "rel": "update-status",
-          "href": "..."
-        },
-        {
-          "rel": "delete",
-          "href": "..."
-        },
-        {
-          "rel": "destination-folder",
-          "href": "..."
-        }
+        { "rel": "audit-trail", "href": "..." },
+        { "rel": "comments", "href": "...", "count": 0 },
+        { "rel": "attachments", "href": "...", "count": 0 },
+        { "rel": "assignments", "href": "...", "count": 1 },
+        { "rel": "edit", "href": "..." },
+        { "rel": "update-status", "href": "..." },
+        { "rel": "delete", "href": "..." },
+        { "rel": "destination-folder", "href": "..." }
       ],
-      "actors": [
-        {
-          "name": "John Smith",
-          "email": "john.smith@huddle.com",
-          "rel": "owner",
-          "links": [
-            {
-              "rel": "self",
-              "href": "..."
-            },
-            {
-              "rel": "avatar",
-              "href": "...",
-              "type": "image/jpeg"
-            },
-            {
-              "rel": "alternate",
-              "href": "...",
-              "type": "text/html"
-            }
-          ]
-        }
-      ],
+      "actors": [ ... ],
       "status": "NotStarted",
       "created": "Thu, 18 May 2017 12:54:53 GMT",
       "updated": "Thu, 18 May 2017 12:54:53 GMT",
