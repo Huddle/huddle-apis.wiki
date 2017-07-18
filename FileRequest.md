@@ -285,7 +285,7 @@ Content-Type: application/json
         { "rel": "delete", "href": "..." },
         { "rel": "destination-folder", "href": "..." }
       ],
-      "actors": [ ... ],
+      "actors": [ "..." ],
       "status": "NotStarted",
       "created": "Thu, 18 May 2017 12:54:53 GMT",
       "updated": "Thu, 18 May 2017 12:54:53 GMT",
