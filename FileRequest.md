@@ -264,37 +264,18 @@ Content-Type: application/json
 ```json
 {
   "links": [
-    {
-      "rel": "self",
-      "href": "..."
-    },
-    {
-      "rel": "parent",
-      "href": "..."
-    },
-    {
-      "rel": "current",
-      "href": "..."
-    },
-    {
-      "rel": "create",
-      "..."
-    }
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "current", "href": "..." },
+    { "rel": "create", "href": "..." }
   ],
   "tasks": [
     {
       "title": "A new task",
       "type": "FileRequest",
       "links": [
-        {
-          "rel": "self",
-          "href": "..."
-        },
-        {
-          "rel": "parent",
-          "href": "...",
-          "title": "..."
-        },
+        { "rel": "self", "href": "..." },
+        { "rel": "parent", "href": "...", "title": "..."      },
         {
           "rel": "audit-trail",
           "href": "..."
