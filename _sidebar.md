@@ -66,7 +66,6 @@
       * [Member Search](Member-Search)
     * [Notifications](Notifications)
       * [Shares](ShareNotificationInformation)
-    * [Members Autocomplete](MembersAutocomplete)
     * [Offline item](OfflineItem)
     * [PeopleBulkProcess](PeopleBulkProcess)
     * [Permissions](Permissions)
