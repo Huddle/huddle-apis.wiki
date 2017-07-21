@@ -15,7 +15,6 @@ The File Request API is in Alpha
 |:----------------------------------------------------------------|:-----------|
 | [Retrieve a file request](#retrieve-a-file-request)             |      Alpha |
 | [Retrieve all file requests in a workspace](#retrieve-all-file-requests-in-a-workspace) | Alpha |
-| [Retrieve all file requests for a folder](#retrieve-all-file-requests-for-a-folder) | Alpha |
 | [Retrieve all file requests for the current user](#retrieve-all-file-requests-for-the-current-user) | Alpha |
 | [Retrieve workspace task stats](#retrieve-workspace-task-stats) |      Alpha |
 | [Create a file request](#create-a-file-request)                 |      Alpha |
@@ -114,7 +113,7 @@ GET /tasks/workspace/123?pagesize=50&skip=50&sort=title,asc&earliestduedate=2016
 | `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
 | `skipitems`   | `0`                                   |                      |
 | `sort`        | `duedate,desc` | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `lastupdated`; Available directions: `asc`, `desc` |
-| `destinationfolderid`    | null              | Single integer id |
+| `destinationfolderid`    | | Single integer id |
 | `earliestduedate` | | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `latestduedate` |   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `attacheddocuments` | | `none`, `any`, or a comma separated list of document ids, e.g. `10,20,30` |
@@ -223,8 +222,6 @@ Content-Type: application/json
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
 | Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
-
----
 
 ---
 
