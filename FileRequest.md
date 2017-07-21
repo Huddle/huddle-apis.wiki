@@ -105,7 +105,7 @@ This endpoint returns all the tasks in a [Workspace](Workspace).
 ### Filters ###
 Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
 ```http
-GET /tasks/workspace/123?pagesize=50&skip=50&sort=title,asc&earliestduedate=2016-08-13&latestduedate=2016-09-01&statuses=NotStarted,Complete
+GET /tasks/workspace/123?pagesize=50&destinationfolderid=123&skip=50&sort=title,asc&earliestduedate=2016-08-13&latestduedate=2016-09-01&statuses=NotStarted,Complete
 ```
 
 | **Parameter** | **Default value**                     | **Additional notes** |
