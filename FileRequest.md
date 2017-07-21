@@ -114,6 +114,7 @@ GET /tasks/workspace/123?pagesize=50&skip=50&sort=title,asc&earliestduedate=2016
 | `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
 | `skipitems`   | `0`                                   |                      |
 | `sort`        | `duedate,desc` | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `lastupdated`; Available directions: `asc`, `desc` |
+| `destinationfolderid`    | null              | Single integer id |
 | `earliestduedate` | | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `latestduedate` |   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
 | `attacheddocuments` | | `none`, `any`, or a comma separated list of document ids, e.g. `10,20,30` |
@@ -177,88 +178,6 @@ Content-Type: application/vnd.huddle.data+xml
 </tasks>
 ```
 
-### Error Responses ###
-
-| **Case**                                              | **Response Code** |                  **Error Code** |
-|-------------------------------------------------------|-------------------|---------------------------------|
-| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
-| Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
-| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
-
----
-## Retrieve all file requests for a folder
-This endpoint returns all the tasks for a particular destination [Folder](Folder).
-
-### Filters ###
-Filters are query string parameters that are used to filter the tasks in your folder, e.g.
-```http
-GET /tasks/filerequests/folder/123?pagesize=50&skip=50&sort=title,asc&earliestduedate=2016-08-13&latestduedate=2016-09-01&statuses=NotStarted,Complete
-```
-
-| **Parameter** | **Default value**                     | **Additional notes** |
-|:--------------|:--------------------------------------|:---------------------|
-| `pagesize`    | `50`                  | Minimum value: 1; Maximum value: 500 |
-| `skipitems`   | `0`                                   |                      |
-| `sort`        | `duedate,desc` | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `lastupdated`; Available directions: `asc`, `desc` |
-| `earliestduedate` | | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
-| `latestduedate` |   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13` |
-| `attacheddocuments` | | `none`, `any`, or a comma separated list of document ids, e.g. `10,20,30` |
-| `assignedtousers` | | `me`, `none`, `any`, or a comma separated list of user ids, e.g. `10,20,30` |
-| `createdbyusers` | | Comma separated list of user ids, e.g. `10,20,30` |
-| `statuses`    | | Comma separated list of statuses. Available statuses: `NotStarted`, `InProgress`, `Complete` |
-
-All filters are disabled by default.
-If there are more tasks than the current page size, the link collection will contain a `next` link.
-If there are one or more previous pages, the link collection will return a `prev` and a `first` link.
-Use these links to navigate between pages.
-
-### Link relations ###
-| **Name** | **Description**                                     | **Methods** |
-|:---------|:----------------------------------------------------|:------------|
-| `self`   | The URI of the Task collection.                     |       `GET` |
-| `current`| The URI of the current page, using the specified sort order and filters. | `GET` |
-| `first`  | The URI of the first page, using the specified sort order and filters. | `GET` |
-| `next`   | The URI of the next page, using the specified sort order and filters. | `GET` |
-| `prev`   | The URI of the previous page, using the specified sort order and filters. | `GET` |
-| `create` | The URI to create Tasks                             |      `POST` |
-| `bulk-create` | The URI to bulk create Tasks                   |      `POST` |
-| `bulk-edit` | The URI to bulk edit Tasks                       |      `POST` |
-
-### Example
-
-#### Request
-```http
-GET /tasks/filerequests/folder/123 HTTP/1.1
-Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-
-#### Response
-If successful, this method will return a response with an OK status code.
-This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml
-```
-```xml
-<tasks>
-    <link rel="self" href="..." />
-    <link rel="current" href="..." />
-    <link rel="first" href="..." />
-    <link rel="prev" href="..." />
-    <link rel="next" href="..." />
-    <link rel="create" href="..." />
-    <link rel="bulk-create" href="..." />
-    <link rel="bulk-edit" href="..." />
-    <items>
-        <task title="A new task" type="FileRequest">
-            <link rel="self" href="..."/>
-            ... other task elements ...
-        </task>
-    </items>
-</tasks>
-```
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -296,6 +215,16 @@ Content-Type: application/json
   ]
 }
 ```
+
+### Error Responses ###
+
+| **Case**                                              | **Response Code** |                  **Error Code** |
+|-------------------------------------------------------|-------------------|---------------------------------|
+| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
+| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
+
+---
 
 ---
 
