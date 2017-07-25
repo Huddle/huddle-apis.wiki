@@ -52,6 +52,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
             "href": "..."
           }
         ]
+      },
+      {
+        "links": [
+          {
+            "rel": "team",
+            "href": "..."
+          }
+        ]
       }
     ],
     "links": [
@@ -273,7 +281,15 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
           "href": "..."
         }
       ]
-    }
+    },
+      {
+        "links": [
+          {
+            "rel": "team",
+            "href": "..."
+          }
+        ]
+      }
   ],
   "removeAssignees": [
     {
@@ -301,7 +317,15 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
           "href": "..."
         }
       ]
-    }
+    },
+      {
+        "links": [
+          {
+            "rel": "team",
+            "href": "..."
+          }
+        ]
+      }
   ]
 }
 ```
