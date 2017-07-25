@@ -282,14 +282,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
         }
       ]
     },
-      {
-        "links": [
-          {
-            "rel": "team",
-            "href": "..."
-          }
-        ]
-      }
+    {
+      "links": [
+        {
+          "rel": "team",
+          "href": "..."
+        }
+      ]
+    }
   ],
   "removeAssignees": [
     {
