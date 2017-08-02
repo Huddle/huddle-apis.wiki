@@ -460,7 +460,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 {
   "title": "A new task",
   "status": "InProgress",
-  "dueDate": "2009-06-15"
+  "dueDate": "2009-06-15",
+  "links": 
+    [{
+        "rel": "destination-folder",
+        "href": "..."
+    }]
 }
 ```
 
