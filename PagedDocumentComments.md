@@ -22,7 +22,7 @@ The default paging for comments is to return the first 50 items sorted by its cr
 | `fromCommentId`   | The first comment id of the current page set | GET         | Yes          | 0          |  |
 | `direction`   | Determines which direction to get the paged data | GET         | Yes          | forwards          |  |
 | `size`   | Number of items to retrieve on a page | GET         | Yes          | 50          | Maximum is 250 |
-| `sort`   | Sorts the comments by created date | GET         | Yes          | descending          |  |
+| `sort`   | Sorts the comments by created date | GET         | Yes          | descending (newest first)         |  |
 
 # Operations #
 
