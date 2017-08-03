@@ -214,6 +214,7 @@ Content-Type: application/xml
 | Any error with default values                         | `400 Bad Request` |   `BulkOperationDefaultsInvalid` |
 | Any error with values in tasks                        | `400 Bad Request` |      `BulkOperationTasksInvalid` |
 | Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
+| Too many Assignees (users or users in teams)                                   | `400 Bad Request` |     `BulkOperationLimitExceeded` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |    `WorkspaceMembershipRequired` |
 | Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceArchived` |
 | Workspace is locked                                   |   `403 Forbidden` |                `WorkspaceLocked` |
@@ -392,6 +393,7 @@ Content-Type: application/json
 | Any permission errors                                 |   `403 Forbidden` |        `InsufficientPermissions` |
 | Any Tasks deleted or do not exist                     |   `404 Not Found` |                  `TasksNotFound` |
 | Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
+| Too many Assignees (users or users in teams)                                    | `400 Bad Request` |     `BulkOperationLimitExceeded` |
 | Not all Tasks in the same Workspace                   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |    `WorkspaceMembershipRequired` |
 | Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceArchived` |
