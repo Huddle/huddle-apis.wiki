@@ -253,6 +253,7 @@ Location: /tasks/12345/assignments
 | Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
 | User is not the Task Owner or Workspace Manager         | `403 Forbidden`   | `InsufficientPermissions` |
+| User not found                                        | `404 Not Found`   | `UserNotFound` |
 | Team not found                                        | `404 Not Found`   | `TeamNotFound` |
 | Number of assignments for task exceeded (Max 500)    | `400 Bad Request`   | `TaskAssignmentLimitExceeded` |
 
@@ -335,6 +336,7 @@ Location: /tasks/12345/assignments
 | Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
 | Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
 | User is not the Task Owner or Workspace Manager       | `403 Forbidden`   | `InsufficientPermissions` |
+| User not found                                        | `404 Not Found`   | `UserNotFound` |
 | Team not found                                        | `404 Not Found`   | `TeamNotFound` |
 | Number of assignments for task exceeded (Max 500)    | `400 Bad Request`   | `TaskAssignmentLimitExceeded` |
 
