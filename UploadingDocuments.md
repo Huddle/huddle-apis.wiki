@@ -2,7 +2,7 @@
 
 Uploading documents via the Huddle API is a two-part process.
 
-  1. Create a [new document](Folder#Create_a_file), or a new [document version](Document#create_a_new_version)
+  1. Create a [new document](Folder#creating-a-document), or a new [document version](Document#create_a_new_version)
   1. Upload binary content to the [upload uri](Document#Link_relations) advertised by your newly created document resource.
 
 # Upload binary content #
@@ -107,7 +107,7 @@ to upload via an HTML form, create an `<input type="file" />` element with the n
 
 
 ## File Names ##
-When you create a document, see [Create a document](Folder#Create_a_document), create a new version, see [document Creating a new version of a document](Document#Creating_a_new_version_of_a), or update a document's title, see [Updating document title and description](Document#Updating_document_title_and_description) - you provide us with a title that we will use as the base filename, in the Content-Disposition header when you download the document, see [Downloading Document Content](Document#Downloading_document_content).
+When you create a document, see [Create a document](Folder#creating-a-document), create a new version, see [document Creating a new version of a document](Document#Creating_a_new_version_of_a), or update a document's title, see [Updating document title and description](Document#Updating_document_title_and_description) - you provide us with a title that we will use as the base filename, in the Content-Disposition header when you download the document, see [Downloading Document Content](Document#Downloading_document_content).
 
 Note that this is assumed to be the base filename and does not include the extension part of the filename.
 
