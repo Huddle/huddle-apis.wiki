@@ -86,6 +86,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   <link rel="shortlink" href="..." type="text/html" />
   <link rel="copy" href="..." />
   <link rel="audittrail" href="..." />
+  <link rel="current-lock" href="..." />
   <link rel="printed" href="..." />
   <link rel="viewed" href="..." />
   <link rel="make-offline" href="..." />
