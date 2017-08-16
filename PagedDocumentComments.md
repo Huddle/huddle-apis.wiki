@@ -48,7 +48,6 @@ Content-Type: application/vnd.huddle.data+xml
   
   <collection>
     <links>
-      <link rel="current" href="..." />
       <link rel="prev" href="..." />
       <link rel="next" href="..." />
       <link rel="first" href="..." />
@@ -132,7 +131,6 @@ Content-Type: application/vnd.huddle.data+xml
   
   <collection>
     <links>
-      <link rel="current" href="..." />
       <link rel="prev" href="..." />
       <link rel="next" href="..." />
       <link rel="first" href="..." />
