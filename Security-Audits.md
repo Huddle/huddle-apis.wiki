@@ -107,7 +107,7 @@ Content-Type: application/vnd.huddle.data+json
   "status": "InProgress"
 }
 ```
-#### Response - Finished ####
+#### Response - Complete ####
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
@@ -118,7 +118,7 @@ Link: <...>;rel="content"
     { "rel": "self", "href": "..." },
     { "rel": "content", "href": "..." }
   ],
-  "status": "Finished"
+  "status": "Complete"
 }
 ```
 #### Response - Error ####
