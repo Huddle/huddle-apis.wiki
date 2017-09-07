@@ -68,7 +68,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | **Name**     | **Description**                                                          | **Methods** | **Optional** |
 |:-------------|:-------------------------------------------------------------------------|:------------|:-------------|
 | q            | The query to complete on                                                 | GET         | No           |
-| hits         | The number of results to return. Defaults to 10. Max 20.                 | GET         | Yes          |
+| hits         | The number of results to return. Defaults to 10. Max 50.                 | GET         | Yes          |
 | workspaceId  | The id of the workspace to search for members. Defaults to null          | GET         | Yes          |
 
 ## Link relations ##
@@ -85,6 +85,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 |Actor is not found                                 |404 Not Found          |
 |No company ids found for that actor                |404 Not Found          |
 |Hits less than 1                                   |400 Bad request        |
-|Hits more than 20                                  |400 Bad request        |
+|Hits more than 50                                  |400 Bad request        |
 |POST, DELETE, PUT used                             |405 Method not allowed |
 |Elastic Search is unavailable                      |503 Service unavailable|
