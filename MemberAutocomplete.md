@@ -77,7 +77,7 @@ Note: Unlike elsewhere in the API, the Actor links do not currently include self
 | **Name** | **Description** | **Methods** | **Optional** |
 |:---------|:----------------|:------------|:-------------|
 | q        | The query to complete on | GET         | No           |
-| hits     | The number of results to return. Defaults to 5. Max 20. | GET         | Yes          |
+| hits     | The number of results to return. Defaults to 10. Max 20. | GET         | Yes          |
 
 ## Link relations ##
 | **Name** | **Description** | **Methods** |
