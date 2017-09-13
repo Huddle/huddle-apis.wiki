@@ -132,11 +132,6 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   </publication>
   <approval>
      <status>Complete</status>
-     <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
-        <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
-        <link rel="alternate" href="..." type="text/html" />
-     </actor>
   </approval>
   <tags>
      <tag>documentation</tag>
@@ -686,25 +681,6 @@ The document resource will advertise a link "last-viewed". Follow this link to d
 </document>
 ```
 
-#### A document retrieved by its assignee ####
-```
-<document itemType="Document" title="My Document">
-  <link rel="self" href="..." />
-  ... other document elements ...
-  <assignment>
-     <link rel="self" href="..." />
-     <link rel="edit" href="..." />
-     <actor name="Jimmy Snake" rel="assignee">
-       <link rel="self" href="..." />
-       <link rel="avatar" href="..." type="image/jpg" />
-       <link rel="alternate" href="..." type="text/html" />
-     </actor>  
-     <status>Open</status>  
-     <created>2007-10-10T09:02:17Z</created>            
-   </assignment>
-</document>
-```
-
 #### A locked document retrieved by the owner of the lock ####
 ```
 <document itemType="Document" title="My Document">
@@ -755,9 +731,8 @@ The document resource will advertise a link "last-viewed". Follow this link to d
 | updated	 | Document updated date. |
 | processingStatus | <ul><li>Complete: the document is not processing</li><li>Processing: the document is empty or an upload is in progress</li><li>Moving: the document is being moved in another location</li><li>Error: a processing error occurred</li><li>Uploaded: The document has had all its content upload and has some final processing processing before it will be marked as complete</li></ul> |
 | views    | Depreciated field |
-| assignment | If the authenticated user has a document approval assignment for the latest version of the document, an assignment element will be present. See the [DocumentApprovals](DocumentApprovals) resource for more information |
 | publications scope | none = not published | public = published on the internet  |
-| approval | The approval for the document if applicable.  This currently only contains the approval status and requester. |
+| approval | The approval for the document if applicable.  This currently only contains the approval status. |
 
 ## Link relations ##
 
@@ -809,7 +784,6 @@ document = element h:document {
           element h:updated {xsd:dateTime},
           element h:processingStatus {"Complete"|"Error"|"Moving"|"Processing"|"Uploaded"},
           element h:views {xsd:unsignedInt},
-          assignment?,
           thumbnails?
 	))
 }
@@ -817,14 +791,6 @@ document = element h:document {
 lock = element h:lock {
   link+,
   actor
-}
-
-assignment= element h:assignment{
-  link+,
-  actor,
-  element h:status {"Complete"|"Open"},
-  element h:created {xsd:dateTime},
-  element h:completed? {xsd:dateTime}
 }
 
 thumbnails = element h:thumbnails{
