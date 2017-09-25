@@ -37,7 +37,7 @@ In this example we are asking for the recent items list for user with id 313.
 
 #### Request ####
 ```
-GET ... HTTP/1.1
+GET .../files/users/313/recentitems HTTP/1.1
 Accept: application/xml
 Authorization: Bearer theresamooseloose/abootthishoose
 ```
@@ -82,7 +82,7 @@ In this example we are asking for the recent items list for User with id 313, wi
 
 #### Request ####
 ```
-GET ... HTTP/1.1
+GET .../files/users/313/recentitems HTTP/1.1
 Accept: application/json
 Authorization: Bearer theresamooseloose/abootthishoose
 ```
