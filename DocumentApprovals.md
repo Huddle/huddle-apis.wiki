@@ -261,25 +261,11 @@ Content-Type: application/vnd.huddle.data+xml
 
 ## Updating approval assignment status ##
 
-If the authenticated user has a document approval assignment, a link will be displayed on the relevant assignment with rel _edit_. POST to this URI to change the status of the assignment (A GET request for this _edit_ resource is not currently implemented). A comment can also be included in the request body, which will be added to the [DocumentComments](DocumentComments) resource.
+If the authenticated user has a document approval assignment, a link will be displayed on the relevant assignment with rel _edit_. POST to this URI to change the status of the assignment (A GET request for this _edit_ resource is not currently implemented). 
 
 ### Example ###
 
-#### Request (with a comment) ####
-```
-POST /documents/123/approvals/assignment HTTP/1.1
-Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-
-```
-<assignment>
-  <status>Complete</status>
-  <comment>I approve the document ... </comment>
-</assignment>
-```
-
-#### Request (without a comment) ####
+#### Request ####
 ```
 POST /documents/123/approvals/assignment HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
@@ -295,7 +281,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | **Name** | **Description** |
 |:---------|:----------------|
 | status   | The desired state of the assignment. Can either be Complete or Rejected |
-| comment  | If the status is set to Rejected, the comment is mandatory, otherwise it is optional. Maximum of 2048 characters. |
 
 #### Response ####
 If successful the request will return a 200 OK with the updated DocumentApprovals resource.
