@@ -395,7 +395,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ---
 
-## Create am approval
+## Create an approval
 
 ### Example
 
