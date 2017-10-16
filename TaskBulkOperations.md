@@ -133,18 +133,7 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
       {
       "title": "A new task",
       "type": "FileRequest",
-      "links": [
-        { "rel": "self", "href": "..." },
-        { "rel": "parent", "href": "...", "title": "..."      },
-        { "rel": "audit-trail", "href": "..." },
-        { "rel": "comments", "href": "...", "count": 0 },
-        { "rel": "attachments", "href": "...", "count": 0 },
-        { "rel": "assignments", "href": "...", "count": 1 },
-        { "rel": "edit", "href": "..." },
-        { "rel": "update-status", "href": "..." },
-        { "rel": "delete", "href": "..." },
-        { "rel": "destination-folder", "href": "..." }
-      ],
+      "links": [ "..." ],
       "actors": [ "..." ],
       "status": "NotStarted",
       "created": "Thu, 18 May 2017 12:54:53 GMT",
