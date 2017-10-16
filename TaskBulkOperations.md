@@ -160,21 +160,10 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 <bulkCreateTasksOperation>
     <processingStatus>Complete</processingStatus>
 <tasks>
-    <link rel="self" href="..." />
-    <link rel="parent" href="..."/>
-    <link rel="current" href="..." />
-    <link rel="first" href="..." />
-    <link rel="prev" href="..." />
-    <link rel="next" href="..." />
-    <link rel="create" href="..." />
-    <link rel="bulk-create" href="..." />
-    <link rel="bulk-edit" href="..." />
-    <items>
-        <task title="A new task" type="FileRequest">
-            <link rel="self" href="..."/>
-            ... other task elements ...
-        </task>
-    </items>
+    <task title="A new task" type="FileRequest">
+        <link rel="self" href="..."/>
+        ... other task elements ...
+    </task>
 </tasks>
 </bulkCreateTasksOperation>
 ```
