@@ -148,12 +148,12 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```xml
 <bulkCreateTasksOperation>
     <processingStatus>Complete</processingStatus>
-<tasks>
-    <task title="A new task" type="FileRequest">
+    <tasks>
+      <task title="A new task" type="FileRequest">
         <link rel="self" href="..."/>
         ... other task elements ...
-    </task>
-</tasks>
+      </task>
+    </tasks>
 </bulkCreateTasksOperation>
 ```
 
