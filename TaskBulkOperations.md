@@ -129,8 +129,8 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```json
 {
     "processingStatus": "Complete",
-  "tasks": [
-    {
+    "tasks": [
+      {
       "title": "A new task",
       "type": "FileRequest",
       "links": [
