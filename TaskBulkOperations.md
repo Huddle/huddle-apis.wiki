@@ -118,7 +118,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Success Response
 The server responds with a 202 Accepted, and provides a `Location` header with the URI
 of the progress endpoint for that operation. Values for the `processingStatus` are
-`InProgress` and `Complete`.
+`InProgress` and `Complete`. Once complete the response will also include a list of the tasks created. 
 
 ```http
 HTTP/1.1 202 Accepted
@@ -128,7 +128,30 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ##### Progress Endpoint JSON Response
 ```json
 {
-    "processingStatus": "Complete"
+    "processingStatus": "Complete",
+  "tasks": [
+    {
+      "title": "A new task",
+      "type": "FileRequest",
+      "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "parent", "href": "...", "title": "..."      },
+        { "rel": "audit-trail", "href": "..." },
+        { "rel": "comments", "href": "...", "count": 0 },
+        { "rel": "attachments", "href": "...", "count": 0 },
+        { "rel": "assignments", "href": "...", "count": 1 },
+        { "rel": "edit", "href": "..." },
+        { "rel": "update-status", "href": "..." },
+        { "rel": "delete", "href": "..." },
+        { "rel": "destination-folder", "href": "..." }
+      ],
+      "actors": [ "..." ],
+      "status": "NotStarted",
+      "created": "Thu, 18 May 2017 12:54:53 GMT",
+      "updated": "Thu, 18 May 2017 12:54:53 GMT",
+      "dueDate": "Thu, 18 May 2017 00:00:00 GMT"
+    }
+  ]
 }
 ```
 
@@ -136,6 +159,23 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```xml
 <bulkCreateTasksOperation>
     <processingStatus>Complete</processingStatus>
+<tasks>
+    <link rel="self" href="..." />
+    <link rel="parent" href="..."/>
+    <link rel="current" href="..." />
+    <link rel="first" href="..." />
+    <link rel="prev" href="..." />
+    <link rel="next" href="..." />
+    <link rel="create" href="..." />
+    <link rel="bulk-create" href="..." />
+    <link rel="bulk-edit" href="..." />
+    <items>
+        <task title="A new task" type="FileRequest">
+            <link rel="self" href="..."/>
+            ... other task elements ...
+        </task>
+    </items>
+</tasks>
 </bulkCreateTasksOperation>
 ```
 
