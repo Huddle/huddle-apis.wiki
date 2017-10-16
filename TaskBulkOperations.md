@@ -118,7 +118,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Success Response
 The server responds with a 202 Accepted, and provides a `Location` header with the URI
 of the progress endpoint for that operation. Values for the `processingStatus` are
-`InProgress` and `Complete`. Once complete the response will also include a list of the tasks created. 
+`InProgress` and `Complete`. Once complete the response will also include a list of the tasks created. Only users with workspace permissions can access this endpoint.
 
 ```http
 HTTP/1.1 202 Accepted
