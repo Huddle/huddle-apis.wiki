@@ -28,7 +28,7 @@ The range of the current chunk is specified in the `Content-Range` header with t
 `bytes {start}-{end}/{total}`. For example:
 
 ```
-Content-Range: 50-100/500
+Content-Range: bytes 50-100/500
 ```
 
 On successful processing of the chunk, the server will respond with 202 Accepted
@@ -45,7 +45,7 @@ always start at 0 and subsequent chunks must start where the previous chunk ende
 An upload is considered complete when the whole content size has been received.
 
 Since the chunk size is arbitrary, it is possible to upload the whole content
-in one request simply by specifying the whole range, e.g. `Content-Range: 0-500/500`.
+in one request simply by specifying the whole range, e.g. `Content-Range: bytes 0-500/500`.
 It is also possible to vary the chunk size during an upload, for example to account
 for varying connection quality.
 
@@ -91,7 +91,7 @@ POST /uploads/abc HTTP/1.1
 Host: api.huddle.net
 Content-Type: multipart/form-data; boundary=[boundary-string]
 Content-Length: 288
-Content-Range: 0-123/1000
+Content-Range: bytes 0-123/1000
 
 --[boundary-string]
 Content-Disposition: form-data; name="content"; filename="tps-report-may2010.doc"
@@ -138,7 +138,7 @@ POST /uploads/abc HTTP/1.1
 Host: api.huddle.net
 Content-Type: multipart/form-data; boundary=[boundary-string]
 Content-Length: 288
-Content-Range: 0-123/54126
+Content-Range: bytes 0-123/54126
 
 --[boundary-string]
 Content-Disposition: form-data; name="content"; filename="Foo.doc"
@@ -184,7 +184,7 @@ and upload the content as follows
 POST /uploads/abc HTTP/1.1
 Host: api.huddle.net
 Content-Type: multipart/form-data; boundary=[boundary-string]
-Content-Range: 0-54126/54126
+Content-Range: bytes 0-54126/54126
 
 --[boundary-string]
 Content-Disposition: form-data; name="content"; filename="My File.doc"
