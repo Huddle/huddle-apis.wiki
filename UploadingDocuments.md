@@ -93,7 +93,7 @@ Content-Type: multipart/form-data; boundary=[boundary-string]
 Content-Length: 288
 Content-Range: 0-123/1000
 
---[boundary-string]--
+--[boundary-string]
 Content-Disposition: form-data; name="content"; filename="tps-report-may2010.doc"
 Content-Type: application/msword
 
@@ -140,7 +140,7 @@ Content-Type: multipart/form-data; boundary=[boundary-string]
 Content-Length: 288
 Content-Range: 0-123/54126
 
---[boundary-string]--
+--[boundary-string]
 Content-Disposition: form-data; name="content"; filename="Foo.doc"
 Content-Type: application/msword
 
@@ -186,7 +186,7 @@ Host: api.huddle.net
 Content-Type: multipart/form-data; boundary=[boundary-string]
 Content-Range: 0-54126/54126
 
---[boundary-string]--
+--[boundary-string]
 Content-Disposition: form-data; name="content"; filename="My File.doc"
 Content-Type: application/msword
 
