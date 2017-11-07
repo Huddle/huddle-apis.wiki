@@ -82,7 +82,7 @@ string MakeContentTypeHeader(string boundary) {
 ```
 
 You can now use your boundary string to construct the request.
-A successful request must have the following form. Note the leading dashes on the boundary, and the trailing dashes on the closing boundary. We've found that constructing an HTML form is an excellent way of exploring the multipart request format when [debugging uploads](BasicConcepts#Debugging).
+A successful request must have the following form. Note the leading dashes on *both* the openning and closing boundaries, but the trailing dashes on the closing boundary *only*. We've found that constructing an HTML form is an excellent way of exploring the multipart request format when [debugging uploads](BasicConcepts#Debugging).
 
 
 #### Example ####
