@@ -12,6 +12,7 @@ The BulkProcess  resource enables operations to be performed against multiple re
 |Bulk Move      |Beta        |
 |Bulk Download  |Beta        |
 |Bulk Publish   |Alpha       |
+|Bulk Version Download  |Alpha       |
 
 # Operations #
 
@@ -465,4 +466,96 @@ If successful, this method will return a 202 Accepted status code.
 
 ```
 HTTP/1.1 202 Accepted
+```
+
+
+## Bulk Download Versions ##
+
+This resource supports downloading multiple [versions](DocumentVersion) from a single [document](Document)  as a ZIP file. This API is intended as a convenient way to download multiple versions.
+
+To download versions in bulk, issue a POST request to the URI of the download-all link returned in a [GET Versions](VersionHistory) request.
+
+Zipping a large quantity of data to be downloaded can take some time, and because of this it is treated as an asynchronous process. A successful POST to the download-all endpoint will initiate the asynchronous process and return a 202 Accepted response containing a URI for the progress of the zipping operation.
+
+Clients can issue GET requests to the progress resource that was returned with the 202. The response will contain information about the progress of the zipping operation. Once the process is completed, the progress end-point will respond with a link to download the completed ZIP file.
+
+#### Initiating a download all operation ###
+
+Issue a POST request to the download all endpoint that was returned from the [GET versions](VersionHistory) request.
+
+#### Request ####
+
+Generate a zip file containing every version of document 6738.
+```
+POST /documents/6738/versions/download HTTP/1.1
+Accept: application/zip
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+#### Response ####
+
+If successful, this method will return a 202 Accepted status code, and a URI in the header that can be used in subsequent polling GET requests to check the status of the operation.
+```
+HTTP/1.1 202 Accepted
+
+Location: <.../documents/6738/versions/download/1234>
+```
+
+###  Getting the progress of a download all operation ### 
+
+Clients can issue GET requests to the URI in the 202 response to query the progress of the zipping operation. A status flag will indicate if the processing of the download all request is complete.
+
+The GET call will return a 404 response if there was a problem finding the progress for the zipping operation specified by the URI.
+
+#### Request ####
+```
+GET .../documents/6738/versions/download/1234
+
+Accept: application/json
+
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+#### Response (in progress) ####
+```
+HTTP/1.1 200 OK
+
+Content-Type: application/json
+
+{
+"Progress" : "InProgress"
+}
+```
+#### Response (process complete) ####
+```
+Content-Type: application/json
+
+{
+
+Progress : Complete,
+
+Links : [ {
+
+  "rel" : "content",
+
+  "href": "/documents/6738/versions/download/1234/content"
+
+  }]
+}
+```
+### Getting the zipped content of a download all operation ###
+
+Once the requested files have been zipped, the progress endpoint will return a 'content' link (see above). In order to retrieve your zip file, issue a GET request to this endpoint. Accept headers other than 'application/zip' are not supported at the content endpoint.
+
+#### Request ####
+```
+GET .../documents/6738/versions/download/1234/content
+
+Accept: application/zip
+
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+#### Response ####
+```
+HTTP/1.1 200 OK
+
+Content-Type: application/zip
 ```
