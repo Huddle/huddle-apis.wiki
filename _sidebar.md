@@ -22,6 +22,7 @@
       * [Bulk Move](BulkProcess#Bulk_Move)
       * [Bulk Delete](BulkProcess#Bulk_Delete)
       * [Bulk Download](BulkProcess#Bulk_Download)
+      * [Bulk Version Download](BulkProcess#bulk-download-versions)
     * [Calendar](Calendar)
     * [Company](Company)
       * [Bulk Email Validation](Bulk-Email-Validation)
