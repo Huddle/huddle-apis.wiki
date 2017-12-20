@@ -196,6 +196,47 @@ Content-Type: application/vnd.huddle.data+xml
 Link: <.../files/bulkprocess/move/7654abcd-ffgg-1234-xy89>;rel="progress"
 ```
 
+If the request to move is unsuccessful, a 403 response will be returned and the body of the message will explain why.
+
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/vnd.huddle.data+xml
+Link: <.../files/bulkprocess/move/7654abcd-ffgg-1234-xy89>;rel="progress"
+```
+```
+<bulkMove>
+  <DocumentErrors>
+    <DocumentError>
+      <Reason>LockedByOther</Reason>
+      <Link rel="self" href="https://my.huddle.ng2/apigateway/files/documents/12345" />
+    </DocumentError>
+    <DocumentError>
+      <Reason>NotComplete</Reason>
+      <Link rel="self" href="https://my.huddle.ng2/apigateway/files/documents/12345" />
+    </DocumentError>
+    <DocumentError>
+      <Reason>UserDoesNotOwn</Reason>
+      <Link rel="self" href="https://my.huddle.ng2/apigateway/files/documents/12345" />
+    </DocumentError>
+    <DocumentError>
+      <Reason>DuplicateTitleWithDestination</Reason>
+      <Link rel="self" href="https://my.huddle.ng2/apigateway/files/documents/12345" />
+    </DocumentError>
+  </DocumentErrors>
+  <FolderErrors>
+    <FolderError>
+      <Reason>UserDoesNotOwn</Reason>
+      <Link rel="self" href="https://my.huddle.ng2/apigateway/files/folders/67890" />
+    </FolderError>
+      <FolderError>
+      <Reason>DuplicateTitleWithDestination</Reason>
+      <Link rel="self" href="https://my.huddle.ng2/apigateway/files/folders/67890" />
+    </FolderError>
+  </FolderErrors>
+<bulkMove>
+```
+
+
 ### Getting the progress of a bulk move operation ###
 
 Authorized API clients can use the link returned by the POST to get the progress of the move operation. The response contains the progress information for the bulk move operation. A status flag will indicate if the processing of all items in the bulk move is complete.
