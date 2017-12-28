@@ -31,7 +31,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   ],
   "created" : "2011-05-05T09:48:35.0151000Z",
   "updated" : "2011-05-06T11:48:35.0151000Z",
-  "entries" : [
+  "tasks" : [
     ..
   ],
   "creator" : ..
