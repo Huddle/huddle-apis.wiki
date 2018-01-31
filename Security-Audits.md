@@ -159,6 +159,16 @@ Email,Type,ClientId,IP Address,Timestamp
 user@huddle.local,Identity.SecurityAuditType,my.huddle,127.0.0.1,01/06/2017 09:37:13
 ...
 ```
+**CSV Contents**
+Type can be one of the following:
+||
+||
+||
+||
+||
+||
+||
+
 #### Response - Other (no body) ####
 |Case|Response|
 |:----------|:-----|
