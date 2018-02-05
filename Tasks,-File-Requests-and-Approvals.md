@@ -583,7 +583,7 @@ Link: <...>;rel="restore"
 
 #### Request
 ```http
-PUT /tasks/12345/restore HTTP/1.1
+POST /tasks/12345/restore HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
