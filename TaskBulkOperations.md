@@ -19,7 +19,7 @@ This endpoint allows the creation of multiple Tasks at once. Mandatory elements 
 
 To specify an element value to be the same across all of the Tasks it should be added to the `defaults` element.
 The `title` element cannot be specified in the `defaults` element.
-The `assignees` element can only be specified in the `defaults` element.
+The `assignees` element can be specified in both the 'defaults' and on individual tasks
 
 The `defaults` can be overridden on a per Task basis. The validation is the same as [creating a file request](FileRequest#create-a-file-request).
 
@@ -73,7 +73,16 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     {
       "title": "My first task",
       "status": "InProgress",
-      "dueDate": "2020-08-10"
+      "dueDate": "2020-08-10",
+      "assignees": [
+      {
+        "links": [
+          {
+            "rel": "assignee",
+            "href": "..."
+          }
+        ]
+      }]
     },
     {
       "title": "My second task",
