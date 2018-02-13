@@ -254,14 +254,19 @@ The `<folder>` element will contain a `<permissionsSummary>` element
     </actor>
     <teams>
       <team title="Team A" type="members">
-        <link rel="self" href="tag:huddle.net,Team:23456" />
+        <links>
+          <link rel="self" href="tag:huddle.net,Team:23456" />
+          <link rel="view-as-team" href="href=https://my.huddle.local/apigateway/files/team/23456/folder/12345" />
+        </links>
         <permissions>
            <permission type="Read" />
            <permission type="Edit" />
          </permissions>
        </team>
        <team title="Workspace Managers" type="managers">
-          <link rel="self" href="tag:huddle.net,Managers:54321" />
+          <links>
+            <link rel="self" href="tag:huddle.net,Managers:54321" />
+          </links>
           <permissions>
             <permission type="Read" />
             <permission type="Edit" />
@@ -388,3 +393,86 @@ The 'last' and 'first' links are not present if there is only a single page.
 |Folder does not exist|404 Not Found|
 |Folder is deleted|410 Gone|
 |User does not have permission to folder|403 Forbidden|
+
+
+## Viewing as a particular team (BETA) ##
+Workspace Managers have the ability to request a view of the current folder with a particular team's permissions set applied.
+
+This returns a lightweight response, similar to the page folder get, but in a 'read-only' mode (i.e. write operation links are not returned), and without document data (as permissions apply to folders).  It is posible to navigate the folders in a similar view by using the 'as-team' links.
+
+The endpoint also follows the same paging mechanisms as the regular paged folder request.
+
+#### Request ####
+```
+GET /files/team/2345/folder/12345 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
+```
+
+#### Response ####
+
+```
+{
+  "title": "My folder",
+  "displayName": "My folder",
+  "description": "Folder description",
+  "title": "DocumentLibrary",
+  "displayName": "3",
+  "description": "",
+  "created": "Thu, 03 Aug 2017 10:42:17 GMT",
+  "updated": "Tue, 06 Feb 2018 08:50:34 GMT",
+  "collection": {
+    "links": [
+      {"rel": "next", "href": "..."},
+      {"rel": "first", "href": "..."},
+      {"rel": "self", "href": "..."}
+    ],
+    "items": [
+      {
+        "links": [
+          {"rel": "self", "href": "..." },
+          {"rel": "folder-as-team", "href": "..." },
+          {"rel": "permissions", "href": "..."},
+          {"rel": "parent-as-team", "href": "..."},
+          {"rel": "editPermissions", "href": "..."}
+        ],
+        "title": "Sub Folder 1",
+        "displayName": "Sub Folder 1",
+        "description": "The first sub folder",
+        "updated": "Thu, 30 Nov 2017 10:26:23 GMT",
+        "created": "Thu, 30 Nov 2017 10:25:54 GMT",
+        "type": "folder",
+        "permissions": [
+          {"type": "Read"},
+          {"type": "Edit"}
+        ]
+      }
+    ]
+  },
+  "links": [
+    {"rel": "self", "href": "..."},
+    {"rel": "permissions", "href": "..."},
+    {"rel": "parent-as-team", "href": "..."}
+    {"rel": "editPermissions", "href": "..."}
+  ],
+  "permissions": [
+    {"type": "Read"},
+    {"type": "Write"},
+    {"type": "CreateChild"}
+  ],
+  "queries": [
+    {
+      "link": { "rel": "paging", "href": "..."},
+      "prompt": "Enter paging choices",
+      "data": [
+        {"name": "sortByFolderIndex", "value": ""},
+        {"name": "groupByFolderIndex", "value": ""},
+        {"name": "size", "value": "50"},
+        {"name": "direction", "value": "forwards"},
+        {"name": "orderby", "value": "title"}
+      ]
+    }
+  ]
+}
+```
