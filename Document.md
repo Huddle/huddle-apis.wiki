@@ -13,6 +13,7 @@ Documents have a locking mechanism which prevents others from modifying them. Se
 |Downloading a document thumbnail|Beta        |
 |Updating document title and description|Beta        |
 |Creating a new version of a document|Beta        |
+|Version Promotion|Beta        |
 |Uploading a document|Beta        |
 |Deleting a document|Beta        |
 |Sharing a document|Beta        |
@@ -295,6 +296,8 @@ If the document is locked by someone else, then this operation will fail with a 
 
 If you want to be sure that no one else creates a new version or change the content of the document while you are creating a new version you should lock the document before performing the operation as described in the [lock](Lock) section.
 
+Note, the type of [lock](Lock) (either 'Exclusive or 'CoAuthoring') has an impact on how these versions are managed against the document.  When you have an 'Exclusive' lock, each time you create a version (and upload some associated content), the document is immediately affected (i.e. the version is added and visible to all permitted users).  If you have a 'CoAuthoring' lock, the versions are stored privately and do not affect the document until a 'Promotion' (see Version Promotion) is invoked.  In this scenario, members of the CoAuthoring lock are able retrieve download these versions (providing the requests come from the same client that took the lock), but not generate [previews](Previews).
+
 ### Example ###
 
 #### Request ####
@@ -350,6 +353,54 @@ Content-Type: application/vnd.huddle.data+xml
 </document>
 ```
 
+---
+
+## Version Promotion ##
+
+When versions are created for a document that is currently locked for 'CoAuthoring', they are not automatically applied to the document - meaning they are not visible unless the user is a member of the lock, and the request comes from the same client that the lock was taken in.
+
+For these versions to be applied to the document, they must be "Promoted".  It is only currently possible to promote the most recent save made during a particular 'CoAuthoring' lock.
+
+If the authenticated user can promote a version, the document resource will advertise a link with a @rel value of _promote-version_.  A POST to this URI (with an empty request body) will take the most recent version uploaded since the 'CoAuthoring' lock was taken, and make that the Latest Version for the document.
+
+### Example ###
+
+#### Request ####
+
+```
+POST .../files/documents/12345/promote/latest HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+If the operation is successful, it will return a respresentation of the updated document resource, along with a 'Location' header pointing to the document resource.
+
+If no promotion occurred (i.e. there wasn't a version created during the lifetime of the 'CoAuthoring' lock that required promotion), a 204 No Content response will be returned.
+
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```
+HTTP/1.1 201 Created
+Content-Type: application/vnd.huddle.data+json
+Location: .../files/documents/12345/
+```
+```
+{
+  "title": "document title",
+  "description": "document description",
+  "links": [
+    {
+      "rel": "self",
+      "href": "..."
+    }
+    ... other links ...
+  ]
+  ... other document elements ...
+}
+
+```
 
 ---
 
@@ -625,6 +676,7 @@ For details on differences between document versions, see [Document Version Diff
 
 The document resource will advertise a link "last-viewed". Follow this link to determine when you last viewed the document. The user is determined from the Authorization header given in the request.  See [Document Last Viewed](DocumentLastViewed).
 
+
 # Syntax #
 
 ## Examples ##
@@ -748,6 +800,7 @@ The document resource will advertise a link "last-viewed". Follow this link to d
 | version-history | Returns the [version history](VersionHistory) of the document. | GET         |
 | upload   | If the user has permission to change the binary content of a document, they can do so at this URI. | POST        |
 | create-version | If the user has permission to create a new document version, they can do so at this URI. | POST        |
+| promote-version | If the user has permission, and there is a version uploaded during the current 'CoAuthoring' lock, this URI allows that version to be 'promoted' to the latest version of the document. | POST        |
 | comments | If comments exist on the document, the user can view them at this URI. Returns the [DocumentComments](DocumentComments) resource. The @count attribute is the total number of comments for the document | GET         |
 | approvals| If approvals exist on the document, the user can view them at this URI. Returns the [DocumentApprovals](DocumentApprovals) resource | GET         |
 | share    | If the user has permission to share a document version, they can do so at this URI. | POST        |
