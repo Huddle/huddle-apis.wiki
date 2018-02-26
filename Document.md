@@ -361,7 +361,7 @@ When versions are created for a document that is currently locked for 'CoAuthori
 
 For these versions to be applied to the document, they must be "Promoted".  It is only currently possible to promote the most recent save made during a particular 'CoAuthoring' lock.
 
-If the authenticated user can promote a version, the document resource will advertise a link with a @rel value of _promote-version_.  A POST to this URI (with an empty request body) will take the most recent version uploaded since the 'CoAuthoring' lock was taken, and make that the Latest Version for the document.
+If the authenticated user can promote a version, the document resource will advertise a link with a @rel value of _promote-latest_.  A POST to this URI (with an empty request body) will take the most recent version uploaded since the 'CoAuthoring' lock was taken, and make that the Latest Version for the document.
 
 ### Example ###
 
@@ -800,7 +800,7 @@ The document resource will advertise a link "last-viewed". Follow this link to d
 | version-history | Returns the [version history](VersionHistory) of the document. | GET         |
 | upload   | If the user has permission to change the binary content of a document, they can do so at this URI. | POST        |
 | create-version | If the user has permission to create a new document version, they can do so at this URI. | POST        |
-| promote-version | If the user has permission, and there is a version uploaded during the current 'CoAuthoring' lock, this URI allows that version to be 'promoted' to the latest version of the document. | POST        |
+| promote-latest | If the user has permission, and there is a version uploaded during the current 'CoAuthoring' lock, this URI allows that version to be 'promoted' to the latest version of the document. | POST        |
 | comments | If comments exist on the document, the user can view them at this URI. Returns the [DocumentComments](DocumentComments) resource. The @count attribute is the total number of comments for the document | GET         |
 | approvals| If approvals exist on the document, the user can view them at this URI. Returns the [DocumentApprovals](DocumentApprovals) resource | GET         |
 | share    | If the user has permission to share a document version, they can do so at this URI. | POST        |
