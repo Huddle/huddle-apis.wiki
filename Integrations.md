@@ -86,7 +86,8 @@ Content-Type: application/vnd.huddle.data+json
                 "rel": "integration",
                 "href": "..."
             }
-        ]
+        ],
+        "disabledReasons": []
     }
 }
 ```
