@@ -120,6 +120,7 @@ GET /tasks/workspace/123?pagesize=50&destinationfolderid=123&skip=50&sort=title,
 | `assignedtousers` | | `me`, `none`, `any`, or a comma separated list of user ids, e.g. `10,20,30` |
 | `createdbyusers` | | Comma separated list of user ids, e.g. `10,20,30` |
 | `statuses`    | | Comma separated list of statuses. Available statuses: `NotStarted`, `InProgress`, `Complete` |
+|`title` || Tasks with titles containing the text. Empty strings turn the filter off |
 
 All filters are disabled by default.
 If there are more tasks than the current page size, the link collection will contain a `next` link.
@@ -246,6 +247,7 @@ GET /tasks?pagesize=50&skip=50&sort=title,asc&earliestduedate=2016-08-13&latestd
 | `assignedtousers` | | `me`, `none`, `any`, or a comma separated list of user ids, e.g. `10,20,30` |
 | `createdbyusers` | | Comma separated list of user ids, e.g. `10,20,30` |
 | `statuses`    | | Comma separated list of statuses. Available statuses: `NotStarted`, `InProgress`, `Complete` |
+|`title` || Tasks with titles containing the text. Empty strings turn the filter off |
 
 All filters are disabled by default.
 If there are more tasks than the current page size, the link collection will contain a `next` link.
