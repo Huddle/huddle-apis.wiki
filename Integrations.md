@@ -1,6 +1,10 @@
 # Summary
 The integrations endpoint is used to retrieve information about available integrations on a folder or document. Which integrations are available depends on the account and, if applicable, the type of the document.
 
+We support the following integrations;
+
+* Office Online.
+
 ## Document Integrations - Beta
 Document integrations can be used to view or edit a document using a third party client. The link to this endpoint is advertised on the [document response](Document#retrieving-a-document) with the @rel value `integrations`.
 
@@ -37,10 +41,12 @@ Content-Type: application/vnd.huddle.data+json
 | 404         | Document not found |
 
 #### Error Codes - DisabledReasons ####
+These string values are returned to indicate the reason(s) that an specific integration is not available.
+
 | Code | Reason |
 |:------------|:-------|
 | ACCOUNT_SETTING_DISABLED | - |
-| DOC_LIB_SETTING_DISABLED| Document library setting disabled |
+| DOCUMENT_LIBRARY_SETTING_DISABLED (or DOC_LIB_SETTING_DISABLED) | Document library setting disabled |
 
 
 ## Folder Integrations - Beta
@@ -100,14 +106,16 @@ Content-Type: application/vnd.huddle.data+json
 
 
 #### Office Online Integration  - Beta #####
+Huddle provides an integration with Office Online, which allows users to view and edit content stored in Huddle in the Office Online application.
+
 If enabled by the account, the Office Online integration element will be returned with the response.  In the links collection of this element, there will be one with the @rel value `integration`.  This end point lets you know which specific actions you can perform in Office Online.
 
-If the OfficeOnline integration element does not contain the `integration` link, then the reasons will be returned in the `DisabledReasons` collection, which will contain a list of error codes explaining why Office Online is disabled.
+If the OfficeOnline integration element does not contain the `integration` link, then the reasons will be returned in the `DisabledReasons` collection, which will contain a list of (string) error codes explaining why Office Online is disabled.
 
 | Code | Reason |
 |:------------|:-------|
 | ACCOUNT_SETTING_DISABLED | - |
-| DOC_LIB_SETTING_DISABLED| Document library setting disabled |
+| DOCUMENT_LIBRARY_SETTING_DISABLED (or DOC_LIB_SETTING_DISABLED) | Document library setting disabled |
 
 Also, note that Office Online presently supports the following MimeTypes for 'Edit'
 
@@ -151,6 +159,8 @@ Content-Type: application/vnd.huddle.data+json
 ```
 
 #### Error Codes - CannotEditReasons ####
+These string values are returned to indicate the reason(s) that a user is unable to edit a document in Office Online.
+
 | Code | Reason |
 |:------------|:-------|
 | UNSUPPORTED_MIMETYPE | - |
@@ -160,6 +170,8 @@ Content-Type: application/vnd.huddle.data+json
 
 
 #### Error Codes - CannotViewReasons ####
+These string values are returned to indicate the reason(s) that a user is unable to view a document in Office Online.
+
 | Code | Reason |
 |:------------|:-------|
 | UNSUPPORTED_MIMETYPE | - |
