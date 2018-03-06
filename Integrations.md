@@ -141,20 +141,18 @@ Content-Type: application/vnd.huddle.data+json
 ```
 ```json
 {
-    "officeOnline": {
-        "links": [
-            { 
-                "rel": "view",
-                "href": "..."
-            },
-            { 
-                "rel": "edit",
-                "href": "..."
-            }
-        ],
-        "cannotEditReasons": [],
-        "cannotViewReasons": []
-    }
+    "links": [
+        { 
+            "rel": "view",
+            "href": "..."
+        },
+        { 
+            "rel": "edit",
+            "href": "..."
+        }
+    ],
+    "cannotEditReasons": [],
+    "cannotViewReasons": []
 }
 ```
 
