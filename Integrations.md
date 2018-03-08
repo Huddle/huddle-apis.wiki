@@ -46,7 +46,7 @@ These string values are returned to indicate the reason(s) that an specific inte
 | Code | Reason |
 |:------------|:-------|
 | ACCOUNT_SETTING_DISABLED | - |
-| DOCUMENT_LIBRARY_SETTING_DISABLED (or DOC_LIB_SETTING_DISABLED) | Document library setting disabled |
+| WORKSPACE_SETTING_DISABLED (or DOC_LIB_SETTING_DISABLED) | Workspace setting disabled |
 
 
 ## Folder Integrations - Beta
@@ -115,7 +115,7 @@ If the OfficeOnline integration element does not contain the `integration` link,
 | Code | Reason |
 |:------------|:-------|
 | ACCOUNT_SETTING_DISABLED | - |
-| DOCUMENT_LIBRARY_SETTING_DISABLED (or DOC_LIB_SETTING_DISABLED) | Document library setting disabled |
+| WORKSPACE_SETTING_DISABLED (or DOC_LIB_SETTING_DISABLED) | Workspace setting disabled |
 
 Also, note that Office Online presently supports the following MimeTypes for 'Edit'
 
