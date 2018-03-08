@@ -30,14 +30,14 @@ Search for document and folders
 
 ## Searching for documents ##
 
-When searching for a document the response will be an array of results, each with a score, summary of what matched, and the document that was found.
+When searching for a document the response will be an set of results, each with a score and a link to the document that was found.
 
 ### Example ###
 
 #### Request ####
 
 ```http
-GET /files/search/documents?query=something&workspaceids=1,2,3 HTTP/1.1
+GET /files/search/documents?query=something&workspaceids=1,2,3&from=2017-01-01T12%3A02%3A02Z&includecontent=false HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -50,7 +50,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     <results>
         <result>
             <score>100</score>
-            <summary><![CDATA[<b>something</b>]]></summary>
             <document title="something" description="document description">
                 <link rel="self" href="..." />
                  ... other document elements ...
@@ -66,14 +65,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | query    | The term to search for (truncates to 150 characters) | GET         | No           |
 | pagesize | The maximum number of elements to return, between 1 - 100. Default: 100 | GET         | Yes          |
 | workspaceids | A comma separated lists of workspace ids | GET         | Yes          |
-
-### Pagination ###
-
-```http
-GET /files/search/documents?query=something&workspaceids=1,2,3&page=2&pagesize=10 HTTP/1.1
-Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
+| from     | The date to start the search from in encoded ISO 8601 format | GET         | Yes          |
+| includecontent     | Whether to consider document content within the search (default is false) | GET         | Yes          |
 
 ### Filter by workspaces ###
 
@@ -114,7 +107,6 @@ results = element h:results {
 result = element h:result {
   link+,
   element h:score{ xsd:float },
-  element h:summary{ xsd:string },
   element h:document{}
 }
 ```
@@ -128,7 +120,7 @@ When searching for folders the response will be an array of results, each with a
 #### Request ####
 
 ```http
-GET /files/search/folders?query=something&workspaceids=1&from=2015-05-31T19%3A00%3A17%2B00%3A00 HTTP/1.1
+GET /files/search/folders?query=something&workspaceids=1&from=2017-01-01T12%3A02%3A02Z HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -181,7 +173,7 @@ When searching for tasks the response will be an array of results, each with a s
 #### Request ####
 
 ```http
-GET /tasks/events/search?query=something&workspaceids=1&from=2015-05-31T19%3A00%3A17%2B00%3A00 HTTP/1.1
+GET /tasks/events/search?query=something&workspaceids=1&from=2017-01-01T12%3A02%3A02Z HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
