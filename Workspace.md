@@ -10,6 +10,7 @@ Workspaces always contains a DocumentLibrary [folder](Folder) that is the root f
 |:--------------|:-----------|
 |Retrieving a workspace|Beta        |
 |Retrieving a workspace calendar|Beta        |
+|Retrieving the pins for a workspace|Beta        |
 
 # Operations #
 
@@ -71,6 +72,60 @@ IN PROGRESS
 
 ---
 
+## Retrieving the pins for a workspace ##
+
+If pinning is enabled for the workspace, the workspace response will contain a link with a @rel value of _pinneditems_.
+
+To get a list of pinned items for a workspace (either [Documents](Document) or [Folders](Folder)), make a GET request to this Uri.  Note, only permitted Documents and Folders will be returned.
+
+### Example ###
+
+#### Request ####
+```
+GET files/workspaces/27/pinneditems HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+```
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+```
+{
+    "links": [
+        {"rel": "self", "href": "files/workspaces/27/pinneditems"},
+    ],
+    "items": [
+        {
+            "type": "folder",
+            "title": "sub folder",
+            "description": "my subfolder",
+            "links": [
+              {"rel": "self", "href": "..." },
+              {"rel": "unpin", "href": "..." },
+              {"rel": "alternate", "href": "..."},
+              {"rel": "paged-folder", "href": "..."}
+            ]
+        },
+        {
+            "type": "document",
+            "title": "document title",
+            "description": "document description",
+            "links": [
+              {"rel": "self", "href": "..." },
+              {"rel": "unpin", "href": "..." },
+              {"rel": "alternate", "href": "..."},
+              {"rel": "content", "href": "..."}
+            ]
+        }
+    ]
+}
+
+```
+
+---
 
 # Syntax #
 

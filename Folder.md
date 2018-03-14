@@ -23,6 +23,7 @@ Folders in Huddle are conceptually similar to folders on a hard drive in that fo
 | [Copying a folder](#copying-a-folder) | Live |
 | [Uploading an archive](#uploading-an-archive) | Live |
 | [Exporting a folder](#exporting-a-folder)| Beta |
+| [Pinning a folder](#pinning-a-folder)| Beta |
 
 # Operations #
 
@@ -762,6 +763,51 @@ Location: http://api.huddle.net/folders/12345
   "extension": ".zip"
 }
 ```
+
+---
+
+## Pinning a folder ##
+It is possible to add a folder to the list of 'pinned' items for the workspace.
+
+If it is possible to pin this folder, the folder resource will advertise a link with a @rel of _pin_.
+
+### Example ###
+
+In this example, the user wishes to pin a folder which has a _self_ uri of `.../files/folders/`**1**.
+
+#### Request ####
+
+```
+POST .../files/folders/1/pin HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+
+#### Response ####
+
+```
+HTTP/1.1 200 OK
+```
+
+## Unpinning a folder ##
+To remove a folder from the list of 'pinned' items for the workspace
+
+If it is possible to pin this folder, the folder resource will advertise a link with a @rel of _unpin_.  A `DELETE` request to this URI will remove the pin.
+
+### Example ###
+
+In this example, the user wishes to pin a folder which has a _self_ uri of `.../files/folders/`**1**.
+
+#### Request ####
+
+```
+DELETE .../files/folders/1/pin HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+
 
 ---
 

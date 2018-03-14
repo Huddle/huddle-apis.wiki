@@ -22,6 +22,7 @@ Documents have a locking mechanism which prevents others from modifying them. Se
 |Difference between document versions |Beta        |
 |Last viewed version of document |Beta  |
 |Tagging a document|Draft        |
+|[Pinning a document](#pinning-a-document)|Draft        |
 
 # Operations #
 
@@ -623,6 +624,57 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+xml
 ```
+
+---
+
+## Pinning a document ##
+It is possible to add a document to the list of 'pinned' items for the workspace.
+
+If it is possible to pin this document, the document resource will advertise a link with a @rel of _pin_.
+
+### Example ###
+
+In this example, the user wishes to pin a document which has a _self_ uri of `.../files/documents/`**1**.
+
+#### Request ####
+
+```
+POST .../files/documents/1/pin HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+
+#### Response ####
+
+```
+HTTP/1.1 200 OK
+```
+
+## Unpinning a document ##
+To remove a document from the list of 'pinned' items for the workspace
+
+If it is possible to pin this document, the document resource will advertise a link with a @rel of _unpin_.  A `DELETE` request to this URI will remove the pin.
+
+### Example ###
+
+In this example, the user wishes to pin a document which has a _self_ uri of `.../files/documents/`**1**.
+
+#### Request ####
+
+```
+DELETE .../files/documents/1/pin HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+
+#### Response ####
+
+```
+HTTP/1.1 200 OK
+```
+
 
 ---
 
