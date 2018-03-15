@@ -57,7 +57,7 @@ Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
 ```xml
-<folder xmlns="https://schema.huddle.net/2011/02/" itemType="folder" title="My folder" displayName="My folder" description="Folder description">
+<folder xmlns="https://schema.huddle.net/2011/02/" itemType="folder" title="My folder" displayName="My folder" description="Folder description" pinned="true">
   <link rel="self" href="files/folders/12345" />
   <link rel="collection" href="files/pagedfolders/12345" />
   <link rel="parent" href="..." />
@@ -75,7 +75,8 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
   <link rel="share" href="..." />
   <link rel="copy" href="..." />
   <link rel="document-library-settings" href="..." />
-  <link rel="alternate" href="..." type="text/html" />  
+  <link rel="alternate" href="..." type="text/html" />
+  <link rel="unpin" href="..."/>
   <actors>
     <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
       <link rel="self" href="..." />
@@ -790,6 +791,15 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 200 OK
 ```
 
+#### Response ####
+|Status Code|Reason|
+|:----------|:-----|
+|200|OK|
+|401|Invalid authorization token|
+|403|Insufficient permissions, or Too Many Pins|
+|404|Specified folder not found|
+|410|Specified folder is deleted|
+
 ## Unpinning a folder ##
 To remove a folder from the list of 'pinned' items for the workspace
 
@@ -807,7 +817,14 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-
+#### Response ####
+|Status Code|Reason|
+|:----------|:-----|
+|200|OK|
+|401|Invalid authorization token|
+|403|Insufficient permissions|
+|404|Specified folder not found|
+|410|Specified folder is deleted|
 
 ---
 
@@ -1087,6 +1104,8 @@ Content-Type: application/vnd.huddle.data+xml
 | copy                  | To copy the folder. | POST |
 | alternate             | With a type of 'text/html', this is the link to view the folder in the Huddle website. | GET |
 | export                | To export the folder. | POST |
+| pin | Add the folder to the workspace pins list. | POST |
+| unpinned | Remove the folder from the workspac pins list. | DELETE |
 
 ## Schema ##
 
@@ -1096,6 +1115,7 @@ start |= folder
 folder = element h:folder {
   attribute title {xsd:string},
   attribute description {xsd:string}?,
+  attribute pinned {xsd:boolean},
 
   (empty | link + | (
     link+,

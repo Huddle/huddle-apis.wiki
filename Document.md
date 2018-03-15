@@ -67,7 +67,7 @@ Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
 ```
 ```
-<document itemType="Document" title="TPS report May 2010" description="relentlessly mundane and enervating.">
+<document itemType="Document" title="TPS report May 2010" description="relentlessly mundane and enervating." pinned="true">
   <link rel="self" href="..." />
   <link rel="parent" href="..." title="..."/>
   <link rel="edit" href="..." />
@@ -95,6 +95,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   <link rel="publish" href="..." />
   <link rel="publications" href="..." />
   <link rel="last-viewed" href="..." />
+  <link rel="unpin" href="..." />
   <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
@@ -644,6 +645,14 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
+#### Response ####
+|Status Code|Reason|
+|:----------|:-----|
+|200|OK|
+|401|Invalid authorization token|
+|403|Insufficient permissions, or Too Many Pins|
+|404|Specified document not found|
+|410|Specified document is deleted|
 
 #### Response ####
 
@@ -668,6 +677,14 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
+#### Response ####
+|Status Code|Reason|
+|:----------|:-----|
+|200|OK|
+|401|Invalid authorization token|
+|403|Insufficient permissions|
+|404|Specified document not found|
+|410|Specified document is deleted|
 
 #### Response ####
 
@@ -833,6 +850,7 @@ The document resource will advertise a link "last-viewed". Follow this link to d
 | version	 | The version of the document. |
 | created	 | Document created date. |
 | updated	 | Document updated date. |
+| pinned  | Whether the document is pinned. |
 | processingStatus | <ul><li>Complete: the document is not processing</li><li>Processing: the document is empty or an upload is in progress</li><li>Moving: the document is being moved in another location</li><li>Error: a processing error occurred</li><li>Uploaded: The document has had all its content upload and has some final processing processing before it will be marked as complete</li></ul> |
 | views    | Depreciated field |
 | publications scope | none = not published | public = published on the internet  |
@@ -865,6 +883,8 @@ The document resource will advertise a link "last-viewed". Follow this link to d
 | make-offline | To make this document available or unavailable in the current user's offline items collection, POST or DELETE respectively. Note that this link will only be shown if the account that the document belongs to has offline items functionality enabled | POST, DELETE |
 | viewed  | To add a "Viewed" change to a document's audit trail. | POST        |
 | last-viewed | Details on the version of document that the user last viewed. | GET |
+| pin | Add the document to the workspace pins list. | POST |
+| unpinned | Remove the document from the workspac pins list. | DELETE |
 
 
 ## Schema ##
@@ -877,7 +897,7 @@ document = element h:document {
   attribute itemType {xsd:string},
   attribute title {xsd:string},
   attribute description {xsd:string}?,
-
+  attribute pinned {xsd:boolean},
   (empty | link + |
 	(
 	  link+,
