@@ -113,11 +113,14 @@ Content-Type: application/vnd.huddle.data+json
             "type": "document",
             "title": "document title",
             "description": "document description",
+            "mimetype": "application/pdf",
+            "extension": "pdf",
             "links": [
               {"rel": "self", "href": "..." },
               {"rel": "unpin", "href": "..." },
               {"rel": "alternate", "href": "..."},
               {"rel": "content", "href": "..."}
+              {"rel": "thumbnail", "href": "..."}
             ]
         }
     ]
