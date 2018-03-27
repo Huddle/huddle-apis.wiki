@@ -22,7 +22,6 @@ Documents have a locking mechanism which prevents others from modifying them. Se
 |Difference between document versions |Beta        |
 |Last viewed version of document |Beta  |
 |Tagging a document|Draft        |
-|[Pinning a document](#pinning-a-document)|Draft        |
 
 # Operations #
 
@@ -67,7 +66,7 @@ Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
 ```
 ```
-<document itemType="Document" title="TPS report May 2010" description="relentlessly mundane and enervating." pinned="true">
+<document itemType="Document" title="TPS report May 2010" description="relentlessly mundane and enervating.">
   <link rel="self" href="..." />
   <link rel="parent" href="..." title="..."/>
   <link rel="edit" href="..." />
@@ -140,6 +139,9 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
      <tag>documentation</tag>
      <tag>api</tag>
   <tags>
+  <pin>
+    <link rel="self" href="..."/>
+  </pin>
 </document>
 ```
 
@@ -628,71 +630,6 @@ Content-Type: application/vnd.huddle.data+xml
 
 ---
 
-## Pinning a document ##
-It is possible to add a document to the list of 'pinned' items for the workspace.
-
-If it is possible to pin this document, the document resource will advertise a link with a @rel of _pin_.
-
-### Example ###
-
-In this example, the user wishes to pin a document which has a _self_ uri of `.../files/documents/`**1**.
-
-#### Request ####
-
-```
-POST .../files/documents/1/pin HTTP/1.1
-Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-
-#### Response ####
-|Status Code|Reason|
-|:----------|:-----|
-|200|OK|
-|401|Invalid authorization token|
-|403|Insufficient permissions, or Too Many Pins|
-|404|Specified document not found|
-|410|Specified document is deleted|
-
-#### Response ####
-
-```
-HTTP/1.1 200 OK
-```
-
-## Unpinning a document ##
-To remove a document from the list of 'pinned' items for the workspace
-
-If it is possible to pin this document, the document resource will advertise a link with a @rel of _unpin_.  A `DELETE` request to this URI will remove the pin.
-
-### Example ###
-
-In this example, the user wishes to pin a document which has a _self_ uri of `.../files/documents/`**1**.
-
-#### Request ####
-
-```
-DELETE .../files/documents/1/pin HTTP/1.1
-Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-
-#### Response ####
-|Status Code|Reason|
-|:----------|:-----|
-|200|OK|
-|401|Invalid authorization token|
-|403|Insufficient permissions|
-|404|Specified document not found|
-|410|Specified document is deleted|
-
-#### Response ####
-
-```
-HTTP/1.1 200 OK
-```
-
-
 ---
 
 ## Comments ##
@@ -855,6 +792,7 @@ The document resource will advertise a link "last-viewed". Follow this link to d
 | views    | Depreciated field |
 | publications scope | none = not published | public = published on the internet  |
 | approval | The approval for the document if applicable.  This currently only contains the approval status. |
+| pin | Present if the document is [pinned](Pins). |
 
 ## Link relations ##
 
@@ -884,7 +822,6 @@ The document resource will advertise a link "last-viewed". Follow this link to d
 | viewed  | To add a "Viewed" change to a document's audit trail. | POST        |
 | last-viewed | Details on the version of document that the user last viewed. | GET |
 | pin | Add the document to the workspace pins list. | POST |
-| unpinned | Remove the document from the workspac pins list. | DELETE |
 
 
 ## Schema ##
@@ -897,25 +834,29 @@ document = element h:document {
   attribute itemType {xsd:string},
   attribute title {xsd:string},
   attribute description {xsd:string}?,
-  attribute pinned {xsd:boolean},
   (empty | link + |
 	(
 	  link+,
-          actor+,
+    actor+,
 	  lock?,
-          element h:size {xsd:unsignedLong},
-          element h:version {xsd:unsignedInt},
-          element h:created {xsd:dateTime},
-          element h:updated {xsd:dateTime},
-          element h:processingStatus {"Complete"|"Error"|"Moving"|"Processing"|"Uploaded"},
-          element h:views {xsd:unsignedInt},
-          thumbnails?
+    element h:size {xsd:unsignedLong},
+    element h:version {xsd:unsignedInt},
+    element h:created {xsd:dateTime},
+    element h:updated {xsd:dateTime},
+    element h:processingStatus {"Complete"|"Error"|"Moving"|"Processing"|"Uploaded"},
+    element h:views {xsd:unsignedInt},
+    thumbnails?
+    pin?,
 	))
 }
 
 lock = element h:lock {
   link+,
   actor
+}
+
+pin = element h:pin {
+  link+
 }
 
 thumbnails = element h:thumbnails{
