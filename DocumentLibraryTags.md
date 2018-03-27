@@ -105,7 +105,10 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." }
     ],
-    "tags" : ["my tag"]
+    "tags" : [
+        { "text" : "my tag"},
+        { "text" : "my tag 2"},
+    ]
 }
 ```
 
@@ -131,8 +134,9 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
         <link rel="parent" href="..." />
     </links>
-    <tags>
-        <tag>my tag<tag>
+    <tags>    
+        <tag text="doms tag" />
+        <tag text="doms tag 1" />
     </tags>
 </workspaceTags>
 ```
