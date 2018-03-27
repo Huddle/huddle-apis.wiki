@@ -56,6 +56,8 @@
     * [Document library settings](DocumentLibrarySettings)
     * [Folder](Folder)
     * [Paged Folder](PagedFolder)
+* [Pins](Pins)
+* [Integrations](Integrations)
     * [Form](Form)
     * [Friends](Friends)
     * [Invitation](Invitation)
