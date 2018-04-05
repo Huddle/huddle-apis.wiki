@@ -130,7 +130,7 @@ A successful GET request has been made to the `integration` uri will return a se
 ### Example
 #### Request
 ```http
-GET .../office-online/integration/123 HTTP/1.1
+GET .../officeOnline/integration/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 ```
 
