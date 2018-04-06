@@ -163,8 +163,8 @@ These string values are returned to indicate the reason(s) that a user is unable
 |:------------|:-------|
 | UNSUPPORTED_MIMETYPE | - |
 | DOCUMENT_TOO_LARGE | The document is bigger than the maximum permitted size |
-| CANNOT_LOCK (or EXCLUSIVELY_LOCKED) | User cannot join current lock |
-| EDIT_PERMISSION_DENIED| User does not have permissions to edit the document |
+| CANNOT_LOCK | User cannot lock the document |
+| EXCLUSIVELY_LOCKED| The document is already locked by another user |
 
 
 #### Error Codes - CannotViewReasons ####
