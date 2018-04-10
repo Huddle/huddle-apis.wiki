@@ -123,7 +123,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 |200|OK|
 |401|Invalid authorization token|
 |403|Insufficient permissions|
-|404|Specified document not found|
+|404|Specified document not found, or not pinned|
 |410|Specified document is deleted|
 
 ---
@@ -186,7 +186,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 |200|OK|
 |401|Invalid authorization token|
 |403|Insufficient permissions|
-|404|Specified folder not found|
+|404|Specified folder not found, or not pinned|
 |410|Specified folder is deleted|
 
 ---
