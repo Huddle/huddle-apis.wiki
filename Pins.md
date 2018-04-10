@@ -91,6 +91,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 |401|Invalid authorization token|
 |403|Insufficient permissions, or Too Many Pins|
 |404|Specified document not found|
+|409|Already pinned|
 |410|Specified document is deleted|
 
 #### Response ####
@@ -160,6 +161,7 @@ HTTP/1.1 200 OK
 |401|Invalid authorization token|
 |403|Insufficient permissions, or Too Many Pins|
 |404|Specified folder not found|
+|409|Already pinned|
 |410|Specified folder is deleted|
 
 ## Unpinning a folder ##
