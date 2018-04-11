@@ -140,7 +140,15 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
      <tag>api</tag>
   <tags>
   <pin>
-    <link rel="self" href="..."/>
+    <links>
+     <link rel="self" href="..."/>
+    </links>
+    <actor name="Barry Potter" email="barry.potter@example.com" rel="pinned-by">
+     <link rel="self" href="..." />
+     <link rel="avatar" href="..." type="image/jpg" />
+     <link rel="alternate" href="..." type="text/html" />
+    </actor>
+    <pinnedDate>...</pinnedDate>
   </pin>
 </document>
 ```
@@ -856,7 +864,9 @@ lock = element h:lock {
 }
 
 pin = element h:pin {
-  link+
+  link+,
+  actor,
+  element h:pinnedDate {xsd:dateTime},
 }
 
 thumbnails = element h:thumbnails{
