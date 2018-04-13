@@ -65,7 +65,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | query    | The term to search for (truncates to 150 characters) | GET         | No           |
 | pagesize | The maximum number of elements to return, between 1 - 100. Default: 100 | GET         | Yes          |
 | workspaceids | A comma separated lists of workspace ids | GET         | Yes          |
-| from     | The date to start the search from in encoded ISO 8601 format | GET         | Yes          |
+| from     | The date to start the search from in encoded ISO 8601 format | GET         | Yes     
+| to     | The date to search up until in encoded ISO 8601 format | GET         | Yes          |
 | includecontent     | Whether to consider document content within the search (default is false) | GET         | Yes          |
 
 ### Filter by workspaces ###
@@ -159,6 +160,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | pagesize | The maximum number of elements to return, between 1 - 100. Default: 100 | GET         | Yes          |
 | workspaceids | A comma separated lists of workspace ids | GET         | Yes          |
 | from     | The date to start the search from in encoded ISO 8601 format | GET         | Yes          |
+| to     | The date to search up until in encoded ISO 8601 format | GET         | Yes          |
 
 ### Filter by workspaces ###
 
