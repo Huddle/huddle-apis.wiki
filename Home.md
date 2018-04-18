@@ -6,4 +6,4 @@ To get started developing against the APIs, you will need to [register for an AP
 
 As we roll out the APIs, we will put together sample code and API clients which will also be available at this page.
 
-If you have any questions, or if you are interested in giving feedback, we recommend that you join the [Huddle API Google Group](https://groups.google.com/group/huddle-api?hl=en)
+If you have any questions, or if you are interested in giving feedback, please contact us via <help@huddle.com>

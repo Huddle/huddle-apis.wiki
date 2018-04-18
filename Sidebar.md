@@ -86,6 +86,3 @@
 
 
 ---
-
-
-![http://huddle-apis.googlecode.com/svn/wiki/drawing_hand.png](http://huddle-apis.googlecode.com/svn/wiki/drawing_hand.png)

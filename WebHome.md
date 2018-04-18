@@ -26,7 +26,7 @@ Moreover, whilst the Identifiers are identified relative to the "api.huddle.net"
 |http://api.huddle.net/rel/searchpage|Huddle Search Results web link|
 |http://api.huddle.net/rel/workspacepage|Huddle Workspace Overview web link|
 
-More Identifiers are defined on the [API "Home Document"](https://code.google.com/p/huddle-apis-dev/wiki/Home)
+More Identifiers are defined on the [API "Home Document"](Home)
 
 ## Resource Template Parameters ##
 
@@ -37,7 +37,7 @@ Any Resource Identifier that identifies a "href-template" will also define varia
 |http://api.huddle.net/param/query-string|Query string for Search APIs|
 |http://api.huddle.net/param/workspace-id|Numerical Workspace Id|
 
-More Parameters are defined on the [API "Home Document"](https://code.google.com/p/huddle-apis-dev/wiki/Home)
+More Parameters are defined on the [API "Home Document"](Home)
 
 ```
 GET / HTTP/1.1
