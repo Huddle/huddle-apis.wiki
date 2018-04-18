@@ -26,7 +26,7 @@ How to identify your application to Huddle's authorization server.
 
 Before accessing Huddle APIs, you need to register your application.
 
-Please supply the following information to api@huddle.com:
+Please supply the following information to <help@huddle.com>:
 
   * Application name
   * Company (if appropriate)
