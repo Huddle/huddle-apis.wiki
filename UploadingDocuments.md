@@ -263,6 +263,7 @@ If a upload is already cancelled and you send a GET request, you will receive a 
   <estimatedSecondsRemaining>69</estimatedSecondsRemaining>
   <percentageComplete>95</percentageComplete>
   <documentStatus>Processing</documentStatus>
+  <uploadStatus>Uploading</documentStatus>
   <message />
 </documentUploadProgress>
 ```
