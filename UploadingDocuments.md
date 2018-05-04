@@ -208,9 +208,9 @@ Hello - this is the content of your file.
 
 ## Monitoring Upload Progress ##
 
-An upload can be a long-running operation To retrieve the document upload progress, GET the _upload_ URI.
+An upload can be a long-running operation To retrieve the upload progress, GET the _upload_ URI.
 
-In cases where the document upload is complete, the resource will include a link to get the uploaded document content.
+In cases where the upload is for a document and is complete, the resource will include a link to get the uploaded document content.
 
 When no information for the upload progress is available, the following message will be returned: 'Sorry, progress information is unavailable at the moment'. It is likely this is intermittent and subsequent calls will provide progress.
 
@@ -277,6 +277,7 @@ If a upload is already cancelled and you send a GET request, you will receive a 
 | estimatedSecondsRemaining | Estimate of the remaining time to finish the upload. |
 | percentageComplete | Estimate of what percentage of the document has been uploaded to Huddle. |
 | documentStatus | Complete = the document is not processing | Processing = the document is empty or an upload is in progress | Moving = the document is being moved in another location | Error = a processing error occurred |
+| uploadStatus (BETA) | Pending = the upload has been initiated but we have not received any bytes yet; Uploading = the upload is in progress and bytes are being recieved; Processing = all bytes have been received and we are now processing the file; Complete = the upload is complete; Cancelled = the upload has been cancelled; Error = a processing error occurred; Expired = The upload has not received any bytes within an expected period of time and has therefore presumed to be aborted.  Note, this value may not be included in the reponse until ready for GA. |
 
 ### Link relations ###
 
@@ -299,7 +300,7 @@ documentUploadProgress = element documentUploadProgress {
           element h:estimatedSecondsRemaining  {xsd:unsignedInt},
           element h:percentageComplete  {xsd:unsignedInt},
           element h:documentStatus {"Complete"|"Error"|"Moving"|"Processing"},
-
+          element h:uploadStatus {"Pending"|"Uploading"|"Processing"|"Complete"|"Cancelled"|"Error"|"Expired"},
 }
 
 ```
