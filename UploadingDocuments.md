@@ -55,7 +55,7 @@ for varying connection quality.
 
 In the event that uploading a particular range of bytes was unsuccesful, you can safely retry the operation.
 
-When the final set of bytes have been received, the upload will go into a 'processing' state on the server, and if you need to know when this is complete, you can [poll for progress](#monitoring-upload-progress).  The `202` response will included the link to the progress endpoint.
+When the final set of bytes have been received, the upload will go into a 'processing' state on the server, and if you need to know when this is complete, you can [poll for progress](#monitoring-upload-progress).  The `202` response will include the link to the progress endpoint.
 
 ## Constructing the request ##
 
