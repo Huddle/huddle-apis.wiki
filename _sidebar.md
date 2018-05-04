@@ -53,6 +53,7 @@
       * [Previews](Previews)
       * [Locks](Lock)
       * [Publishing](PublishDocument)
+      * [Uploads] (UploadingDocuments)
     * [Document library settings](DocumentLibrarySettings)
     * [Folder](Folder)
     * [Paged Folder](PagedFolder)
