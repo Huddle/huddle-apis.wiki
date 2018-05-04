@@ -1,9 +1,12 @@
 # Summary #
 
-Uploading documents via the Huddle API is a two-part process.
+Uploading documents via the Huddle API is a multi part process that follows these steps
 
   1. Create a [new document](Folder#creating-a-document), or a new [document version](Document#create_a_new_version)
-  1. Upload binary content to the [upload uri](Document#Link_relations) advertised by your newly created document resource.
+  1. Upload binary content to the [upload uri](Document#Link_relations) advertised by your newly created document resource.  Ideally, you should use the [resumable uploads](#resumable-uploads) mechanism to split the upload into smaller, manageable bytes.
+  1. Once all of the bytes have been sent (and received), the client should [poll for progress](#monitoring-upload-progress), waiting for an indicating that the upload is complete.
+  1. If the upload failed, you should consider clean up actions.  For new documents, one recommendation is to [delete the document](Document#deleting-a-document) that was created and start the process again.
+
 
 # Upload binary content #
 
@@ -36,11 +39,12 @@ containing the uploaded range:
 
 ```
 HTTP/1.1 202 Accepted
+Location: https://api.huddle.net/uploads/abc
 Content-Length: 0
 Range: 50-100
 ```
 
-The chunks must be uploaded sequentially, i.e. the range of the fist chunk must
+The chunks must be uploaded sequentially, i.e. the range of the first chunk must
 always start at 0 and subsequent chunks must start where the previous chunk ended.
 An upload is considered complete when the whole content size has been received.
 
@@ -48,6 +52,10 @@ Since the chunk size is arbitrary, it is possible to upload the whole content
 in one request simply by specifying the whole range, e.g. `Content-Range: bytes 0-500/500`.
 It is also possible to vary the chunk size during an upload, for example to account
 for varying connection quality.
+
+In the event that uploading a particular range of bytes was unsuccesful, you can safely retry the operation.
+
+When the final set of bytes have been received, the upload will go into a 'processing' state on the server, and if you need to know when this is complete, you can [poll for progress](#monitoring-upload-progress).  The `202` response will included the link to the progress endpoint.
 
 ## Constructing the request ##
 
@@ -208,7 +216,9 @@ Hello - this is the content of your file.
 
 ## Monitoring Upload Progress ##
 
-An upload can be a long-running operation To retrieve the upload progress, GET the _upload_ URI.
+An upload can be a long-running operation.
+
+To retrieve the upload progress, GET the _upload_ URI (or use the URI returned in the Location header when you send the bytes).  You can poll this endpoint, waiting for an indication that the upload is in a complete state.  To determine completion, the best way is to wait until the response has an 'uploadStatus' of `Complete`.  Note though, `Error` and `Cancelled` are also terminal states for the upload operation.
 
 In cases where the upload is for a document and is complete, the resource will include a link to get the uploaded document content.
 
@@ -231,7 +241,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 <documentUploadProgress xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="/documentuploads/123" />
-  <link rel="documentContent" href="/documents/123/content " />
+  <link rel="documentContent" href="/documents/123/content" />
 
   <totalBytes>987123</totalBytes>
   <bytesWritten>963699</bytesWritten>
@@ -239,6 +249,7 @@ Content-Type: application/vnd.huddle.data+xml
   <estimatedSecondsRemaining>69</estimatedSecondsRemaining>
   <percentageComplete>95</percentageComplete>
   <documentStatus>Processing</documentStatus>
+  <uploadStatus>Uploading</documentStatus>
   <message />
 </documentUploadProgress>
 ```
@@ -255,7 +266,7 @@ If a upload is already cancelled and you send a GET request, you will receive a 
 ```
 <documentUploadProgress xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="/documentuploads/123" />
-  <link rel="documentContent" href="/documents/123/content " />
+  <link rel="documentContent" href="/documents/123/content" />
 
   <totalBytes>987123</totalBytes>
   <bytesWritten>963699</bytesWritten>
@@ -278,7 +289,7 @@ If a upload is already cancelled and you send a GET request, you will receive a 
 | estimatedSecondsRemaining | Estimate of the remaining time to finish the upload. |
 | percentageComplete | Estimate of what percentage of the document has been uploaded to Huddle. |
 | documentStatus | Complete = the document is not processing | Processing = the document is empty or an upload is in progress | Moving = the document is being moved in another location | Error = a processing error occurred |
-| uploadStatus (BETA) | Pending = the upload has been initiated but we have not received any bytes yet; Uploading = the upload is in progress and bytes are being recieved; Processing = all bytes have been received and we are now processing the file; Complete = the upload is complete; Cancelled = the upload has been cancelled; Error = a processing error occurred; Expired = The upload has not received any bytes within an expected period of time and has therefore presumed to be aborted.  Note, this value may not be included in the reponse until ready for GA. |
+| uploadStatus (BETA) | Pending = the upload has been initiated but we have not received any bytes yet; Uploading = the upload is in progress, bytes have been recieved and the server is waiting for the next bytes; Processing = all bytes have been received and we are now processing the file; Complete = the upload and subsequent processing is complete; Cancelled = the upload has been cancelled; Error = a processing error occurred; Expired = The upload has not received any bytes within an expected period of time and has therefore presumed to be aborted.  Note, this value may not be included in the reponse until ready for GA. |
 
 ### Link relations ###
 
