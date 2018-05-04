@@ -254,10 +254,6 @@ Content-Type: application/vnd.huddle.data+xml
 </documentUploadProgress>
 ```
 
-#### Failed Response ####
-
-If a upload is already cancelled and you send a GET request, you will receive a 410 Gone response.
-
 ### Syntax ###
 
 #### Examples ####
