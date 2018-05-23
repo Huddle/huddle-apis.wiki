@@ -28,7 +28,7 @@ Also included is a template that can be used to generate an ad-hoc difference be
 #### Request ####
 ```
 GET /documents/123/versions HTTP/1.1
-Accept: application/vnd.huddle.data+xml
+Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
