@@ -19,6 +19,10 @@ Individual versions adhere to the [documentVersion](DocumentVersion) schema.
 The VersionHistory for a document is returned.
 If the authenticated user can view the version history, the document resource will advertise a link with @rel value of _version-history_. To retrieve the document version history, GET the _version-history_ URI.
 
+The version may also include links to view the differences between a version and it's previous version (@rel _difference-previous-version_), and the differences between a version and the latest version (@rel _difference-latest-version_).  This will only be returned if it possible to calculate and display the changes, which is currently limited to Word documents.
+
+Also included is a template that can be used to generate an ad-hoc difference between any two versions.  For futher information, please see see [Document Version Difference](Difference).
+
 ### Example ###
 
 #### Request ####
@@ -31,51 +35,111 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Response ####
 ```
 HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml
+Content-Type: application/vnd.huddle.data+json
 ```
 
 ```
-<versionHistory xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/versions" />
-  <link rel="parent" href="documents/123" />
-
-  <documentVersion title="a new title" description="a new description!!!!">
-    <link rel="self" href="documents/123/version/543" />
-    <link rel="content" href="..." title="..." />
-    
-    <actor name="Barry Potter" email="barry.potter@example.com" rel="updated-by">
-      <link rel="self" href="..." />
-      <link rel="avatar" href="..." type="image/jpg" />
-      <link rel="alternate" href="..." type="text/html" />
-    </actor>
-    
-    <size>445645648</size>
-    <version>2</version>
-    <note>new note</note>
-    <contentType>application/msword</contentType>
-    <created>2011-02-15T09:43:17Z</created>
-    <updated>2011-02-19T14:28:04Z</updated>
-  </documentVersion>
-  
-  <documentVersion title="an old title">
-    <link rel="self" href="documents/123/version/432" />
-    <link rel="delete" href="documents/123/version/432" />
-    <link rel="content" href="..." title="..."/>
-    
-    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="updated-by">
-      <link rel="self" href="..." />
-      <link rel="avatar" href="..." type="image/jpg" />
-      <link rel="alternate" href="..." type="text/html" />
-    </actor>
-    
-    <size>445645648</size>
-    <version>1</version>
-    <contentType>application/msword</contentType>
-    <created>2011-02-15T09:43:17Z</created>
-    <updated>2011-02-15T09:43:17Z</updated>
-  </documentVersion>
-       
-</versionHistory>
+{
+  "links": [
+    {"rel": "self", "href": "..."},
+    {"rel": "parent", "href": "..."},
+    {"rel": "download-all", "href": "..."}
+  ],
+  "versions": [
+    {
+      "links": [
+        {"rel": "self", "href": "..."},
+        {"rel": "content", "href": "...", "title": "..."},
+        {"rel": "difference-previous-version", "href": "..."}
+      ],
+      "title": "a new title",
+      "description": "a new description!!!!",
+      "actors": [
+        {
+          "name": "Barry Potter",
+          "email": "barry.potter@example.com",
+          "rel": "updated-by",
+          "links": [
+            {"rel": "self", "href": "..."},
+            {"rel": "avatar", "href": "..."},
+            {"rel": "alternate", "href": "...", "type": "text/html"}
+          ]
+        }
+      ],
+      "versionNumber": 3,
+      "size": 445645648,
+      "created": "Wed, 23 May 2018 10:51:00 GMT",
+      "updated": "Wed, 23 May 2018 10:51:00 GMT",
+      "contentType": "application/msword"
+    },
+    {
+      "links": [
+        {"rel": "self", "href": "..."},
+        {"rel": "content", "href": "...", "title": "..."},
+        {"rel": "difference-previous-version", "href": "..."}
+        {"rel": "difference-latest-version", "href": "..."}
+      ],
+      "title": "a different title",
+      "description": "a different description!!!!",
+      "actors": [
+        {
+          "name": "Barry Potter",
+          "email": "barry.potter@example.com",
+          "rel": "updated-by",
+          "links": [
+            {"rel": "self", "href": "..."},
+            {"rel": "avatar", "href": "..."},
+            {"rel": "alternate", "href": "...", "type": "text/html"}
+          ]
+        }
+      ],
+      "versionNumber": 2,
+      "size": 445645648,
+      "created": "Wed, 23 May 2018 10:49:00 GMT",
+      "updated": "Wed, 23 May 2018 10:50:00 GMT",
+      "contentType": "application/msword"
+    },
+     {
+      "links": [
+        {"rel": "self", "href": "..."},
+        {"rel": "content", "href": "...", "title": "..."},
+        {"rel": "difference-latest-version", "href": "...", "title": "..."}
+      ],
+      "title": "a title",
+      "description": "a description!!!!",
+      "actors": [
+        {
+          "name": "Barry Potter",
+          "email": "barry.potter@example.com",
+          "rel": "updated-by",
+          "links": [
+            {"rel": "self", "href": "..."},
+            {"rel": "avatar", "href": "..."},
+            {"rel": "alternate", "href": "...", "type": "text/html"}
+          ]
+        }
+      ],
+      "versionNumber": 1,
+      "size": 445645648,
+      "created": "Wed, 23 May 2018 10:41:00 GMT",
+      "updated": "Wed, 23 May 2018 10:42:00 GMT",
+      "contentType": "application/msword"
+    }
+  ],
+  templates: [
+    "http://api.huddle.net/rel/files/difference": {
+      "href-template": "/files/documents/{document-id}/versions/{source-document-version-id}/difference/{compared-to-document-version-id}",
+      "href-vars": {
+        "document-id": "https://api.huddle.{TLD}/param/document-id",
+        "source-document-version-id": "https://api.huddle.{TLD}/param/document-version-id",
+        "compared-to-document-version-id": "https://api.huddle.{TLD}/param/document-version-id"
+      },
+      "hints": {
+        "allow": [ "GET", "POST" ]
+      }
+    }
+  }
+}
 ```
 
 
@@ -87,48 +151,94 @@ Content-Type: application/vnd.huddle.data+xml
 ## Example ##
 
 ```
-<versionHistory xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="..." />
-  <link rel="parent" href="..." />
-  <link rel="latest-version" href="..." />
-
-  <documentVersion title="..." description="...">
-    <link rel="self" href="..." />
-    <link rel="content" href="..." title="..."/>
-    
-    <actor name="Barry Potter" email="barry.potter@example.com" rel="updated-by">
-      <link rel="self" href="..." />
-      <link rel="avatar" href="..." type="image/jpg" />
-      <link rel="alternate" href="..." type="text/html" />
-    </actor>
-    
-    <size>445645648</size>
-    <version>2</version>
-    <note>new note</note>
-    <contentType>application/msword</contentType>
-    <created>2011-02-15T09:43:17Z</created>
-    <updated>2011-02-19T14:28:04Z</updated>
-  </documentVersion>
-  
-  <documentVersion title="an old title">
-    <link rel="self" href="..." />
-    <link rel="delete" href="..." />
-    <link rel="content" href="..." title="..."/>
-    
-    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="updated-by">
-      <link rel="self" href="..." />
-      <link rel="avatar" href="..." type="image/jpg" />
-      <link rel="alternate" href="..." type="text/html" />
-    </actor>
-    
-    <size>445645648</size>
-    <version>1</version>
-    <contentType>application/msword</contentType>
-    <created>2011-02-15T09:43:17Z</created>
-    <updated>2011-02-15T09:43:17Z</updated>
-  </documentVersion>
-       
-</versionHistory>
+{
+  "links": [
+    {"rel": "self", "href": "..."},
+    {"rel": "parent", "href": "..."},
+    {"rel": "download-all", "href": "..."}
+  ],
+  "versions": [
+    {
+      "links": [
+        {"rel": "self", "href": "..."},
+        {"rel": "content", "href": "...", "title": "..."},
+        {"rel": "difference-previous-version", "href": "..."}
+      ],
+      "title": "a new title",
+      "description": "a new description!!!!",
+      "actors": [
+        {
+          "name": "Barry Potter",
+          "email": "barry.potter@example.com",
+          "rel": "updated-by",
+          "links": [
+            {"rel": "self", "href": "..."},
+            {"rel": "avatar", "href": "..."},
+            {"rel": "alternate", "href": "...", "type": "text/html"}
+          ]
+        }
+      ],
+      "versionNumber": 3,
+      "size": 445645648,
+      "created": "Wed, 23 May 2018 10:51:00 GMT",
+      "updated": "Wed, 23 May 2018 10:51:00 GMT",
+      "contentType": "application/msword"
+    },
+    {
+      "links": [
+        {"rel": "self", "href": "..."},
+        {"rel": "content", "href": "...", "title": "..."},
+        {"rel": "difference-previous-version", "href": "..."}
+        {"rel": "difference-latest-version", "href": "..."}
+      ],
+      "title": "a different title",
+      "description": "a different description!!!!",
+      "actors": [
+        {
+          "name": "Barry Potter",
+          "email": "barry.potter@example.com",
+          "rel": "updated-by",
+          "links": [
+            {"rel": "self", "href": "..."},
+            {"rel": "avatar", "href": "..."},
+            {"rel": "alternate", "href": "...", "type": "text/html"}
+          ]
+        }
+      ],
+      "versionNumber": 2,
+      "size": 445645648,
+      "created": "Wed, 23 May 2018 10:49:00 GMT",
+      "updated": "Wed, 23 May 2018 10:50:00 GMT",
+      "contentType": "application/msword"
+    },
+     {
+      "links": [
+        {"rel": "self", "href": "..."},
+        {"rel": "content", "href": "...", "title": "..."},
+        {"rel": "difference-latest-version", "href": "...", "title": "..."}
+      ],
+      "title": "a title",
+      "description": "a description!!!!",
+      "actors": [
+        {
+          "name": "Barry Potter",
+          "email": "barry.potter@example.com",
+          "rel": "updated-by",
+          "links": [
+            {"rel": "self", "href": "..."},
+            {"rel": "avatar", "href": "..."},
+            {"rel": "alternate", "href": "...", "type": "text/html"}
+          ]
+        }
+      ],
+      "versionNumber": 1,
+      "size": 445645648,
+      "created": "Wed, 23 May 2018 10:41:00 GMT",
+      "updated": "Wed, 23 May 2018 10:42:00 GMT",
+      "contentType": "application/msword"
+    },
+  ]
+}
 ```
 
 ## Link relations ##
@@ -137,7 +247,10 @@ Content-Type: application/vnd.huddle.data+xml
 |:---------|:----------------|:------------|
 | self     | The current URI of this versionHistory. | GET         |
 | parent   | The URI of the document. | GET         |
+| download-all   | Download the content of all versions into a single zip file. | GET         |
 | latest-version | The URI of the latest version of the document. | GET         |
+| difference-previous-version | Generate and view the differences between this version and the previous version. For details on differences between document versions, see [Document Version Difference](Difference). | GET, POST         |
+| difference-latest-version | Generate and view the differences between this version and the latest version. For details on differences between document versions, see [Document Version Difference](Difference). | GET, POST         |
 
 ## Schema ##
 
