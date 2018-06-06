@@ -101,7 +101,16 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 	<link rel="alternate" href="..." type="text/html" />
   </workspace>
   <pin>
-    <link rel="self" href="..."/>
+    <links>
+     <link rel="self" href="..."/>
+     <link rel="delete" href="..."/>
+    </links>
+    <actor name="Barry Potter" email="barry.potter@example.com" rel="pinned-by">
+     <link rel="self" href="..." />
+     <link rel="avatar" href="..." type="image/jpg" />
+     <link rel="alternate" href="..." type="text/html" />
+    </actor>
+    <pinnedDate>2018-05-10T09:02:17Z</pinnedDate>
   </pin>
 </folder>
 ```

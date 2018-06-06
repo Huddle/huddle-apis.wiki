@@ -142,13 +142,14 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
   <pin>
     <links>
      <link rel="self" href="..."/>
+     <link rel="delete" href="..."/>
     </links>
     <actor name="Barry Potter" email="barry.potter@example.com" rel="pinned-by">
      <link rel="self" href="..." />
      <link rel="avatar" href="..." type="image/jpg" />
      <link rel="alternate" href="..." type="text/html" />
     </actor>
-    <pinnedDate>...</pinnedDate>
+    <pinnedDate>2018-05-10T09:02:17Z</pinnedDate>
   </pin>
 </document>
 ```

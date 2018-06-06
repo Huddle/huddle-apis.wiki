@@ -42,7 +42,7 @@ Content-Type: application/vnd.huddle.data+json
             "description": "my subfolder",
             "links": [
               {"rel": "self", "href": "..." },
-              {"rel": "pin", "href": "..." },
+              {"rel": "unpin", "href": "..." },
               {"rel": "alternate", "href": "..."},
               {"rel": "paged-folder", "href": "..."}
             ]
@@ -63,7 +63,7 @@ Content-Type: application/vnd.huddle.data+json
             ],
             "links": [
               {"rel": "self", "href": "..." },
-              {"rel": "pin", "href": "..." },
+              {"rel": "unpin", "href": "..." },
               {"rel": "alternate", "href": "..."},
               {"rel": "content", "href": "..."}
             ]
@@ -109,13 +109,13 @@ HTTP/1.1 200 OK
 
 ## Unpinning a document ## 
 (Workspace Managers only)
-If pinned, the document resource will have a Pin element.  A `DELETE` request to the advertised _self_ uri will remove the pin.
+If pinned, the document resource will have a Pin element.  A `DELETE` request to the advertised _delete_ uri will remove the pin.
 
-Alternatively, there items entry in the list of pins for a workspace will contain the a link with a @rel of `Pin`.  This is the same _self_ uri for the pin and can be used to perform the unpin operation.
+Alternatively, there items entry in the list of pins for a workspace will contain the a link with a @rel of `unpin`.  This is the same _delete_ uri for the pin and can be used to perform the unpin operation.
 
 ### Example ###
 
-In this example, the user wishes to remove a pinned document, which has a _self_ uri of `.../files/documents/`**1**`/pin`.
+In this example, the user wishes to remove a pinned document, which has a _delete_ uri of `.../files/documents/`**1**`/pin`.
 
 #### Request ####
 
@@ -173,13 +173,13 @@ HTTP/1.1 200 OK
 
 ## Unpinning a folder ##
 (Workspace Managers only)
-If pinned, and it is possible to unpin this folder, the folder resource will contain a Pin element.  A `DELETE` request to the advertised _self_ uri will remove the pin.
+If pinned, and it is possible to unpin this folder, the folder resource will contain a Pin element.  A `DELETE` request to the advertised _delete_ uri will remove the pin.
 
-Alternatively, there items entry in the list of pins for a workspace will contain the a link with a @rel of `Pin`.  This is the same _self_ uri for the pin and can be used to perform the unpin operation.
+Alternatively, there items entry in the list of pins for a workspace will contain the a link with a @rel of `unpin`.  This is the same _delete_ uri for the pin and can be used to perform the unpin operation.
 
 ### Example ###
 
-In this example, the user wishes to pin a folder which has a _self_ uri of `.../files/folders/`**1**.
+In this example, the user wishes to pin a folder which has a _delete_ uri of `.../files/folders/`**1**.
 
 #### Request ####
 
