@@ -127,19 +127,20 @@ Content-Type: application/vnd.huddle.data+json
     }
   ],
   templates: [
-    "http://api.huddle.net/rel/files/difference": {
-      "href-template": "/files/documents/{document-id}/versions/{source-document-version-id}/difference/{compared-to-document-version-id}",
-      "href-vars": {
-        "document-id": "https://api.huddle.{TLD}/param/document-id",
-        "source-document-version-id": "https://api.huddle.{TLD}/param/document-version-id",
-        "compared-to-document-version-id": "https://api.huddle.{TLD}/param/document-version-id"
+    "difference": {
+      "href": "/files/documents/{document-id}/versions/{source-document-version-id}/difference/{compared-to-document-version-id}",
+      "vars": {
+        "documentId": "https://api.huddle.{TLD}/param/document-id",
+        "sourceDocumentVersionId": "https://api.huddle.{TLD}/param/document-version-id",
+        "comparedToDocumentVersionId": "https://api.huddle.{TLD}/param/document-version-id"
       },
       "hints": {
         "allow": [ "GET", "POST" ]
       }
     }
-  }
+  ]
 }
+
 ```
 
 
