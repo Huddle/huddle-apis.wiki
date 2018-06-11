@@ -127,7 +127,8 @@ Content-Type: application/vnd.huddle.data+json
     }
   ],
   templates: [
-    "difference": {
+    {
+      "rel": "difference"
       "href": "/files/documents/{documentId}/versions/{sourceDocumentVersionId}/difference/{comparedToDocumentVersionId}",
       "vars": {
         "documentId": "https://api.huddle.{TLD}/param/document-id",
