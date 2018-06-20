@@ -44,7 +44,7 @@ Content-Length: 198
 }
 ```
 
-## Status ##
+## Status Codes ##
 | **Operation** | **Status** |
 |:--------------|:-----------|
 | GET for existing document | 200 |
