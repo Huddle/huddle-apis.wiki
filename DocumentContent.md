@@ -310,3 +310,34 @@ Accept: application/json
 HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
 ```
+
+## Checking if a specific mime type is ready ##
+
+#### Request ####
+```http
+HEAD .../content HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Accept: application/pdf
+```
+
+#### Response ####
+
+##### Document is available #####
+```http
+HTTP/1.1 200 OK 
+Content-Type: application/msword
+Content-Length: 198
+Content-Disposition: attachment; filename="filename.docx"
+Supported-Accept: application/msword, text/plain, application/pdf
+Vary: Accept
+```
+
+##### Document is requires conversion #####
+```http
+HTTP/1.1 202 Accepted 
+Content-Type: application/pdf
+Content-Length: 198
+Content-Disposition: attachment; filename="filename.pdf"
+Supported-Accept: application/msword, text/plain, application/pdf
+Vary: Accept
+```
