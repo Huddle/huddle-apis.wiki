@@ -10,7 +10,7 @@ In this example we request the content download links of a document which is a l
 
 #### Request ####
 ```
-GET ... HTTP/1.1
+GET .../files/document/123/content-links HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
