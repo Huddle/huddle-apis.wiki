@@ -86,13 +86,14 @@ If conversion to the requested MIME type is not supported for your document, the
 
 Specifying a MIME type equal to that of the originally uploaded document is equivalent to specifying no MIME type at all (it will return the original content).
 
+[Alpha stage] In addition to requesting the converted document via the accept header the client can also use the query string parameter 'mimetype'. This is useful browser interactions which are unable to send headers.
+
 ### Example: retrieving the supported MIME types ###
  
-#### Request ####
+#### Request  ####
 ```http
 HEAD .../content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
-Accept: application/pdf
 ```
 
 #### Response ####
@@ -112,17 +113,27 @@ Here, the client requests an `application/pdf` version of a document, for which 
 #### Sequence diagram ####
 ```
 Client                            Server
-  |           GET content           |
-  |     Accept: application/pdf     |
-  | ------------------------------> |
-  |                                 |
-  | <------------------------------ |
-  |             200 OK              |
-  |  Content-Type: application/pdf  |
-  |      ...binary content...       |
+  |           GET content              |
+  |     Accept: application/pdf        |
+  |               OR                   |
+  |               GET                  |
+  | content?mimetype=application%2Fpdf | 
+  | ------------------------------>    |
+  |                                    |
+  | <------------------------------    |
+  |             200 OK                 |
+  |  Content-Type: application/pdf     |
+  |      ...binary content...          |
 ```
 
-#### Request ####
+#### Request (via header) ####
+```http
+GET .../content HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Accept: application/pdf
+```
+
+#### Request (via query string)[Alpha] ####
 ```http
 GET .../content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -150,40 +161,44 @@ Here, the client requests an `application/pdf` version of a document, for which 
 #### Sequence diagram ####
 ```
 Client                            Server
-  |           GET content           |
-  |     Accept: application/pdf     |
-  | ------------------------------> |
-  |                                 |
-  | <------------------------------ |
-  |          202 Accepted           |
-  |   Location: .../conversion/...  |
-  |                                 |
-  |                                 |
-  |      GET .../conversion/...     |
-  | ------------------------------> |
-  |                                 |
-  | <------------------------------ |
-  |             200 OK              |
-  |     (conversion in progress)    |
-  |                                 |
-  |                                 |
-  |      GET .../conversion/...     |
-  | ------------------------------> |
-  |                                 |
-  | <------------------------------ |
-  |          200 Accepted           |
-  |    Link: .../content/...        |
-  |      (conversion complete)      |
-  |                                 |
-  |                                 |
-  |           GET content           |
-  |     Accept: application/pdf     |
-  | ------------------------------> |
-  |                                 |
-  | <------------------------------ |
-  |             200 OK              |
-  |  Content-Type: application/pdf  |
-  |      ...binary content...       |
+Client                            Server
+  |           GET content              |
+  |     Accept: application/pdf        |
+  |               OR                   |
+  |               GET                  |
+  | content?mimetype=application%2Fpdf | 
+  | ------------------------------>    |
+  |                                    |
+  | <------------------------------    |
+  |          202 Accepted              |
+  |   Location: .../conversion/...     |
+  |                                    |
+  |                                    |
+  |      GET .../conversion/...        |
+  | ------------------------------>    |
+  |                                    |
+  | <------------------------------    |
+  |             200 OK                 |
+  |     (conversion in progress)       |
+  |                                    |
+  |                                    |
+  |      GET .../conversion/...        |
+  | ------------------------------>    |
+  |                                    |
+  | <------------------------------    |
+  |          200 Accepted              |
+  |    Link: .../content/...           |
+  |      (conversion complete)         |
+  |                                    |
+  |                                    |
+  |           GET content              |
+  |     Accept: application/pdf        |
+  | ------------------------------>    |
+  |                                    |
+  | <------------------------------    |
+  |             200 OK                 |
+  |  Content-Type: application/pdf     |
+  |      ...binary content...          |
 ```
 
 #### Request ####
@@ -311,7 +326,9 @@ HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
 ```
 
-## Checking if a specific mime type is ready ##
+## Checking if a specific mime type is ready (Alpha) ##
+
+We can check if a document is readily available for download or it's necessary to perform the conversion step.
 
 #### Request ####
 ```http
