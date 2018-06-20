@@ -135,9 +135,8 @@ Accept: application/pdf
 
 #### Request (via query string)[Alpha] ####
 ```http
-GET .../content HTTP/1.1
+GET .../content?mimetype=application%2Fpdf HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
-Accept: application/pdf
 ```
 
 #### Response ####
@@ -201,11 +200,17 @@ Client                            Server
   |      ...binary content...          |
 ```
 
-#### Request ####
+#### Request (via header) ####
 ```http
 GET .../content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/pdf
+```
+
+#### Request (via query string)[Alpha] ####
+```http
+GET .../content?mimetype=application%2Fpdf HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
