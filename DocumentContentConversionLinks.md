@@ -43,3 +43,9 @@ Content-Length: 198
     ]
 }
 ```
+
+## Status ##
+| **Operation** | **Status** |
+|:--------------|:-----------|
+| GET for existing document | 200 |
+| Document does not exist | 404 |
