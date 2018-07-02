@@ -150,7 +150,7 @@ Content-Type: application/vnd.huddle.data+json
 | Workspace is locked                   | `403 Forbidden`   | `Workspace Locked`            |
 | Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
 
-## Retrieve the actions stats
+## Retrieve actions stats
 This endpoint returns totals for not started, in progress, and completed Tasks in a [Workspace](Workspace).
 
 ### Filters ###
