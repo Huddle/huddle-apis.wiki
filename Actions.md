@@ -5,7 +5,7 @@ Actions API is for retriveing the status, details and assignment status of actio
 | **Operation**                                                         | **Status** |
 |:----------------------------------------------------------------------|:-----------|
 |[Retrieve the actions overview collection](#retrieve-actions-overview) |      Alpha |
-|[Retieve the actions overview summary](#retrieve-actions-summary)      |      Alpha |
+|[Retieve the actions overview stats](#retrieve-actions-stats)      |      Alpha |
 
 # Operations
 
@@ -38,7 +38,7 @@ In this example, we request the workspace overview for workspace 123
 
 #### Request
 ```http
-GET /actions/workspace/123/overview?type=all&status=inprogress HTTP/1.1
+GET /actions/workspace/123?type=all&status=inprogress HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty 
 ```
@@ -94,10 +94,11 @@ Content-Type: application/vnd.huddle.data+json
         },
         {
             "title": "Name of the document without file extension",
+            "extension": ".doc",
             "status": "InProgress",
             "type": "Approval",
             "target": {
-                "mimeType": "application/msword",
+                "mimeType": "application/msword",              
                 "type": "Document",
                 "links": [
                     { "rel": "self", "href": "..." },
@@ -143,19 +144,19 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Error Responses ###
 
-| **Case**                              | **Response Code** | ** Error Code**               |
+| **Case**                              | **Response Code** | **Error Code**               |
 |:--------------------------------------|:------------------|:------------------------------|
 | User is not a member of the workspace | `403 Forbidden`   | `WorkspaceMembershipRequired` |
 | Workspace is locked                   | `403 Forbidden`   | `Workspace Locked`            |
 | Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
 
-## Retrieve the actions overview summary
+## Retrieve the actions overview stats
 This endpoint returns totals for not started, in progress, and completed Tasks in a [Workspace](Workspace).
 
 ### Filters ###
 Filters are query string parameters that are used to filter the Tasks that are returned in the overview, e.g.
 ```http
-GET /actions/workspace/123/summary?type=all&createdby=123,456&assignedto=me&status=NotStarted,InProgress
+GET /actions/workspace/123/stats?type=all&createdby=123,456&assignedto=me&status=NotStarted,InProgress
 ```
 
 | **Parameter** | **Default value** | **Additional notes**                                                           |
@@ -177,7 +178,7 @@ In this example, we request the actions overview summary for workspace 123
 
 #### Request
 ```http
-GET /actions/workspace/123/summary?type=all&status=any HTTP/1.1
+GET /actions/workspace/123/stats?type=all&status=any HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty 
 ```
