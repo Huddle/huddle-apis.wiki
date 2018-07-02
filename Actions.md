@@ -150,7 +150,7 @@ Content-Type: application/vnd.huddle.data+json
 | Workspace is locked                   | `403 Forbidden`   | `Workspace Locked`            |
 | Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
 
-## Retrieve the actions overview stats
+## Retrieve the actions stats
 This endpoint returns totals for not started, in progress, and completed Tasks in a [Workspace](Workspace).
 
 ### Filters ###
@@ -165,7 +165,6 @@ GET /actions/workspace/123/stats?type=all&createdby=123,456&assignedto=me&status
 |`createdby`    |                   | Comma separated list of user ids, e.g. `123,456,789`                           |
 |`assignedto`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789` | 
 |`status`       |             `any` | Available fields: `any`, `notstarted`,`inprogress`, or `complete`              |
-
 
 ### Link relations ###
 | **Name** | **Description**                       | **Methods** |
