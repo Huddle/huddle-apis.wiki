@@ -84,7 +84,7 @@ Content-Type: application/vnd.huddle.data+json
                                 { "rel": "alternate", "href": "..." }
                             ]
                         }
-                    ],
+                    ]
                 }
             ],
             "links": [
@@ -118,7 +118,7 @@ Content-Type: application/vnd.huddle.data+json
                                 { "rel": "alternate", "href": "..." }
                             ]
                         }
-                    ],
+                    ]
                 }, {
                     "status": "InProgress",
                     "assignees": [
@@ -130,7 +130,7 @@ Content-Type: application/vnd.huddle.data+json
                                 { "rel": "alternate", "href": "..." }
                             ]
                         }
-                    ],
+                    ]
                 }
             ]
         }
