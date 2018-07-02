@@ -1,19 +1,19 @@
 # Summary
-Actions API is for retriveing the status, details and assignment status of actions (File Requests, To Do's, and approvals). e.g. An approval with multiple assignees will return one record with the file name, mimetype, and other details along with status of each assignee.
+Actions API is for retrieving the status, details and assignment status of actions (File Requests, To Do's, and approvals). e.g. An approval with multiple assignees will return one record with the file name, mime-type, and other details along with status of each assignee.
 
 # Status #
 | **Operation**                                                         | **Status** |
 |:----------------------------------------------------------------------|:-----------|
-|[Retrieve the actions overview collection](#retrieve-actions-overview) |      Alpha |
-|[Retieve the actions overview stats](#retrieve-actions-stats)      |      Alpha |
+|[Retrieve the actions summary collection](#retrieve-actions-summary)   |      Alpha |
+|[Retrieve the actions stats](#retrieve-actions-stats)                  |      Alpha |
 
 # Operations
 
-## Retrieve actions overview
+## Retrieve actions summary 
 This endpoint returns the title, type, status, target, due date, and assignments of all Tasks in a [Workspace](Workspace).
 
 ### Filters ###
-Filters are query string parameters that are used to filter the actions that are returned in the overview, e.g.
+Filters are query string parameters that are used to filter the actions that are returned in the summary, e.g.
 ```http
 GET /actions/workspace/123?type=all&createdby=123,456&assignedto=me&status=notstarted,inprogress&sort=desc&page=1
 ```
@@ -30,11 +30,11 @@ GET /actions/workspace/123?type=all&createdby=123,456&assignedto=me&status=notst
 ### Link relations ###
 | **Name** | **Description**                       | **Methods** |
 |:---------|:--------------------------------------|:------------|
-| `self`   | The current URI of this overview.     |        `GET`|
+| `self`   | The current URI of this summary.     |        `GET`|
 | `parent` | The URI of the [Workspace](Workspace).|        `GET`|
 
 ### Example
-In this example, we request the workspace overview for workspace 123
+In this example, we request the workspace summary for workspace 123
 
 #### Request
 ```http
@@ -154,7 +154,7 @@ Content-Type: application/vnd.huddle.data+json
 This endpoint returns totals for not started, in progress, and completed Tasks in a [Workspace](Workspace).
 
 ### Filters ###
-Filters are query string parameters that are used to filter the Tasks that are returned in the overview, e.g.
+Filters are query string parameters that are used to filter the Tasks that are returned in the summary, e.g.
 ```http
 GET /actions/workspace/123/stats?type=all&createdby=123,456&assignedto=me&status=NotStarted,InProgress
 ```
@@ -169,11 +169,11 @@ GET /actions/workspace/123/stats?type=all&createdby=123,456&assignedto=me&status
 ### Link relations ###
 | **Name** | **Description**                       | **Methods** |
 |:---------|:--------------------------------------|:------------|
-| `self`   | The current URI of this overview.     |        `GET`|
+| `self`   | The current URI of this summary.      |        `GET`|
 | `parent` | The URI of the [Workspace](Workspace).|        `GET`|
 
 ### Example
-In this example, we request the actions overview summary for workspace 123
+In this example, we request the actions stats for workspace 123
 
 #### Request
 ```http
