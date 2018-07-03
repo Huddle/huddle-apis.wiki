@@ -88,10 +88,13 @@ Specifying a MIME type equal to that of the originally uploaded document is equi
 
 [Alpha stage] In addition to requesting the converted document via the accept header the client can also use the query string parameter 'mimetype'. This is useful browser interactions which are unable to send headers.
 
+You can retrieve the supported MIME types with the HEAD request. The mime type can also be specified as a query string parameter which return 200 if the content is available or 202 if the file needs to be converted.
+
 ### Example: retrieving the supported MIME types ###
  
 #### Request  ####
 ```http
+HTTP/1.1 200 OK 
 HEAD .../content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -106,6 +109,8 @@ Content-Disposition: attachment; filename="filename.pdf"
 Supported-Accept: application/msword, text/plain, application/pdf
 Vary: Accept
 ```
+
+
 
 ### Example: Content already generated ###
 Here, the client requests an `application/pdf` version of a document, for which a PDF conversion has already been carried out (perhaps by a previous user). The content is returned directly.
