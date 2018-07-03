@@ -86,9 +86,9 @@ If conversion to the requested MIME type is not supported for your document, the
 
 Specifying a MIME type equal to that of the originally uploaded document is equivalent to specifying no MIME type at all (it will return the original content).
 
-[Alpha stage] In addition to requesting the converted document via the accept header the client can also use the query string parameter 'mimetype'. This is useful browser interactions which are unable to send headers.
+[Alpha stage] In addition to requesting the converted document via the accept header the client can also use the query string parameter 'mimetype'. This is useful in browser interactions which are unable to send headers.
 
-You can retrieve the supported MIME types with the HEAD request. The mime type can also be specified on the accept header or as a query string parameter which return 200 if the content is available or 202 if the file needs to be converted.
+You can retrieve the supported MIME types with the HEAD request. The mime type can also be specified on the accept header, or as a query string parameter which return 200 if the content is available or 202 if the file needs to be converted.
 
 ### Example: retrieving the supported MIME types ###
  
