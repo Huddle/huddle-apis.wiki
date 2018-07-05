@@ -119,18 +119,12 @@ Content-Type: application/vnd.huddle.data+xml
   <dueDate>2007-10-10T09:02:17Z</dueDate>  
 
   <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
-    <link rel="self" href="..." />
-    <link rel="avatar" href="..." type="image/jpg" />
-    <link rel="alternate" href="..." type="text/html" />
   </actor>  
 
   <assignments>
     <assignment>
       <link rel="self" href="..." />     
       <actor name="Peter Gibson" email="peter.gibson@example.com" rel="assignee">
-        <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
-        <link rel="alternate" href="..." type="text/html" />
       </actor>  
       <status>Complete</status>
       <created>2007-10-10T09:02:17Z</created>
@@ -141,9 +135,6 @@ Content-Type: application/vnd.huddle.data+xml
       <link rel="self" href="..." />
       <link rel="edit" href="..." />
       <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="assignee">
-        <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
-        <link rel="alternate" href="..." type="text/html" />
       </actor>  
       <status>Open</status>  
       <created>2007-10-10T09:02:17Z</created>            
