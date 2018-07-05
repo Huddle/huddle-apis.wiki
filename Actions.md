@@ -125,19 +125,15 @@ Content-Type: application/vnd.huddle.data+json
 
 
 ### Link relations ###
-| **Name** | **Description**                       | **Methods** |
-|:---------|:--------------------------------------|:------------|
-| `self`   | The current URI of this summary.      |        `GET`|
-| `parent` | The URI of the [Workspace](Workspace).|        `GET`|
-
-
-### Error Responses ###
-
-| **Case**                              | **Response Code** | **Error Code**                |
-|:--------------------------------------|:------------------|:------------------------------|
-| User is not a member of the workspace | `403 Forbidden`   | `WorkspaceMembershipRequired` |
-| Workspace is locked                   | `403 Forbidden`   | `Workspace Locked`            |
-| Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
+|**Type**  | **Name** | **Description**                                    | **Methods** |
+|:---------|:------------|:---------------------------------------------------|:------------|
+| overview | `self`      | The current URI of this summary.                   |        `GET`|
+| overview | `parent`    | The URI of the [Workspace](Workspace).             |        `GET`|
+| target   | `self`      | The URI of the target i.e folder URI.              |        `GET`|
+| target   | `parent`    | The URI of the targets parent i.e. root folder URI.|        `GET`|
+| assignees| `self`      | The URI of the [User](User).                       |        `GET`|
+| assignees| `avatar`    | The URI for the [User's](User) avatar.             |        `GET`|
+| assignees| `alternate` | The URI for the web projfile of the [User](User)   |        `GET`|
 
 
 ### Filters ###
@@ -155,6 +151,16 @@ GET /actions/workspace/123?type=all&createdby=123,456&assignedto=me&status=notst
 |`status`       |             `any` | Available fields: `any`, `notstarted`,`inprogress`, or `complete`                                  |
 |`sort`         |           `desc`  | Due date `desc` or `asc`. No due date is considered to be end of time.                             |
 |`page`         |               `1` |                                                                                                    | 
+
+
+### Error Responses ###
+
+| **Case**                              | **Response Code** | **Error Code**                |
+|:--------------------------------------|:------------------|:------------------------------|
+| User is not a member of the workspace | `403 Forbidden`   | `WorkspaceMembershipRequired` |
+| Workspace is locked                   | `403 Forbidden`   | `Workspace Locked`            |
+| Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
+
 
 
 ## Retrieve actions stats
@@ -232,13 +238,6 @@ Content-Type: application/vnd.huddle.data+json
 | `self`   | The current URI of this summary.      |        `GET`|
 | `parent` | The URI of the [Workspace](Workspace).|        `GET`|
 
-### Error Responses ###
-
-| **Case**                              | **Response Code** | **Error Code**                |
-|:--------------------------------------|:------------------|:------------------------------|
-| User is not a member of the workspace | `403 Forbidden`   | `WorkspaceMembershipRequired` |
-| Workspace is locked                   | `403 Forbidden`   | `Workspace Locked`            |
-| Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
 
 ### Filters ###
 Filters are query string parameters that are used to filter the Tasks that are returned in the summary, e.g.
@@ -246,9 +245,19 @@ Filters are query string parameters that are used to filter the Tasks that are r
 GET /actions/workspace/123/stats?type=all&createdby=123,456&assignedto=me&status=NotStarted,InProgress
 ```
 
+
 | **Parameter** | **Default value** | **Additional notes**                                                                             |
 |:--------------|:------------------|:-------------------------------------------------------------------------------------------------|
 |`type`         |             `all` | Available fields: `all`, `filerequest`, `todo`, `approval`                                       |
 |`createdby`    |                   | Comma separated list of user ids, e.g. `123,456,789`                                             |
 |`assignedto`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789` |
 |`status`       |             `any` | Available fields: `any`, `notstarted`,`inprogress`, or `complete`                                |
+
+
+### Error Responses ###
+
+| **Case**                              | **Response Code** | **Error Code**                |
+|:--------------------------------------|:------------------|:------------------------------|
+| User is not a member of the workspace | `403 Forbidden`   | `WorkspaceMembershipRequired` |
+| Workspace is locked                   | `403 Forbidden`   | `Workspace Locked`            |
+| Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
