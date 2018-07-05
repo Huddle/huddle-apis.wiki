@@ -12,33 +12,12 @@ Actions API is for retrieving the status, details and assignment status of actio
 ## Retrieve actions summary 
 This endpoint returns the title, type, status, target, due date, and assignments of all Tasks in a [Workspace](Workspace).
 
-### Filters ###
-Filters are query string parameters that are used to filter the actions that are returned in the summary, e.g.
-```http
-GET /actions/workspace/123?type=all&createdby=123,456&assignedto=me&status=notstarted,inprogress&sort=desc&page=1
-```
-
-| **Parameter** | **Default value** | **Additional notes**                                                           |
-|:--------------|:------------------|:-------------------------------------------------------------------------------|
-|`type`         |             `all` | Available fields: `all`, `filerequest`, `todo`, `approval`                     |
-|`createdby`    |                   | Comma separated list of user ids, e.g. `123,456,789`                           |
-|`assignedto`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789`   | 
-|`status`       |             `any` | Available fields: `any`, `notstarted`,`inprogress`, or `complete`              |
-|`sort`         |           `desc`  | Due date `desc` or `asc`. No due date is considered to be end of time.         |
-|`page`         |               `1` | 
-
-### Link relations ###
-| **Name** | **Description**                       | **Methods** |
-|:---------|:--------------------------------------|:------------|
-| `self`   | The current URI of this summary.     |        `GET`|
-| `parent` | The URI of the [Workspace](Workspace).|        `GET`|
-
 ### Example
 In this example, we request the workspace summary for workspace 123
 
 #### Request
 ```http
-GET /actions/workspace/123?type=all&status=inprogress HTTP/1.1
+GET /actions/workspace/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty 
 ```
@@ -57,6 +36,7 @@ Content-Type: application/vnd.huddle.data+json
             "status": "InProgress",
             "type": "FileRequest",
             "target": {
+                "title": "The name of the folder against which the file request was made",                
                 "type": "Folder",
                 "links": [
                     { "rel": "self", "href": "..." },
@@ -93,11 +73,12 @@ Content-Type: application/vnd.huddle.data+json
             ]
         },
         {
-            "title": "Name of the document without file extension",
-            "extension": ".doc",
+            "title": "",            
             "status": "InProgress",
             "type": "Approval",
             "target": {
+                "title": "Name of the document without file extension",
+                "extension": ".doc",
                 "mimeType": "application/msword",              
                 "type": "Document",
                 "links": [
@@ -142,29 +123,6 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-### Error Responses ###
-
-| **Case**                              | **Response Code** | **Error Code**               |
-|:--------------------------------------|:------------------|:------------------------------|
-| User is not a member of the workspace | `403 Forbidden`   | `WorkspaceMembershipRequired` |
-| Workspace is locked                   | `403 Forbidden`   | `Workspace Locked`            |
-| Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
-
-## Retrieve actions stats
-This endpoint returns totals for not started, in progress, and completed Tasks in a [Workspace](Workspace).
-
-### Filters ###
-Filters are query string parameters that are used to filter the Tasks that are returned in the summary, e.g.
-```http
-GET /actions/workspace/123/stats?type=all&createdby=123,456&assignedto=me&status=NotStarted,InProgress
-```
-
-| **Parameter** | **Default value** | **Additional notes**                                                           |
-|:--------------|:------------------|:-------------------------------------------------------------------------------|
-|`type`         |             `all` | Available fields: `all`, `filerequest`, `todo`, `approval`                     |
-|`createdby`    |                   | Comma separated list of user ids, e.g. `123,456,789`                           |
-|`assignedto`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789` | 
-|`status`       |             `any` | Available fields: `any`, `notstarted`,`inprogress`, or `complete`              |
 
 ### Link relations ###
 | **Name** | **Description**                       | **Methods** |
@@ -172,12 +130,42 @@ GET /actions/workspace/123/stats?type=all&createdby=123,456&assignedto=me&status
 | `self`   | The current URI of this summary.      |        `GET`|
 | `parent` | The URI of the [Workspace](Workspace).|        `GET`|
 
+
+### Error Responses ###
+
+| **Case**                              | **Response Code** | **Error Code**                |
+|:--------------------------------------|:------------------|:------------------------------|
+| User is not a member of the workspace | `403 Forbidden`   | `WorkspaceMembershipRequired` |
+| Workspace is locked                   | `403 Forbidden`   | `Workspace Locked`            |
+| Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
+
+
+### Filters ###
+Filters are query string parameters that are used to filter the actions that are returned in the summary, e.g.
+```http
+GET /actions/workspace/123?type=all&createdby=123,456&assignedto=me&status=notstarted,inprogress&sort=desc&page=1
+```
+
+
+| **Parameter** | **Default value** | **Additional notes**                                                                               |
+|:--------------|:------------------|:---------------------------------------------------------------------------------------------------|
+|`type`         |             `all` | Available fields: `all`, `filerequest`, `todo`, `approval`                                         |
+|`createdby`    |                   | Comma separated list of user ids, e.g. `123,456,789`                                               |
+|`assignedto`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789`   | 
+|`status`       |             `any` | Available fields: `any`, `notstarted`,`inprogress`, or `complete`                                  |
+|`sort`         |           `desc`  | Due date `desc` or `asc`. No due date is considered to be end of time.                             |
+|`page`         |               `1` |                                                                                                    | 
+
+
+## Retrieve actions stats
+This endpoint returns totals and late counts for not started, in progress, and completed Actions in a [Workspace](Workspace).
+
 ### Example
-In this example, we request the actions stats for workspace 123
+In this example, we request the action stats for workspace 123
 
 #### Request
 ```http
-GET /actions/workspace/123/stats?type=all&status=any HTTP/1.1
+GET /actions/workspace/123/stats HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty 
 ```
@@ -191,9 +179,45 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
     "counts": {
-        "fileRequest": 0,
-        "todo": 0,
-        "approval" : 0
+        "fileRequest": {
+            "notStarted": {
+                "total": 100,
+                "late": 12
+            },
+            "inProgress": {
+                "total": 100,
+                "late": 50
+            },
+            "complete": {
+                "total": 1337
+            }
+        },
+        "todo": {
+            "notStarted": {
+                "total": 50,
+                "late": 6
+            },
+            "inProgress": {
+                "total": 50,
+                "late": 25
+            },
+            "complete": {
+                "total": 1337
+            }
+        },
+        "approval" : {
+            "notStarted": {
+                "total": 25,
+                "late": 3
+            },
+            "inProgress": {
+                "total": 25,
+                "late": 12
+            },
+            "complete": {
+                "total": 1337
+            }
+        }
     },
     "links": [
         { "rel": "self", "href": "..." },
@@ -202,10 +226,29 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
+### Link relations ###
+| **Name** | **Description**                       | **Methods** |
+|:---------|:--------------------------------------|:------------|
+| `self`   | The current URI of this summary.      |        `GET`|
+| `parent` | The URI of the [Workspace](Workspace).|        `GET`|
+
 ### Error Responses ###
 
-| **Case**                              | **Response Code** | **Error Code**               |
+| **Case**                              | **Response Code** | **Error Code**                |
 |:--------------------------------------|:------------------|:------------------------------|
 | User is not a member of the workspace | `403 Forbidden`   | `WorkspaceMembershipRequired` |
 | Workspace is locked                   | `403 Forbidden`   | `Workspace Locked`            |
 | Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
+
+### Filters ###
+Filters are query string parameters that are used to filter the Tasks that are returned in the summary, e.g.
+```http
+GET /actions/workspace/123/stats?type=all&createdby=123,456&assignedto=me&status=NotStarted,InProgress
+```
+
+| **Parameter** | **Default value** | **Additional notes**                                                                             |
+|:--------------|:------------------|:-------------------------------------------------------------------------------------------------|
+|`type`         |             `all` | Available fields: `all`, `filerequest`, `todo`, `approval`                                       |
+|`createdby`    |                   | Comma separated list of user ids, e.g. `123,456,789`                                             |
+|`assignedto`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789` |
+|`status`       |             `any` | Available fields: `any`, `notstarted`,`inprogress`, or `complete`                                |
