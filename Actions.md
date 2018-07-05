@@ -133,7 +133,7 @@ Content-Type: application/vnd.huddle.data+json
 | target   | `parent`    | The URI of the targets parent i.e. root folder URI.|        `GET`|
 | assignees| `self`      | The URI of the [User](User).                       |        `GET`|
 | assignees| `avatar`    | The URI for the [User's](User) avatar.             |        `GET`|
-| assignees| `alternate` | The URI for the web projfile of the [User](User)   |        `GET`|
+| assignees| `alternate` | The URI for the web profile of the [User](User)   |        `GET`|
 
 
 ### Filters ###
