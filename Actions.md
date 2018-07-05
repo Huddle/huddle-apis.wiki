@@ -1,5 +1,5 @@
 # Summary
-Actions API is for retrieving the status, details and assignment status of actions (File Requests, To Do's, and approvals). e.g. An approval with multiple assignees will return one record with the file name, mime-type, and other details along with status of each assignee.
+Actions API is for retrieving the status, details and assignment status of actions (File Requests, To Do's, and Approvals). e.g. An approval with multiple assignees will return one record with the file name, mime-type, and other details along with status of each assignee.
 
 # Status #
 | **Operation**                                                         | **Status** |
