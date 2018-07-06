@@ -37,7 +37,7 @@ Content-Type: application/vnd.huddle.data+json
             "type": "FileRequest",
             "target": {
                 "title": "The name of the folder against which the file request was made",                
-                "type": "Folder",
+                "type": "folder",
                 "links": [
                     { "rel": "self", "href": "..." },
                     { "rel": "parent", "href": "..." }
@@ -80,7 +80,7 @@ Content-Type: application/vnd.huddle.data+json
                 "title": "Name of the document without file extension",
                 "extension": ".doc",
                 "mimeType": "application/msword",              
-                "type": "Document",
+                "type": "file",
                 "links": [
                     { "rel": "self", "href": "..." },
                     { "rel": "parent", "href": "..." }
