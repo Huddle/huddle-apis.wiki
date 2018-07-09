@@ -151,6 +151,7 @@ GET /actions/workspace/123?type=all&createdby=123,456&assignedto=me&status=notst
 |`status`       |             `any` | Available fields: `any`, `notstarted`,`inprogress`, or `complete`                                  |
 |`sort`         |           `desc`  | Due date `desc` or `asc`. No due date is considered to be end of time.                             |
 |`page`         |               `1` |                                                                                                    | 
+|`pagesize`     |               `10`| Minimum value: 1; Maximum value: 500                                                               |
 
 
 ### Error Responses ###
