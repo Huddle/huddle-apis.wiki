@@ -47,9 +47,11 @@ Content-Type: application/vnd.huddle.data+json
             "assignments": [
                 {
                     "status": "InProgress",
-                    "assignees": [
+                    "actors": [
                         {
-                            "displayName": "Andrew",
+                            "name": "Andrew",
+                            "email": "andrew@huddle.com",
+                            "rel": "assignee",
                             "links": [
                                 { "rel": "self", "href": "..." },
                                 { "rel": "avatar", "href": "..." },
@@ -57,7 +59,9 @@ Content-Type: application/vnd.huddle.data+json
                             ]
                         }, 
                         {
-                            "displayName": "Wing",
+                            "name": "Wing",
+                            "email": "wing@huddle.com",
+                            "rel": "assignee",
                             "links": [
                                 { "rel": "self", "href": "..." },
                                 { "rel": "avatar", "href": "..." },
@@ -90,9 +94,11 @@ Content-Type: application/vnd.huddle.data+json
             "assignments": [
                 {
                     "status": "Complete",
-                    "assignees": [
+                    "actors": [
                         {
-                            "displayName": "Jonny",
+                            "name": "Jonny",
+                            "email": "jonny@huddle.com",
+                            "rel": "assignee",
                             "links": [
                                 { "rel": "self", "href": "..." },
                                 { "rel": "avatar", "href": "..." },
@@ -102,9 +108,11 @@ Content-Type: application/vnd.huddle.data+json
                     ]
                 }, {
                     "status": "InProgress",
-                    "assignees": [
+                    "actors": [
                         {
-                            "displayName": "George",
+                            "name": "George",
+                            "email": "george@huddle.com",
+                            "rel": "assignee",
                             "links": [
                                 { "rel": "self", "href": "..." },
                                 { "rel": "avatar", "href": "..." },
