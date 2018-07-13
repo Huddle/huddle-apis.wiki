@@ -36,11 +36,11 @@ Content-Type: application/vnd.huddle.data+json
 {
     "links": [
         { 
-            "rel": "view",
+            "rel": "view-session",
             "href": "..."
         },
         { 
-            "rel": "edit",
+            "rel": "edit-session",
             "href": "..."
         },
         { 
