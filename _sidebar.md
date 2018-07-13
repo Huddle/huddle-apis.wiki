@@ -59,6 +59,7 @@
     * [Paged Folder](PagedFolder)
     * [Pins](Pins)
     * [Integrations](Integrations)
+      * [Office Online](Integrations-OfficeOnline)
     * [Form](Form)
     * [Friends](Friends)
     * [Invitation](Invitation)
