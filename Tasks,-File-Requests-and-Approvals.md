@@ -210,8 +210,25 @@ Content-Type: application/json
       "status": "NotStarted",
       "created": "Thu, 18 May 2017 12:54:53 GMT",
       "updated": "Thu, 18 May 2017 12:54:53 GMT",
-      "dueDate": "Thu, 18 May 2017 00:00:00 GMT"
-    }
+      "dueDate": "Thu, 18 May 2017 00:00:00 GMT",
+      "document": 
+      {
+        "title": "Image-tif-large",
+        "contentType": "image/tiff",
+        "links": [
+           { "rel": "self", "href": "https://my.huddle.bb2/apigateway/files/documents/109961" },
+           { "rel": "alternate", "href": "https://my.huddle.bb2/workspaces/120980/files/109961", "type": "text/html" }
+         ],
+         "workspace": 
+         {
+           "title": "Rebel Alliance",
+           "links": [
+             { "rel": "self", "href": "https://my.huddle.bb2/apigateway/workspaces/120980" },
+             { "rel": "alternate", "href": "https://my.huddle.bb2/workspace/120980", "type": "text/html" }
+           ]
+         }
+       }
+     }
   ]
 }
 ```
