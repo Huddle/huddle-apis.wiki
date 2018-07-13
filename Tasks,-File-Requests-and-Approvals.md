@@ -192,8 +192,8 @@ Content-Type: application/json
   ],
   "tasks": [
     {
-      "title": "A new task",
-      "type": "FileRequest",
+      "title": "A new approval",
+      "type": "Approval",
       "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "...", "title": "..."      },
