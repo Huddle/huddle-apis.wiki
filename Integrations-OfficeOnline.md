@@ -18,7 +18,7 @@ Extension | MIME Type | Integration
 `.pptx`   | `application/vnd.openxmlformats-officedocument.presentationml.presentation` | Office Online
 `.xlsx`   | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` | Office Online
 
-A successful GET request has been made to the `integration` uri will return a set of links.  The link with a @rel of `view` is the uri for view (read-only) Office Online frame, and the link with a @rel of `edit` is the uri for editable Office Online frame.
+A successful GET request has been made to the `integration` uri will return a set of links.  The link with a @rel of `view-session` is the uri to initiate a view (read-only) Office Online session, and the link with a @rel of `edit-session` is the uri for initiating an Office Online editing session.
 
 ### Example
 #### Request
@@ -44,7 +44,7 @@ Content-Type: application/vnd.huddle.data+json
             "href": "..."
         },
         { 
-            "rel": "leave",
+            "rel": "leave-session",
             "href": "..."
         }
     ],
@@ -99,6 +99,10 @@ Location: .../officeOnline/integration/123/edit-session
         { 
             "rel": "editor-src",
             "href": "..."
+        },
+        { 
+            "rel": "leave-session",
+            "href": "..."
         }
     ],
     "accessToken": {
@@ -144,34 +148,17 @@ Location: .../officeOnline/integration/123/view-session
 ```
 
 ## Leaving an editing session
-If the user is already part of an Office Online editing session, the Integration endpoint will return a link with a @rel value of `leave`.  A DELETE to this uri will end the editing session.  Note, this is not necessary for viewing sessions.
+If the user is already part of an Office Online editing session, the Integration endpoint will return a link with a @rel value of `leave-session`.  A DELETE to this uri will end the editing session.  Note, this is not necessary for viewing sessions.
 
 ### Example
 #### Request
 ```http
 DELETE .../officeOnline/integration/123/edit-session HTTP/1.1
 Accept: application/vnd.huddle.data+json
-
-{"hostUrl":"http://my.document.app/123"}
 ```
 
 #### Response - Success
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+json
-```
-```json
-{
-    "links": [
-        { 
-            "rel": "editor-src",
-            "href": "..."
-        }
-    ],
-    "accessToken": {
-        "accessTokenId":"...",
-        "documentId":"123",
-        "userId":"456"
-    }
-}
 ```
