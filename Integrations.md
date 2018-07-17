@@ -25,7 +25,7 @@ Content-Type: application/vnd.huddle.data+json
     "officeOnline": {
         "links": [
             { 
-                "rel": "integration",
+                "rel": "integrations",
                 "href": "..."
             }
         ],
@@ -87,12 +87,7 @@ Content-Type: application/vnd.huddle.data+json
         }]
     },
     "officeOnline": {
-        "links": [
-            { 
-                "rel": "integration",
-                "href": "..."
-            }
-        ],
+        "enabled": true,
         "disabledReasons": []
     }
 }
