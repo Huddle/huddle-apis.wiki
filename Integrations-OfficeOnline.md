@@ -108,7 +108,8 @@ Location: .../officeOnline/integration/123/edit-session
     "accessToken": {
         "accessTokenId":"...",
         "documentId":"123",
-        "userId":"456"
+        "userId":"456",
+        "sessionTimeMinutes":60
     }
 }
 ```
@@ -142,7 +143,8 @@ Location: .../officeOnline/integration/123/view-session
     "accessToken": {
         "accessTokenId":"...",
         "documentId":"123",
-        "userId":"456"
+        "userId":"456",
+        "sessionTimeMinutes":60
     }
 }
 ```
