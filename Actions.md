@@ -133,16 +133,19 @@ Content-Type: application/vnd.huddle.data+json
 
 
 ### Link relations ###
-|**Type**  | **Name** | **Description**                                    | **Methods** |
-|:---------|:------------|:---------------------------------------------------|:------------|
-| overview | `self`      | The current URI of this summary.                   |        `GET`|
-| overview | `parent`    | The URI of the [Workspace](Workspace).             |        `GET`|
-| target   | `self`      | The URI of the target i.e folder URI.              |        `GET`|
-| target   | `parent`    | The URI of the targets parent i.e. root folder URI.|        `GET`|
-| assignees| `self`      | The URI of the [User](User).                       |        `GET`|
-| assignees| `avatar`    | The URI for the [User's](User) avatar.             |        `GET`|
-| assignees| `alternate` | The URI for the web profile of the [User](User)   |        `GET`|
-
+|**Type**  | **Name** | **Description**                                                             | **Methods** |
+|:---------|:------------|:-------------------------------------------------------------------------|:------------|
+| overview | `self`      | The current URI of this summary.                                         |        `GET`|
+| overview | `parent`    | The URI of the [Workspace](Workspace).                                   |        `GET`|
+| overview | `current`   | The URI of the current page, using the specified sort order and filters. |        `GET`|
+| overview | `first`     | The URI of the first page, using the specified sort order and filters.   | 	     `GET`|
+| overview | `next`	 | The URI of the next page, using the specified sort order and filters.    |	     `GET`|
+| overview | `prev`      | The URI of the previous page, using the specified sort order and filters.|	     `GET`|
+| target   | `self`      | The URI of the target i.e folder URI.                                    |        `GET`|
+| target   | `parent`    | The URI of the targets parent i.e. root folder URI.                      |        `GET`|
+| assignees| `self`      | The URI of the [User](User).                                             |        `GET`|
+| assignees| `avatar`    | The URI for the [User's](User) avatar.                                   |        `GET`|
+| assignees| `alternate` | The URI for the web profile of the [User](User)                          |        `GET`|
 
 ### Filters ###
 Filters are query string parameters that are used to filter the actions that are returned in the summary, e.g.
