@@ -43,7 +43,7 @@ Content-Type: application/vnd.huddle.data+json
             "links": [
               {"rel": "self", "href": "..." },
               {"rel": "unpin", "href": "..." },
-              {"rel": "alternate", "href": "..."},
+              {"rel": "alternate", "href": "...", type: "text/html"},
               {"rel": "paged-folder", "href": "..."}
             ]
         },
@@ -64,7 +64,7 @@ Content-Type: application/vnd.huddle.data+json
             "links": [
               {"rel": "self", "href": "..." },
               {"rel": "unpin", "href": "..." },
-              {"rel": "alternate", "href": "..."},
+              {"rel": "alternate", "href": "...", type: "text/html"},
               {"rel": "content", "href": "..."}
             ]
         }
