@@ -107,8 +107,8 @@ Location: .../officeOnline/integration/123/edit-session
     ],
     "accessToken": {
         "accessTokenId":"...",
-        "documentId":"123",
-        "userId":"456",
+        "documentId":123,
+        "userId":456,
         "sessionTimeMinutes":60
     }
 }
@@ -142,15 +142,15 @@ Location: .../officeOnline/integration/123/view-session
     ],
     "accessToken": {
         "accessTokenId":"...",
-        "documentId":"123",
-        "userId":"456",
+        "documentId":123,
+        "userId":456,
         "sessionTimeMinutes":60
     }
 }
 ```
 
-## Leaving an editing session
-If the user is already part of an Office Online editing session, the Integration endpoint will return a link with a @rel value of `leave-session`.  A DELETE to this uri will end the editing session.  Note, this is not necessary for viewing sessions.
+## Leaving a session
+If the user is already part of an Office Online session, the Integration endpoint will return a link with a @rel value of `leave-session`.  A DELETE to this uri will end the editing session.
 
 ### Example
 #### Request
