@@ -82,8 +82,7 @@ Content-Type: application/vnd.huddle.data+json
             "type": "Approval",
             "target": {
                 "title": "Name of the document without file extension",
-                "extension": ".doc",
-                "mimeType": "application/msword",              
+                "mimeType": "application/msword",
                 "type": "file",
                 "links": [
                     { "rel": "self", "href": "..." },
