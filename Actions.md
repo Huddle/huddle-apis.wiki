@@ -39,8 +39,7 @@ Content-Type: application/vnd.huddle.data+json
                 "title": "The name of the folder against which the file request was made",                
                 "type": "folder",
                 "links": [
-                    { "rel": "self", "href": "..." },
-                    { "rel": "parent", "href": "..." }
+                    { "rel": "self", "href": "..." }
                 ]
             },
             "dueDate": "Thu, 28 June 2018 12:34:56 GMT",
@@ -85,8 +84,7 @@ Content-Type: application/vnd.huddle.data+json
                 "mimeType": "application/msword",
                 "type": "file",
                 "links": [
-                    { "rel": "self", "href": "..." },
-                    { "rel": "parent", "href": "..." }
+                    { "rel": "self", "href": "..." }
                 ]
             },
             "dueDate": "Fri, 29 June 2018 12:34:56 GMT",
