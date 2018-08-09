@@ -17,7 +17,7 @@ In this example, we request the workspace summary for workspace 123
 
 #### Request
 ```http
-GET /actions/workspace/123 HTTP/1.1
+GET /tasks/actions/workspace/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty 
 ```
@@ -146,7 +146,7 @@ Content-Type: application/vnd.huddle.data+json
 ### Filters ###
 Filters are query string parameters that are used to filter the actions that are returned in the summary, e.g.
 ```http
-GET /actions/workspace/123?type=all&createdby=123,456&assignedto=me&status=notstarted,inprogress&sort=desc&page=1
+GET /tasks/actions/workspace/123?type=all&createdby=123,456&assignedto=me&status=notstarted,inprogress&sort=desc&page=1
 ```
 
 
@@ -179,7 +179,7 @@ In this example, we request the action stats for workspace 123
 
 #### Request
 ```http
-GET /actions/workspace/123/stats HTTP/1.1
+GET /tasks/actions/workspace/123/stats HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty 
 ```
@@ -250,7 +250,7 @@ Content-Type: application/vnd.huddle.data+json
 ### Filters ###
 Filters are query string parameters that are used to filter the Tasks that are returned in the summary, e.g.
 ```http
-GET /actions/workspace/123/stats?type=all&createdby=123,456&assignedto=me&status=NotStarted,InProgress
+GET /tasks/actions/workspace/123/stats?type=all&createdby=123,456&assignedto=me&status=NotStarted,InProgress
 ```
 
 
