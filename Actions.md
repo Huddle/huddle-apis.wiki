@@ -82,7 +82,7 @@ Content-Type: application/vnd.huddle.data+json
             "target": {
                 "title": "Name of the document without file extension",
                 "mimeType": "application/msword",
-                "type": "file",
+                "type": "document",
                 "links": [
                     { "rel": "self", "href": "..." }
                 ]
