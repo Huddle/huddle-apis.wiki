@@ -39,7 +39,10 @@ Content-Type: application/vnd.huddle.data+json
                 "title": "The name of the folder against which the file request was made",                
                 "type": "folder",
                 "links": [
-                    { "rel": "self", "href": "..." }
+                    { "rel": "paged-folder", "href": "https://api.huddle.local/files/pagedfolders/1234",
+                      "rel": "alternate", "href": "https://my.huddle.local/workspace/54321/files/#/folders/1234", "type": "text/html",
+                      "rel": "self", "href": "https://api.huddle.local/files/folders/1234"
+                    }
                 ]
             },
             "dueDate": "Thu, 28 June 2018 12:34:56 GMT",
