@@ -55,9 +55,9 @@ Content-Type: application/vnd.huddle.data+json
                             "email": "andrew@huddle.com",
                             "rel": "assignee",
                             "links": [
-                                { "rel": "self", "href": "..." },
-                                { "rel": "avatar", "href": "..." },
-                                { "rel": "alternate", "href": "..." }
+                                { "rel": "self", "href": "https://api.huddle.local/users/56" },
+                                { "rel": "avatar", "href": "https://api.huddle.local/files/users/56/avatar?h=e0e7r-YsnH0XtGw7ICo1F9As1gCgRQFLADQqJtZrzM0" },
+                                { "rel": "alternate", "href": "https://my.huddle.local/user/id/56" }
                             ]
                         }, 
                         {
@@ -65,17 +65,17 @@ Content-Type: application/vnd.huddle.data+json
                             "email": "wing@huddle.com",
                             "rel": "assignee",
                             "links": [
-                                { "rel": "self", "href": "..." },
-                                { "rel": "avatar", "href": "..." },
-                                { "rel": "alternate", "href": "..." }
+                                { "rel": "self", "href": "https://api.huddle.local/users/58" },
+                                { "rel": "avatar", "href": "https://api.huddle.local/files/users/58/avatar?h=e0e7r-YsnH0XtGw7ICo1F9As1gCgRQFLADQqJtZrzM0" },
+                                { "rel": "alternate", "href": "https://my.huddle.local/user/id/58" }
                             ]
                         }
                     ]
                 }
             ],
             "links": [
-                { "rel": "self", "href": "..." },
-                { "rel": "parent", "href": "...", "title": "..." }
+                { "rel": "self", "href": "https://api.huddle.local/tasks/10618" },
+                { "rel": "parent", "href": "https://api.huddle.local/workspace/2145332871", "title": "Workspace Title" }
             ]
         },
         {
@@ -87,7 +87,8 @@ Content-Type: application/vnd.huddle.data+json
                 "mimeType": "application/msword",
                 "type": "document",
                 "links": [
-                    { "rel": "self", "href": "..." }
+                    { "rel": "self", "href": "http://api.huddle.local/files/documents/789" },
+                    { "rel": "self", "href": "https://my.huddle.local/workspaces/2145332871/files/239310949" type="text/html"}
                 ]
             },
             "dueDate": "Fri, 29 June 2018 12:34:56 GMT",
@@ -100,9 +101,9 @@ Content-Type: application/vnd.huddle.data+json
                             "email": "jonny@huddle.com",
                             "rel": "assignee",
                             "links": [
-                                { "rel": "self", "href": "..." },
-                                { "rel": "avatar", "href": "..." },
-                                { "rel": "alternate", "href": "..." }
+                                { "rel": "self", "href": "https://api.huddle.local/users/60" },
+                                { "rel": "avatar", "href": "https://api.huddle.local/files/users/60/avatar?h=e0e7r-YsnH0XtGw7ICo1F9As1gCgRQFLADQqJtZrzM0" },
+                                { "rel": "alternate", "href": "https://my.huddle.local/user/id/60" }
                             ]
                         }
                     ]
@@ -114,9 +115,9 @@ Content-Type: application/vnd.huddle.data+json
                             "email": "george@huddle.com",
                             "rel": "assignee",
                             "links": [
-                                { "rel": "self", "href": "..." },
-                                { "rel": "avatar", "href": "..." },
-                                { "rel": "alternate", "href": "..." }
+                                { "rel": "self", "href": "https://api.huddle.local/users/62" },
+                                { "rel": "avatar", "href": "https://api.huddle.local/files/users/62/avatar?h=e0e7r-YsnH0XtGw7ICo1F9As1gCgRQFLADQqJtZrzM0" },
+                                { "rel": "alternate", "href": "https://my.huddle.local/user/id/62" }
                             ]
                         }
                     ]
@@ -125,8 +126,9 @@ Content-Type: application/vnd.huddle.data+json
         }
     ],
     "links": [
-        { "rel": "self", "href": "..." },
-        { "rel": "parent", "href": "..." }
+        { "rel": "self", "href": "https://api.huddle.local/tasks/actions/workspace/2145332871" },
+        { "rel": "parent", "href": "https://my.huddle.local/workspace/2145332871" },
+        { "rel": "current", "href": "https://api.huddle.local/tasks/actions/workspace/2145332871?type=all&sort=asc&page=0&pagesize=200"}
     ]
 }
 ```
