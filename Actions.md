@@ -88,7 +88,7 @@ Content-Type: application/vnd.huddle.data+json
                 "type": "document",
                 "links": [
                     { "rel": "self", "href": "http://api.huddle.local/files/documents/789" },
-                    { "rel": "self", "href": "https://my.huddle.local/workspaces/2145332871/files/239310949" type="text/html"}
+                    { "rel": "alternate", "href": "https://my.huddle.local/workspaces/2145332871/files/239310949" type="text/html"}
                 ]
             },
             "dueDate": "Fri, 29 June 2018 12:34:56 GMT",
