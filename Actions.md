@@ -127,7 +127,7 @@ Content-Type: application/vnd.huddle.data+json
     ],
     "links": [
         { "rel": "self", "href": "https://api.huddle.local/tasks/actions/workspace/2145332871" },
-        { "rel": "parent", "href": "https://my.huddle.local/workspace/2145332871" },
+        { "rel": "parent", "href": "https://api.huddle.local/workspace/2145332871", "title": "Workspace Title" },
         { "rel": "current", "href": "https://api.huddle.local/tasks/actions/workspace/2145332871?type=all&sort=asc&page=0&pagesize=200"}
     ]
 }
