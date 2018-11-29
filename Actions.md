@@ -132,7 +132,7 @@ Content-Type: application/vnd.huddle.data+json
     ]
 }
 ```
-
+The dueDate field is only returned in the response if it has been set.
 
 ### Link relations ###
 |**Type**  | **Name** | **Description**                                                             | **Methods** |
