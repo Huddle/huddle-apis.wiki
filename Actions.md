@@ -160,7 +160,7 @@ GET /tasks/actions/workspace/123?types=all&createdByUsers=123,456&assignedToUser
 |`types`         |             `all` | Available fields: `all`, `filerequest`, `todo`, `approval`                                         |
 |`createdByUsers`|                   | Comma separated list of user ids, e.g. `123,456,789`                                               |
 |`assignedToUsers`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789`   | 
-|`statuses`       |             `any` | Available fields: `any`, `notstarted`,`inprogress`, or `complete`                                  |
+|`statuses`       |             `any` | Available fields: `notstarted`,`inprogress`, or `complete`                                  |
 |`sort`         |           `asc`  | Due date `desc` or `asc`. No due date is considered to be end of time.                             |
 |`skipItems`         |               `0` |                                                                                                    | 
 |`pagesize`     |               `10`| Minimum value: 1; Maximum value: 500                                                               |
@@ -264,7 +264,7 @@ GET /tasks/actions/workspace/123/stats?types=all&createdByUsers=123,456&assigned
 |`types`         |             `all` | Available fields: `all`, `filerequest`, `todo`, `approval`                                       |
 |`createdByUsers`    |                   | Comma separated list of user ids, e.g. `123,456,789`                                             |
 |`assignedToUsers`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789` |
-|`statuses`       |             `any` | Available fields: `any`, `notstarted`,`inprogress`, or `complete`                                |
+|`statuses`       |             `any` | Available fields: `notstarted`,`inprogress`, or `complete`                                |
 
 
 ### Error Responses ###
