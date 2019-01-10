@@ -128,7 +128,7 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         { "rel": "self", "href": "https://api.huddle.local/tasks/actions/workspace/2145332871" },
         { "rel": "parent", "href": "https://api.huddle.local/workspace/2145332871", "title": "Workspace Title" },
-        { "rel": "current", "href": "https://api.huddle.local/tasks/actions/workspace/2145332871?type=all&sort=asc&page=0&pagesize=200"}
+        { "rel": "current", "href": "https://api.huddle.local/tasks/actions/workspace/2145332871?types=all&sort=asc&skipItems=0&pagesize=200"}
     ]
 }
 ```
@@ -151,7 +151,7 @@ The dueDate field is only returned in the response if it has been set.
 ### Filters ###
 Filters are query string parameters that are used to filter the actions that are returned in the summary, e.g.
 ```http
-GET /tasks/actions/workspace/123?type=all&createdby=123,456&assignedto=me&status=notstarted,inprogress&sort=desc&page=1
+GET /tasks/actions/workspace/123?types=all&createdByUsers=123,456&assignedToUsers=me&statuses=notstarted,inprogress&sort=desc&skipItems=1
 ```
 
 
@@ -255,7 +255,7 @@ Content-Type: application/vnd.huddle.data+json
 ### Filters ###
 Filters are query string parameters that are used to filter the Tasks that are returned in the summary, e.g.
 ```http
-GET /tasks/actions/workspace/123/stats?type=all&createdby=123,456&assignedto=me&status=NotStarted,InProgress
+GET /tasks/actions/workspace/123/stats?types=all&createdByUsers=123,456&assignedToUsers=me&statuses=NotStarted,InProgress
 ```
 
 
