@@ -62,7 +62,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ## Parameters ##
 | **Name** | **Description** | **Methods** | **Optional** |
 |:---------|:----------------|:------------|:-------------|
-| query    | The term to search for (truncates to 150 characters) | GET         | No           |
+| query    | The term to search for (truncates to 150 characters). Searches Title, Description and Tag fields. Optionally searches Body field if includecontent is set. | GET         | No           |
 | pagesize | The maximum number of elements to return, between 1 - 100. Default: 100 | GET         | Yes          |
 | workspaceids | A comma separated lists of workspace ids | GET         | Yes          |
 | from     | The date to start the search from in encoded ISO 8601 format | GET         | Yes     
