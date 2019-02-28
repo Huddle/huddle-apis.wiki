@@ -12,7 +12,7 @@ Todo Tasks for Document API is for retrieving Todo tasks that have been created 
 
 ## Operations
 
-### Retreive Todo For Document
+### Retrieve Todo For Document
 
 This endpoint returns the title, description, assignments, status, start and due dates for all Todo Tasks that have been created for a [Document](Document).
 
