@@ -113,7 +113,7 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         {
             "rel": "self",
-            "href": "https://api.huddle.local/tasks/todo/document/123"
+            "href": "https://api.huddle.local/tasks/document/123/todo"
         },
         {
             "rel": "parent",
@@ -121,7 +121,7 @@ Content-Type: application/vnd.huddle.data+json
         },
         {
             "rel": "create",
-            "href": "https://api.huddle.local/tasks/todo/document/123"
+            "href": "https://api.huddle.local/tasks/document/123/todo"
         }
     ]
 }
@@ -161,7 +161,7 @@ This endpoint is used to create new Todo tasks that have the current document as
 #### Create Request
 
 ```http
-POST /tasks/todo/document/123 HTTP/1.1
+POST /tasks/document/123/todo HTTP/1.1
 Content-Type: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
