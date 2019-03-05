@@ -80,7 +80,7 @@
     * [Recycle Bin](RecycleBin)
     * [Search](Search)
     * [Share](Share)
-    * [Task (File Request)](Tasks,-File-Requests-and-Approvals)
+    * [Tasks (Todos), File Requests, Approvals](Tasks,-File-Requests-and-Approvals)
       * [Comments](TaskComments)
       * [Assignments](TaskAssignments)
       * [Attachments](TaskAttachments)
