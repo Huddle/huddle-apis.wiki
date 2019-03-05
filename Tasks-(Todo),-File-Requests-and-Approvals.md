@@ -511,6 +511,51 @@ Location: /tasks/12345
 
 ---
 
+## Create a Task (Todo)
+
+#### Request
+```http
+POST /tasks/workspace/123 HTTP/1.1
+Content-Type: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```json
+{
+  "title": "A new task",
+  "status": "NotStarted",
+  "dueDate": "2011-05-10",
+  "links":
+    [{
+        "rel": "target-document",
+        "href": "..."
+    }]
+}
+```
+
+#### Response
+If successful, this method will return an empty response with a Created status code
+and a `Location` header containing the URI of the created task.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 201 Created
+Location: /tasks/12345
+```
+
+### Error Responses ###
+
+| **Case**                                              | **Response Code** |                  **Error Code** |
+|-------------------------------------------|-------------------|---------------------------------|
+| Title is missing or empty                 | `400 Bad Request` |                       `Invalid` |
+| Status is missing or empty                | `400 Bad Request` |                       `Invalid` |
+| Any date is malformed                     | `400 Bad Request` |                       `Invalid` |
+| User is not a member of the Workspace     |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| Workspace is locked                       |   `403 Forbidden` |               `WorkspaceLocked` |
+| Workspace is archived                     |   `403 Forbidden` |             `WorkspaceArchived` |
+| Workspace is deleted                      |  `404 Not Found ` |              `WorkspaceDeleted` |
+
+---
+
 ## Edit a file request
 
 To add or remove assignees, once a task is created, see [Task Assignments](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments).
