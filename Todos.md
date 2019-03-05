@@ -177,7 +177,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Create Response
 
-If successful, this endpoiunt will return an empty response with a status code of `201` and a `Location` header containing the URI of the created todo task.
+If successful, this endpoint will return an empty response with a status code of `201` and a `Location` header containing the URI of the created todo task.
 
 ```http
 HTTP/1.1 201 Created
