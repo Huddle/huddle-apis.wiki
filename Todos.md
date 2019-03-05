@@ -1,19 +1,19 @@
-# Todo Tasks for Document API
+# Todos attached to Documents
 
 ## Summary
 
-Todo Tasks for Document API is for retrieving Todo tasks that have been created agaisnt a document.
+API to return all the Todos for a document, where that document has been attached to the Todo.
 
 ## Status
 
 | **Operation**                                                                 | **Status** |
 |:------------------------------------------------------------------------------|:-----------|
-|[Retrieve the todo collection for a document](#retrieve-todo-for-document)     |      Alpha |
-|[Create a todo against the document](#create-todo-against-document)            |      Alpha |
+|[Retrieve the todo collection for attached document](#retrieve-todo-for-document) |      Alpha |
+|[Create a todo and attach the document](#create-todo-against-document)            |      Alpha |
 
 ## Operations
 
-### Retrieve Todo For Document
+### Retrieve Todos attached Document 
 
 This endpoint returns the title, description, assignments, status, start and due dates for all Todo Tasks that have been created for a [Document](Document).
 
