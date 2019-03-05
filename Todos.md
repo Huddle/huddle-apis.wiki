@@ -20,7 +20,7 @@ This endpoint returns the title, description, assignments, status, start and due
 #### Get Request
 
 ```http
-GET /tasks/todo/document/123 HTTP/1.1
+GET /tasks/document/123/todo HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
