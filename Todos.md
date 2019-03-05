@@ -2,7 +2,7 @@
 
 ## Summary
 
-Todo Tasks for Document API is for retrieving Todo tasks that have been created agaisnt a document.
+Todo Tasks for Document API is for retrieving Todo tasks that have been created against a document.
 
 ## Status
 
@@ -102,10 +102,6 @@ Content-Type: application/vnd.huddle.data+json
                     "href": "https://api.huddle.local/tasks/987"
                 },
                 {
-                    "rel": "update-status",
-                    "href": "https://api.huddle.local/tasks/987"
-                },
-                {
                     "rel": "delete",
                     "href": "https://api.huddle.local/tasks/987"
                 }
@@ -133,7 +129,7 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Type**  | **Name**    | **Description**                                       | **Methods** |
 |:----------|:------------|:------------------------------------------------------|:------------|
-| tasks     | `self`      | The current API URI of this Documents Todo            |       `GET` |
+| tasks     | `self`      | The current API URI of this Document's Todo            |       `GET` |
 | tasks     | `parent`    | The URI for the current Document                      |       `GET` |
 | tasks     | `create`    | The URI for creating a new Todo against the Document  |      `POST` |
 | task      | `self`      | The URI for the Todo task                             |       `GET` |
@@ -142,8 +138,8 @@ Content-Type: application/vnd.huddle.data+json
 | task      | `edit`      | The URI for updating a Todo task                      |       `PUT` |
 | task      | `delete`    | The URI for setting the Todo task to deleted          |    `DELETE` |
 | actor     | `self`      | The URI for the User                                  |       `GET` |
-| actor     | `avatar`    | The URI for the Users avatar                          |       `GET` |
-| actor     | `alternate` | The web Uri for the Users profile                     |       `GET` |
+| actor     | `avatar`    | The URI for the User's avatar                          |       `GET` |
+| actor     | `alternate` | The web Uri for the User's profile                     |       `GET` |
 
 #### Error Responses
 
