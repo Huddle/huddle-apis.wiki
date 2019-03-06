@@ -86,7 +86,7 @@
       * [Attachments](TaskAttachments)
       * [Audit Trail](TaskAuditTrail)
       * [Bulk Operations](TaskBulkOperations)
-    * [Task (Todo)](Todos)
+    * [Tasks on Documents](Tasks-on-Documents)
     * [Actions](Actions)
     * [UserApprovals](UserApprovals)
     * [User](User)
