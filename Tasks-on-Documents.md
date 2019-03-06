@@ -1,26 +1,26 @@
-# Todos attached to Document
+# Tasks attached to Document
 
 ## Summary
 
-API to return all the Todos for a document, where that document has been attached to the Todo.
+APIs to return Tasks for a document, where that document has been attached to the Task.
 
 ## Status
 
-| **Operation**                                                                 | **Status** |
-|:------------------------------------------------------------------------------|:-----------|
-|[Retrieve the todo collection for attached document](#retrieve-todo-for-document) |      Alpha |
-|[Create a todo and attach the document](#create-todo-against-document)            |      Alpha |
+| **Operation**                                                                      | **Status** |
+|:-----------------------------------------------------------------------------------|:-----------|
+|[Retrieve the to-do collection for attached document](#retrieve-to-do-for-document) |      Alpha |
+|[Create a to-do and attach the document](#create-to-do-against-document)            |      Alpha |
 
 ## Operations
 
-### Retrieve Todos attached Document 
+### Retrieve To-dos attached Document 
 
-This endpoint returns the title, description, assignments, status, start and due dates for all Todo Tasks that have been created for a [Document](Document).
+This endpoint returns the title, description, assignments, status, start and due dates for all To-do Tasks that have been created for a [Document](Document).
 
 #### Get Request
 
 ```http
-GET /tasks/document/123/todo HTTP/1.1
+GET /tasks/document/123/to-do HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -36,8 +36,8 @@ Content-Type: application/vnd.huddle.data+json
 {
     "tasks": [
         {
-            "title": "The title of the Todo task",
-            "description": "The description, if supplied, of the todo task",
+            "title": "The title of the To-do task",
+            "description": "The description, if supplied, of the to-do task",
             "status": "InProgress",
             "plannedStartDate": "Thur, 28 Feb 2019 00:00:00 GMT",
             "dueDate": "Fri, 1 Mar 2019 00:00:00 GMT",
@@ -113,7 +113,7 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         {
             "rel": "self",
-            "href": "https://api.huddle.local/tasks/document/123/todo"
+            "href": "https://api.huddle.local/tasks/document/123/to-do"
         },
         {
             "rel": "parent",
@@ -121,7 +121,7 @@ Content-Type: application/vnd.huddle.data+json
         },
         {
             "rel": "create",
-            "href": "https://api.huddle.local/tasks/document/123/todo"
+            "href": "https://api.huddle.local/tasks/document/123/to-do"
         }
     ]
 }
@@ -131,14 +131,14 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Type**  | **Name**    | **Description**                                       | **Methods** |
 |:----------|:------------|:------------------------------------------------------|:------------|
-| tasks     | `self`      | The current API URI of this Documents Todo            |       `GET` |
+| tasks     | `self`      | The current API URI of this Documents To-do            |       `GET` |
 | tasks     | `parent`    | The URI for the current Document                      |       `GET` |
-| tasks     | `create`    | The URI for creating a new Todo against the Document  |      `POST` |
-| task      | `self`      | The URI for the Todo task                             |       `GET` |
-| task      | `alternate` | The web URI of the Todo task                          |       `GET` |
-| task      | `parent`    | The URI for the workspace this Todo task is in        |       `GET` |
-| task      | `edit`      | The URI for updating a Todo task                      |       `PUT` |
-| task      | `delete`    | The URI for setting the Todo task to deleted          |    `DELETE` |
+| tasks     | `create`    | The URI for creating a new To-do against the Document  |      `POST` |
+| task      | `self`      | The URI for the To-do task                             |       `GET` |
+| task      | `alternate` | The web URI of the To-do task                          |       `GET` |
+| task      | `parent`    | The URI for the workspace this To-do task is in        |       `GET` |
+| task      | `edit`      | The URI for updating a To-do task                      |       `PUT` |
+| task      | `delete`    | The URI for setting the To-do task to deleted          |    `DELETE` |
 | actor     | `self`      | The URI for the User                                  |       `GET` |
 | actor     | `avatar`    | The URI for the Users avatar                          |       `GET` |
 | actor     | `alternate` | The web Uri for the Users profile                     |       `GET` |
@@ -154,14 +154,14 @@ Content-Type: application/vnd.huddle.data+json
 | Workspace is archived                                            | `403 Forbidden`   | `WorkspaceArchived`          |
 | Workspace is deleted                                             | `404 Not Found`   | `WorkspaceDeleted`           |
 
-### Create Todo Against Document
+### Create To-do Against Document
 
-This endpoint is used to create new Todo tasks that have the current document as an [attachment](https://github.com/Huddle/huddle-apis/wiki/TaskAttachments).
+This endpoint is used to create new To-do tasks that have the current document as an [attachment](https://github.com/Huddle/huddle-apis/wiki/TaskAttachments).
 
 #### Create Request
 
 ```http
-POST /tasks/document/123/todo HTTP/1.1
+POST /tasks/document/123/to-do HTTP/1.1
 Content-Type: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -177,7 +177,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Create Response
 
-If successful, this endpoint will return an empty response with a status code of `201` and a `Location` header containing the URI of the created todo task.
+If successful, this endpoint will return an empty response with a status code of `201` and a `Location` header containing the URI of the created to-do task.
 
 ```http
 HTTP/1.1 201 Created
