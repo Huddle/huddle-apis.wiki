@@ -171,9 +171,24 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   "description": "This is a task to do something",
   "status": "NotStarted",
   "dueDate": "2019-03-05",
-  "plannedStartDate": "2019-03-04"
+  "plannedStartDate": "2019-03-04",
+  "links": [
+      {
+          "rel": "assignee",
+          "href": "https://api.huddle.local/users/123"
+      }
+  ]
 }
 ```
+
+| **Name**           | **Description**                                                                        | **Required** | **Default**  |
+|:-------------------|:---------------------------------------------------------------------------------------|:-------------|:-------------|
+| `title`            | Title of the new task                                                                  | `Yes`        |              |
+| `description`      | Description of the new taks.                                                           | `No`         | Empty        |
+| `status`           | The starting status of the Task. Options are `NotStarted`,`InProgress`, and `Complete` | `No`         | `NotStarted` |
+| `dueDate`          | Date that the task is completed by                                                     | `Yes`        |              |
+| `plannedStartDate` | Date that the task should be started                                                   | `No`         | `null`       |
+| `links`            | Links to the assignees for this task                                                   | `No`         | Empty        |
 
 #### Create Response
 
