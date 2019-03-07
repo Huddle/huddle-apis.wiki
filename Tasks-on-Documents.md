@@ -20,7 +20,7 @@ This endpoint returns the title, description, assignments, status, start and due
 #### Get Request
 
 ```http
-GET /tasks/document/123/to-do HTTP/1.1
+GET /tasks/document/123/todo HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -113,7 +113,7 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         {
             "rel": "self",
-            "href": "https://api.huddle.local/tasks/document/123/to-do"
+            "href": "https://api.huddle.local/tasks/document/123/todo"
         },
         {
             "rel": "parent",
@@ -121,7 +121,7 @@ Content-Type: application/vnd.huddle.data+json
         },
         {
             "rel": "create",
-            "href": "https://api.huddle.local/tasks/document/123/to-do"
+            "href": "https://api.huddle.local/tasks/document/123/todo"
         }
     ]
 }
