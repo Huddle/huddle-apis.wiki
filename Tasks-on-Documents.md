@@ -10,6 +10,7 @@ APIs to return Tasks for a document, where that document has been attached to th
 |:-----------------------------------------------------------------------------------|:-----------|
 |[Retrieve the to-do collection for attached document](#retrieve-to-do-for-document) |      Alpha |
 |[Create a to-do and attach the document](#create-to-do-against-document)            |      Alpha |
+|[Delete a to-do from the document](#delete-to-do-against-document)                  |      Alpha |
 
 ## Operations
 
@@ -211,3 +212,33 @@ Location: /tasks/123
 | Workspace is locked                       |   `403 Forbidden` |               `WorkspaceLocked` |
 | Workspace is archived                     |   `403 Forbidden` |             `WorkspaceArchived` |
 | Workspace is deleted                      |   `404 Not Found` |              `WorkspaceDeleted` |
+
+### Delete To-do Against-Document
+
+This endpoint is used to delete a To-do tasks that have the current document as an [attachment](https://github.com/Huddle/huddle-apis/wiki/TaskAttachments).
+
+
+#### Delete Request
+
+```http
+DELETE /tasks/document/123/to-do/987 HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Delete Response
+
+If successful, this method will return an empty response with a No Content status code.
+
+```http
+HTTP/1.1 204 No Content
+```
+
+#### Delete Error Responses
+
+| **Case**                                              | **Response Code** |                  **Error Code** |
+|-------------------------------------------------------|-------------------|---------------------------------|
+| Dcoument does not exist                               |   `404 Not Found` |                  `TaskNotFound` |
+| Task does not exist                                   |   `404 Not Found` |              `DocumentNotFound` |
+| Task is deleted                                       |    `409 Conflict` |                   `TaskDeleted` |
+| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| User is not Task Owner or Workspace Manager           |   `403 Forbidden` |       `InsufficientPermissions` |
