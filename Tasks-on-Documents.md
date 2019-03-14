@@ -42,6 +42,8 @@ Content-Type: application/vnd.huddle.data+json
             "status": "InProgress",
             "plannedStartDate": "Thur, 28 Feb 2019 00:00:00 GMT",
             "dueDate": "Fri, 1 Mar 2019 00:00:00 GMT",
+            "createdDate": "2019-03-01T12:34:56",
+            "updatedDate": "2019-03-01T12:34:56",
             "actors": [
                 {
                     "name": "Bob",
