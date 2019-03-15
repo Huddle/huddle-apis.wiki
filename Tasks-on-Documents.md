@@ -187,7 +187,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 | **Name**           | **Description**                                                                        | **Required** | **Default**  |
 |:-------------------|:---------------------------------------------------------------------------------------|:-------------|:-------------|
-| 'workspaceId'      | Workspace in which to create the task                                                  | 'Yes'        |
+|  workspaceId      | Workspace in which to create the task                                                  | Yes        |
 | `title`            | Title of the new task                                                                  | `Yes`        |              |
 | `description`      | Description of the new task                                                           | `No`         | Empty        |
 | `status`           | The starting status of the Task. Options are `NotStarted`,`InProgress`, and `Complete` | `No`         | `NotStarted` |
