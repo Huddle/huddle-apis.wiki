@@ -170,6 +170,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
 {
+  "workspaceId": "This is the workspace ID",
   "title": "A new task",
   "description": "This is a task to do something",
   "status": "NotStarted",
@@ -186,10 +187,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 | **Name**           | **Description**                                                                        | **Required** | **Default**  |
 |:-------------------|:---------------------------------------------------------------------------------------|:-------------|:-------------|
+| 'workspaceId'      | Workspace in which to create the task                                                  | 'Yes'        |
 | `title`            | Title of the new task                                                                  | `Yes`        |              |
-| `description`      | Description of the new taks.                                                           | `No`         | Empty        |
+| `description`      | Description of the new task                                                           | `No`         | Empty        |
 | `status`           | The starting status of the Task. Options are `NotStarted`,`InProgress`, and `Complete` | `No`         | `NotStarted` |
-| `dueDate`          | Date that the task is completed by                                                     | `Yes`        |              |
+| `dueDate`          | Date that the task is completed by                                                     | `No`        |              |
 | `plannedStartDate` | Date that the task should be started                                                   | `No`         | `null`       |
 | `links`            | Links to the assignees for this task                                                   | `No`         | Empty        |
 
