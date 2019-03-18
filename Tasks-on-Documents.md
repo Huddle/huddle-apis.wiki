@@ -164,7 +164,7 @@ This endpoint is used to create new To-do tasks that have the current document a
 #### Create Request
 
 ```http
-POST /tasks/document/123/to-do HTTP/1.1
+POST /tasks/document/123/todo HTTP/1.1
 Content-Type: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -225,7 +225,7 @@ This endpoint is used to delete a To-do tasks that have the current document as 
 #### Delete Request
 
 ```http
-DELETE /tasks/document/123/to-do/987 HTTP/1.1
+DELETE /tasks/document/123/todo/987 HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
