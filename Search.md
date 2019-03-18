@@ -175,7 +175,7 @@ When searching for tasks the response will be an array of results, each with a s
 #### Request ####
 
 ```http
-GET /tasks/events/search?query=something&workspaceids=1&from=2017-01-01T12%3A02%3A02Z HTTP/1.1
+GET /tasks/events/search?query=something&workspaceids=1&from=2013-01-01T12%3A02%3A02Z HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
