@@ -40,8 +40,8 @@ Content-Type: application/vnd.huddle.data+json
             "title": "The title of the To-do task",
             "description": "The description, if supplied, of the to-do task",
             "status": "InProgress",
-            "plannedStartDate": "Thur, 28 Feb 2019 00:00:00 GMT",
-            "dueDate": "Fri, 1 Mar 2019 00:00:00 GMT",
+            "plannedStartDate": "2019-02-28",
+            "dueDate": "2019-03-01",
             "createdDate": "2019-03-01T12:34:56",
             "updatedDate": "2019-03-01T12:34:56",
             "actors": [
