@@ -240,7 +240,7 @@ HTTP/1.1 204 No Content
 | **Case**                                    |          **Response Code** |                **Error Code** |
 |---------------------------------------------|----------------------------|-------------------------------|
 | Document does not exist                     |            `404 Not Found` |            `DocumentNotFound` |
-| Task does not exist                         |            `404 Not Found` |                `TaskNotFound` |
-| Task is deleted                             |           `204 No Content` |                  `No Content` |
+| Task against the file does not exist        |            `404 Not Found` |                `TaskNotFound` |
+| Task against the file is deleted            |           `204 No Content` |                  `No Content` |
 | User is not a member of the Workspace       |            `403 Forbidden` | `WorkspaceMembershipRequired` |
 | User is not Task Owner or Workspace Manager |            `403 Forbidden` |     `InsufficientPermissions` |
