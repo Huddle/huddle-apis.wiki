@@ -151,10 +151,8 @@ Content-Type: application/vnd.huddle.data+json
 | **Case**                                                         | **Response Code** | **Error Code**               |
 |:-----------------------------------------------------------------|:------------------|:-----------------------------|
 | Document is deleted                                              | `404 Not Found`   | `DocumentDeleted`            |
-| User is not a member of a team with permissions to the folder    | `403 Forbidden`   | `FolderPermissionRequired`   |
 | User is not a member of the Workspace                            | `403 Forbidden`   | `WorkspaceMembershipRequired`|
 | Workspace is locked                                              | `403 Forbidden`   | `WorkspaceLocked`            |
-| Workspace is archived                                            | `403 Forbidden`   | `WorkspaceArchived`          |
 | Workspace is deleted                                             | `404 Not Found`   | `WorkspaceDeleted`           |
 
 ### Create To-do Against Document
