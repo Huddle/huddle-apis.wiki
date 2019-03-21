@@ -426,13 +426,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
 {
-  "title": "A new task",
-  "status": "NotStarted",
+  "status": "InProgress",
   "dueDate": "2011-05-10",
   "documentContentVersion": 123
   "links":
     [{
         "rel": "document",
+        "href": "...",
+        "rel": "assignee",
         "href": "..."
     }]
 }
