@@ -235,12 +235,12 @@ If successful, this method will return an empty response with a No Content statu
 HTTP/1.1 204 No Content
 ```
 
-#### Delete Error Responses
+#### Delete Responses
 
 | **Case**                                    |          **Response Code** |                **Error Code** |
 |---------------------------------------------|----------------------------|-------------------------------|
-| Document does not exist                     |            `404 Not Found` |            `DocumentNotFound` |
-| Task against the file does not exist        |            `404 Not Found` |                `TaskNotFound` |
-| Task against the file is deleted            |           `204 No Content` |                  `No Content` |
+| No Attachment for Document                  |            `204 No Content`|                  `No Content` |
+| No Attachment for Task                      |            `204 No Content`|                  `No Content` |
+| Task against the Document is deleted        |            `204 No Content`|                  `No Content` |
 | User is not a member of the Workspace       |            `403 Forbidden` | `WorkspaceMembershipRequired` |
 | User is not Task Owner or Workspace Manager |            `403 Forbidden` |     `InsufficientPermissions` |
