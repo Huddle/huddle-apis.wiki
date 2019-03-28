@@ -241,6 +241,6 @@ HTTP/1.1 204 No Content
 |---------------------------------------------|----------------------------|-------------------------------|
 | No Attachment for Document                  |            `204 No Content`|                  `No Content` |
 | No Attachment for Task                      |            `204 No Content`|                  `No Content` |
-| Task against the Document is deleted        |            `204 No Content`|                  `No Content` |
+| Task against the Document is deleted        |             `404 Not Found`|                 `TaskDeleted` |
 | User is not a member of the Workspace       |            `403 Forbidden` | `WorkspaceMembershipRequired` |
 | User is not Task Owner or Workspace Manager |            `403 Forbidden` |     `InsufficientPermissions` |
