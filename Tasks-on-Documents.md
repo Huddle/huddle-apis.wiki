@@ -207,7 +207,7 @@ Location: /tasks/123
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------|-------------------|---------------------------------|
 | Title is missing or empty                 | `400 Bad Request` |                       `Invalid` |
-| Status is missing or empty                | `400 Bad Request` |                       `Invalid` |
+| Status is invalid                         | `400 Bad Request` |                       `Invalid` |
 | Any date is malformed                     | `400 Bad Request` |                       `Invalid` |
 | Document is deleted                       |   `404 Not Found` |               `DocumentDeleted` |
 | User is not a member of the Workspace     |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
