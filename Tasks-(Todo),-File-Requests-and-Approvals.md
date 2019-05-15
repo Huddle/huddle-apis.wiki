@@ -19,6 +19,7 @@ The File Request API is in Alpha
 | [Retrieve workspace task stats](#retrieve-workspace-task-stats) |      Alpha |
 | [Create a file request](#create-a-file-request)                 |      Alpha |
 | [Edit a file request](#edit-a-file-request)                     |      Alpha |
+| [Edit a To-Do](#edit-a-todo)                                    |      Alpha |
 | [Delete a file request](#delete-a-file-request)                 |      Alpha |
 | [Restore a file request](#restore-a-file-request)               |      Alpha |
 
@@ -590,6 +591,60 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 
 ```http
 HTTP/1.1 204 No Content
+```
+
+### Error Responses ###
+
+| **Case**                                              | **Response Code** |                  **Error Code** |
+|-------------------------------------------------------|-------------------|---------------------------------|
+| Task does not exist                                   |   `404 Not Found` |                  `TaskNotFound` |
+| Task deleted                                          |   `404 Not Found` |                   `TaskDeleted` |
+| Title is missing or empty                             | `400 Bad Request` |                       `Invalid` |
+| Status is missing or empty                            | `400 Bad Request` |                       `Invalid` |
+| Any date is malformed                                 | `400 Bad Request` |                       `Invalid` |
+| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
+| Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
+| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
+| User is not Task Owner or Workspace Manager           |   `403 Forbidden` |       `InsufficientPermissions` |
+
+---
+---
+
+## Edit a To-Do
+
+To add or remove assignees, once a task is created, see [Task Assignments](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments).
+
+To add or remove attachments, once a task is created, see [Task Attachments](https://github.com/Huddle/huddle-apis/wiki/TaskAttachments).
+
+### Example
+
+#### Request
+
+```http
+PUT /tasks/12345 HTTP/1.1
+Content-Type: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+```json
+{
+  "title": "Updated Task Title",
+  "description": "Updated Description",
+  "status": "InProgress",
+  "dueDate": "2009-06-15",
+  "plannedStartDate": "2009-05-15",
+  "type": "todo"
+}
+```
+
+#### Response
+If successful, this method will return with a OK status code. The reponse body will the updated
+To-Do.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 200 OK
 ```
 
 ### Error Responses ###
