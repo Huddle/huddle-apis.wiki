@@ -107,6 +107,10 @@ Content-Type: application/vnd.huddle.data+json
                     "href": "https://api.huddle.local/tasks/987"
                 },
                 {
+                    "rel": "update-status",
+                    "href": "https://api.huddle.local/tasks/987"
+                },
+                {
                     "rel": "delete",
                     "href": "https://api.huddle.local/tasks/987"
                 }
@@ -132,19 +136,22 @@ Content-Type: application/vnd.huddle.data+json
 
 #### Get Link Relations
 
-| **Type**  | **Name**    | **Description**                                       | **Methods** |
-|:----------|:------------|:------------------------------------------------------|:------------|
-| tasks     | `self`      | The current API URI of this Documents To-do            |       `GET` |
-| tasks     | `parent`    | The URI for the current Document                      |       `GET` |
-| tasks     | `create`    | The URI for creating a new To-do against the Document  |      `POST` |
-| task      | `self`      | The URI for the To-do task                             |       `GET` |
-| task      | `alternate` | The web URI of the To-do task                          |       `GET` |
-| task      | `parent`    | The URI for the workspace this To-do task is in        |       `GET` |
-| task      | `edit`      | The URI for updating a To-do task                      |       `PUT` |
-| task      | `delete`    | The URI for setting the To-do task to deleted          |    `DELETE` |
-| actor     | `self`      | The URI for the User                                  |       `GET` |
-| actor     | `avatar`    | The URI for the Users avatar                          |       `GET` |
-| actor     | `alternate` | The web Uri for the Users profile                     |       `GET` |
+| **Type**  | **Name**        | **Description**                                        | **Methods** |
+|:----------|:----------------|:-------------------------------------------------------|:------------|
+| tasks     | `self`          | The current API URI of this Documents To-do            |       `GET` |
+| tasks     | `parent`        | The URI for the current Document                       |       `GET` |
+| tasks     | `create`        | The URI for creating a new To-do against the Document  |      `POST` |
+| task      | `self`          | The URI for the To-do task                             |       `GET` |
+| task      | `alternate`     | The web URI of the To-do task                          |       `GET` |
+| task      | `parent`        | The URI for the workspace this To-do task is in        |       `GET` |
+| task      | `edit`          | The URI for updating a To-do task                      |       `PUT` |
+| task      | `update-status` | The URI for updating the status of a To-do task        |       `PUT` |
+| task      | `delete`        | The URI for setting the To-do task to deleted          |    `DELETE` |
+| task      | `replace`       | The URI for replacing assignees on the To-do task      |       `PUT` |
+| actor     | `self`          | The URI for the User                                   |       `GET` |
+| actor     | `avatar`        | The URI for the Users avatar                           |       `GET` |
+| actor     | `alternate`     | The web Uri for the Users profile                      |       `GET` |
+| actor     | `delete`        | The URI for deleting an assignment i.e. rel="assignee" |       `GET` |
 
 #### Get Error Responses
 
