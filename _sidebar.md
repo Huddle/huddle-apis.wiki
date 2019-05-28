@@ -24,7 +24,7 @@
       * [Bulk Download](BulkProcess#Bulk_Download)
       * [Bulk Version Download](BulkProcess#bulk-download-versions)
     * [Calendar](Calendar)
-    * [Membership - alpha](Membership)
+    * [Membership - alpha](MembershipNew)
       * [Workspace](Workspace)
     * [Company](Company)
       * [Bulk Email Validation](Bulk-Email-Validation)
