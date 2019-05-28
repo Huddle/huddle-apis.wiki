@@ -9,8 +9,8 @@ The Membership Workspace API is in Alpha
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
-|[Retrieving a workspace](WorkspaceNew#Retrieve_a_Workspace)|Alpha        |
-|[Create a workspace](WorkspaceNew#Create_a_Workspace)|Alpha        |
+|[Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)|Alpha        |
+|[Create a workspace](WorkspaceNew#Create-a-Workspace)|Alpha        |
 
 # Operations #
 
