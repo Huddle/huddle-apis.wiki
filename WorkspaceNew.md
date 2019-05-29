@@ -110,8 +110,10 @@ Location: .../membership/workspaces/12345
 #### Other Responses ####
 Refer to [General HTTP Status Codes](HttpStatusCodes).
 
-Below are responses related to this resource  
+Below are responses related to this resource
+
 |Case|Response|
-|:---|:-------|  
+|:---|:-------|
+
 |Actor must be Account Manager or member of an Account with setting "Anyone can create workspaces"|403 Forbidden|
 
