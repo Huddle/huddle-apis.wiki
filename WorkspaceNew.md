@@ -114,6 +114,6 @@ Below are responses related to this resource
 
 |Case|Response|
 |:---|:-------|
-
 |Actor must be Account Manager or member of an Account with setting "Anyone can create workspaces"|403 Forbidden|
+
 
