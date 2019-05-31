@@ -18,9 +18,9 @@ The Membership Team API is in Alpha
 
 You can GET a given team and it will display the information for that team.
 
-### Example getting a team ###
+### Example for getting a team ###
 
-In this example we are asking for a team with id 456 from workspace with id 123
+The following example requests information for a team with id 456 within a workspace with id 123.
 
 #### Request ####
 ```http
@@ -56,19 +56,20 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| self     | The URI of this team. | GET         |
-| parent  | The URI of the workspace the team belongs to. | GET         |
+| self     | The URI of this team | GET         |
+| parent  | The URI of the workspace the team belongs to | GET         |
 
 #### Other Responses ####
 
 |Case|Response|
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
-|Actor must be Workspace member or Account Manager or Company Manager|403 Forbidden|
+|Actor must be workspace member or Account Manager or Company Manager|403 Forbidden|
 |Team or workspace does not exist|404 Not Found|
 
 ## Create a Team ##
-For a workspace with id 123, creates a team.
+The following example requests a team to be created for a workspace with id 123.
+
 #### Request ####
 ```http
 POST /membership/workspace/456/team HTTP/1.1
@@ -115,6 +116,6 @@ Below are responses related to this resource:
 
 |Case|Response|
 |:---|:-------|
-|Actor must be Workspace Manager|403 Forbidden|
+|Actor is not a Workspace Manager|403 Forbidden|
 
 
