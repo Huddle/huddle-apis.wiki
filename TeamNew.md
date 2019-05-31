@@ -72,7 +72,7 @@ The following example requests a team to be created for a workspace with id 123.
 
 #### Request ####
 ```http
-POST /membership/workspace/456/team HTTP/1.1
+POST /membership/workspace/123/team HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
