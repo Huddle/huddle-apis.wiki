@@ -1,0 +1,119 @@
+# Summary #
+
+The Membership Workspaces API is a representation of a given Workspace within Huddle.
+
+## Beta warning ##
+
+The Membership Workspace API is in Alpha 
+
+# Status #
+| **Operation** | **Status** |
+|:--------------|:-----------|
+|[Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)|Alpha        |
+|[Create a workspace](WorkspaceNew#Create-a-Workspace)|Alpha        |
+
+# Operations #
+
+## Retrieve a Workspace ##
+
+You can GET a given Workspace and it will display the information for that Workspace.
+
+### Example getting a workspace ###
+
+In this example we are asking for a Workspace with id 123
+
+#### Request ####
+```http
+GET /membership/workspaces/123 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+```json
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..."}
+  ],
+  "name" : "My Important Workspace",
+  "createdDate" : "2014-07-04T14:13:57.447Z",
+}
+```
+## Response Properties ##
+
+| **Name** | **Description** |
+|:---------|:----------------|
+| name    | The name of the workspace |
+| createdDate | The date the workspace was created |
+
+## Response Link relations ##
+
+| **Name** | **Description** | **Methods** |
+|:---------|:----------------|:------------|
+| self     | The URI of this Workspace. | GET         |
+| parent  | The URI of the Account the Workspace belongs to. | GET         |
+
+#### Other Responses ####
+
+|Case|Response|
+|:---|:-------|
+|Invalid authorization token|401 Unauthorized|
+|Actor must be Workspace member or Account Manager or Company Manager|403 Forbidden|
+|Workspace does not exist|404 Not Found|
+
+## Create a Workspace ##
+
+#### Request ####
+```http
+POST /membership/workspaces HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Content-Type: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```json
+{
+    "name": "My first workspace!"
+}
+```
+#### Response ####
+```http
+HTTP/1.1 201 Created
+Content-Type: application/vnd.huddle.data+json
+Location: .../membership/workspaces/12345
+
+```
+```json
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..."}
+  ],
+  "name" : "My first workspace!",
+  "createdDate" : "2019-05-04T14:13:57.447Z",
+}
+```
+
+
+## Request Properties ##
+
+| **Name** | **Description** |
+|:---------|:----------------|
+| name    | The name of the workspace |
+
+
+#### Other Responses ####
+Refer to [General HTTP Status Codes](HttpStatusCodes).
+
+Below are responses related to this resource
+
+|Case|Response|
+|:---|:-------|
+|Actor must be Account Manager or member of an Account with setting "Anyone can create workspaces"|403 Forbidden|
+
+
