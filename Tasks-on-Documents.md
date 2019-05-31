@@ -107,6 +107,10 @@ Content-Type: application/vnd.huddle.data+json
                     "href": "https://api.huddle.local/tasks/987"
                 },
                 {
+                    "rel": "replace",
+                    "href": "https://api.huddle.local/tasks/69656/assignments/replace"
+                },
+                {
                     "rel": "update-status",
                     "href": "https://api.huddle.local/tasks/987"
                 },
