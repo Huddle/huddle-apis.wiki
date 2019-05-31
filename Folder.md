@@ -504,7 +504,7 @@ Link </folders/123>;rel="parent"
 
 ## Creating a subfolder ##
 
-This resource supports creating a new sub folder. To create a new sub-folder, POST an [empty folder](#Syntax) structure to the containing folder's [create-folder URI](#link-relations). If the sub folder name supplied is already in the parent folder a number will be appended to the end of the folder name e.g. NewFolder(1)
+This resource supports creating a new sub folder. To create a new sub-folder, POST an [empty folder](#Syntax) structure to the containing folder's [create-folder URI](#link-relations).
 
 ### Request ###
 
