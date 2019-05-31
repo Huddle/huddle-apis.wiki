@@ -38,8 +38,8 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
   "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..."}
+    { "rel" : "self", "href" : "/membership/workspace/123/team/456" },
+    { "rel" : "parent", "href" : "/membership/workspace/123"}
   ],
   "name" : "My Important team",
   "createdDate" : "2014-07-04T14:13:57.447Z",
@@ -93,14 +93,13 @@ Location: .../membership/workspace/123/team/456
 ```json
 {
   "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..."}
+    { "rel" : "self", "href" : "/membership/workspace/123/team/456" },
+    { "rel" : "parent", "href" : "/membership/workspace/123"}
   ],
   "name" : "My first team!",
   "createdDate" : "2019-05-04T14:13:57.447Z",
 }
 ```
-
 
 ## Request Properties ##
 
