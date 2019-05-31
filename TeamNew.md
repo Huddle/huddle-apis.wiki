@@ -68,7 +68,7 @@ Content-Type: application/vnd.huddle.data+json
 |Team or workspace does not exist|404 Not Found|
 
 ## Create a Team ##
-The following example requests a team to be created for a workspace with id 123.
+The following example requests a team to be created for a workspace with id 123. A workspace cannot contain duplicate team names.
 
 #### Request ####
 ```http
@@ -117,5 +117,6 @@ Below are responses related to this resource:
 |Case|Response|
 |:---|:-------|
 |Actor is not a Workspace Manager|403 Forbidden|
+|Name already exists| 409 Conflict|
 
 
