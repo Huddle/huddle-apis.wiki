@@ -24,7 +24,7 @@ The following example requests information for a team with id 456 within a works
 
 #### Request ####
 ```http
-GET /membership/workspace/123/team/456 HTTP/1.1
+GET /membership/workspaces/123/teams/456 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -38,8 +38,8 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
   "links" : [
-    { "rel" : "self", "href" : ".../membership/workspace/123/team/456"/},
-    { "rel" : "parent", "href" : ".../membership/workspace/123"/}
+    { "rel" : "self", "href" : ".../membership/workspaces/123/teams/456"/},
+    { "rel" : "parent", "href" : ".../membership/workspaces/123"/}
   ],
   "name" : "My Important team",
   "createdDate" : "2014-07-04T14:13:57.447Z",
@@ -64,7 +64,7 @@ Content-Type: application/vnd.huddle.data+json
 |Case|Response|
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
-|Actor is not a member of the workspace|403 Forbidden|
+|Actor must be a member of the workspace|403 Forbidden|
 |Team or workspace does not exist|404 Not Found|
 
 ## Create a Team ##
@@ -72,7 +72,7 @@ The following example requests a team to be created for a workspace with id 123.
 
 #### Request ####
 ```http
-POST /membership/workspace/123/team HTTP/1.1
+POST /membership/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -87,14 +87,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
-Location: .../membership/workspace/123/team/456
+Location: .../membership/workspaces/123/teams/456
 
 ```
 ```json
 {
   "links" : [
-    { "rel" : "self", "href" : ".../membership/workspace/123/team/456" },
-    { "rel" : "parent", "href" : ".../membership/workspace/123"}
+    { "rel" : "self", "href" : ".../membership/workspaces/123/teams/456" },
+    { "rel" : "parent", "href" : ".../membership/workspaces/123"}
   ],
   "name" : "My first team!",
   "createdDate" : "2019-05-04T14:13:57.447Z",
