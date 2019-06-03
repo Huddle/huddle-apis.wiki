@@ -42,15 +42,13 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "parent", "href" : ".../membership/workspaces/123"/}
   ],
   "name" : "My Important team",
-  "createdDate" : "2014-07-04T14:13:57.447Z",
-}
+  }
 ```
 ## Response Properties ##
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | name    | The name of the team |
-| createdDate | The date the team was created |
 
 ## Response Link relations ##
 
@@ -97,8 +95,7 @@ Location: .../membership/workspaces/123/teams/456
     { "rel" : "parent", "href" : ".../membership/workspaces/123"}
   ],
   "name" : "My first team!",
-  "createdDate" : "2019-05-04T14:13:57.447Z",
-}
+  }
 ```
 
 ## Request Properties ##
