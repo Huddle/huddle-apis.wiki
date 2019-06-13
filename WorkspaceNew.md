@@ -64,7 +64,7 @@ Content-Type: application/vnd.huddle.data+json
 |Case|Response|
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
-|Actor must be Workspace member or Account Manager or Company Manager|403 Forbidden|
+|Actor must be a member of the workspace|403 Forbidden|
 |Workspace does not exist|404 Not Found|
 
 ## Create a Workspace ##
@@ -114,6 +114,6 @@ Below are responses related to this resource
 
 |Case|Response|
 |:---|:-------|
-|Actor must be Account Manager or member of an Account with setting "Anyone can create workspaces"|403 Forbidden|
+|Actor must be a member of the workspace|403 Forbidden|
 
 
