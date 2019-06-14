@@ -62,7 +62,7 @@ Content-Type: application/vnd.huddle.data+json
 |Case|Response|
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
-|Actor must be a member of the workspace|403 Forbidden|
+|Actor is not a workspace member or Account Manager or Company Manager|403 Forbidden|
 |Team or workspace does not exist|404 Not Found|
 
 ## Create a Team ##
