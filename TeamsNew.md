@@ -113,6 +113,7 @@ Below are responses related to this resource:
 |Case|Response|
 |:---|:-------|
 |Actor is not a Workspace Manager|403 Forbidden|
+|Workspace does not exist| 404 Not Found|
 |Name already exists| 409 Conflict|
 
 
