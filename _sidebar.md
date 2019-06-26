@@ -26,7 +26,7 @@
     * [Calendar](Calendar)
     * [Membership - alpha](MembershipNew)
       * [Workspace](WorkspaceNew)
-      * [Team](TeamsNew)
+      * [Teams](TeamsNew)
     * [Company](Company)
       * [Bulk Email Validation](Bulk-Email-Validation)
       * [BusinessUnits](BusinessUnits)
