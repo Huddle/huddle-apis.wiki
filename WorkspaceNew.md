@@ -39,7 +39,8 @@ Content-Type: application/vnd.huddle.data+json
 {
   "links" : [
     { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..."}
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "teams", "href" : "..." }
   ],
   "name" : "My Important Workspace",
   "createdDate" : "2014-07-04T14:13:57.447Z",
@@ -57,7 +58,8 @@ Content-Type: application/vnd.huddle.data+json
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The URI of this Workspace. | GET         |
-| parent  | The URI of the Account the Workspace belongs to. | GET         |
+| parent  | The URI of the Account the Workspace belongs to. | GET    |
+| teams | The URI to request the list of Teams for the Workspace.| GET |
 
 #### Other Responses ####
 
@@ -92,7 +94,8 @@ Location: .../membership/workspaces/12345
 {
   "links" : [
     { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..."}
+    { "rel" : "parent", "href" : "..."},
+    { "rel" : "teams", "href" : "..." }
   ],
   "name" : "My first workspace!",
   "createdDate" : "2019-05-04T14:13:57.447Z",

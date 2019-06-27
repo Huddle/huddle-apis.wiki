@@ -9,10 +9,71 @@ The Membership Team API is in Alpha
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
+|[List of Teams in Workspace](TeamNew#List-of-Teams-in-Workspace) | Alpha
 |[Retrieving a team](TeamNew#Retrieve-a-Team)|Alpha        |
 |[Create a team](TeamNew#Create-a-Team)|Alpha        |
 
 # Operations #
+
+## List of Teams in Workspace ##
+
+
+### Example for getting a team ###
+
+The following example requests teams for workspace with id 123.
+
+#### Request ####
+```http
+GET /membership/workspaces/123/teams HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+```json
+{
+  "links" : [
+    { "rel" : "self", "href" : ".../membership/workspaces/123/teams" },
+    { "rel" : "parent", "href" : ".../membership/workspaces/123" },
+    { "rel" : "create-team", "href": ".../membership/workspaces/123/teams" }
+  ],
+  "teams": [
+        {
+            "links": [
+                { "rel" : "self", "href": ".../membership/workspaces/123/teams/12" },
+                { "rel" : "parent", "href" : ".../membership/workspaces/123" }
+            ],
+            "name": "My Team 1"
+        },
+        {
+            "links": [
+                { "rel" : "self", "href": ".../membership/workspaces/123/teams/13" },
+                { "rel" : "parent", "href" : ".../membership/workspaces/123" }
+            ],
+            "name": "My Team 2"
+        }
+    ]
+}
+```
+
+## Response Properties ##
+
+| **Name** | **Description** |
+|:---------|:----------------|
+| teams    | The list of the teams for the workspace |
+
+## Response Link relations ##
+
+| **Name** | **Description** | **Methods** |
+|:---------|:----------------|:------------|
+| self     | The URI of this collection of teams | GET         |
+| parent  | The URI of the workspace the teams collection belongs to | GET         |
+| create-team  | If you have permission, the URI to create a new Team | POST         |
 
 ## Retrieve a Team ##
 
@@ -38,11 +99,11 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
   "links" : [
-    { "rel" : "self", "href" : ".../membership/workspaces/123/teams/456"/},
-    { "rel" : "parent", "href" : ".../membership/workspaces/123"/}
+    { "rel" : "self", "href" : ".../membership/workspaces/123/teams/456"},
+    { "rel" : "parent", "href" : ".../membership/workspaces/123"}
   ],
   "name" : "My Important team",
-  }
+}
 ```
 ## Response Properties ##
 
@@ -86,7 +147,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
 Location: .../membership/workspaces/123/teams/456
-
 ```
 ```json
 {
@@ -95,7 +155,7 @@ Location: .../membership/workspaces/123/teams/456
     { "rel" : "parent", "href" : ".../membership/workspaces/123"}
   ],
   "name" : "My first team!",
-  }
+}
 ```
 
 ## Request Properties ##
@@ -115,5 +175,3 @@ Below are responses related to this resource:
 |Actor is not a Workspace Manager|403 Forbidden|
 |Workspace does not exist| 404 Not Found|
 |Name already exists| 409 Conflict|
-
-
