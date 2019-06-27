@@ -71,7 +71,7 @@ Content-Type: application/vnd.huddle.data+json
 
 #### Request ####
 ```http
-POST /membership/workspaces HTTP/1.1
+POST /membership/accounts/456/workspaces HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
