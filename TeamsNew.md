@@ -75,6 +75,14 @@ Content-Type: application/vnd.huddle.data+json
 | parent  | The URI of the workspace the teams collection belongs to | GET         |
 | create-team  | If you have permission, the URI to create a new Team | POST         |
 
+#### Other Responses ####
+
+|Case|Response|
+|:---|:-------|
+|Invalid authorization token|401 Unauthorized|
+|Actor is not a workspace member |403 Forbidden|
+|Workspace does not exist|404 Not Found|
+
 ## Retrieve a Team ##
 
 You can GET a given team and it will display the information for that team.
