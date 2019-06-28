@@ -18,19 +18,18 @@ The Membership Team API is in Alpha
 ## List of Teams in Workspace ##
 
 
-### Example for getting a team ###
+### Example
 
 The following example requests teams for workspace with id 123.
 
-#### Request ####
+Request:
 ```http
 GET /membership/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-
+Response:
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
@@ -61,13 +60,13 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-## Response Properties ##
+### Response Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | teams    | The list of the teams for the workspace |
 
-## Response Link relations ##
+### Response Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -75,7 +74,7 @@ Content-Type: application/vnd.huddle.data+json
 | parent  | The URI of the workspace the teams collection belongs to | GET         |
 | create-team  | If you have permission, the URI to create a new Team | POST         |
 
-#### Other Responses ####
+### Other Responses
 
 |Case|Response|
 |:---|:-------|
@@ -83,28 +82,26 @@ Content-Type: application/vnd.huddle.data+json
 |Actor is not a workspace member |403 Forbidden|
 |Workspace does not exist|404 Not Found|
 
-## Retrieve a Team ##
+## Retrieve a Team
 
 You can GET a given team and it will display the information for that team.
 
-### Example for getting a team ###
+### Example
 
 The following example requests information for a team with id 456 within a workspace with id 123.
 
-#### Request ####
+Request:
 ```http
 GET /membership/workspaces/123/teams/456 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-
+Response:
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-```
-```json
+
 {
   "links" : [
     { "rel" : "self", "href" : ".../membership/workspaces/123/teams/456"},
@@ -113,20 +110,20 @@ Content-Type: application/vnd.huddle.data+json
   "name" : "My Important team",
 }
 ```
-## Response Properties ##
+### Response Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | name    | The name of the team |
 
-## Response Link relations ##
+### Response Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The URI of this team | GET         |
 | parent  | The URI of the workspace the team belongs to | GET         |
 
-#### Other Responses ####
+### Other Responses
 
 |Case|Response|
 |:---|:-------|
@@ -135,28 +132,29 @@ Content-Type: application/vnd.huddle.data+json
 |Team or workspace does not exist|404 Not Found|
 
 ## Create a Team ##
+
+### Example
+
 The following example requests a team to be created for a workspace with id 123. A workspace cannot contain duplicate team names.
 
-#### Request ####
+Request:
 ```http
 POST /membership/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-```json
+
 {
     "name": "My first team!"
 }
 ```
-#### Response ####
 
+Response:
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
 Location: .../membership/workspaces/123/teams/456
-```
-```json
+
 {
   "links" : [
     { "rel" : "self", "href" : ".../membership/workspaces/123/teams/456" },
@@ -166,14 +164,15 @@ Location: .../membership/workspaces/123/teams/456
 }
 ```
 
-## Request Properties ##
+### Request Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | name    | The name of the team |
 
 
-#### Other Responses ####
+### Other Responses
+
 Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource:
@@ -183,3 +182,48 @@ Below are responses related to this resource:
 |Actor is not a Workspace Manager|403 Forbidden|
 |Workspace does not exist| 404 Not Found|
 |Name already exists| 409 Conflict|
+
+## Add a user to a team
+
+You can POST users to add them as team members
+
+### Example
+
+The following example adds a user to the team with ID 456.
+
+Request:
+```http
+POST /membership/workspaces/123/teams/456/members HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Content-Type: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+
+{
+    "links": [{
+        "rel": "self",
+        "href": "..."
+    }]
+}
+```
+
+Response:
+```http
+HTTP/1.1 204 No Content
+Content-Type: application/vnd.huddle.data+json
+Location: .../membership/workspaces/123/teams/456
+```
+
+### Request Properties
+
+| **Name** | **Description** |
+|:---------|:----------------|
+| links | An array containing the "self" link of the user to add |
+
+### Other Responses
+
+Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
+
+|Case|Response|
+|:---|:-------|
+| Actor is not a Workspace Manager | 403 Forbidden |
+| Team does not exist | 404 Not Found |
