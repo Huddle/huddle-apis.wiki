@@ -9,9 +9,9 @@ The Membership Team API is in Alpha
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
-|[List of Teams in Workspace](TeamNew#List-of-Teams-in-Workspace) | Alpha
-|[Retrieving a team](TeamNew#Retrieve-a-Team)|Alpha        |
-|[Create a team](TeamNew#Create-a-Team)|Alpha        |
+|[List of Teams in Workspace](TeamsNew#List-of-Teams-in-Workspace) | Alpha
+|[Retrieving a team](TeamsNew#Retrieve-a-Team)|Alpha        |
+|[Create a team](TeamsNew#Create-a-Team)|Alpha        |
 
 # Operations #
 
