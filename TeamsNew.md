@@ -185,7 +185,7 @@ Below are responses related to this resource:
 
 ## Add a user to a team
 
-You can POST users to add them as team members
+You can POST users (only their `self` link needs to be included) to add them as team members
 
 ### Example
 
