@@ -210,7 +210,7 @@ Response:
 ```http
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+json
-Location: .../membership/workspaces/123/teams/456
+Link: .../membership/workspaces/123/teams/456
 ```
 
 ### Request Properties
