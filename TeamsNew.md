@@ -39,7 +39,8 @@ Content-Type: application/vnd.huddle.data+json
   "links" : [
     { "rel" : "self", "href" : ".../membership/workspaces/123/teams" },
     { "rel" : "parent", "href" : ".../membership/workspaces/123" },
-    { "rel" : "create-team", "href": ".../membership/workspaces/123/teams" }
+    { "rel" : "create-team", "href": ".../membership/workspaces/123/teams" },
+    { "rel" : "bulk-invitation", "href": ".../people/workspaces/123/invitations" }
   ],
   "teams": [
         {
@@ -72,7 +73,8 @@ Content-Type: application/vnd.huddle.data+json
 |:---------|:----------------|:------------|
 | self     | The URI of this collection of teams | GET         |
 | parent  | The URI of the workspace the teams collection belongs to | GET         |
-| create-team  | If you have permission, the URI to create a new Team | POST         |
+| create-team  | If you have permission, the URI to [create a new Team](TeamsNew#Create-a-Team) | POST         |
+| bulk-invitation  | If you have permission, the URI to [bulk invite people to Teams](BulkInvitationsToTeams) | POST         |
 
 ### Other Responses
 
