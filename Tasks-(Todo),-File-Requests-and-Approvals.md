@@ -19,7 +19,8 @@ The File Request API is in Alpha
 | [Retrieve workspace task stats](#retrieve-workspace-task-stats) |      Alpha |
 | [Create a file request](#create-a-file-request)                 |      Alpha |
 | [Edit a file request](#edit-a-file-request)                     |      Alpha |
-| [Edit a To-Do](#edit-a-to-do)                                    |      Alpha |
+| [Edit a To-Do](#edit-a-to-do)                                   |      Alpha |
+| [Update Task Status](#update-task-status)                       |      Alpha |
 | [Delete a file request](#delete-a-file-request)                 |      Alpha |
 | [Restore a file request](#restore-a-file-request)               |      Alpha |
 
@@ -609,7 +610,7 @@ HTTP/1.1 204 No Content
 | User is not Task Owner or Workspace Manager           |   `403 Forbidden` |       `InsufficientPermissions` |
 
 ---
----
+
 
 ## Edit a To-Do
 
@@ -662,6 +663,10 @@ HTTP/1.1 200 OK
 | Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
 | User is not Task Owner or Workspace Manager           |   `403 Forbidden` |       `InsufficientPermissions` |
 
+---
+
+## Update Task Status
+COMING SOON
 ---
 
 ## Delete a file request
