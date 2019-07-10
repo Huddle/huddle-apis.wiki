@@ -19,7 +19,7 @@ The File Request API is in Alpha
 | [Retrieve workspace task stats](#retrieve-workspace-task-stats) |      Alpha |
 | [Create a file request](#create-a-file-request)                 |      Alpha |
 | [Edit a file request](#edit-a-file-request)                     |      Alpha |
-| [Edit a To-Do](#edit-a-todo)                                    |      Alpha |
+| [Edit a To-Do](#edit-a-to-do)                                    |      Alpha |
 | [Delete a file request](#delete-a-file-request)                 |      Alpha |
 | [Restore a file request](#restore-a-file-request)               |      Alpha |
 
