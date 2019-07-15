@@ -709,7 +709,7 @@ Content-Location: /tasks/12345
     ...
     {
         "rel": "update-status",
-        "href": "https://api.huddle.local/tasks/987/status"
+        "href": "https://api.huddle.local/tasks/12345/status"
     }]
 }
 ```
