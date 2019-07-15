@@ -684,11 +684,11 @@ InProgress
 
 Case insensitive
 
-```txt
-NotStarted,
-InProgress,
-Complete
-```
+|**Case**|**Status string to use**|
+|---|---|
+|Update status to being not started| NotStarted|
+|Update status to being in progress| InProgress|
+|Update status to being complete| Complete|
 
 #### Response
 
