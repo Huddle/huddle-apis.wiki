@@ -107,7 +107,8 @@ Content-Type: application/vnd.huddle.data+json
 {
   "links" : [
     { "rel" : "self", "href" : ".../membership/workspaces/123/teams/456"},
-    { "rel" : "parent", "href" : ".../membership/workspaces/123"}
+    { "rel" : "parent", "href" : ".../membership/workspaces/123"},
+    { "rel" : "add-member", "href" : ".../membership/workspaces/123/teams/456/members"}
   ],
   "name" : "My Important team",
 }
@@ -124,6 +125,7 @@ Content-Type: application/vnd.huddle.data+json
 |:---------|:----------------|:------------|
 | self     | The URI of this team | GET         |
 | parent  | The URI of the workspace the team belongs to | GET         |
+| add-member | If you have permission, the URI to [add user to Team](TeamsNew#Add-a-user-to-a-team) | POST         |
 
 ### Other Responses
 
@@ -159,8 +161,10 @@ Location: .../membership/workspaces/123/teams/456
 
 {
   "links" : [
-    { "rel" : "self", "href" : ".../membership/workspaces/123/teams/456" },
-    { "rel" : "parent", "href" : ".../membership/workspaces/123"}
+    { "rel" : "self", "href" : ".../membership/teams/456" },
+    { "rel" : "parent", "href" : ".../membership/workspaces/123"},
+    { "rel" : "add-member", "href" : ".../membership/workspaces/123/teams/456/members"}
+
   ],
   "name" : "My first team!",
 }
