@@ -202,7 +202,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 {
     "links": [{
-        "rel": "self",
+        "rel": "parent",
         "href": "..."
     }]
 }
