@@ -17,7 +17,6 @@ The Membership Team API is in Alpha
 
 ## List of Teams in Workspace ##
 
-
 ### Example
 
 The following example requests teams for workspace with id 123.
@@ -28,6 +27,18 @@ GET /membership/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
+
+### Request Filters ###
+Filters are query string parameters that are used to filter the list of teams returned, e.g.
+```http
+GET /membership/workspaces/123/teams?pagesize=20&skip=0
+```
+
+| **Parameter** | **Default value**                     | 
+|:--------------|:--------------------------------------|
+| `pagesize`    | `20` |
+| `skipitems`   | `0`  |
+
 
 Response:
 ```http
@@ -41,6 +52,9 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "parent", "href" : ".../membership/workspaces/123" },
     { "rel" : "create-team", "href": ".../membership/workspaces/123/teams" },
     { "rel" : "bulk-invitation", "href": ".../people/workspaces/123/invitations" }
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "previous", "href" : "..." },
+    { "rel" : "next", "href" : "..." },
   ],
   "teams": [
         {
@@ -71,10 +85,14 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| self     | The URI of this collection of teams | GET         |
-| parent  | The URI of the workspace the teams collection belongs to | GET         |
-| create-team  | If you have permission, the URI to [create a new Team](TeamsNew#Create-a-Team) | POST         |
-| bulk-invitation  | If you have permission, the URI to [bulk invite people to Teams](BulkInvitationsToTeams) | POST         |
+| `self`     | The URI of this collection of teams | `GET`         |
+| `parent`  | The URI of the workspace the teams collection belongs to | `GET`         |
+| `create-team`  | If you have permission, the URI to [create a new Team](TeamsNew#Create-a-Team) | `POST`         |
+| `bulk-invitation`  | If you have permission, the URI to [bulk invite people to Teams](BulkInvitationsToTeams) | `POST`         |
+| `first`   | The URI of the first page of teams.                |       `GET` |
+| `previous` | The URI of the previous page of teams.            |       `GET` |
+| `next` | The URI of the next page of teams.                    |       `GET` |
+
 
 ### Other Responses
 
