@@ -124,9 +124,10 @@ Content-Type: application/vnd.huddle.data+json
 
 {
   "links" : [
-    { "rel" : "self", "href" : ".../membership/workspaces/123/teams/456"},
-    { "rel" : "parent", "href" : ".../membership/workspaces/123"},
-    { "rel" : "add-member", "href" : ".../membership/workspaces/123/teams/456/members"}
+    { "rel" : "self", "href" : ".../membership/workspaces/123/teams/456" },
+    { "rel" : "parent", "href" : ".../membership/workspaces/123" },
+    { "rel" : "members", "href" : ".../membership/workspaces/123/teams/456/members" },
+    { "rel" : "add-member", "href" : ".../membership/workspaces/123/teams/456/members" }
   ],
   "name" : "My Important team",
 }
