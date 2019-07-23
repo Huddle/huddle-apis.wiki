@@ -144,6 +144,7 @@ Content-Type: application/vnd.huddle.data+json
 |:---------|:----------------|:------------|
 | self     | The URI of this team | GET         |
 | parent  | The URI of the workspace the team belongs to | GET         |
+| members | The URI of the members that belongs to this team | GET
 | add-member | If you have permission, the URI to [add user to Team](TeamsNew#Add-a-user-to-a-team) | POST         |
 
 ### Other Responses
