@@ -102,7 +102,7 @@ Content-Type: application/vnd.huddle.data+json
 |Actor is not a workspace member |403 Forbidden|
 |Workspace does not exist|404 Not Found|
 
-## Retrieve a Team
+## Get a Team
 
 You can GET a given team and it will display the information for that team.
 
@@ -152,8 +152,8 @@ Content-Type: application/vnd.huddle.data+json
 |Case|Response|
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
-|Actor is not a workspace member or Account Manager or Company Manager|403 Forbidden|
-|Team or workspace does not exist|404 Not Found|
+|Actor is not a Workspace Member or Company Manager|403 Forbidden|
+|Team or Workspace does not exist|404 Not Found|
 
 ## Create a Team ##
 
@@ -253,3 +253,68 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 |:---|:-------|
 | Actor is not a Workspace Manager | 403 Forbidden |
 | Team does not exist | 404 Not Found |
+
+
+## Retrieve Team Members
+
+You can GET all team members and the metadata of the members and the team.
+
+### Example
+
+The following example requests information for members of a team with id 456 within a workspace with id 123.
+
+Request:
+```http
+GET /membership/workspaces/123/teams/456/members HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+Response:
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "add-member", "href" : "..." }
+  ], 
+  "members" : [
+    { 
+        "name" : "Serious Sam",
+        "email" : "really.serious@huddle.com",
+        "links" : [
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel": "alternate", "href": "..." }
+        ]
+    }
+  ]
+}
+```
+### Response Properties
+
+| **Name** | **Description** |
+|:---------|:----------------|
+|  members | The list of team members |
+
+### Response Link relations
+
+| **Property** | **Name** | **Description** | **Methods** |
+|:---------|:---------|:----------------|:------------|
+|  | self     | The URI of these members | GET         |
+|  | parent  | The URI of the team the members belong to | GET        |
+|  | add-member | If you have permission, the URI to [add user to Team](TeamsNew#Add-a-user-to-a-team) | POST         |
+| members | self | The URI of the user | GET |
+| members | avatar | The URI of the user's avatar | GET |
+| members | alternate | The URI of the user's profile | GET |
+
+### Other Responses
+
+|Case|Response|
+|:---|:-------|
+|Invalid authorization token|401 Unauthorized|
+|Actor is not a Workspace Member or Company Manager|403 Forbidden|
+|Team or Workspace does not exist|404 Not Found|
