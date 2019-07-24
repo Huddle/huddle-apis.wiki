@@ -102,7 +102,7 @@ Content-Type: application/vnd.huddle.data+json
 |Actor is not a workspace member |403 Forbidden|
 |Workspace does not exist|404 Not Found|
 
-## Get a Team
+## Retrieve a Team
 
 You can GET a given team and it will display the information for that team.
 
