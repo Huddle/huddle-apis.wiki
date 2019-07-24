@@ -19,7 +19,8 @@ The File Request API is in Alpha
 | [Retrieve workspace task stats](#retrieve-workspace-task-stats) |      Alpha |
 | [Create a file request](#create-a-file-request)                 |      Alpha |
 | [Edit a file request](#edit-a-file-request)                     |      Alpha |
-| [Edit a To-Do](#edit-a-todo)                                    |      Alpha |
+| [Edit a To-Do](#edit-a-to-do)                                   |      Alpha |
+| [Update Task Status](#update-task-status)                       |      Alpha |
 | [Delete a file request](#delete-a-file-request)                 |      Alpha |
 | [Restore a file request](#restore-a-file-request)               |      Alpha |
 
@@ -434,6 +435,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     [{
         "rel": "document",
         "href": "...",
+     }, 
+     {
         "rel": "assignee",
         "href": "..."
     }]
@@ -609,7 +612,7 @@ HTTP/1.1 204 No Content
 | User is not Task Owner or Workspace Manager           |   `403 Forbidden` |       `InsufficientPermissions` |
 
 ---
----
+
 
 ## Edit a To-Do
 
@@ -656,6 +659,68 @@ HTTP/1.1 200 OK
 | Title is missing or empty                             | `400 Bad Request` |                       `Invalid` |
 | Status is missing or empty                            | `400 Bad Request` |                       `Invalid` |
 | Any date is malformed                                 | `400 Bad Request` |                       `Invalid` |
+| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
+| Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
+| Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
+| User is not Task Owner or Workspace Manager           |   `403 Forbidden` |       `InsufficientPermissions` |
+
+---
+
+## Update Task Status
+### Example
+
+#### Request
+
+```http
+PUT /tasks/12345/status HTTP/1.1
+Content-Type: text/plain
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+
+InProgress
+```
+
+#### Valid statuses
+
+Case insensitive
+
+|**Case**|**Status string to use**|
+|---|---|
+|Update status to being not started| NotStarted|
+|Update status to being in progress| InProgress|
+|Update status to being complete| Complete|
+
+#### Response
+
+If successful, this method will return with a OK status code. The response body will be the updated Task.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Location: /tasks/12345
+
+{
+  "title": "Finish negotiations",
+  "status": "InProgress",
+  "dueDate": "2019-10-31",
+  "links":
+    [
+    ...
+    {
+        "rel": "update-status",
+        "href": "https://api.huddle.local/tasks/12345/status"
+    }]
+}
+```
+
+### Error Responses ###
+
+| **Case**                                              | **Response Code** |                  **Error Code** |
+|-------------------------------------------------------|-------------------|---------------------------------|
+| Task does not exist                                   |   `404 Not Found` |                  `TaskNotFound` |
+| Task deleted                                          |   `404 Not Found` |                   `TaskDeleted` |
+| Status is missing, empty or invalid                   | `400 Bad Request` |                       `Invalid` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
 | Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
