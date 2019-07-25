@@ -279,7 +279,10 @@ Content-Type: application/vnd.huddle.data+json
   "links" : [
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
-    { "rel" : "add-member", "href" : "..." }
+    { "rel" : "add-member", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "next", "href" : "..." },
+    { "rel" : "previous", "href" : "..." }
   ], 
   "members" : [
     { 
@@ -307,6 +310,9 @@ Content-Type: application/vnd.huddle.data+json
 |  | self     | The URI of these members | GET         |
 |  | parent  | The URI of the team the members belong to | GET        |
 |  | add-member | If you have permission, the URI to [add user to Team](TeamsNew#Add-a-user-to-a-team) | POST         |
+|  | first | The URI to move to the first page | GET |
+|  | next  | The URI to move to the next page | GET |
+|  | previous | The URI to move to the previous page | GET
 | members | self | The URI of the user | GET |
 | members | avatar | The URI of the user's avatar | GET |
 | members | alternate | The URI of the user's profile | GET |
