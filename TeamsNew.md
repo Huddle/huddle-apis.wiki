@@ -16,6 +16,7 @@ The Membership Team API is in Alpha
 |[Update a Team](TeamsNew#Update-a-Team)                           | Alpha      |
 |[Delete a Team](TeamsNew#Delete-a-Team)                           | Alpha      |
 |[Add a User to a Team](TeamsNew#add-a-user-to-a-team)             | Alpha      |
+|[Retrieve Team Members](TeamsNew#retrieve-team-members)           | Alpha      |
 
 ## Operations ##
 
@@ -30,7 +31,7 @@ Request:
 ```http
 GET /membership/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ### Request Filters ###
@@ -122,7 +123,7 @@ Request:
 ```http
 GET /membership/workspaces/123/teams/456 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 Response:
@@ -177,7 +178,7 @@ Request:
 POST /membership/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
     "name": "My first team!"
@@ -220,6 +221,61 @@ Below are responses related to this resource:
 | Workspace does not exist         | 404 Not Found |
 | Name already exists              | 409 Conflict  |
 
+## Update a Team ##
+
+### Example ###
+
+Request:
+
+```http
+```
+
+Response:
+
+```http
+```
+
+### Request Properties ###
+
+| **Name** | **Description**                                        |
+|:---------|:-------------------------------------------------------|
+|          |                                                        |
+
+### Other Responses ###
+
+Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
+
+| **Case**                         | **Response**  |
+|:---------------------------------|:--------------|
+|                                  |               |
+
+## Delete a Team ##
+
+### Example ###
+
+Request:
+
+```http
+DELETE .../membership/workspaces/123/team/456
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Response:
+
+```http
+HTTP/1.1 204 No Content
+```
+
+### Other Responses ###
+
+Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
+
+| **Case**                           | **Response**     |
+|:-----------------------------------|:-----------------|
+| Invalid authorization token        | 401 Unauthorized |
+| Actpr is not the Workspace Manager | 403 Forbidden    |
+| Workspace does not exist           | 404 Not Found    |
+
 ## Add a user to a team ##
 
 You can POST users (only their `self` link needs to be included) to add them as team members
@@ -234,7 +290,7 @@ Request:
 POST /membership/workspaces/123/teams/456/members HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
     "links": [{
@@ -280,7 +336,7 @@ Request:
 ```http
 GET /membership/workspaces/123/teams/456/members HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 Response:
