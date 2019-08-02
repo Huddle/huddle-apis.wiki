@@ -223,31 +223,50 @@ Below are responses related to this resource:
 
 ## Update a Team ##
 
+You can UPDATE the name and description for a team.
+
 ### Example ###
 
 Request:
 
 ```http
+PUT /membership/workspaces/123/team/456 HTTP/1.1
+Content-Type: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```json
+{
+  "name": "Ice Baby's Team",
+  "description": "If you've got a problem, yo! i'll solve it..",
+}
 ```
 
 Response:
 
+If successful, this method will return with a OK status code. The reponse body will the updated Team.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
 ```http
+HTTP/1.1 200 OK
 ```
 
 ### Request Properties ###
 
-| **Name** | **Description**                                        |
-|:---------|:-------------------------------------------------------|
-|          |                                                        |
+| **Name**   | **Description**                               |
+|:-----------|:----------------------------------------------|
+| Name       | Team Name                                     |
+| Description| Team Description                              |
 
 ### Other Responses ###
 
 Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
 
-| **Case**                         | **Response**  |
-|:---------------------------------|:--------------|
-|                                  |               |
+| **Case**                                     | **Response**     |
+|:---------------------------------------------|:-----------------|
+| Invalid authorization token                  | 401 Unauthorized |
+| Actor does not have permission to Update     | 403 Forbidden    |
+| Actor is not a member of the workspace       | 403 Forbidden    |
+| New Team name matches and existing team name | 409 Conflict     |
 
 ## Delete a Team ##
 
@@ -275,7 +294,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 | **Case**                           | **Response**     |
 |:-----------------------------------|:-----------------|
 | Invalid authorization token        | 401 Unauthorized |
-| Actpr is not the Workspace Manager | 403 Forbidden    |
+| Actor is not the Workspace Manager | 403 Forbidden    |
 | Workspace does not exist           | 404 Not Found    |
 | Team has one or more members       | 409 Conflict     |
 
