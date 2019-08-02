@@ -69,14 +69,16 @@ Content-Type: application/vnd.huddle.data+json
         {
             "links": [
                 { "rel" : "self", "href": "/workspaces/123/teams/12" },
-                { "rel" : "parent", "href" : "/workspaces/123" }
+                { "rel" : "parent", "href" : "/workspaces/123" },
+                etc...
             ],
             "name": "My Team 1"
         },
         {
             "links": [
                 { "rel" : "self", "href": "/workspaces/123/teams/13" },
-                { "rel" : "parent", "href" : "/workspaces/123" }
+                { "rel" : "parent", "href" : "/workspaces/123" },
+                etc...
             ],
             "name": "My Team 2"
         }
