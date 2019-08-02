@@ -251,6 +251,8 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 
 ## Delete a Team ##
 
+You can DELETE a given team that has no Team Members associated with it.
+
 ### Example ###
 
 Request:
@@ -275,6 +277,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 | Invalid authorization token        | 401 Unauthorized |
 | Actpr is not the Workspace Manager | 403 Forbidden    |
 | Workspace does not exist           | 404 Not Found    |
+| Team has one or more members       | 409 Conflict     |
 
 ## Add a user to a team ##
 
