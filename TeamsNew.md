@@ -6,22 +6,27 @@ The Membership Team API is a representation of a given Team within Huddle.
 
 The Membership Team API is in Alpha 
 
-# Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|[List of Teams in Workspace](TeamsNew#List-of-Teams-in-Workspace) | Alpha
-|[Retrieving a team](TeamsNew#Retrieve-a-Team)|Alpha        |
-|[Create a team](TeamsNew#Create-a-Team)|Alpha        |
+## Status ##
 
-# Operations #
+| **Operation**                                                    | **Status** |
+|:-----------------------------------------------------------------|:-----------|
+|[List of Teams in Workspace](TeamsNew#List-of-Teams-in-Workspace) | Alpha      |
+|[Retrieving a Team](TeamsNew#Retrieve-a-Team)                     | Alpha      |
+|[Create a Team](TeamsNew#Create-a-Team)                           | Alpha      |
+|[Update a Team](TeamsNew#Update-a-Team)                           | Alpha      |
+|[Delete a Team](TeamsNew#Delete-a-Team)                           | Alpha      |
+|[Add a User to a Team](TeamsNew#add-a-user-to-a-team)             | Alpha      |
+
+## Operations ##
 
 ## List of Teams in Workspace ##
 
-### Example
+### Example ###
 
 The following example requests teams for workspace with id 123.
 
 Request:
+
 ```http
 GET /membership/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
@@ -29,22 +34,25 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 ### Request Filters ###
+
 Filters are query string parameters that are used to filter the list of teams returned, e.g.
+
 ```http
 GET /membership/workspaces/123/teams?pagesize=20&skip=0
 ```
 
-| **Parameter** | **Default value**                     | 
+| **Parameter** | **Default value**                     |
 |:--------------|:--------------------------------------|
-| `pagesize`    | `20` |
-| `skipitems`   | `0`  |
-
+| `pagesize`    | `20`                                  |
+| `skipitems`   | `0`                                   |
 
 Response:
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
+
 ```json
 {
   "links" : [
@@ -75,42 +83,42 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-### Response Properties
+### Response Properties ###
 
-| **Name** | **Description** |
-|:---------|:----------------|
+| **Name** | **Description**                         |
+|:---------|:----------------------------------------|
 | teams    | The list of the teams for the workspace |
 
-### Response Link relations
+### Response Link relations ###
 
-| **Name** | **Description** | **Methods** |
-|:---------|:----------------|:------------|
-| `self`     | The URI of this collection of teams | `GET`         |
-| `parent`  | The URI of the workspace the teams collection belongs to | `GET`         |
-| `create-team`  | If you have permission, the URI to [create a new Team](TeamsNew#Create-a-Team) | `POST`         |
-| `bulk-invitation`  | If you have permission, the URI to [bulk invite people to Teams](BulkInvitationsToTeams) | `POST`         |
-| `first`   | The URI of the first page of teams.                |       `GET` |
-| `previous` | The URI of the previous page of teams.            |       `GET` |
-| `next` | The URI of the next page of teams.                    |       `GET` |
+| **Name**           | **Description**                                                                          | **Methods** |
+|:-------------------|:-----------------------------------------------------------------------------------------|:------------|
+| `self`             | The URI of this collection of teams                                                      | `GET`       |
+| `parent`           | The URI of the workspace the teams collection belongs to                                 | `GET`       |
+| `create-team`      | If you have permission, the URI to [create a new Team](TeamsNew#Create-a-Team)           | `POST`      |
+| `bulk-invitation`  | If you have permission, the URI to [bulk invite people to Teams](BulkInvitationsToTeams) | `POST`      |
+| `first`            | The URI of the first page of teams.                                                      | `GET`       |
+| `previous`         | The URI of the previous page of teams.                                                   | `GET`       |
+| `next`             | The URI of the next page of teams.                                                       | `GET`       |
 
+### Other Responses ###
 
-### Other Responses
+| **Case**                       | **Response**     |
+|:-------------------------------|:-----------------|
+|Invalid authorization token     | 401 Unauthorized |
+|Actor is not a workspace member | 403 Forbidden    |
+|Workspace does not exist        | 404 Not Found    |
 
-|Case|Response|
-|:---|:-------|
-|Invalid authorization token|401 Unauthorized|
-|Actor is not a workspace member |403 Forbidden|
-|Workspace does not exist|404 Not Found|
-
-## Retrieve a Team
+## Retrieve a Team ##
 
 You can GET a given team and it will display the information for that team.
 
-### Example
+### Example ###
 
 The following example requests information for a team with id 456 within a workspace with id 123.
 
 Request:
+
 ```http
 GET /membership/workspaces/123/teams/456 HTTP/1.1
 Accept: application/vnd.huddle.data+json
@@ -118,6 +126,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 Response:
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
@@ -132,36 +141,38 @@ Content-Type: application/vnd.huddle.data+json
   "name" : "My Important team",
 }
 ```
-### Response Properties
 
-| **Name** | **Description** |
-|:---------|:----------------|
-| name    | The name of the team |
+### Response Properties ###
 
-### Response Link relations
+| **Name** | **Description**      |
+|:---------|:---------------------|
+| name     | The name of the team |
 
-| **Name** | **Description** | **Methods** |
-|:---------|:----------------|:------------|
-| self     | The URI of this team | GET         |
-| parent  | The URI of the workspace the team belongs to | GET         |
-| members | The URI of the members that belongs to this team | GET
-| add-member | If you have permission, the URI to [add user to Team](TeamsNew#Add-a-user-to-a-team) | POST         |
+### Response Link relations ###
+
+| **Name**   | **Description**                                                                      | **Methods** |
+|:-----------|:-------------------------------------------------------------------------------------|:------------|
+| self       | The URI of this team                                                                 | GET         |
+| parent     | The URI of the workspace the team belongs to                                         | GET         |
+| members    | The URI of the members that belongs to this team                                     | GET         |
+| add-member | If you have permission, the URI to [add user to Team](TeamsNew#Add-a-user-to-a-team) | POST        |
 
 ### Other Responses
 
-|Case|Response|
-|:---|:-------|
-|Invalid authorization token|401 Unauthorized|
-|Actor is not a Workspace Member or Company Manager|403 Forbidden|
-|Team or Workspace does not exist|404 Not Found|
+| **Case**                                           | **Response**     |
+|:---------------------------------------------------|:-----------------|
+| Invalid authorization token                        | 401 Unauthorized |
+| Actor is not a Workspace Member or Company Manager | 403 Forbidden    |
+| Team or Workspace does not exist                   | 404 Not Found    |
 
 ## Create a Team ##
 
-### Example
+### Example ###
 
 The following example requests a team to be created for a workspace with id 123. A workspace cannot contain duplicate team names.
 
 Request:
+
 ```http
 POST /membership/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
@@ -174,6 +185,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 Response:
+
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
@@ -190,34 +202,34 @@ Location: .../membership/workspaces/123/teams/456
 }
 ```
 
-### Request Properties
+### Request Properties ###
 
-| **Name** | **Description** |
-|:---------|:----------------|
-| name    | The name of the team |
+| **Name** | **Description**      |
+|:---------|:----------------     |
+| name     | The name of the team |
 
-
-### Other Responses
+### Other Responses ###
 
 Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource:
 
-|Case|Response|
-|:---|:-------|
-|Actor is not a Workspace Manager|403 Forbidden|
-|Workspace does not exist| 404 Not Found|
-|Name already exists| 409 Conflict|
+| **Case**                         | **Response**  |
+|:---------------------------------|:--------------|
+| Actor is not a Workspace Manager | 403 Forbidden |
+| Workspace does not exist         | 404 Not Found |
+| Name already exists              | 409 Conflict  |
 
-## Add a user to a team
+## Add a user to a team ##
 
 You can POST users (only their `self` link needs to be included) to add them as team members
 
-### Example
+### Example ###
 
 The following example adds a user to the team with ID 456.
 
 Request:
+
 ```http
 POST /membership/workspaces/123/teams/456/members HTTP/1.1
 Accept: application/vnd.huddle.data+json
@@ -233,37 +245,38 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 Response:
+
 ```http
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+json
 Link: .../membership/workspaces/123/teams/456
 ```
 
-### Request Properties
+### Request Properties ###
 
-| **Name** | **Description** |
-|:---------|:----------------|
-| links | An array containing the "self" link of the user to add |
+| **Name** | **Description**                                        |
+|:---------|:-------------------------------------------------------|
+| links    | An array containing the "self" link of the user to add |
 
-### Other Responses
+### Other Responses ###
 
 Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
 
-|Case|Response|
-|:---|:-------|
+| **Case**                         | **Response**  |
+|:---------------------------------|:--------------|
 | Actor is not a Workspace Manager | 403 Forbidden |
-| Team does not exist | 404 Not Found |
+| Team does not exist              | 404 Not Found |
 
-
-## Retrieve Team Members
+## Retrieve Team Members ##
 
 You can GET all team members and the metadata of the members and the team.
 
-### Example
+### Example ###
 
 The following example requests information for members of a team with id 456 within a workspace with id 123.
 
 Request:
+
 ```http
 GET /membership/workspaces/123/teams/456/members HTTP/1.1
 Accept: application/vnd.huddle.data+json
@@ -271,6 +284,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 Response:
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
@@ -283,9 +297,9 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "first", "href" : "..." },
     { "rel" : "next", "href" : "..." },
     { "rel" : "previous", "href" : "..." }
-  ], 
+  ],
   "members" : [
-    { 
+    {
         "name" : "Serious Sam",
         "email" : "really.serious@huddle.com",
         "links" : [
@@ -297,30 +311,31 @@ Content-Type: application/vnd.huddle.data+json
   ]
 }
 ```
-### Response Properties
 
-| **Name** | **Description** |
-|:---------|:----------------|
+### Response Properties ###
+
+| **Name** | **Description**          |
+|:---------|:-------------------------|
 |  members | The list of team members |
 
-### Response Link relations
+### Response Link relations ###
 
-| **Property** | **Name** | **Description** | **Methods** |
-|:---------|:---------|:----------------|:------------|
-|  | self     | The URI of these members | GET         |
-|  | parent  | The URI of the team the members belong to | GET        |
-|  | add-member | If you have permission, the URI to [add user to Team](TeamsNew#Add-a-user-to-a-team) | POST         |
-|  | first | The URI to move to the first page | GET |
-|  | next  | The URI to move to the next page | GET |
-|  | previous | The URI to move to the previous page | GET
-| members | self | The URI of the user | GET |
-| members | avatar | The URI of the user's avatar | GET |
-| members | alternate | The URI of the user's profile | GET |
+| **Property** | **Name**   | **Description**                                                                      | **Methods** |
+|:-------------|:-----------|:-------------------------------------------------------------------------------------|:------------|
+|              | self       | The URI of these members                                                             | GET         |
+|              | parent     | The URI of the team the members belong to                                            | GET         |
+|              | add-member | If you have permission, the URI to [add user to Team](TeamsNew#Add-a-user-to-a-team) | POST        |
+|              | first      | The URI to move to the first page                                                    | GET         |
+|              | next       | The URI to move to the next page                                                     | GET         |
+|              | previous   | The URI to move to the previous page                                                 | GET         |
+| members      | self       | The URI of the user                                                                  | GET         |
+| members      | avatar     | The URI of the user's avatar                                                         | GET         |
+| members      | alternate  | The URI of the user's profile                                                        | GET         |
 
-### Other Responses
+### Other Responses ###
 
-|Case|Response|
-|:---|:-------|
-|Invalid authorization token|401 Unauthorized|
-|Actor is not a Workspace Member or Company Manager|403 Forbidden|
-|Team or Workspace does not exist|404 Not Found|
+| **Case**                                           | **Response**     |
+|:---------------------------------------------------|:-----------------|
+| Invalid authorization token                        | 401 Unauthorized |
+| Actor is not a Workspace Member or Company Manager | 403 Forbidden    |
+| Team or Workspace does not exist                   | 404 Not Found    |
