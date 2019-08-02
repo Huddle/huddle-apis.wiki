@@ -239,7 +239,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```json
 {
   "name": "Ice Baby's Team",
-  "description": "If you've got a problem, yo! i'll solve it..",
+  "description": "If you've got a problem, yo! i'll solve it.."
 }
 ```
 
@@ -250,6 +250,18 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 
 ```http
 HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+
+{
+  "links" : [
+    { "rel" : "self", "href" : "/workspaces/123/teams/456" },
+    { "rel" : "parent", "href" : "/workspaces/123" },
+    { "rel" : "members", "href" : "/workspaces/123/teams/456/members" },
+    { "rel" : "add-member", "href" : "/workspaces/123/teams/456/members" }
+  ],
+  "name": "Ice Baby's Team",
+  "description": "If you've got a problem, yo! i'll solve it.."
+}
 ```
 
 ### Request Properties ###
