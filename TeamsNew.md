@@ -29,7 +29,7 @@ The following example requests teams for workspace with id 123.
 Request:
 
 ```http
-GET /membership/workspaces/123/teams HTTP/1.1
+GET /workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -39,7 +39,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 Filters are query string parameters that are used to filter the list of teams returned, e.g.
 
 ```http
-GET /membership/workspaces/123/teams?pagesize=20&skip=0
+GET /workspaces/123/teams?pagesize=20&skip=0
 ```
 
 | **Parameter** | **Default value**                     |
@@ -57,10 +57,10 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
   "links" : [
-    { "rel" : "self", "href" : ".../membership/workspaces/123/teams" },
-    { "rel" : "parent", "href" : ".../membership/workspaces/123" },
-    { "rel" : "create-team", "href": ".../membership/workspaces/123/teams" },
-    { "rel" : "bulk-invitation", "href": ".../people/workspaces/123/invitations" }
+    { "rel" : "self", "href" : "/workspaces/123/teams" },
+    { "rel" : "parent", "href" : "/workspaces/123" },
+    { "rel" : "create-team", "href": "/workspaces/123/teams" },
+    { "rel" : "bulk-invitation", "href": "/people/workspaces/123/invitations" }
     { "rel" : "first", "href" : "..." },
     { "rel" : "previous", "href" : "..." },
     { "rel" : "next", "href" : "..." },
@@ -68,15 +68,15 @@ Content-Type: application/vnd.huddle.data+json
   "teams": [
         {
             "links": [
-                { "rel" : "self", "href": ".../membership/workspaces/123/teams/12" },
-                { "rel" : "parent", "href" : ".../membership/workspaces/123" }
+                { "rel" : "self", "href": "/workspaces/123/teams/12" },
+                { "rel" : "parent", "href" : "/workspaces/123" }
             ],
             "name": "My Team 1"
         },
         {
             "links": [
-                { "rel" : "self", "href": ".../membership/workspaces/123/teams/13" },
-                { "rel" : "parent", "href" : ".../membership/workspaces/123" }
+                { "rel" : "self", "href": "/workspaces/123/teams/13" },
+                { "rel" : "parent", "href" : "/workspaces/123" }
             ],
             "name": "My Team 2"
         }
@@ -121,7 +121,7 @@ The following example requests information for a team with id 456 within a works
 Request:
 
 ```http
-GET /membership/workspaces/123/teams/456 HTTP/1.1
+GET /workspaces/123/teams/456 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -134,10 +134,10 @@ Content-Type: application/vnd.huddle.data+json
 
 {
   "links" : [
-    { "rel" : "self", "href" : ".../membership/workspaces/123/teams/456" },
-    { "rel" : "parent", "href" : ".../membership/workspaces/123" },
-    { "rel" : "members", "href" : ".../membership/workspaces/123/teams/456/members" },
-    { "rel" : "add-member", "href" : ".../membership/workspaces/123/teams/456/members" }
+    { "rel" : "self", "href" : "/workspaces/123/teams/456" },
+    { "rel" : "parent", "href" : "/workspaces/123" },
+    { "rel" : "members", "href" : "/workspaces/123/teams/456/members" },
+    { "rel" : "add-member", "href" : "/workspaces/123/teams/456/members" }
   ],
   "name" : "My Important team",
 }
@@ -175,7 +175,7 @@ The following example requests a team to be created for a workspace with id 123.
 Request:
 
 ```http
-POST /membership/workspaces/123/teams HTTP/1.1
+POST /workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -190,13 +190,13 @@ Response:
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
-Location: .../membership/workspaces/123/teams/456
+Location: /workspaces/123/teams/456
 
 {
   "links" : [
-    { "rel" : "self", "href" : ".../membership/teams/456" },
-    { "rel" : "parent", "href" : ".../membership/workspaces/123"},
-    { "rel" : "add-member", "href" : ".../membership/workspaces/123/teams/456/members"}
+    { "rel" : "self", "href" : "/teams/456" },
+    { "rel" : "parent", "href" : "/workspaces/123"},
+    { "rel" : "add-member", "href" : "/workspaces/123/teams/456/members"}
 
   ],
   "name" : "My first team!",
@@ -230,9 +230,9 @@ You can UPDATE the name and description for a team.
 Request:
 
 ```http
-PUT /membership/workspaces/123/team/456 HTTP/1.1
+PUT /workspaces/123/team/456 HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 {
@@ -277,7 +277,7 @@ You can DELETE a given team that has no Team Members associated with it.
 Request:
 
 ```http
-DELETE .../membership/workspaces/123/team/456
+DELETE /workspaces/123/team/456
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
@@ -309,7 +309,7 @@ The following example adds a user to the team with ID 456.
 Request:
 
 ```http
-POST /membership/workspaces/123/teams/456/members HTTP/1.1
+POST /workspaces/123/teams/456/members HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -327,7 +327,7 @@ Response:
 ```http
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+json
-Link: .../membership/workspaces/123/teams/456
+Link: /workspaces/123/teams/456
 ```
 
 ### Request Properties ###
@@ -356,7 +356,7 @@ The following example requests information for members of a team with id 456 wit
 Request:
 
 ```http
-GET /membership/workspaces/123/teams/456/members HTTP/1.1
+GET /workspaces/123/teams/456/members HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
