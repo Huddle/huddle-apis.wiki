@@ -232,7 +232,7 @@ You can UPDATE the name and description for a team.
 Request:
 
 ```http
-PUT /workspaces/123/team/456 HTTP/1.1
+PATCH /workspaces/123/team/456 HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -245,7 +245,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 Response:
 
-If successful, this method will return with a OK status code. The reponse body will the updated Team.
+If successful, this method will return with a 200 OK status code. The response body will be the updated Team.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
 ```http
@@ -256,8 +256,7 @@ Content-Type: application/vnd.huddle.data+json
   "links" : [
     { "rel" : "self", "href" : "/workspaces/123/teams/456" },
     { "rel" : "parent", "href" : "/workspaces/123" },
-    { "rel" : "members", "href" : "/workspaces/123/teams/456/members" },
-    { "rel" : "add-member", "href" : "/workspaces/123/teams/456/members" }
+    etc...
   ],
   "name": "Ice Baby's Team",
   "description": "If you've got a problem, yo! i'll solve it.."
