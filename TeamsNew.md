@@ -140,6 +140,7 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "parent", "href" : "/workspaces/123" },
     { "rel" : "members", "href" : "/workspaces/123/teams/456/members" },
     { "rel" : "add-member", "href" : "/workspaces/123/teams/456/members" },
+    { "rel" : "update", "href": "/workspaces/123/teams/456" },
     { "rel" : "delete", "href": "/workspaces/123/teams/456" }
   ],
   "name" : "My Important team",
