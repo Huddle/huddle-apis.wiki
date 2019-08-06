@@ -144,6 +144,7 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "delete", "href": "/workspaces/123/teams/456" }
   ],
   "name" : "My Important team",
+  "description" : "My team description"
 }
 ```
 
