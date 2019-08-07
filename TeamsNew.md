@@ -123,7 +123,7 @@ The following example requests information for a team with id 456 within a works
 Request:
 
 ```http
-GET /workspaces/123/teams/456 HTTP/1.1
+GET /teams/456 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
