@@ -189,7 +189,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
     "name": "My first team!",
-    "description": "Description for my first team!"
+    "description": "Description of my first team!"
 }
 ```
 
@@ -208,7 +208,7 @@ Location: /workspaces/123/teams/456
 
   ],
   "name" : "My first team!",
-  "description": "Description for my first team!"
+  "description": "Description of my first team!"
 }
 ```
 
@@ -232,7 +232,7 @@ Below are responses related to this resource:
 
 ## Update a Team ##
 
-You can UPDATE the name and description for a team.
+You can UPDATE the name and description of a team.
 
 ### Example ###
 
@@ -246,7 +246,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```json
 {
   "name": "New name for Team 1",
-  "description": "New description for Team 1"
+  "description": "New description of Team 1"
 }
 ```
 
@@ -266,7 +266,7 @@ Content-Type: application/vnd.huddle.data+json
     etc...
   ],
   "name": "New name for Team 1",
-  "description": "New description for Team 1"
+  "description": "New description of Team 1"
 }
 ```
 
