@@ -72,7 +72,8 @@ Content-Type: application/vnd.huddle.data+json
                 { "rel" : "parent", "href" : "/workspaces/123" },
                 etc...
             ],
-            "name": "My Team 1"
+            "name": "My Team 1", 
+            "description": "Description of My Team 1"
         },
         {
             "links": [
@@ -80,7 +81,8 @@ Content-Type: application/vnd.huddle.data+json
                 { "rel" : "parent", "href" : "/workspaces/123" },
                 etc...
             ],
-            "name": "My Team 2"
+            "name": "My Team 2",
+            "description": "Description of My Team 2"
         }
     ]
 }
@@ -186,7 +188,8 @@ Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
-    "name": "My first team!"
+    "name": "My first team!",
+    "description": "Description for my first team!"
 }
 ```
 
@@ -205,6 +208,7 @@ Location: /workspaces/123/teams/456
 
   ],
   "name" : "My first team!",
+  "description": "Description for my first team!"
 }
 ```
 
@@ -235,14 +239,14 @@ You can UPDATE the name and description for a team.
 Request:
 
 ```http
-PATCH /workspaces/123/team/456 HTTP/1.1
+PATCH /workspaces/123/teams/456 HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 {
-  "name": "Ice Baby's Team",
-  "description": "If you've got a problem, yo! i'll solve it.."
+  "name": "New name for Team 1",
+  "description": "New description for Team 1"
 }
 ```
 
@@ -261,8 +265,8 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "parent", "href" : "/workspaces/123" },
     etc...
   ],
-  "name": "Ice Baby's Team",
-  "description": "If you've got a problem, yo! i'll solve it.."
+  "name": "New name for Team 1",
+  "description": "New description for Team 1"
 }
 ```
 
