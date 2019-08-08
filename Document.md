@@ -4,27 +4,7 @@ Documents represent files stored within Huddle, such as spreadsheets or images. 
 
 Documents have a locking mechanism which prevents others from modifying them. See [lock](Lock).
 
-
-# Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving a document|Beta        |
-|Downloading document content|Beta        |
-|Downloading a document thumbnail|Beta        |
-|Updating document title and description|Beta        |
-|Creating a new version of a document|Beta        |
-|Version Promotion|Beta        |
-|Uploading a document|Beta        |
-|Deleting a document|Beta        |
-|Sharing a document|Beta        |
-|Copying a document|Beta        |
-|Moving a document|Beta        |
-|Difference between document versions |Beta        |
-|Last viewed version of document |Beta  |
-|Tagging a document|Draft        |
-
 # Operations #
-
 
 ---
 
