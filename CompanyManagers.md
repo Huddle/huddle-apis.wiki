@@ -2,13 +2,6 @@
 
 The Company Managers API is a representation of [Members](Members) who are Managers of a [Company](Company) within Huddle.
 
-## Beta warning ##
-
-The Company Managers API is in Beta
-
-|  |
-|:-|
-
 # Operations #
 
 ## Assign Company Manager permissions ##
