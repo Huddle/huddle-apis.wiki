@@ -1,6 +1,6 @@
 ## State of the Calendar APIs ##
 
-The API for calendars uses a different ontology to the other APIs documented here. As the calendar API is beta it will be subject to changes to bring it in line with the ontology used by other Huddle APIs documented here.
+The API for calendars uses a different ontology to the other APIs documented here.
 
 ### Available media types ###
 
