@@ -4,12 +4,10 @@
 # Summary #
 It is possible to assign a document to one or more users ("assignees") for approval. The Approvals resource represents a read-only collection of approval information.
 
-# Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving approvals by assignee|Beta        |
-|Retrieving approvals by document owner|Beta        |
-|Retrieving approvals by workspace|Beta        |
+| **Operation** |
+|:--------------|
+|Retrieving approvals by assignee |
+|Retrieving approvals by document owner|
 
 # Operations #
 
@@ -39,9 +37,9 @@ Content-Type: application/vnd.huddle.data+xml
 <approvals>
    <link rel="self" href="/files/assignees/999/approvals" />
    <approval>
-      <dueDate>2013-11-23T09:02:17Z</dueDate>   
+      <dueDate>2013-11-23T09:02:17Z</dueDate>
       <assignments>
-         <assignment>  
+         <assignment>
             <actor name="James Howard" rel="assignee">
                <link rel="self" href="/users/999" />
                <link rel="alternate" type="text/html" href="https://my.huddle.net/user/james"  />
@@ -61,20 +59,20 @@ Content-Type: application/vnd.huddle.data+xml
          <workspace title="My Workspace">
 	    <link rel="self" href="/workspace/444" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/444" />
-         </workspace>	
-      </document>     
-   </approval>   
+         </workspace>
+      </document>
+   </approval>
    <approval>
-      <dueDate>2013-12-13T09:06:44Z</dueDate> 
+      <dueDate>2013-12-13T09:06:44Z</dueDate>
       <assignments>
-         <assignment>  
+         <assignment>
             <actor name="James Howard" rel="assignee">
                <link rel="self" href="/users/999" />
                <link rel="alternate" type="text/html" href="https://my.huddle.net/user/james"  />
             </actor>
             <status>Open</status>
          </assignment>
-      </assignments>  
+      </assignments>
       <document title="My Cat" content-type="image/jpg">
          <link rel="self" href="/files/documents/456" />
          <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555/files/456" />
@@ -87,8 +85,8 @@ Content-Type: application/vnd.huddle.data+xml
          <workspace title="My Workspace">
 	    <link rel="self" href="/workspace/555" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
-         </workspace>	
-      </document>       
+         </workspace>
+      </document>
    </approval>
 </approvals>
 ```
@@ -119,9 +117,9 @@ Content-Type: application/vnd.huddle.data+xml
 <approvals>
    <link rel="self" href="/files/documentowner/888/approvals" />
    <approval>
-      <dueDate>2013-11-23T09:02:17Z</dueDate>   
+      <dueDate>2013-11-23T09:02:17Z</dueDate>
       <assignments>
-         <assignment>  
+         <assignment>
             <actor name="Peter Gibson" rel="assignee">
                <link rel="self" href="/users/22244" />
                <link rel="alternate" type="text/html" href="https://my.huddle.net/user/pgibson"  />
@@ -132,8 +130,8 @@ Content-Type: application/vnd.huddle.data+xml
             <actor name="Barry Potter" rel="assignee">
                <link rel="self" href="/users/5222" />
                <link rel="alternate" type="text/html" href="https://my.huddle.net/user/barry.potter"  />
-            </actor>	
-            <status>Open</status>			
+            </actor>
+            <status>Open</status>
          </assignment>
       </assignments>
       <document title="Some Ideas" content-type="application/vnd.huddle.note">
@@ -148,20 +146,20 @@ Content-Type: application/vnd.huddle.data+xml
          <workspace title="My Workspace">
 	    <link rel="self" href="/workspace/444" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/444" />
-         </workspace>		
-      </document>   
-   </approval>   
+         </workspace>
+      </document>
+   </approval>
    <approval>
-      <dueDate>2013-12-13T09:06:44Z</dueDate>   
+      <dueDate>2013-12-13T09:06:44Z</dueDate>
       <assignments>
-         <assignment>  
+         <assignment>
             <actor name="Melissa Smith" rel="assignee">
                <link rel="self" href="/users/55520" />
                <link rel="alternate" type="text/html" href="https://my.huddle.net/user/msmith"  />
             </actor>
             <status>Open</status>
          </assignment>
-      </assignments>   
+      </assignments>
       <document title="My Cat" content-type="image/jpg">
          <link rel="self" href="/files/documents/456" />
          <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555/files/456" />
@@ -174,8 +172,8 @@ Content-Type: application/vnd.huddle.data+xml
          <workspace title="My Workspace">
 	    <link rel="self" href="/workspace/555" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
-         </workspace>	
-      </document>     
+         </workspace>
+      </document>
    </approval>
 </approvals>
 ```
@@ -206,9 +204,9 @@ Content-Type: application/vnd.huddle.data+xml
 <approvals>
    <link rel="self" href="/files/workspaces/123/approvals" />
    <approval>
-      <dueDate>2013-11-23T09:02:17Z</dueDate>   
+      <dueDate>2013-11-23T09:02:17Z</dueDate>
       <assignments>
-         <assignment>  
+         <assignment>
             <actor name="Peter Gibson" rel="assignee">
                <link rel="self" href="/users/22244" />
                <link rel="alternate" type="text/html" href="https://my.huddle.net/user/pgibson"  />
@@ -219,8 +217,8 @@ Content-Type: application/vnd.huddle.data+xml
             <actor name="Barry Potter" rel="assignee">
                <link rel="self" href="/users/5222" />
                <link rel="alternate" type="text/html" href="https://my.huddle.net/user/barry.potter"  />
-            </actor>	
-            <status>Open</status>			
+            </actor>
+            <status>Open</status>
          </assignment>
       </assignments>
       <document title="Some Ideas" content-type="application/vnd.huddle.note">
@@ -235,20 +233,20 @@ Content-Type: application/vnd.huddle.data+xml
          <workspace title="My Workspace">
 	    <link rel="self" href="/workspace/123" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/123" />
-         </workspace>		
-      </document>   
-   </approval>   
+         </workspace>
+      </document>
+   </approval>
    <approval>
-      <dueDate>2013-12-13T09:06:44Z</dueDate>   
+      <dueDate>2013-12-13T09:06:44Z</dueDate>
       <assignments>
-         <assignment>  
+         <assignment>
             <actor name="Melissa Smith" rel="assignee">
                <link rel="self" href="/users/55520" />
                <link rel="alternate" type="text/html" href="https://my.huddle.net/user/msmith"  />
             </actor>
             <status>Open</status>
          </assignment>
-      </assignments>   
+      </assignments>
       <document title="My Cat" content-type="image/jpg">
          <link rel="self" href="/files/documents/456" />
          <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/123/files/456" />
@@ -261,8 +259,8 @@ Content-Type: application/vnd.huddle.data+xml
          <workspace title="My Workspace">
 	    <link rel="self" href="/workspace/123" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/123" />
-         </workspace>	
-      </document>     
+         </workspace>
+      </document>
    </approval>
 </approvals>
 ```
@@ -309,7 +307,7 @@ document = element h:document {
   element h:version {xsd:string},
   element h:updated {xsd:dateTime},
   actor,
-  workspace 
+  workspace
 }
 
 workspace = element h:workspace{
@@ -317,7 +315,7 @@ workspace = element h:workspace{
   link+,
 }
 
-actor = element h:actor { 
+actor = element h:actor {
   attribute name { xsd:string },
   attribute rel { xsd:string },
   link +
