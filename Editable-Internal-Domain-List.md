@@ -2,10 +2,6 @@
 
 The Editable Internal Domain List of a Company is used to edit the [Internal Domain List] of a Company.
 
-## Beta warning ##
-
-The Internal Domain List API is in Beta
-
 # Operations #
 
 ## Retrieving the Editable Internal Domain List ##
