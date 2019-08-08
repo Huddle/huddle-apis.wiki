@@ -1,7 +1,6 @@
 # Summary #
 Exports all Workspaces of a Company to a CSV file.
-## Beta warning ##
-The API is in Beta
+
 # Operations #
 ## Create Workspace Export ##
 This resource supports the creation of a CSV file containing all Workspaces of a Company. As this can take some time, it is treated as an asynchronous process.
