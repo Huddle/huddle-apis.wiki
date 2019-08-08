@@ -2,17 +2,6 @@
 
 This API allows workspace managers to view and edit settings which affect all the files and folders in a workspace. You can obtain the link for this resource from [a folder in the workspace](Folder).
 
-
-|  |
-|:-|
-
-# Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving document library settings|Beta        |
-|Editing document library settings|Beta        |
-
-
 # Operations #
 
 ## Retrieving document library settings ##
