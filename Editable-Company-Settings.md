@@ -1,7 +1,6 @@
 # Summary #
 The GET operation shows which fields are editable and provides a template for the PUT operation, which updates the company settings. The link for editing the settings can be found by retrieving the settings.
-## Beta warning ##
-The Company Settings API is in Beta
+
 # Operations #
 ## Retrieve the editable company settings ##
 
@@ -68,8 +67,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 A PUT to the  settings API will create or update it (overwriting the previous settings setup for the company) to the contents of the request.
 The Actor must be a Company Manager to update the company settings.
 
-## Beta warning ##
-The Company Settings API is in Beta
 # Operations #
 ## Retrieve the editable settings ##
 
