@@ -1,7 +1,6 @@
 # Summary #
 The Editable Company is a representation of Companies within Huddle that shows what properties can be edited and allows them to be updated.
-## Beta warning ##
-The Company API is in Beta
+
 # Operations #
 ## Retrieving the EditableCompany ##
 
