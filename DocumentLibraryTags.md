@@ -2,16 +2,6 @@
 
 This API allows users to see all the tags on the documents in that workspace. There is also an option to see all the tags in a workspace starting with the specific letters. You can obtain a link for this resource from [the folder get](Folder).
 
-|  |
-|:-|
-
-# Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving tags in a workspace|Beta        |
-|Retrieving tags in a workspace starting with a prefix | Beta|
-
-
 # Operations #
 
 ## Retrieving document library tags ##
