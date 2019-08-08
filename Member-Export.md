@@ -1,7 +1,6 @@
 # Summary #
 Exports all Members of a Company to a CSV file.
-## Beta warning ##
-The API is in Beta
+
 # Operations #
 ## Create Member Export ##
 This resource supports the creation of a CSV file containing all Members of a Company. As this can take some time, it is treated as an asynchronous process.
