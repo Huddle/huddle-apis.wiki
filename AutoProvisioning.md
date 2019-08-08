@@ -2,9 +2,6 @@
 
 This is a proposed API specification and is not currently implemented.
 
-|  |
-|:-|
-
 # Operations #
 
 ## Monitoring API ##
