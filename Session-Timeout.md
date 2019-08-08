@@ -1,4 +1,4 @@
-# Summary (BETA)#
+# Summary #
 
 The Session Timeout API which logs the user out of its current session. 
 
