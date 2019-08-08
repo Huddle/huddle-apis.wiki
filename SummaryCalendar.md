@@ -2,7 +2,7 @@
 
 A user's summary calendar represents a collection of all the [tasks](Task) a user has access to across all their [workspaces](Workspace).
 
-Documentation about how to use the calendar APIs can be found at the CalendarApi page.
+Documentation about how to use the calendar APIs can be found at the [CalendarApi](CalendarApi) page.
 
 # Operations #
 
