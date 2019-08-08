@@ -2,13 +2,6 @@
 
 The GET operation shows which fields are editable and provides a template for the PUT operation, which updates the Whitelist. The link for editing the Whitelist can be found by [retrieving the Whitelist](Whitelist#retrieve-a-given-company).
 
-## Beta warning ##
-
-The Whitelist API is in Beta
-
-|  |
-|:-|
-
 # Operations #
 
 ## Retrieving the EditableWhitelist ##
