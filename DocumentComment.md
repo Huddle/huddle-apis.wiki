@@ -2,11 +2,6 @@
 
 A DocumentComment recourse represents a single comment from a DocumentComments collection.
 
-# Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Deleting a comment |Beta        |
-
 # Operations #
 
 ## Deleting a comment ##
