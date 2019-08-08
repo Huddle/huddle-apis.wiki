@@ -2,10 +2,6 @@
 
 A Whitelist represents the allowed emails and email domains that members of a Company can have. A Company can only have one Whitelist and it can either apply to all Workspace in the Company or a sub-set of them. When [retrieving a Company](Company#Retrieve_a_given_company), the Company will advertise a "whitelist" link, which can be used by a Company Manager to retrive  the Whitelist.
 
-## Beta warning ##
-
-The Whitelist API is in Beta
-
 # Operations #
 
 ## Retrieving the Whitelist ##
