@@ -324,7 +324,7 @@ You can POST users (only their `self` link needs to be included) to add them as 
 
 ### Example ###
 
-The following example adds a user to the team with ID 456.
+The following example adds a user to the team with ID 456
 
 Request:
 
