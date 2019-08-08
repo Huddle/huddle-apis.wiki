@@ -2,13 +2,6 @@
 
 The Business Unit API is a representation of Business Units that belong to a Company within Huddle.
 
-## Beta warning ##
-
-The Business Unit API is in Beta
-
-|  |
-|:-|
-
 # Operations #
 
 ## Retrieve Business Units of a given Company ##
