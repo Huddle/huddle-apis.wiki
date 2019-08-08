@@ -5,7 +5,7 @@ We support the following integrations;
 
 [Office Online](Integrations-OfficeOnline)
 
-## Document Integrations - Beta
+## Document Integrations
 Document integrations can be used to view or edit a document using a third party client. The link to this endpoint is advertised on the [document response](Document#retrieving-a-document) with the @rel value `integrations`.
 
 ### Example
@@ -49,7 +49,7 @@ These string values are returned to indicate the reason(s) that an specific inte
 | WORKSPACE_SETTING_DISABLED (or DOC_LIB_SETTING_DISABLED) | Workspace setting disabled |
 
 
-## Folder Integrations - Beta
+## Folder Integrations
 Folder integrations can be used to determine which integrations are available. The link to this endpoint is advertised on the
 [folder response](Folder#retrieving-a-folder) with the @rel value `integrations`.
 
