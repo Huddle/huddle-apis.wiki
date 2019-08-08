@@ -4,16 +4,6 @@ The Localisation API allows you to receive translated text resources that Huddle
 
 Please note that JSON and JSONP ([MediaType#JSONP\_support](MediaType#JSONP_support)) are currently the only return types for all of the endpoints of this API. Also you do not require a OAuth2 token.
 
-|  |
-|:-|
-
-# Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Get Cultures   |Beta        |
-|Get Categories |Beta        |
-|Get Resources  |Beta        |
-
 # Operations #
 
 ## Get Cultures ##
