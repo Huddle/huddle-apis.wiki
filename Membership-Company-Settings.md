@@ -1,7 +1,6 @@
 # Summary #
 The Company Settings API allows company managers to enable or disable company settings for the company 
-## Beta warning ##
-The Company Settings Pin API is in Beta
+
 # Operations #
 ## Retrieve the settings ##
 
