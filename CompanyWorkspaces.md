@@ -2,13 +2,6 @@
 
 The Workspaces API is a representation of Workspaces of a Company within Huddle.
 
-## Beta warning ##
-
-The Workspaces API is in Beta
-
-|  |
-|:-|
-
 # Operations #
 
 ## Retrieve Workspaces of a given Company ##
