@@ -18,14 +18,6 @@ Search for document and folders
     * [AND](#and)
     * [Escaping Special Characters](#Escaping-Special-Characters)
 
-# Status #
-| **Operation** | **Status**    |
-|:--------------|:--------------|
-|Searching for a document| Beta |
-|Searching for a folder  | Beta |
-|Searching for a task    | Beta |
-|Query Language          | Beta |
-
 # Operations #
 
 ## Searching for documents ##
