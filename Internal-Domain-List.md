@@ -2,10 +2,6 @@
 
 The Internal Domain List of a Company is used to classify which Members of the Company are considered Internal and External. External Members of a Company have reduced visibility of the Members of the Company when using Member Autocomplete.
 
-## Beta warning ##
-
-The Internal Domain List API is in Beta
-
 # Operations #
 
 ## Retrieving the Internal Domain List ##
