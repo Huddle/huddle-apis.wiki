@@ -2,16 +2,6 @@
 
 Workspaces always contains a DocumentLibrary [folder](Folder) that is the root folder from which you can create new [documents](Document) or [folders](Folder).
 
-|  |
-|:-|
-
-# Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving a workspace|Beta        |
-|Retrieving a workspace calendar|Beta        |
-|Retrieving the pins for a workspace|Beta        |
-
 # Operations #
 
 ## Retrieving a Workspace ##
