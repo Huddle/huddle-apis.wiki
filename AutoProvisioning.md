@@ -2,10 +2,6 @@
 
 This is a proposed API specification and is not currently implemented.
 
-## Beta warning ##
-
-The provisioning flow is in Beta
-
 |  |
 |:-|
 
