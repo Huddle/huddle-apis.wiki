@@ -1,5 +1,4 @@
-|  |
-|:-|
+
 
 # Range Requests #
 

@@ -4,13 +4,12 @@ The VersionHistory resource represents the collection of the [versions](Document
 
 Individual versions adhere to the [documentVersion](DocumentVersion) schema.
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving a document version history|Beta        |
+| **Operation** |
+|:--------------|
+|Retrieving a document version history|
 
 # Operations #
 

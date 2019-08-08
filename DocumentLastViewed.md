@@ -1,11 +1,11 @@
 # Summary #
 
-When a user views a document, the view is recorded in the documents activity trail.  This API allows users to determine which version they last viewed of a document.  If they have the Difference feature enabled, they will receive a difference link that will allow them to view the changes.   
+When a user views a document, the view is recorded in the documents activity trail.  This API allows users to determine which version they last viewed of a document.  If they have the Difference feature enabled, they will receive a difference link that will allow them to view the changes.
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Get last viewed |Beta        |
+| **Operation** |
+|:--------------|
+|Get last viewed |
 
 # Operations #
 
@@ -17,7 +17,7 @@ If the user has never viewed a version of this document they will receive a 204 
 
 If the user does not have access to the document they will receive the standard document 403 FORBIDDEN response.
 
-If the document is deleted, they will receive the standard document 410 GONE response. 
+If the document is deleted, they will receive the standard document 410 GONE response.
 
 #### Json Example ####
 

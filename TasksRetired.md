@@ -4,12 +4,11 @@ Tasks represent work items to be completed by an arbitary set of assignees.
 
 This documentation is around the Classic API See [Classic](Classic) which has been retired for Tasks in favour of the functionality documented in [Task](Task)
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
+| **Operation** |
+|:--------------|
 |Get a list of Tasks|Retired     |
 |Update Task    |Retired     |
 
@@ -26,20 +25,20 @@ Host: api.huddle.net
 ```
 ### Example Response ###
 ```
-{ "Data" : [ 
+{ "Data" : [
     { "AssignedTo" : { "Users" : [ { "Id" : 123, "Name" : "james", "Team" : "Test team", "TeamId" : 123 } ] },
-      "Attachment" : { "ApplicationUrl" : "/workspace/document/123?workspaceid=123&directoryid=123", "ApprovalUrl" : "/workspace/document/123?workspaceid=123&directoryid=123&action=approve", 
-      "Description" : "", 
-      "FileName" : "Notes", "Id" : 123, "Title" : "Notes", "Url" : "files/123" }, 
-      "CompletedBy" : null, "CompletedDate " : null, 
-      "CreatedDate" : { "Day" : 3, "FormattedDate" : "03/06/2009 10:26",     "Hour" : 10, "Minute" : 26, "Month" : 6, "Year" : 2009 }, 
-      "Description" : "", 
-      "DueDate" : { "Day" : 3, "FormattedDate" : "03/06/2009 00:00", "Hour" : 0, "Minute" : 0, "Month" : 6, "Year" : 2009 }, 
-      "Id" : 123, "IsApproval" : false, "Status" : "Upcoming", 
-      "Title" : "File Attachment", "Uri" : "/huddleworkspace/task.aspx?workspaceid=123&taskid=123", "WorkspaceId" : 123, 
-      "WorkspaceName" :    "Tasks" } ], 
-"Error" : null, 
-"Success" : true 
+      "Attachment" : { "ApplicationUrl" : "/workspace/document/123?workspaceid=123&directoryid=123", "ApprovalUrl" : "/workspace/document/123?workspaceid=123&directoryid=123&action=approve",
+      "Description" : "",
+      "FileName" : "Notes", "Id" : 123, "Title" : "Notes", "Url" : "files/123" },
+      "CompletedBy" : null, "CompletedDate " : null,
+      "CreatedDate" : { "Day" : 3, "FormattedDate" : "03/06/2009 10:26",     "Hour" : 10, "Minute" : 26, "Month" : 6, "Year" : 2009 },
+      "Description" : "",
+      "DueDate" : { "Day" : 3, "FormattedDate" : "03/06/2009 00:00", "Hour" : 0, "Minute" : 0, "Month" : 6, "Year" : 2009 },
+      "Id" : 123, "IsApproval" : false, "Status" : "Upcoming",
+      "Title" : "File Attachment", "Uri" : "/huddleworkspace/task.aspx?workspaceid=123&taskid=123", "WorkspaceId" : 123,
+      "WorkspaceName" :    "Tasks" } ],
+"Error" : null,
+"Success" : true
 }
 ```
 

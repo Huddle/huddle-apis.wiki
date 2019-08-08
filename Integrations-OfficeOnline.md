@@ -1,4 +1,4 @@
-## Office Online Integration  - Beta
+## Office Online Integration
 Huddle provides an integration with Office Online, which allows users to view and edit content stored in Huddle in the Office Online application.
 
 If enabled by the account, the Office Online integration element will be returned with the response.  In the links collection of this element, there will be one with the @rel value `integration`.  This end point lets you know which specific actions you can perform in Office Online.
@@ -35,15 +35,15 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
     "links": [
-        { 
+        {
             "rel": "view-session",
             "href": "..."
         },
-        { 
+        {
             "rel": "edit-session",
             "href": "..."
         },
-        { 
+        {
             "rel": "leave-session",
             "href": "..."
         }
@@ -96,11 +96,11 @@ Location: .../officeOnline/integration/123/edit-session
 ```json
 {
     "links": [
-        { 
+        {
             "rel": "editor-src",
             "href": "..."
         },
-        { 
+        {
             "rel": "leave-session",
             "href": "..."
         }
@@ -135,7 +135,7 @@ Location: .../officeOnline/integration/123/view-session
 ```json
 {
     "links": [
-        { 
+        {
             "rel": "editor-src",
             "href": "..."
         }

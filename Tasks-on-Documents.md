@@ -6,15 +6,15 @@ APIs to return Tasks for a document, where that document has been attached to th
 
 ## Status
 
-| **Operation**                                                                      | **Status** |
-|:-----------------------------------------------------------------------------------|:-----------|
-|[Retrieve the to-do collection for attached document](#retrieve-to-do-for-document) |      Alpha |
-|[Create a to-do and attach the document](#create-to-do-against-document)            |      Alpha |
-|[Delete a to-do against the document](#delete-to-do-against-document)               |      Alpha |
+| **Operation**                                                                      |
+|:-----------------------------------------------------------------------------------|
+|[Retrieve the to-do collection for attached document](#retrieve-to-do-for-document) |
+|[Create a to-do and attach the document](#create-to-do-against-document)            |
+|[Delete a to-do against the document](#delete-to-do-against-document)               |
 
 ## Operations
 
-### Retrieve To-dos attached Document 
+### Retrieve To-dos attached Document
 
 This endpoint returns the title, description, assignments, status, start and due dates for all To-do Tasks that have been created for a [Document](Document).
 

@@ -1,5 +1,4 @@
-|  |
-|:-|
+
 
 # Summary #
 It is possible to assign a document to one or more users ("assignees") for approval. The Approvals resource represents a read-only collection of approval information.

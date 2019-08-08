@@ -7,22 +7,22 @@ Folders in Huddle are conceptually similar to folders on a hard drive in that fo
 [Access controls](BasicConcepts#AccessControlEntries) can be set on a folder to allow different groups of people to read, write, and delete those documents.
 
 # Status #
-| **Operation**                         | **Status** |
-|:--------------------------------------|:-----------|
-| [Retrieving a folder](#retrieving-a-folder) | Live |
-| [Retrieving a root folder](#retrieving-a-root-folder) | Live |
-| [Retrieving a folder using paging](#retrieving-a-folder-using-paging) | Live |
-| [Folder locking](#folder-locking) | Beta |
-| [Creating a document](#creating-a-document) | Live |
-| [Deleting a folder](#deleting-a-folder) | Live |
-| [Restoring a folder](#restoring-a-folder) | Live |
-| [Updating folder title and description](#updating-folder-title-and-description) | Live |
-| [Creating a subfolder](#creating-a-subfolder) | Live |
-| [Moving a folder](#moving-a-folder) | Live |
-| [Sharing a folder](#sharing-a-folder) | Live |
-| [Copying a folder](#copying-a-folder) | Live |
-| [Uploading an archive](#uploading-an-archive) | Live |
-| [Exporting a folder](#exporting-a-folder)| Beta |
+| **Operation**                         |
+|:--------------------------------------|
+| [Retrieving a folder](#retrieving-a-folder) |
+| [Retrieving a root folder](#retrieving-a-root-folder) |
+| [Retrieving a folder using paging](#retrieving-a-folder-using-paging) |
+| [Folder locking](#folder-locking) |
+| [Creating a document](#creating-a-document) |
+| [Deleting a folder](#deleting-a-folder) |
+| [Restoring a folder](#restoring-a-folder) |
+| [Updating folder title and description](#updating-folder-title-and-description) |
+| [Creating a subfolder](#creating-a-subfolder) |
+| [Moving a folder](#moving-a-folder) |
+| [Sharing a folder](#sharing-a-folder) |
+| [Copying a folder](#copying-a-folder) |
+| [Uploading an archive](#uploading-an-archive) |
+| [Exporting a folder](#exporting-a-folder)|
 
 # Operations #
 
@@ -342,7 +342,7 @@ Location: http://api.huddle.net/documents/83847
 ```
 ```xml
 <document xmlns="https://schema.huddle.net/2011/02/"
-          title="TPS report May 2010" description="relentlessly mundane and enervating.">   
+          title="TPS report May 2010" description="relentlessly mundane and enervating.">
   <link rel="self" href="..." />
       ... other document elements ...
 </document>
@@ -361,7 +361,7 @@ Location: http://api.huddle.net/documents/83847
 		<Message>The folder already contains a file with this title</Message>
 	</ErrorMessages>
 	<ErrorCode>Conflict</ErrorCode>
-	<Links>   
+	<Links>
 		<link rel="self" href="..." />
 		<link rel="create-version" href="..." />
 	</Links>
@@ -994,7 +994,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="delete" href="..." />
   <link rel="bulk-delete" href="..." />
   <link rel="bulk-move" href="..." />
-  <link rel="edit" href="..." />  
+  <link rel="edit" href="..." />
   <link rel="create-folder" href="..." />
   <link rel="create-document" href="..." />
   <link rel="share" href="..." />
@@ -1014,7 +1014,7 @@ Content-Type: application/vnd.huddle.data+xml
   </folders>
   <documents>
     <document title="Felix and Herbert" description="My pets">
-      <link rel="self" href="..." />  
+      <link rel="self" href="..." />
       ... other document elements ...
     </document>
   </documents>

@@ -2,14 +2,13 @@
 
 The Members Autocomplete API provides a list of Members filtered by a query. It is intended for fast-feedback as-you-type scenarios.
 
-|  |
-|:-|
+
 
 
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
+| **Operation** |
+|:--------------|
 |Autocomplete Members|200         |
 
 # Operations #

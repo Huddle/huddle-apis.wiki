@@ -2,15 +2,7 @@
 
 Members represent a member of a Company within Huddle.
 
-## Beta warning ##
-
-The Member API is in Beta
-
-|  |
-|:-|
-
 # Operations #
-
 
 ---
 
@@ -101,7 +93,7 @@ Content-Type: application/vnd.huddle.data+xml
 <member>
   <link rel="self" href="..." />
   <link rel="parent" href="..."/>
-  
+
   <firstName>Andy</firstName>
   <lastName>McLoughlin</lastName>
   <company>Huddle</company>

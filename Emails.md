@@ -4,8 +4,7 @@ In addition to wildcard emails for the SAML partner, individual emails can be ad
 
 Currently this endpoint can only be consumed with admin permissions.
 
-|  |
-|:-|
+
 
 # Operations #
 ## Creating new email address within partner ##

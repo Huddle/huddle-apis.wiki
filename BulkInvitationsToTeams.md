@@ -2,13 +2,6 @@
 
 The Invitations API is a representation of Invitations to a Team within Huddle.
 
-## Beta warning ##
-
-The Invitations API is in Beta
-
-|  |
-|:-|
-
 # Operations #
 
 ## Create Invitation(s) ##
@@ -77,7 +70,7 @@ HTTP/1.1 202 Accepted
         <link rel="profile" href="..." />
         <link rel="summary" href="..." />
         <link rel="companyManager" href="..." />
-      </links>  
+      </links>
       <firstName>Existing</firstName>
       <lastName>User</lastName>
       <displayName>Existing User</displayName>

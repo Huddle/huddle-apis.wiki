@@ -4,8 +4,7 @@ Documents that have been made public can be aggregated under the company that pu
 
 To publish or unpublish a document, please refer to the [PublishDocument](PublishDocument) page.
 
-|  |
-|:-|
+
 
 
 ---
@@ -44,7 +43,7 @@ Content-Type: application/vnd.huddle.data+xml
 		<link rel="self" href="..." />
 		<link rel="avatar" href="..." type="image/jpg" />
 		<link rel="alternate" href="..." type="text/html" />
-	</actor>			
+	</actor>
 	<documentVersion title="My amazing document is amazing">
 		<link rel="self" href="..." />
 		<link rel="parent" href="..." />
@@ -109,7 +108,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 				<link rel="self" href="..." />
 			        <link rel="avatar" href="..." type="image/jpg" />
 			        <link rel="alternate" href="..." type="text/html" />
-			</actor>			
+			</actor>
 			<documentVersion title="My amazing document is amazing">
 				<link rel="self" href="..." />
 				<link rel="parent" href="..." />
@@ -134,7 +133,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 			        <link rel="avatar" href="..." type="image/jpg" />
 			        <link rel="alternate" href="..." type="text/html" />
 			</actor>
-	
+
 			<documentVersion title="My everyday document is dull">
 				<link rel="self" href="..." />
 				<link rel="parent" href="..." />
@@ -225,7 +224,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 				<link rel="self" href="..." />
 			        <link rel="avatar" href="..." type="image/jpg" />
 			        <link rel="alternate" href="..." type="text/html" />
-			</actor>			
+			</actor>
 			<documentVersion title="My amazing document is amazing">
 				<link rel="self" href="..." />
 				<link rel="parent" href="..." />
@@ -249,7 +248,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 			        <link rel="avatar" href="..." type="image/jpg" />
 			        <link rel="alternate" href="..." type="text/html" />
 			</actor>
-	
+
 			<documentVersion title="My everyday document is dull">
 				<link rel="self" href="..." />
 				<link rel="parent" href="..." />

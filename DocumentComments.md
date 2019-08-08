@@ -2,12 +2,11 @@
 
 The DocumentComments resource represents the collection of comments for a specific [document](Document) resource.
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
+| **Operation** |
+|:--------------|
 |Retrieving document comments|Live        |
 |Creating a new comment|Live        |
 
@@ -39,7 +38,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="self" href="documents/123/comments" />
   <link rel="parent" href="documents/123" />
   <link rel="create" href="..." />
-  
+
   <comments>
     <comment>
       <link rel="self" href="documents/123/comments/987" />
@@ -52,7 +51,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
+      </actor>
     </comment>
 
     <comment>
@@ -65,7 +64,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>     
+      </actor>
     </comment>
 
   </comments>
@@ -142,7 +141,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>     
+      </actor>
     </comment>
 
   </comments>
@@ -152,7 +151,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ### Mentioning Users and Teams within Comments ###
 
-It is also possible to mention specific users, teams and everyone within a workspace within the comment. Those that have been mentioned will receive a notification. 
+It is also possible to mention specific users, teams and everyone within a workspace within the comment. Those that have been mentioned will receive a notification.
 
 Only users that have read access to the document will be notified of the comment.  The mentioned users will only receive be notified about this comment.  They will not be added to the subscribers list from this action.
 
@@ -170,7 +169,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 <comment>
    <content>
-     Hey [John Smith](https://my.huddle.net/apigateway/users/111), This is a comment 
+     Hey [John Smith](https://my.huddle.net/apigateway/users/111), This is a comment
      for the document.  This will be owned by [Team A](https://my.huddle.net/apigateway/teams/222).
   </content>
 </comment>
@@ -211,14 +210,14 @@ Content-Type: application/vnd.huddle.data+xml
 			<link rel="self" href="..." />
 			<link rel="avatar" href="..." type="image/jpg" />
 			<link rel="alternate" href="..." type="text/html" />
-		  </actor>	  
+		  </actor>
 		<actor name="John Smith" email="john.smith@example.com" rel="mentioned">
 			<link rel="self" href="..." />
 			<link rel="avatar" href="..." type="image/jpg" />
 			<link rel="alternate" href="..." type="text/html" />
-		</actor>        
+		</actor>
 	  </actors>
-	  
+
     </comment>
 
     <comment>
@@ -231,7 +230,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>     
+      </actor>
     </comment>
 
   </comments>
@@ -299,7 +298,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
       </actor>
-	  
+
     </comment>
 
   </comments>

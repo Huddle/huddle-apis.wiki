@@ -2,13 +2,12 @@
 
 Locks are resources attached to a [document](Document) that indicate that the document has been placed in a read-only state by a [user](Actor). The Locks resource represents a read-only collection of lock information.
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving locks by owner|Beta        |
+| **Operation** |
+|:--------------|
+|Retrieving locks by owner|
 
 # Operations #
 
@@ -47,8 +46,8 @@ Content-Type: application/vnd.huddle.data+xml
          <workspace title="Don't Edit My Cats">
 	    <link rel="self" href="/workspaces/555" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
-         </workspace>	
-      </document>  
+         </workspace>
+      </document>
    </lock>
    <lock>
      <link rel="self" href="/files/documents/322/lock" />
@@ -60,8 +59,8 @@ Content-Type: application/vnd.huddle.data+xml
          <workspace title="More Cat Pictures">
 	    <link rel="self" href="/workspaces/444" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/444" />
-         </workspace>	
-     </document>  
+         </workspace>
+     </document>
    </lock>
 </locks>
 ```
@@ -100,7 +99,7 @@ document = element h:document {
   attribute title {xsd:string},
   attribute content-type {xsd:string},
   link+,
-  workspace 
+  workspace
 }
 
 workspace = element h:workspace{

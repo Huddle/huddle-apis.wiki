@@ -4,8 +4,7 @@ This classic API provides functionality for retrieving the quota for a users.
 
 Quotas is a Classic API See [Classic](Classic)
 
-|  |
-|:-|
+
 
 # Operations #
 
@@ -20,25 +19,25 @@ GET https://api.huddle.net/v1/json/quotas
 This call gets the news for the authenticated user
 ### Example Response ###
 ```
-{"Data": { 
-    "FileSpace": { 
-        "Maximum":2684354560, 
-        "PercentageFree":99, 
-        "PercentageUsed":1, 
-        "Used":496837 }, 
-    "Workspaces":{ 
-        "Maximum":5, 
-        "PercentageFree":80, 
-        "PercentageUsed":20, 
+{"Data": {
+    "FileSpace": {
+        "Maximum":2684354560,
+        "PercentageFree":99,
+        "PercentageUsed":1,
+        "Used":496837 },
+    "Workspaces":{
+        "Maximum":5,
+        "PercentageFree":80,
+        "PercentageUsed":20,
         "Used":1 }
-    }, 
-   "Licences":{ 
-         "Maximum":2, 
-         "PercentageFree":50, 
-         "PercentageUsed":50, 
+    },
+   "Licences":{
+         "Maximum":2,
+         "PercentageFree":50,
+         "PercentageUsed":50,
          "Used":1 }
-    }, 
-"Error":null, 
+    },
+"Error":null,
 "Success":true }
 ```
 # Error Codes #

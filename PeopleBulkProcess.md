@@ -1,13 +1,12 @@
 # Summary #
 This resource enables operations to be performed against multiple resources in a single request.
 
-|  |
-|:-|
+
 
 # Status #
-|Operation|Status|
-|:--------|:-----|
-|Bulk Delete|Beta  |
+|Operation|
+|:--------|
+|Bulk Delete|
 
 # Operations #
 ## Bulk Delete ##
@@ -31,8 +30,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```
 <bulkDelete>
-   <link rel="member" href=".../people/companies/42/members/123" />    
-   <link rel="member" href=".../people/companies/42/members/456" />  
+   <link rel="member" href=".../people/companies/42/members/123" />
+   <link rel="member" href=".../people/companies/42/members/456" />
 </bulkDelete>
 ```
 #### Response ####

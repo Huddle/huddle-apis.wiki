@@ -1,11 +1,10 @@
 # Retrieving Document Content #
 
-|  |
-|:-|
+
 
 ## Status ##
-| **Operation** | **Status** |
-|:--------------|:-----------|
+| **Operation** |
+|:--------------|
 | Getting the raw content of a document | Live       |
 | Getting the content of a document in a different format | Draft      |
 
@@ -33,7 +32,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Response ####
 
 ```
-HTTP/1.1 200 OK 
+HTTP/1.1 200 OK
 Content-Type: text/plain
 Content-Length: 198
 Content-Disposition: attachment; filename="filename.txt"
@@ -41,7 +40,7 @@ Supported-Accept: text/plain, application/pdf
 Vary: Accept
 x-download-reason: file-preview
 
-Hello - this is the content of your text file. You uploaded it to Huddle to keep it safe and 
+Hello - this is the content of your text file. You uploaded it to Huddle to keep it safe and
 secure, but now it has been used in an API example by a bad developer and so everybody can see it. Oh no!
 ```
 
@@ -86,12 +85,12 @@ If conversion to the requested MIME type is not supported for your document, the
 
 Specifying a MIME type equal to that of the originally uploaded document is equivalent to specifying no MIME type at all (it will return the original content).
 
-[Alpha stage] In addition to requesting the converted document via the accept header the client can also use the query string parameter 'mimetype'. This is useful in browser interactions which are unable to send headers.
+ In addition to requesting the converted document via the accept header the client can also use the query string parameter 'mimetype'. This is useful in browser interactions which are unable to send headers.
 
 You can retrieve the supported MIME types with the HEAD request. The mime type can also be specified on the accept header, or as a query string parameter which return 200 if the content is available or 202 if the file needs to be converted.
 
 ### Example: retrieving the supported MIME types ###
- 
+
 #### Request  ####
 ```http
 HEAD .../content HTTP/1.1
@@ -101,7 +100,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Response ####
 
 ```http
-HTTP/1.1 200 OK 
+HTTP/1.1 200 OK
 Content-Type: application/pdf
 Content-Length: 198
 Content-Disposition: attachment; filename="filename.pdf"
@@ -110,7 +109,7 @@ Vary: Accept
 ```
 
 ### Example: checking if the content for a particular MIME type is ready ###
- 
+
 #### Request (QS)  ####
 ```http
 HEAD .../content?mimetype=application%2Fmsword HTTP/1.1
@@ -127,7 +126,7 @@ Accept: application%2Fmsword
 #### Response available ####
 
 ```http
-HTTP/1.1 200 OK 
+HTTP/1.1 200 OK
 Content-Type: application/msword
 Content-Length: 198
 Content-Disposition: attachment; filename="filename.pdf"
@@ -138,7 +137,7 @@ Vary: Accept
 #### Response requires conversion ####
 
 ```http
-HTTP/1.1 202 OK 
+HTTP/1.1 202 OK
 Content-Type: application/msword
 Content-Length: 198
 Content-Disposition: attachment; filename="filename.pdf"
@@ -156,7 +155,7 @@ Client                            Server
   |     Accept: application/pdf        |
   |               OR                   |
   |               GET                  |
-  | content?mimetype=application%2Fpdf | 
+  | content?mimetype=application%2Fpdf |
   | ------------------------------>    |
   |                                    |
   | <------------------------------    |
@@ -172,7 +171,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/pdf
 ```
 
-#### Request (via query string)[Alpha] ####
+#### Request (via query string) ####
 ```http
 GET .../content?mimetype=application%2Fpdf HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -181,7 +180,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Response ####
 
 ```http
-HTTP/1.1 200 OK 
+HTTP/1.1 200 OK
 Content-Type: application/pdf
 Content-Length: 198
 Content-Disposition: attachment; filename="filename.pdf"
@@ -204,7 +203,7 @@ Client                            Server
   |     Accept: application/pdf        |
   |               OR                   |
   |               GET                  |
-  | content?mimetype=application%2Fpdf | 
+  | content?mimetype=application%2Fpdf |
   | ------------------------------>    |
   |                                    |
   | <------------------------------    |
@@ -246,7 +245,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/pdf
 ```
 
-#### Request (via query string)[Alpha] ####
+#### Request (via query string) ####
 ```http
 GET .../content?mimetype=application%2Fpdf HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -255,7 +254,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 #### Response ####
 
 ```http
-HTTP/1.1 202 Accepted 
+HTTP/1.1 202 Accepted
 Location: .../versions/235253235/conversion/application%2Fpdf
 Supported-Accept: application/msword, text/plain, application/pdf
 Vary: Accept
@@ -321,7 +320,7 @@ Accept: application/pdf
 #### Response ####
 
 ```http
-HTTP/1.1 200 OK 
+HTTP/1.1 200 OK
 Content-Type: application/pdf
 Content-Length: 198
 Content-Disposition: attachment; filename="filename.pdf"
@@ -370,7 +369,7 @@ HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
 ```
 
-## Checking if a specific mime type is ready (Alpha) ##
+## Checking if a specific mime type is ready ##
 
 We can check if a document is readily available for download or it's necessary to perform the conversion step.
 
@@ -385,7 +384,7 @@ Accept: application/pdf
 
 ##### Document is available #####
 ```http
-HTTP/1.1 200 OK 
+HTTP/1.1 200 OK
 Content-Type: application/msword
 Content-Length: 198
 Content-Disposition: attachment; filename="filename.docx"
@@ -395,7 +394,7 @@ Vary: Accept
 
 ##### Document is requires conversion #####
 ```http
-HTTP/1.1 202 Accepted 
+HTTP/1.1 202 Accepted
 Content-Type: application/pdf
 Content-Length: 198
 Content-Disposition: attachment; filename="filename.pdf"

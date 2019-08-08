@@ -7,22 +7,19 @@ To add or remove attachments, once a task is created, see [Task Attachments](htt
 
 To add or remove comments, once a task is created, see [Task Comments](https://github.com/Huddle/huddle-apis/wiki/TaskComments).
 
-## Alpha warning ##
-The File Request API is in Alpha
-
 # Status #
-| **Operation**                                                   | **Status** |
-|:----------------------------------------------------------------|:-----------|
-| [Retrieve a file request](#retrieve-a-file-request)             |      Alpha |
-| [Retrieve all file requests in a workspace](#retrieve-all-file-requests-in-a-workspace) | Alpha |
-| [Retrieve all file requests for the current user](#retrieve-all-file-requests-for-the-current-user) | Alpha |
-| [Retrieve workspace task stats](#retrieve-workspace-task-stats) |      Alpha |
-| [Create a file request](#create-a-file-request)                 |      Alpha |
-| [Edit a file request](#edit-a-file-request)                     |      Alpha |
-| [Edit a To-Do](#edit-a-to-do)                                   |      Alpha |
-| [Update Task Status](#update-task-status)                       |      Alpha |
-| [Delete a file request](#delete-a-file-request)                 |      Alpha |
-| [Restore a file request](#restore-a-file-request)               |      Alpha |
+| **Operation**                                                   |
+|:----------------------------------------------------------------|
+| [Retrieve a file request](#retrieve-a-file-request)             |
+| [Retrieve all file requests in a workspace](#retrieve-all-file-requests-in-a-workspace) |
+| [Retrieve all file requests for the current user](#retrieve-all-file-requests-for-the-current-user) |
+| [Retrieve workspace task stats](#retrieve-workspace-task-stats) |
+| [Create a file request](#create-a-file-request)                 |
+| [Edit a file request](#edit-a-file-request)                     |
+| [Edit a To-Do](#edit-a-to-do)                                   |
+| [Update Task Status](#update-task-status)                       |
+| [Delete a file request](#delete-a-file-request)                 |
+| [Restore a file request](#restore-a-file-request)               |
 
 # Operations
 
@@ -213,7 +210,7 @@ Content-Type: application/json
       "created": "Thu, 18 May 2017 12:54:53 GMT",
       "updated": "Thu, 18 May 2017 12:54:53 GMT",
       "dueDate": "Thu, 18 May 2017 00:00:00 GMT",
-      "document": 
+      "document":
       {
         "title": "Image-tif-large",
         "contentType": "image/tiff",
@@ -221,7 +218,7 @@ Content-Type: application/json
            { "rel": "self", "href": "https://my.huddle.bb2/apigateway/files/documents/109961" },
            { "rel": "alternate", "href": "https://my.huddle.bb2/workspaces/120980/files/109961", "type": "text/html" }
          ],
-         "workspace": 
+         "workspace":
          {
            "title": "Rebel Alliance",
            "links": [
@@ -435,7 +432,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     [{
         "rel": "document",
         "href": "...",
-     }, 
+     },
      {
         "rel": "assignee",
         "href": "..."
@@ -580,7 +577,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   "title": "A new task",
   "status": "InProgress",
   "dueDate": "2009-06-15",
-  "links": 
+  "links":
     [{
         "rel": "destination-folder",
         "href": "..."

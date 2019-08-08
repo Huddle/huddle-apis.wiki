@@ -2,13 +2,12 @@
 
 Recommendations represent the list of recommended documents for a given user.
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving a list of recommended documents|Beta        |
+| **Operation** |
+|:--------------|
+|Retrieving a list of recommended documents|
 
 # Operations #
 
@@ -39,29 +38,29 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 <recommendations xmlns="http://schema.huddle.net/2011/02/">
    <link rel="self" href="..." />
-  
+
    <recommendation>
      <document title="..." description="...">
        <link rel="self" href="..." />
 
-       ... other document elements ...  
+       ... other document elements ...
      </document>
 
      <workspace title="...">
        <link rel="self" href="..." />
-     </workspace>  
+     </workspace>
 
    </recommendation>
    <recommendation>
      <document title="..." description="...">
        <link rel="self" href="..." />
 
-       ... other document elements ...  
+       ... other document elements ...
      </document>
 
      <workspace title="...">
        <link rel="self" href="..." />
-     </workspace>  
+     </workspace>
 
    </recommendation>
 </recommendations>
@@ -77,29 +76,29 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 <recommendations xmlns="http://schema.huddle.net/2011/02/">
    <link rel="self" href="..." />
-  
+
    <recommendation>
      <document title="..." description="...">
        <link rel="self" href="..." />
 
-       ... other document elements ...  
+       ... other document elements ...
      </document>
 
      <workspace title="...">
        <link rel="self" href="..." />
-     </workspace>  
+     </workspace>
 
    </recommendation>
    <recommendation>
      <document title="..." description="...">
        <link rel="self" href="..." />
 
-       ... other document elements ...  
+       ... other document elements ...
      </document>
 
      <workspace title="...">
        <link rel="self" href="..." />
-     </workspace>  
+     </workspace>
 
    </recommendation>
 </recommendations>

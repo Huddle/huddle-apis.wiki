@@ -2,13 +2,10 @@
 
 The DocumentVersion resource represents one distinct version of a [document](Document).
 
-|  |
-|:-|
-
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Delete a document version|Beta        |
+| **Operation** |
+|:--------------|
+|Delete a document version|
 
 # Operations #
 
@@ -46,12 +43,12 @@ Link: </documents/123>;rel="parent",</documents/123/versions>;rel="version-histo
   <link rel="self" href="..." />
   <link rel="delete" href="..." />
   <link rel="content" href="..." />
-    
+
   <actor name="Barry Potter" rel="last-edited-by">
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
   </actor>
-  
+
   <size>445645648</size>
   <version>2</version>
   <note>version note</note>

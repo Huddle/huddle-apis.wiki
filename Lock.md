@@ -2,16 +2,15 @@
 
 Locks are resources attached to a document so that users can control the actions taken on it.
 A locked [document](document) can only be edited by the participants of the lock.
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Locking a document|Draft        |
-|Releasing a lock|Draft        |
-|Retrieving a lock|Draft        |
-|Retrieving locks by owner|Beta        |
+| **Operation** |
+|:--------------|
+|Locking a document|
+|Releasing a lock|
+|Retrieving a lock|
+|Retrieving locks by owner|
 
 
 # Operations #
@@ -235,16 +234,16 @@ Similarly if the existing lock is `CoAuthoring` and the user request a `Exclusiv
 
 | **Case**                                                    | **Response Code** |
 |-------------------------------------------------------------|-------------------|
-| If the User is not Authorized                               |   `401`           |  
-| If the User is not allowed to take the lock on that document|   `403`           |  
-| Any data is malformed                                       |   `400`           |  
-| If the lockType is incompatible                             |   `409`           |  
+| If the User is not Authorized                               |   `401`           |
+| If the User is not allowed to take the lock on that document|   `403`           |
+| Any data is malformed                                       |   `400`           |
+| If the lockType is incompatible                             |   `409`           |
 
 ---
 ## Release a lock
 When a document is locked, the response will contain a representation of the lock in the body of the response.
 The lock element will contain a link with a @rel value of delete, which can be used to remove the user's lock on the document. The link for unlocking a document is also advertised within the lock element of a locked document response.
-If the document has an exclusive lock this would remove the lock on that document. If the document has a CoAuthoring lock then that user would removed from the participants of that lock. However if the document has a CoAuthoring lock and the user is the last participant of the lock, that lock is removed. 
+If the document has an exclusive lock this would remove the lock on that document. If the document has a CoAuthoring lock then that user would removed from the participants of that lock. However if the document has a CoAuthoring lock and the user is the last participant of the lock, that lock is removed.
 
 Example
 
@@ -274,7 +273,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="self" href="/documents/123/lock" />
   <link rel="delete" href="..." />
   <link rel="parent" href="..." />
-  
+
   <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
@@ -339,9 +338,9 @@ Content-Type: application/vnd.huddle.data+xml
 
 | **Case**                                                    | **Response Code** |
 |-------------------------------------------------------------|-------------------|
-| If the User is not Authorized                               |   `401`           |   
-| If the User is not a participant of the lock                |   `404`           |  
-| If the Lock has been released                               |   `410`           |  
+| If the User is not Authorized                               |   `401`           |
+| If the User is not a participant of the lock                |   `404`           |
+| If the Lock has been released                               |   `410`           |
 
 ---
 ## Retrieving a lock ##
@@ -488,13 +487,13 @@ Content-Type: application/vnd.huddle.data+xml
        <workspace title="Don't Edit My Cats">
          <link rel="self" href="/workspaces/555" />
          <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
-       </workspace>	
-     </document> 
+       </workspace>
+     </document>
      <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
        <link rel="self" href="..." />
        <link rel="avatar" href="..." type="image/jpg" />
        <link rel="alternate" href="..." type="text/html" />
-     </actor> 
+     </actor>
      <actor name="Peter Gibson" email="peter.gibson@example.com" rel="participant">
        <link rel="self" href="..." />
        <link rel="avatar" href="..." type="image/jpg" />
@@ -513,13 +512,13 @@ Content-Type: application/vnd.huddle.data+xml
          <workspace title="More Cat Pictures">
 	    <link rel="self" href="/workspaces/444" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/444" />
-         </workspace>	
-     </document>  
+         </workspace>
+     </document>
      <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
        <link rel="self" href="..." />
        <link rel="avatar" href="..." type="image/jpg" />
        <link rel="alternate" href="..." type="text/html" />
-     </actor> 
+     </actor>
      <lockType>Exclusive</lockType>
      <lockDate>2007-10-10T09:02:17Z</lockDate>
    </lock>

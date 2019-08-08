@@ -2,13 +2,12 @@
 
 It is possible for a user to request approval of a [Document](Document) resource from a set of specified assignees. The UserApprovals resource represents all the documents where the current authenticated user has an outstanding approval assignment.
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving user approvals|Beta        |
+| **Operation** |
+|:--------------|
+|Retrieving user approvals|
 
 # Operations #
 
@@ -37,11 +36,11 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="parent" href="users/123" />
 
   <documents>
-    
+
     <document xmlns="http://schema.huddle.net/2011/02/" title="doc 1.">
       <link rel="self" href="..." />
-   
-      ... other document elements ...      
+
+      ... other document elements ...
 
       <assignment>
         <link rel="self" href="..." />
@@ -50,16 +49,16 @@ Content-Type: application/vnd.huddle.data+xml
           <link rel="self" href="..." />
           <link rel="avatar" href="..." type="image/jpg" />
           <link rel="alternate" href="..." type="text/html" />
-        </actor>  
-        <status>Open</status>  
-        <created>2007-10-10T09:02:17Z</created>            
+        </actor>
+        <status>Open</status>
+        <created>2007-10-10T09:02:17Z</created>
       </assignment>
     </document>
     <document xmlns="http://schema.huddle.net/2011/02/" title="doc 2.">
       <link rel="self" href="..." />
 
-      ... other document elements ... 
-  
+      ... other document elements ...
+
       <assignment>
         <link rel="self" href="..." />
         <link rel="edit" href="..." />
@@ -67,9 +66,9 @@ Content-Type: application/vnd.huddle.data+xml
           <link rel="self" href="..." />
           <link rel="avatar" href="..." type="image/jpg" />
           <link rel="alternate" href="..." type="text/html" />
-        </actor>  
-        <status>Open</status>  
-        <created>2007-11-23T09:02:17Z</created>            
+        </actor>
+        <status>Open</status>
+        <created>2007-11-23T09:02:17Z</created>
       </assignment>
     </document>
 
@@ -94,12 +93,12 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="parent" href="users/123" />
 
   <documents>
-    
+
     <document xmlns="http://schema.huddle.net/2011/02/" title="doc 1.">
       <link rel="self" href="..." />
 
-      ... other document elements ...  
- 
+      ... other document elements ...
+
       <assignment>
         <link rel="self" href="..." />
         <link rel="edit" href="..." />
@@ -107,15 +106,15 @@ Content-Type: application/vnd.huddle.data+xml
           <link rel="self" href="..." />
           <link rel="avatar" href="..." type="image/jpg" />
           <link rel="alternate" href="..." type="text/html" />
-        </actor>  
-        <status>Open</status>  
-        <created>2007-10-10T09:02:17Z</created>            
+        </actor>
+        <status>Open</status>
+        <created>2007-10-10T09:02:17Z</created>
       </assignment>
     </document>
     <document xmlns="http://schema.huddle.net/2011/02/" title="doc 2.">
       <link rel="self" href="..." />
 
-      ... other document elements ...   
+      ... other document elements ...
 
       <assignment>
         <link rel="self" href="..." />
@@ -124,9 +123,9 @@ Content-Type: application/vnd.huddle.data+xml
           <link rel="self" href="..." />
           <link rel="avatar" href="..." type="image/jpg" />
           <link rel="alternate" href="..." type="text/html" />
-        </actor>  
-        <status>Open</status>  
-        <created>2007-11-23T09:02:17Z</created>            
+        </actor>
+        <status>Open</status>
+        <created>2007-11-23T09:02:17Z</created>
       </assignment>
     </document>
 

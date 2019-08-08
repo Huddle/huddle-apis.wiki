@@ -4,8 +4,7 @@ Workspaces are collaboration spaces for people, files, and projects within Huddl
 
 Workpspaces is a Classic API See [Classic](Classic) A newer Workspace API is available
 
-|  |
-|:-|
+
 
 # Operations #
 
@@ -30,17 +29,17 @@ GET https://{host}/v1/json/workspaces/{workspace-id}/whats-new
 ```
 ### Example Response ###
 ```
-{"Data": 
+{"Data":
    [{"DateAdded":{"Day":7,"Hour":10,"Minute":52,"Month":8,"Year":2008},
-   "Description":"test", 
+   "Description":"test",
    "DisplayName":"Test User for Whats new Ip Restriction test",
-   "TargetId":382720, 
+   "TargetId":382720,
    "TargetText":"I should appear in tests",
-   "Uri":null, 
-   "UserId":382694, 
-   "VersionNumber":1, 
-   "WorkspaceId":382713, 
-   "WorkspaceTitle":"Open workspace" }], 
+   "Uri":null,
+   "UserId":382694,
+   "VersionNumber":1,
+   "WorkspaceId":382713,
+   "WorkspaceTitle":"Open workspace" }],
 "Error":null,"
 Success":true}
 ```**
@@ -54,15 +53,15 @@ GET https://{host}/v1/json/workspaces
 ### Example Response ###
 ```
 {"Data":
-    [{ "Id":342758, 
-     "Title":"My Workspace", 
-     "StatusId":0, 
-     "StatusValue":"Active", 
-     "StatusDisplay":"Active", 
-     "UserId":20563, 
-     "Username":exampleuser, 
-     "DisplayName":"Example User",    
-     "LastAction":"\/Date(1225476059000+0000)\/"}],   
+    [{ "Id":342758,
+     "Title":"My Workspace",
+     "StatusId":0,
+     "StatusValue":"Active",
+     "StatusDisplay":"Active",
+     "UserId":20563,
+     "Username":exampleuser,
+     "DisplayName":"Example User",
+     "LastAction":"\/Date(1225476059000+0000)\/"}],
 "Error":null,
 "Success":true}
 ```

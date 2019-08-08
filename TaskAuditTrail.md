@@ -1,12 +1,9 @@
 # Summary
 
-## Alpha warning ##
-The Task Audit Trail API is in Alpha
-
 # Status #
-| **Operation**                                                   | **Status** |
-|:----------------------------------------------------------------|:-----------|
-| [Retrieve the audit trail for a task](#retrieve-the-audit-trail-for-a-task) | Alpha |
+| **Operation**                                                   |
+|:----------------------------------------------------------------|
+| [Retrieve the audit trail for a task](#retrieve-the-audit-trail-for-a-task) |
 
 # Operations
 

@@ -1,15 +1,13 @@
 # Summary
 Attachments are a way of associating a [Document](Document) with a [Task](FileRequest) and can be used to fufill a File Request.
-## Alpha warning ##
-The Task Attachments API is in Alpha
 
 # Status #
-| **Operation**                                                   | **Status** |
-|:----------------------------------------------------------------|:-----------|
-| [Retrieve an attachment](#retrieve-an-attachment) | Alpha |
-| [Retrieve all attachments on a task](#retrieve-all-attachments-on-a-task) | Alpha |
-| [Attach documents to a task](#attach-documents-to-a-task) | Alpha |
-| [Delete an attachment](#delete-an-attachment) | Alpha |
+| **Operation**                                                   |
+|:----------------------------------------------------------------|
+| [Retrieve an attachment](#retrieve-an-attachment) |
+| [Retrieve all attachments on a task](#retrieve-all-attachments-on-a-task) |
+| [Attach documents to a task](#attach-documents-to-a-task) |
+| [Delete an attachment](#delete-an-attachment) |
 
 
 # Operations

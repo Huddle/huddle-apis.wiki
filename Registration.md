@@ -4,12 +4,11 @@ Registrations represent activation requests for Huddle users.
 
 Registrations are a Classic API. See [Classic](Classic).
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
+| **Operation** |
+|:--------------|
 |Make a public registration request|Released    |
 |Make a trusted registration request|Released    |
 |Request the status of a registration request|Released    |

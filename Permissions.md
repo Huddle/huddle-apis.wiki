@@ -2,14 +2,13 @@
 
 Permissions represents the list of actions you can perform over a workspace, folder or document.
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieve permissions|Beta        |
-|Update permissions|Beta        |
+| **Operation** |
+|:--------------|
+|Retrieve permissions|
+|Update permissions|
 
 # Operations #
 
@@ -22,7 +21,7 @@ Two faux-teams are included in the response: Workspace Managers, and the Default
 ### Supported HTTP Headers ###
 
 | **Header** | **More Information** |
-|:-----------|:---------------------|
+|:---------------------|
 | If-Modified-Since | http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.25 |
 
 ### Example ###
@@ -62,7 +61,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
       </members>
     </team>
     <team title="team with no permissions" type="members">
-      <link rel="self" href="/teams/111" />     
+      <link rel="self" href="/teams/111" />
        <permissions/>
        <parentPermissions/>
        <members>
@@ -115,7 +114,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 
 start |= permissionsSet
 
-permissionsSet= element permissionsSet{ 
+permissionsSet= element permissionsSet{
 
   (link + | (
     link+,
@@ -169,7 +168,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       <link rel="self" href="/teams/22345" />
       <permissions>
       </permissions>
-    </team>  
+    </team>
   </permissionChange>
   <permissionChange cascade="true">
     <team title="teamC" type="members">
@@ -177,7 +176,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       <permissions>
         <permission type="Restricted" />
       </permissions>
-    </team>  
+    </team>
   </permissionChange>
 </permissionChanges>
 ```
@@ -312,7 +311,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```xml
 <permissionsUpdateResults>
   <link rel="self" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3/results" />
-  <teamResults teamId="111">  
+  <teamResults teamId="111">
     <processedSuccessfully>
       <folder title="Folder A">
         <link rel="self" href="..." />
@@ -320,7 +319,7 @@ Content-Type: application/vnd.huddle.data+xml
     </processedSuccessfully>
     <skipped />
   </teamResults>
-  <teamResults teamId="222">  
+  <teamResults teamId="222">
     <processedSuccessfully>
       <folder title="Folder A">
         <link rel="self" href="..." />

@@ -2,13 +2,6 @@
 
 Recent Items APIs provide the ability for a user to easily track Recent Items they have Viewed / worked on using any device. Any file, and can be listed, added to and removed and any device can add to the list.
 
-## Beta warning ##
-
-The Recent Items API is in Beta
-
-|  |
-|:-|
-
 # Operations #
 
 ## Retrieve a user's Recent Items ##

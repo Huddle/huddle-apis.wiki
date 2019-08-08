@@ -2,16 +2,13 @@
 
 It is possible for a user to request approval of a [Document](Document) resource from a set of specified assignees. The DocumentApprovals resource represents this collection of approval assignments for a given document.
 
-|  |
-|:-|
-
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving approvals for a document|Beta        |
-|Creating or updating a document approval|Beta        |
-|Updating document approval assignees|Beta        |
-|Updating document approval assignment status|Beta        |
+| **Operation** |
+|:--------------|
+|Retrieving approvals for a document|
+|Creating or updating a document approval|
+|Updating document approval assignees|
+|Updating document approval assignment status|
 
 # Operations #
 
@@ -40,24 +37,24 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="updateassigness" href="files/documents/123/approvals/updateassignees" />
   <link rel="approvalrequest" href="files/documents/123/approvals/request" />
   <link rel="parent" href="files/documents/123" />
-  
+
   <status>Open</status>
-  <dueDate>2007-10-10T09:02:17Z</dueDate>  
-  
+  <dueDate>2007-10-10T09:02:17Z</dueDate>
+
   <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
-  </actor>  
+  </actor>
 
   <assignments>
     <assignment>
-      <link rel="self" href="..." />     
+      <link rel="self" href="..." />
       <actor name="Peter Gibson" email="peter.gibson@example.com" rel="assignee">
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
+      </actor>
       <status>Complete</status>
       <created>2007-10-10T09:02:17Z</created>
       <completed>2007-10-10T09:02:17Z</completed>
@@ -70,9 +67,9 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
-      <status>Open</status>  
-      <created>2007-10-10T09:02:17Z</created>            
+      </actor>
+      <status>Open</status>
+      <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
 
@@ -114,18 +111,18 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="updateassigness" href="files/documents/123/approvals/updateassignees" />
   <link rel="approvalrequest" href="files/documents/123/approvals/request" />
   <link rel="parent" href="files/documents/123" />
-  
+
   <status>Open</status>
-  <dueDate>2007-10-10T09:02:17Z</dueDate>  
+  <dueDate>2007-10-10T09:02:17Z</dueDate>
 
   <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
-  </actor>  
+  </actor>
 
   <assignments>
     <assignment>
-      <link rel="self" href="..." />     
+      <link rel="self" href="..." />
       <actor name="Peter Gibson" email="peter.gibson@example.com" rel="assignee">
-      </actor>  
+      </actor>
       <status>Complete</status>
       <created>2007-10-10T09:02:17Z</created>
       <completed>2007-10-10T09:02:17Z</completed>
@@ -135,9 +132,9 @@ Content-Type: application/vnd.huddle.data+xml
       <link rel="self" href="..." />
       <link rel="edit" href="..." />
       <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="assignee">
-      </actor>  
-      <status>Open</status>  
-      <created>2007-10-10T09:02:17Z</created>            
+      </actor>
+      <status>Open</status>
+      <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
 
@@ -211,24 +208,24 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="updateassigness" href="files/documents/123/approvals/updateassignees" />
   <link rel="approvalrequest" href="files/documents/123/approvals/request" />
   <link rel="parent" href="files/documents/123" />
-  
+
   <status>Open</status>
-  <dueDate>2012-10-10T09:02:17Z</dueDate>  
+  <dueDate>2012-10-10T09:02:17Z</dueDate>
 
   <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
-  </actor>  
+  </actor>
 
   <assignments>
     <assignment>
-      <link rel="self" href="..." />     
+      <link rel="self" href="..." />
       <actor name="Peter Gibson" email="peter.gibson@example.com" rel="assignee">
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
+      </actor>
       <status>Complete</status>
       <created>2007-10-10T09:02:17Z</created>
       <completed>2007-10-10T09:02:17Z</completed>
@@ -241,9 +238,9 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
-      <status>Open</status>  
-      <created>2007-10-10T09:02:17Z</created>            
+      </actor>
+      <status>Open</status>
+      <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
 
@@ -252,7 +249,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ## Updating approval assignment status ##
 
-If the authenticated user has a document approval assignment, a link will be displayed on the relevant assignment with rel _edit_. POST to this URI to change the status of the assignment (A GET request for this _edit_ resource is not currently implemented). 
+If the authenticated user has a document approval assignment, a link will be displayed on the relevant assignment with rel _edit_. POST to this URI to change the status of the assignment (A GET request for this _edit_ resource is not currently implemented).
 
 ### Example ###
 
@@ -290,22 +287,22 @@ Content-Location : http://api.huddle.net/....
   <link rel="approvalrequest" href="documents/123/approvals/request" />
 
   <status>Open</status>
-  <dueDate>2007-10-10T09:02:17Z</dueDate>  
+  <dueDate>2007-10-10T09:02:17Z</dueDate>
 
   <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
-  </actor>  
+  </actor>
 
   <assignments>
     <assignment>
-      <link rel="self" href="..." />     
+      <link rel="self" href="..." />
       <actor name="Peter Gibson" email="peter.gibson@example.com" rel="assignee">
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
+      </actor>
       <status>Complete</status>
       <created>2007-10-10T09:02:17Z</created>
       <completed>2007-10-10T09:02:17Z</completed>
@@ -317,9 +314,9 @@ Content-Location : http://api.huddle.net/....
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
-      <status>Open</status>  
-      <created>2007-10-10T09:02:17Z</created>            
+      </actor>
+      <status>Open</status>
+      <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
 
@@ -344,13 +341,13 @@ Content-Location : http://api.huddle.net/....
   <link rel="approvalrequest" href="documents/123/approvals/request" />
 
   <status>Open</status>
-  <dueDate>2007-10-10T09:02:17Z</dueDate>  
+  <dueDate>2007-10-10T09:02:17Z</dueDate>
 
   <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
-  </actor>  
+  </actor>
 
   <assignments>
     <assignment>
@@ -359,10 +356,10 @@ Content-Location : http://api.huddle.net/....
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
+      </actor>
       <status>Complete</status>
       <created>2007-10-10T09:02:17Z</created>
-      <completed>2007-10-10T09:02:17Z</completed>      
+      <completed>2007-10-10T09:02:17Z</completed>
     </assignment>
 
     <assignment>
@@ -371,9 +368,9 @@ Content-Location : http://api.huddle.net/....
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
-      <status>Open</status>       
-      <created>2007-10-10T09:02:17Z</created>       
+      </actor>
+      <status>Open</status>
+      <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
 
@@ -395,7 +392,7 @@ Content-Location : http://api.huddle.net/....
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
-  </actor>  
+  </actor>
 
   <assignments>
     <assignment>
@@ -404,10 +401,10 @@ Content-Location : http://api.huddle.net/....
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
+      </actor>
       <status>Complete</status>
       <created>2007-10-10T09:02:17Z</created>
-      <completed>2007-10-10T09:02:17Z</completed>      
+      <completed>2007-10-10T09:02:17Z</completed>
     </assignment>
 
     <assignment>
@@ -416,9 +413,9 @@ Content-Location : http://api.huddle.net/....
         <link rel="self" href="..." type="text/html" />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
-      <status>Open</status>   
-      <created>2007-10-10T09:02:17Z</created>           
+      </actor>
+      <status>Open</status>
+      <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
 
@@ -435,13 +432,13 @@ Content-Location : http://api.huddle.net/....
   <link rel="approvalrequest" href="documents/123/approvals/request" />
 
   <status>Open</status>
-  <dueDate>2007-10-10T09:02:17Z</dueDate>  
+  <dueDate>2007-10-10T09:02:17Z</dueDate>
 
   <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
     <link rel="alternate" href="..." type="text/html" />
-  </actor>  
+  </actor>
 
   <assignments>
     <assignment>
@@ -450,10 +447,10 @@ Content-Location : http://api.huddle.net/....
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
+      </actor>
       <status>Complete</status>
       <created>2007-10-10T09:02:17Z</created>
-      <completed>2007-10-10T09:02:17Z</completed>      
+      <completed>2007-10-10T09:02:17Z</completed>
     </assignment>
 
     <assignment>
@@ -463,9 +460,9 @@ Content-Location : http://api.huddle.net/....
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor>  
-      <status>Open</status>       
-      <created>2007-10-10T09:02:17Z</created>       
+      </actor>
+      <status>Open</status>
+      <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
 
@@ -501,7 +498,7 @@ start = documentApprovals
 documentApprovals= element h:documentApprovals{
   link+,
   element h:status? {"Complete"|"Open"},
-  actor, 
+  actor,
   element h:dueDate? {xsd:dateTime},
   element h:assignments{assignment*}
 }

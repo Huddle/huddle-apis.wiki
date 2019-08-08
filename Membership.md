@@ -4,12 +4,11 @@ Members of a workspace are able to obtain the list of all the members of that wo
 
 The API to invite people to a workspace is a Classic API See [Classic](Classic)
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
+| **Operation** |
+|:--------------|
 |Get the list of workspace members|Released    |
 
 # Operations #

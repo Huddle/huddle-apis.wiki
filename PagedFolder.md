@@ -13,14 +13,13 @@ A paged folder allows consumers of the API to request a subset of the child item
 The link for a paged folder is advertised in the [Folder](Folder) response, with a `rel` value of `collection`. The collection for a parent folder is also advertised in the [Folder](Folder) and [Document](Document) responses, with a `rel` of `parent-collection`.
 
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
+| **Operation** |
+|:--------------|
 |General Operations on a Folder|Live        |
-|Retrieving a folder|Beta        |
+|Retrieving a folder|
 
 # Operations #
 
@@ -81,7 +80,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
     <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
       <link rel="self" href="..." />
       ... other actor elements...
-    </actor> 
+    </actor>
   </actors>
   <permissionsSummary>... see below ...</permissionsSummary>
   <ancestry>... see below ...</ancestry>
@@ -111,7 +110,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
       <prompt>Enter paging choices</prompt>
       <data>
         <parameter name="sortByFolderIndex" value="" />
-        <parameter name="groupByFolderIndex" value="0" /> 
+        <parameter name="groupByFolderIndex" value="0" />
         <parameter name="sortByDocumentIndex" value="" />
         <parameter name="groupByDocumentIndex" value="0" />
         <parameter name="size" value="50" />
@@ -284,8 +283,8 @@ The `<folder>` element will contain a `<permissionsSummary>` element
 </folder>
 ```
 
-The information returned includes a list of the teams which have permissions of some kind on the folder and what permissions these are. They do not include a list of members, with the exception of the **Workspace Managers** team. 
-The permissionsSummary attribute "restricted" is deprecated and should be ignored.  
+The information returned includes a list of the teams which have permissions of some kind on the folder and what permissions these are. They do not include a list of members, with the exception of the **Workspace Managers** team.
+The permissionsSummary attribute "restricted" is deprecated and should be ignored.
 
 A `self` link is also included as a link to the full [Permissions](Permissions) entity for the folder, which _does_ include the member list for each team.
 
@@ -395,7 +394,7 @@ The 'last' and 'first' links are not present if there is only a single page.
 |User does not have permission to folder|403 Forbidden|
 
 
-## Viewing as a particular team (BETA) ##
+## Viewing as a particular team ##
 Workspace Managers have the ability to request a view of the current folder with a particular team's permissions set applied.
 
 This returns a lightweight response, similar to the page folder get, but in a 'read-only' mode (i.e. write operation links are not returned), and without document data (as permissions apply to folders).  It is posible to navigate the folders in a similar view by using the 'as-team' links.

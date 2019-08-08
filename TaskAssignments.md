@@ -1,18 +1,14 @@
 # Summary
 Assignment of [Users](User) to [Tasks](FileRequest), can be used to indicate who should fulfill a File Request.
 
-## Alpha warning ##
-The Task Assignment API is in Alpha
-
-
 # Status #
-| **Operation**                                                   | **Status** |
-|:----------------------------------------------------------------|:-----------|
-| [Retrieve an assignment](#retrieve-an-assignment)                     | Alpha |
-| [Retrieve assignments for a task](#retrieve-assignments-for-a-task)   | Alpha |
-| [Add assignee(s) to a task](#add-assignees-to-a-task)                 | Alpha |
-| [Replacing assignees on a task](#replacing-assignees-on-a-task)         | Alpha |
-| [Un-assign task from user](#un-assign-task-from-user)                 | Alpha |
+| **Operation**                                                   |
+|:----------------------------------------------------------------|
+| [Retrieve an assignment](#retrieve-an-assignment)                     |
+| [Retrieve assignments for a task](#retrieve-assignments-for-a-task)   |
+| [Add assignee(s) to a task](#add-assignees-to-a-task)                 |
+| [Replacing assignees on a task](#replacing-assignees-on-a-task)         |
+| [Un-assign task from user](#un-assign-task-from-user)                 |
 
 
 # Operations
@@ -259,7 +255,7 @@ Location: /tasks/12345/assignments
 
 ## Replacing assignees on a task
 
-Replaces the current assignees with the new list of assignees which adds and removing existing assignees as needed. Assignees can be provided individually or from one or multiple teams. 
+Replaces the current assignees with the new list of assignees which adds and removing existing assignees as needed. Assignees can be provided individually or from one or multiple teams.
 
 ### Example
 #### JSON Request

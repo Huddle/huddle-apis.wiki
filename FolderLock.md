@@ -12,17 +12,17 @@ It is worth noting that this resource extends the [Lock](Lock) resource used for
 
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving a Lock|Beta      |
-|Unlocking a Folder|Beta     |
+| **Operation** |
+|:--------------|
+|Retrieving a Lock|
+|Unlocking a Folder|
 
 
 # Operations #
 
 ## Retrieving a Lock ##
-When a Folder is locked, the response will contain a representation of the lock in the body of the response. 
- 
+When a Folder is locked, the response will contain a representation of the lock in the body of the response.
+
 
 ```http
 GET /files/folders/12345 HTTP/1.1
@@ -109,9 +109,9 @@ The body of the response will be the Lock resource, which can be mined to unders
 You may choose to retry the operation in the belief that the locking operation will have completed and released the lock. This a valid approach, but be aware that operations that cascade over many folders such as a permissions change or deletion may hold the lock long enough that a retry will still fail, and your code should be prepared to eventually accept failure under those circumstances.
 
 ## Unlocking a Folder ##
-You should not need to remove a lock, it will be automatically deleted when the operation completes. 
+You should not need to remove a lock, it will be automatically deleted when the operation completes.
 
-In case of error, we provide a mechanism to force an unlock. 
+In case of error, we provide a mechanism to force an unlock.
 
 The lock element will contain a link with a @rel value of _delete_, which can be used to remove the lock.
 

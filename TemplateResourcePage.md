@@ -1,25 +1,24 @@
-## 
+##
 
 <RESOURCE\_NAME>
 
  ##
 
-A 
+A
 
 <RESOURCE\_NAME>
 
- element represents 
+ element represents
 
 <WHAT\_IS\_THIS\_RESOURCE>
 
 .
 
-|  |
-|:-|
+
 
 # Operations #
 
-## 
+##
 
 <RETRIEVE\_RESOURCE\_OPERATION>
 
@@ -63,29 +62,29 @@ The meanings of headers in this response are overloaded.
 
 | **Name** | **Definition** |
 |:---------|:---------------|
-| 
+|
 
 <HEADER\_1>
 
- | 
+ |
 
 <HEADER\_1\_DEFINITION>
 
  |
-| 
+|
 
 <HEADER\_2>
 
- | 
+ |
 
 <HEADER\_2\_DEFINITION>
 
  |
-| 
+|
 
 <HEADER\_3>
 
- | 
+ |
 
 <HEADER\_3\_DEFINITION>
 
@@ -99,7 +98,7 @@ The meanings of headers in this response are overloaded.
 
 ## Examples ##
 
-#### 
+####
 
 <RESOURCE\_CASE\_1>
 
@@ -110,7 +109,7 @@ The meanings of headers in this response are overloaded.
 ```
 
 
-#### 
+####
 
 <RESOURCE\_CASE\_2>
 
@@ -128,16 +127,16 @@ The meanings of headers in this response are overloaded.
 
 &lt;ATTRIBUTE&gt;
 
- | 
+ |
 
 <ATTRIBUTE\_DESCRIPTION>
 
  |
-| 
+|
 
 &lt;ELEMENT&gt;
 
- | 
+ |
 
 <ELEMENT\_DESCRIPTION>
 
@@ -147,11 +146,11 @@ The meanings of headers in this response are overloaded.
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| 
+|
 
 <LINK\_REL\_VALUE>
 
- | 
+ |
 
 <LINK\_DESCRIPTION>
 

@@ -3,7 +3,7 @@
 Huddle use HTTP Status Codes to inform you of the success or failure of an action. Individual resources might overload the meaning of a status code, but unless explicitly stated, these definitions are valid for all operations.
 
 | Status | Definition |
-|:-------|:-----------|
+|:-------|
 | 200 OK | We have processed your request and returned the data your asked for. |
 | 201 Created | We have processed your request and have created a new resource as a result. You will have a [Location header](HttpHeaders#Location) with the GETable URI of your new resource, and you should have a response containing your new resource |
 | 202 Accepted | We have processed your request, but there is additional work still to be done. You should have received a [Location header](HttpHeaders#Location) with a GETable URI where you can check for the status of your operation. |

@@ -2,13 +2,10 @@
 
 Friends represent a list of users that are in the same workspace(s) as the specified user.
 
-|  |
-|:-|
-
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving a friends list|Beta        |
+| **Operation** |
+|:--------------|
+|Retrieving a friends list|
 
 # Operations #
 
@@ -55,18 +52,18 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
      <link rel="self" href="..." />
      <link rel="alternate" type="text/html" href="..." />
      <link rel="avatar" type="image/jpg" href="..." />
-     <link rel="friends" href="..." />  
+     <link rel="friends" href="..." />
      <link rel="recommendations" href="..." />
-	
+
      <profile>
         <personal>
         <firstname>Ian</firstname>
         <lastname>Cooper</lastname>
         <displayname>Ian Cooper</displayname>
         <about>This is my bio</about>
-      </personal>  
-	  
-      <company name="Huddle" role="Senior developer"> 
+      </personal>
+
+      <company name="Huddle" role="Senior developer">
         <link rel="www" href="http://www.huddle.com" />
       </company>
 
@@ -74,10 +71,10 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
         <contact rel="mail" href="..." />
         <contact rel="telephone" href="..." />
         <contact rel="mobile" href="..." />
-        <contact rel="skype" href="..." />  	  
+        <contact rel="skype" href="..." />
         <contact rel="www" href="http://www.iancooper.name" />
       </contacts>
-    </profile>	
+    </profile>
   </user>
 </friends>
 ```
@@ -93,23 +90,23 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
 <friends xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="..." />
-  
+
   <user xmlns="http://schema.huddle.net/2011/02/">
     <link rel="self" href="..." />
     <link rel="alternate" type="text/html" href="..." />
     <link rel="avatar" type="image/jpg" href="..." />
-    <link rel="friends" href="..." />  
+    <link rel="friends" href="..." />
     <link rel="recommendations" href="..." />
-	
+
     <profile>
       <personal>
         <firstname>Ian</firstname>
         <lastname>Cooper</lastname>
         <displayname>Ian Cooper</displayname>
         <about>This is my bio</about>
-      </personal>  
-	  
-      <company name="Huddle" role="Senior developer"> 
+      </personal>
+
+      <company name="Huddle" role="Senior developer">
         <link rel="www" href="http://www.huddle.com" />
       </company>
 
@@ -117,10 +114,10 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
         <contact rel="mail" href="..." />
         <contact rel="telephone" href="..." />
         <contact rel="mobile" href="..." />
-        <contact rel="skype" href="..." />  	  
+        <contact rel="skype" href="..." />
         <contact rel="www" href="http://www.iancooper.name" />
       </contacts>
-    </profile>	
+    </profile>
   </user>
 </friends>
 ```
@@ -143,7 +140,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
 start = friends
 
-user = element h:user { 
+user = element h:user {
   link+,
   membership,
   profile
@@ -154,13 +151,13 @@ profile = element h:profile {
   personal,
   registration,
   company,
-  contacts    
+  contacts
 }
 
 company = element h:company {
   attribute name { xsd:string },
   attribute role { xsd:string },
-  link* 
+  link*
 }
 
 personal = element h:personal {

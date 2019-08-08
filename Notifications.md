@@ -3,11 +3,11 @@
 Notifications are alerts of changes to content in Huddle. These include such events as new comments being added to a Document a user has created, requests for approval, and Documents that an author chose to share with other users.
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Get Unseen Notification Status|Beta        |
-|Set Last Seen Notification|Beta        |
-|Get Notifications|Beta        |
+| **Operation** |
+|:--------------|
+|Get Unseen Notification Status|
+|Set Last Seen Notification|
+|Get Notifications|
 
 # Operations #
 
@@ -54,7 +54,7 @@ Last-Modified: Thu, 24 Apr 2013 11:15:22 GMT
 
 start = notifications
 
-notifications = element notifications {  
+notifications = element notifications {
 	link+,
 	element h:unseenCount {xsd:unsignedInt},
 	lastNotificationSeen,
@@ -207,7 +207,7 @@ namespace s = "http://www.ascc.net/xml/schematron"
 
 start = feed
 
-feed = element feed {  
+feed = element feed {
 	atomEntry,
 }
 

@@ -1,14 +1,14 @@
-# BETA Summary #
+# Summary #
 
-The DocumentComments resource represents the paged collection of comments for a specific document resource. Comments can have mentioned entities including users, teams and everyone. 
+The DocumentComments resource represents the paged collection of comments for a specific document resource. Comments can have mentioned entities including users, teams and everyone.
 
 ## Controlling Paging ##
 
-Keyset pagination is a continuous loading technique to perform pagination which is more performant on large datasets. On each request the client is provided with a subset of the comments with a set of links to help navigate to the next or previous set of data. Therefore the client never makes an unbounded call to the API and data can be retrieved incrementally which improves the user experience. 
+Keyset pagination is a continuous loading technique to perform pagination which is more performant on large datasets. On each request the client is provided with a subset of the comments with a set of links to help navigate to the next or previous set of data. Therefore the client never makes an unbounded call to the API and data can be retrieved incrementally which improves the user experience.
 
-The default paging for comments is to return the first 50 items sorted by its created date (with the most recent appearing first). The next and prev links are used to navigate through the pagination and bring the next/previous set of 50 comments. 
+The default paging for comments is to return the first 50 items sorted by its created date (with the most recent appearing first). The next and prev links are used to navigate through the pagination and bring the next/previous set of 50 comments.
 
-### Examples of pagination links ### 
+### Examples of pagination links ###
 | **Link** |**Description** |
 |:---------|:----------------|
 | `rel="self" href="../documents/123/pagedcomments?fromCommentId=147" ` | The current comment id is 147, this gets 50 comments from that id |
@@ -45,7 +45,7 @@ Content-Type: application/vnd.huddle.data+xml
 <documentComments xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="documents/123/pagedcomments" />
   <link rel="parent" href="documents/123" />
-  
+
   <collection>
     <links>
       <link rel="prev" href="..." />
@@ -55,19 +55,19 @@ Content-Type: application/vnd.huddle.data+xml
     <items>
       <comment>
         <link rel="self" href="documents/123/pagedcomments/987" />
-        <link rel="delete" href="documents/123/comments/987" />   
+        <link rel="delete" href="documents/123/comments/987" />
         <content>Hey Everyone and John Smith could you help Team Comments and Jim Taylor with their work</content>
            <created>2007-10-10T09:02:17Z</created>
         <version>12</version>
-        
+
         <actors>
           <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
             <link rel="self" href="..." />
             <link rel="avatar" href="..." type="image/jpg" />
             <link rel="alternate" href="..." type="text/html" />
-          </actor>    
-        </actors>           
-      </comment>    
+          </actor>
+        </actors>
+      </comment>
 
       <comment>
         <link rel="self" href="documents/123/comments/986" />
@@ -87,9 +87,9 @@ Content-Type: application/vnd.huddle.data+xml
     <query>
       <link href="documents/123/pagedcomments" rel="paging"/>
       <prompt>Enter paging choices</prompt>
-      <data>          
-        <parameter name="fromCommentId" value="147" />                  
-        <parameter name="size" value="50" />       
+      <data>
+        <parameter name="fromCommentId" value="147" />
+        <parameter name="size" value="50" />
       </data>
     </query>
   </queries>
@@ -101,7 +101,7 @@ Content-Type: application/vnd.huddle.data+xml
 ## @Mentions summary ##
 When retrieving the comments, a projection query string can be added to the request URL in order to obtain additional information about the @mentioned, users and teams. Without the project the content will contain plain text without the @mentioned metadata to do the necessary substitutions.
 
-The @mentions in the text are denoted by a unique identifier wrapped with square brackets. The identifiers are in the format of "resourcetype:resourceId" which the client will parse and search for the information with the list of actors or teams that is provided in the response. This provides greater flexiblity for the client to render or style the @mentions without changing the API response. 
+The @mentions in the text are denoted by a unique identifier wrapped with square brackets. The identifiers are in the format of "resourcetype:resourceId" which the client will parse and search for the information with the list of actors or teams that is provided in the response. This provides greater flexiblity for the client to render or style the @mentions without changing the API response.
 
 The alternate links for @mentions of everyone and teams are links to the teams page under the People tab.
 
@@ -126,9 +126,9 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```
 <documentComments xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/pagedcomments?projection=mentions" />  
+  <link rel="self" href="documents/123/pagedcomments?projection=mentions" />
   <link rel="parent" href="documents/123" />
-  
+
   <collection>
     <links>
       <link rel="prev" href="..." />
@@ -138,11 +138,11 @@ Content-Type: application/vnd.huddle.data+xml
     <items>
       <comment>
         <link rel="self" href="documents/123/pagedcomments/987" />
-        <link rel="delete" href="documents/123/comments/987" />   
-        <content>Hey [everyone:everyone] and [user:1] could you help [team:1] 
+        <link rel="delete" href="documents/123/comments/987" />
+        <content>Hey [everyone:everyone] and [user:1] could you help [team:1]
   and [user:2] with their work</content>
         <created>2007-10-10T09:02:17Z</created>
-        <version>12</version>      
+        <version>12</version>
         <contentsubstitutions>
              <mention>
                <type>user</type>
@@ -183,31 +183,31 @@ Content-Type: application/vnd.huddle.data+xml
           <link rel="self" href="..." />
           <link rel="avatar" href="..." type="image/jpg" />
           <link rel="alternate" href="..." type="text/html" />
-        </actor>           
-      </comment>    
+        </actor>
+      </comment>
 
       <comment>
         <link rel="self" href="documents/123/comments/986" />
         <content>This is another comment for the document</content>
         <created>2007-10-10T09:02:17Z</created>
         <version>12</version>
-    
+
         <actors>
           <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="owner">
             <link rel="self" href="..." />
             <link rel="avatar" href="..." type="image/jpg" />
             <link rel="alternate" href="..." type="text/html" />
           </actor>
-        </actors>   
+        </actors>
       </comment>
      </items>
      <queries>
       <query>
         <link href="documents/123/pagedcomments" rel="paging"/>
         <prompt>Enter paging choices</prompt>
-        <data>          
-          <parameter name="fromCommentId" value="147" />                  
-          <parameter name="size" value="50" />                  
+        <data>
+          <parameter name="fromCommentId" value="147" />
+          <parameter name="size" value="50" />
         </data>
       </query>
     </queries>

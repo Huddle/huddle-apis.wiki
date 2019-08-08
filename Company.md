@@ -1,7 +1,6 @@
 # Summary #
 The Company API is a representation of Companies within Huddle.
-## Beta warning ##
-The Company API is in Beta
+
 # Operations #
 ## Retrieve a given company ##
 
@@ -29,7 +28,7 @@ Content-Type: application/xml
   <link rel="members" href="..." />
   <link rel="members-search" ..." />
   <link rel="members-export" href="..." />
-  <link rel="businessUnits" href="..." /> 
+  <link rel="businessUnits" href="..." />
   <link rel="workspaces" href="..." />
   <link rel="workspaces-export" href="..." />
   <link rel="managers" href="..." />
@@ -115,7 +114,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="self" href="people/companies/123" />
   <link rel="members" href="people/companies/123/members" />
   <link rel="members-search" href="people/companies/123/members/search" />
-  <link rel="businessunits" href="people/companies/123/businessunits" /> 
+  <link rel="businessunits" href="people/companies/123/businessunits" />
   <link rel="workspaces" href="people/companies/123/workspaces" />
   <link rel="managers" href="people/companies/123/managers" />
   <link rel="bulk-delete" href="people/companies/123/bulkdelete" />
@@ -130,7 +129,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="self" href="people/companies/987" />
   <link rel="members" href="people/companies/987/members" />
   <link rel="members-search" href="people/companies/987/members/search" />
-  <link rel="businessunits" href="people/companies/987/businessunits" /> 
+  <link rel="businessunits" href="people/companies/987/businessunits" />
   <link rel="workspaces" href="people/companies/987/workspaces" />
   <link rel="managers" href="people/companies/987/managers" />
   <link rel="bulk-delete" href="people/companies/987/bulkdelete" />
@@ -195,12 +194,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       },{
         "rel" : "whitelist",
         "href" : "people/companies/123/whitelist"
-      },{ 
-        "rel": "edit", 
+      },{
+        "rel": "edit",
         "href": "..."
-      },{ 
-        "rel": "internal-domains", 
-        "href": "..." 
+      },{
+        "rel": "internal-domains",
+        "href": "..."
       }],
       "name" : "Huddle"
     },{
@@ -231,15 +230,15 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       },{
         "rel" : "whitelist",
         "href" : "people/companies/987/whitelist"
-      },{ 
-        "rel": "edit", 
+      },{
+        "rel": "edit",
         "href": "..."
-      },{ 
-        "rel": "internal-domains", 
-        "href": "..." 
-      }],{ 
-        "rel": "settings", 
-        "href": "..." 
+      },{
+        "rel": "internal-domains",
+        "href": "..."
+      }],{
+        "rel": "settings",
+        "href": "..."
       }]
       "name" : "AnotherCompany"
     }]

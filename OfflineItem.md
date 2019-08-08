@@ -2,17 +2,6 @@
 
 Offline items reference documents that a user has selected to be easily accessible and selected to be available offline, and can be listed, added to and removed.
 
-## Proposal warning ##
-
-This is a proposed API specification and is not currently implemented.
-
-## Beta warning ##
-
-The offline items API is in Beta
-
-|  |
-|:-|
-
 # Operations #
 
 ## Retrieve a user's offline items ##
@@ -63,14 +52,14 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
     <target>
       <document title="TPS Report May 2010" description="relentlessly mundane and enervating" mimetype="application/pdf" extension="pdf">
         <link rel="extension" href="..." />>
-        <link rel="self" href="..." />    
-        <link rel="content" href="..." title="..." type="..." />      
-        <link rel="version-history" href="..." />      
+        <link rel="self" href="..." />
+        <link rel="content" href="..." title="..." type="..." />
+        <link rel="version-history" href="..." />
         <link rel="comments" href="..." count="2" />
         <link rel="approvals" href="..." />
-        <link rel="permissions" href="..." />      
+        <link rel="permissions" href="..." />
         <link rel="previews" href="..." />
-        <link rel="alternate" href="..." type="text/html" />      
+        <link rel="alternate" href="..." type="text/html" />
         <link rel="audittrail" href="..." />
         <link rel="printed" href="..." />
         <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
@@ -106,7 +95,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
     <available reason="deleted">false</available>
     <target>
       <document>
-        <link rel="self" href="..." />    
+        <link rel="self" href="..." />
       </document>
     </target>
   </offlineitem>
@@ -123,8 +112,8 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
           <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
             <link rel="self" href="..." />
             ... other actor elements...
-          </actor> 
-        </actors> 
+          </actor>
+        </actors>
         <folders>
           <folder title="sub folder" description="my subfolder">
             <link rel="self" href="..." />
@@ -139,7 +128,7 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
         </documents>
         <created>2007-10-10T09:02:17Z</created>
         <updated>2007-01-01T00:02:03Z</updated>
-      </folder>   
+      </folder>
     </target>
   </offlineitem>
 </offlineitems>
@@ -190,7 +179,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       "document": {
           "title": "TPS report May 2010",
           "description": "relentlessly mundane and enervating.",
-          "mimetype" : "application/pdf",          
+          "mimetype" : "application/pdf",
           "size": 784571,
           "version": 1,
           "created": "Tue, 10 Jan 2017 17:44:19 GMT",
@@ -294,7 +283,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       "folder": {
           "title": "TPS report May 2010",
           "description": "relentlessly mundane and enervating.",
-           ... 
+           ...
       }
     }
   }]

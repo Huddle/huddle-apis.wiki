@@ -3,12 +3,11 @@
 Notifications are alerts of changes to content in Huddle that the author chose to make the recipient aware of.
 
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
+| **Operation** |
+|:--------------|
 |Mark a list of notifications as read|Released    |
 
 

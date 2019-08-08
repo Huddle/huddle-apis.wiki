@@ -1,7 +1,6 @@
 # Summary #
 
-|  |
-|:-|
+
 
 # List of headers #
 

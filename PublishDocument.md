@@ -2,8 +2,7 @@
 
 Documents can be published publicly or privately. A published document has a unique URL that can be shared with people who do not have access to the document in Huddle.
 
-|  |
-|:-|
+
 
 # Operations #
 
@@ -123,7 +122,7 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="bookmark" href="http://public.published.link/123" />
   <link rel="publish" href="documents/123/publications" />
   <link rel="unpublish" href="documents/123/publications" />
-  
+
   <publications>
     <publication>
        <actor name="Peter Gibson" email="peter.gibson@example.com" rel="publisher">
@@ -147,7 +146,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
-      </actor> 
+      </actor>
 
       <publishedDate>2007-10-10T09:02:17Z</publishedDate>
       <publishingstate>PublishInProgress</publishingstate>
@@ -157,7 +156,7 @@ Content-Type: application/vnd.huddle.data+xml
          <note>new note</note>
       </documentVersion>
 
-          
+
     </publication>
 
   </publications>

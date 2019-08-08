@@ -5,8 +5,7 @@ An ErrorResult will contain some human-readable description of the error, plus a
 The uri should point to a human-readable description of the error with more information for developers, but can be treated as a error code programatically.
 
 
-|  |
-|:-|
+
 
 # Syntax #
 
@@ -38,7 +37,7 @@ start = error
 
 error = element ErrorResult {
   element StatusCode {xsd:int},
-  element ErrorMessages { 
+  element ErrorMessages {
     element Message {text}+
   },
   element ErrorCode {xsd:string}?
@@ -88,7 +87,7 @@ Date: Thu, 17 Feb 2011 12:14:35 GMT
   <ErrorMessages>
     <Message>We were unable to handle your request, there is no method for GET at this URI.
 
-Request mapped to the uri /folders/{folderId} 
+Request mapped to the uri /folders/{folderId}
 the following parameters were bound:
 folderId : foo is not a number
 </Message>

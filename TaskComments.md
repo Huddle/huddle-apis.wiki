@@ -1,15 +1,12 @@
 # Summary
 
-## Alpha warning ##
-The Task Comments API is in Alpha
-
 # Status #
-| **Operation**                                                   | **Status** |
-|:----------------------------------------------------------------|:-----------|
-| [Retrieve a comment](#retrieve-a-comment)                       |      Alpha |
-| [Retrieve all comments on a task](#retrieve-all-comments-on-a-task) |  Alpha |
-| [Add a comment to a task](#add-a-comment-to-a-task)             |      Alpha |
-| [Delete a comment](#delete-a-comment)                           |      Alpha |
+| **Operation**                                                   |
+|:----------------------------------------------------------------|
+| [Retrieve a comment](#retrieve-a-comment)                       |
+| [Retrieve all comments on a task](#retrieve-all-comments-on-a-task) |
+| [Add a comment to a task](#add-a-comment-to-a-task)             |
+| [Delete a comment](#delete-a-comment)                           |
 
 # Operations
 
@@ -77,7 +74,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpeg" />
         <link rel="alternate" href="..." type="text/html" />
-    </actor>  
+    </actor>
 </comment>
 ```
 

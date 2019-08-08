@@ -4,13 +4,12 @@
 
 Changes represent the list of changes made to an object and its children.
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving a changes list|Beta        |
+| **Operation** |
+|:--------------|
+|Retrieving a changes list|
 
 # Operations #
 

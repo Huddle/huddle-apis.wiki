@@ -3,8 +3,8 @@
 The Member Search API provides a list of Members filtered by a query when a given First name, Last name or email address is provided.
 
 # Status #
-| **Operation**  | **Status** |
-|:-------------- |:-----------|
+| **Operation**  |
+|:-------------- |
 | Search Members |200         |
 
 # Operations #

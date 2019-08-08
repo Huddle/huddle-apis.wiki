@@ -2,13 +2,6 @@
 
 The Members API is a representation of members of a company within Huddle.
 
-## Beta warning ##
-
-The company API is in Beta
-
-|  |
-|:-|
-
 # Operations #
 
 ## Retrieve members of a given company ##
@@ -64,7 +57,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="avatar" href="..." />
     <link rel="profile" href="..." />
     <link rel="companyManager" href="..." />
-    
+
     <firstName>Ali</firstName>
     <lastName>Mitchell</lastName>
     <displayName>Ali</displayName>

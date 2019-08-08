@@ -4,12 +4,11 @@ Members of a workspace are able to invite other people into that workspace.
 
 The API to invite people to a workspace is a Classic API See [Classic](Classic)
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
+| **Operation** |
+|:--------------|
 |Invite someone to a workspace|Released    |
 
 # Operations #

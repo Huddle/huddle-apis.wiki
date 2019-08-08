@@ -1,22 +1,22 @@
 # Summary #
 
-As a document changes, it is useful for users to understand the changes between versions.  The Difference API allows you to generate a visual representation of the difference and a summary 
+As a document changes, it is useful for users to understand the changes between versions.  The Difference API allows you to generate a visual representation of the difference and a summary
 of the changes.
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Difference between a version and its previous version within a document| Beta        |
-|Difference between a version and another version within a document | Beta        |
+| **Operation** |
+|:--------------|
+|Difference between a version and its previous version within a document|
+|Difference between a version and another version within a document | 
 
 ## Determining if "difference" is supported for a document ###
 
-If the difference feature is available for a document, the Document GET will return a "difference-previous-version" link and a "difference" link..  
+If the difference feature is available for a document, the Document GET will return a "difference-previous-version" link and a "difference" link..
 The Document Difference feature must be enabled on your account and on the workspace the document resides in.
 
 ## Difference between a version and its previous version within a document ##
 
-You can create a difference between a version and its previous version within a document.  The Difference API can return a PDF representation of both versions, with differences highlights AND can return a statistical summary of those difference.  
+You can create a difference between a version and its previous version within a document.  The Difference API can return a PDF representation of both versions, with differences highlights AND can return a statistical summary of those difference.
 
 #### Example ####
 
@@ -35,11 +35,11 @@ You can create a difference between a version and its previous version within a 
 >```
 >{
 >  ...
->  "links": [ { 
+>  "links": [ {
 >        "rel": "difference-previous-version",
 >        "href": "/files/documents/123/versions/1000/difference/previous"
 >    },
->    ... 
+>    ...
 >  ],
 >  ...
 >  [other document elements]
@@ -63,7 +63,7 @@ In order to create it, issue a POST at the link.
 >HTTP/1.1 202 Accepted
 >```
 
-The difference will now be generating.  In order to track progress poll the resource until you receive a 200.  
+The difference will now be generating.  In order to track progress poll the resource until you receive a 200.
 The best practice is to poll this resource for 30 seconds and then assume that the difference has not been created and give up.
 
 ### Retrieving a difference between a version and its previous versions within a document  ##
@@ -90,14 +90,14 @@ Where version 900 is the previous version of 1000.
 >HTTP/1.1 200 Accepted
 >Content-Type: application/vnd.huddle.data+jon
 >
->{ 
->    "links": [ { 
+>{
+>    "links": [ {
 >        "rel": "self",
 >        "href": "/files/documents/123/versions/900/difference/1000"
->    }, { 
+>    }, {
 >        "rel": "contents",
 >        "href": "/files/documents/123/versions/7303/difference/1000/content/difference.pdf"
->    }, { 
+>    }, {
 >        "rel": "summary",
 >        "href": "/files/documents/123/versions/7303/difference/1000/content/difference.json"
 >    } ]
@@ -105,7 +105,7 @@ Where version 900 is the previous version of 1000.
 >```
 
 The contents link gives a visual representation of the difference.
-The summary link gives statistics about the difference.  
+The summary link gives statistics about the difference.
 
 ---
 
@@ -133,12 +133,12 @@ See [API "Home Document"](Home)
 >```
 >{
 >  ...
->  "links": [ { 
->        "rel": "http://api.huddle.{TLD}/rel/files/difference",       
+>  "links": [ {
+>        "rel": "http://api.huddle.{TLD}/rel/files/difference",
 >        "href": "http://api.huddle.{TLD}",
 >        "type": "application/json-home"
->    },   
->    ... 
+>    },
+>    ...
 >  ],
 >  ...
 >  [other document elements]
@@ -149,7 +149,7 @@ See [API "Home Document"](Home)
 >```
 >GET http://api.huddle.{TLD}
 >Content-Type: application/json-home
->``` 
+>```
 >#### Response ####
 >```
 >HTTP/1.1 200 OK
@@ -193,12 +193,12 @@ In order to create it, issue a POST at the link.
 >HTTP/1.1 202 Accepted
 >```
 
-The difference will now be generating.  In order to track progress poll the difference resource until you receive a 200.  
+The difference will now be generating.  In order to track progress poll the difference resource until you receive a 200.
 The best practice is to poll this resource for 30 seconds and then assume that the difference has not been created and give up.
 
 ### Retrieving a difference between a version and another version within a document within a document   ##
 
-If the difference exists, you will be returned a response detailing the difference assets.  
+If the difference exists, you will be returned a response detailing the difference assets.
 
 #### Example ####
 
@@ -214,14 +214,14 @@ If the difference exists, you will be returned a response detailing the differen
 >HTTP/1.1 200 Accepted
 >Content-Type: application/vnd.huddle.data+jon
 >
->{ 
->    "links": [ { 
+>{
+>    "links": [ {
 >        "rel": "self",
 >        "href": "/files/documents/123/versions/900/difference/1000"
->    }, { 
+>    }, {
 >        "rel": "contents",
 >        "href": "/files/documents/123/versions/7303/difference/1000/content/difference.pdf"
->    }, { 
+>    }, {
 >        "rel": "summary",
 >        "href": "/files/documents/123/versions/7303/difference/1000/content/difference.json"
 >    } ]

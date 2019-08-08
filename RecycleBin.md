@@ -2,13 +2,12 @@
 
 The Recycle Bin resource allows workspace managers to view the recently-deleted items in a workspace
 
-|  |
-|:-|
+
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-| GET deleted items | Beta       |
+| **Operation** |
+|:--------------|
+| GET deleted items |
 
 # Operations #
 

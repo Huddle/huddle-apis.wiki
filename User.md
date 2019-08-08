@@ -3,9 +3,9 @@
 User resources describe registered users of the Huddle applications. A user resource contains profile and contact information, and details of the user's relationship to [workspaces](Workspace), [accounts](Account), and [providers](Provider). From the User resource, you can navigate to active or archived [workspaces](Workspace) of which the user is a member, and perform operations against resources they contain.
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Retrieving a user|Beta        |
+| **Operation** |
+|:--------------|
+|Retrieving a user|
 
 # Operations #
 
@@ -60,27 +60,27 @@ Content-Type: application/vnd.huddle.data+xml
           ...
           <setting name="SomethingElse" value="foofoofoo" />
         </settings>
-        
+
       </workspace>
-    </workspaces> 
+    </workspaces>
   </membership>
- 
-  <profile>   
+
+  <profile>
     <personal>
       <firstname>Bob</firstname>
       <lastname>Gregory</lastname>
       <displayname>Bob The Mighty</displayname>
-    </personal>  
-    
-    <company name="Huddle" role="Senior developer"> 
+    </personal>
+
+    <company name="Huddle" role="Senior developer">
       <link rel="www" href="http://www.huddle.com" />
     </company>
-    
+
     <contacts>
       <contact rel="mail" href="..." />
     </contacts>
   </profile>
-  
+
   <internationalisation>
     <timezone>Europe/London</timezone>
     <utcOffset>60</utfOffset>
@@ -121,7 +121,7 @@ Content-Type: application/vnd.huddle.data+xml
 
   <membership>
     <workspaces>
-	  
+
       <workspace title="My wonderful workspace" type="shared">
         <link rel="self" href="..." />
         <link rel="documentLibrary" href="..." />
@@ -132,9 +132,9 @@ Content-Type: application/vnd.huddle.data+xml
           <setting name="IsManager" value="true" />
           <setting name="Status" value="Active" />
           <setting name="SomethingElse" value="foofoofoo" />
-        </settings> 
+        </settings>
       </workspace>
-	   
+
       <workspace title="My workspace" type="shared">
         <link rel="self" href="..." />
         <link rel="calendar" href="..." />
@@ -149,18 +149,18 @@ Content-Type: application/vnd.huddle.data+xml
         </settings>
 
       </workspace>
-    </workspaces> 
+    </workspaces>
   </membership>
-	
+
   <profile>
-	  
+
     <personal>
       <firstname>Ian</firstname>
       <lastname>Cooper</lastname>
       <displayname>Ian Cooper</displayname>
-    </personal>  
-	  
-    <company name="Huddle" role="Senior developer"> 
+    </personal>
+
+    <company name="Huddle" role="Senior developer">
       <link rel="www" href="http://www.huddle.com" />
     </company>
 
@@ -168,16 +168,16 @@ Content-Type: application/vnd.huddle.data+xml
       <contact rel="mail" href="..." />
       <contact rel="telephone" href="..." />
       <contact rel="mobile" href="..." />
-      <contact rel="skype" href="..." />  	  
+      <contact rel="skype" href="..." />
       <contact rel="www" href="http://www.iancooper.name" />
     </contacts>
   </profile>
-  
+
   <internationalisation>
     <timezone>Europe/London</timezone>
     <utcOffset>60</utcOffset>
     <languageCode>en-gb</languageCode>
-  </internationalisation>	
+  </internationalisation>
 
   <client>
     <isMobilePinEnabled>False</isMobilePinEnabled>
@@ -190,7 +190,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 start = user
 
-user = element h:user { 
+user = element h:user {
   link+,
   membership,
   profile
@@ -205,13 +205,13 @@ profile = element h:profile {
   personal,
   registration,
   company,
-  contacts    
+  contacts
 }
 
 company = element h:company {
   attribute name { xsd:string },
   attribute role { xsd:string },
-  link* 
+  link*
 }
 
 personal = element h:personal {

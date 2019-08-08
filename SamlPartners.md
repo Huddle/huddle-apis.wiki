@@ -4,8 +4,7 @@ SAML Patners are companies that give access to Huddle via their Single-Sign-On I
 
 Currently this endpoint can only be consumed with admin permissions.
 
-|  |
-|:-|
+
 
 # Operations #
 ## Creating new SAML partner ##

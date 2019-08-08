@@ -2,9 +2,7 @@
 
 Workspace calendars represent a collection of [tasks](Task) for a [workspace](Workspace).
 
-## Beta warning ##
-
-The calendar APIs are in Beta and differ in format to the other APIs documented here, documentation about how to use the calendar APIs can be found at the CalendarApi page.
+Documentation about how to use the calendar APIs can be found at the [CalendarApi](CalendarApi) page.
 
 # Operations #
 
@@ -94,7 +92,7 @@ Content-Type: application/xml
   <links>
     <link rel="self" href=".../tasks/workspaces/123/paged?pagesize=10&skipitems=100" />
     <link rel="prev" href=".../tasks/workspaces/123/paged?pagesize=10&skipitems=90" />
-    <link rel="next" href=".../tasks/workspaces/123/paged?pagesize=10&skipitems=110" />    
+    <link rel="next" href=".../tasks/workspaces/123/paged?pagesize=10&skipitems=110" />
   <links>
   <Workspace
     Id="..."

@@ -2,17 +2,14 @@
 
 The BulkProcess  resource enables operations to be performed against multiple resources in one request.
 
-|  |
-|:-|
-
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|Bulk Delete    |Beta        |
-|Bulk Move      |Beta        |
-|Bulk Download  |Beta        |
-|Bulk Publish   |Alpha       |
-|Bulk Version Download  |Alpha       |
+| **Operation**         |
+|:----------------------|
+|Bulk Delete            |
+|Bulk Move              |
+|Bulk Download          |
+|Bulk Publish           |
+|Bulk Version Download  |
 
 # Operations #
 
@@ -41,11 +38,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 <bulkDelete>
   <filesCollection>
     <documents>
-      <link rel="member" href=".../files/documents/12345" />    
-      <link rel="member" href=".../files/documents/54321" />   
+      <link rel="member" href=".../files/documents/12345" />
+      <link rel="member" href=".../files/documents/54321" />
     </documents>
     <folders>
-      <link rel="member" href=".../files/folders/67890" />   
+      <link rel="member" href=".../files/folders/67890" />
     </folders>
   </filesCollection>
 </bulkDelete>
@@ -87,16 +84,16 @@ Content-Type: application/vnd.huddle.data+xml
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/12345" />
-      <status>InProgress</status>   
+      <status>InProgress</status>
     </documentProgress>
     <documentProgress>
-      <link rel="self" href=".../files/documents/67890" /> 
-      <status>Error</status> 
+      <link rel="self" href=".../files/documents/67890" />
+      <status>Error</status>
     </documentProgress>
   </documents>
   <folders>
     <folderProgress>
-      <link rel="self" href=".../files/folders/54321" />     
+      <link rel="self" href=".../files/folders/54321" />
       <status>Complete</status>
     </folderProgress>
   </folders>
@@ -119,16 +116,16 @@ Content-Type: application/vnd.huddle.data+xml
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/12345" />
-      <status>Complete</status>   
+      <status>Complete</status>
     </documentProgress>
     <documentProgress>
-      <link rel="self" href=".../files/documents/67890" /> 
-      <status>Error</status> 
+      <link rel="self" href=".../files/documents/67890" />
+      <status>Error</status>
     </documentProgress>
   </documents>
   <folders>
     <folderProgress>
-      <link rel="self" href=".../files/folders/54321" />     
+      <link rel="self" href=".../files/folders/54321" />
       <status>Complete</status>
     </folderProgress>
   </folders>
@@ -174,15 +171,15 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 <bulkMove>
   <filesCollection>
     <documents>
-      <link rel="member" href=".../files/documents/12345" />    
-      <link rel="member" href=".../files/documents/54321" />   
+      <link rel="member" href=".../files/documents/12345" />
+      <link rel="member" href=".../files/documents/54321" />
     </documents>
     <folders>
-      <link rel="member" href=".../files/folders/67890" />   
+      <link rel="member" href=".../files/folders/67890" />
     </folders>
   </filesCollection>
   <targetFolder>
-    <link rel="self" href=".../files/folders/82453" />  
+    <link rel="self" href=".../files/folders/82453" />
   </targetFolder>
 </bulkMove>
 ```
@@ -264,16 +261,16 @@ Content-Type: application/vnd.huddle.data+xml
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/12345" />
-      <status>InProgress</status>   
+      <status>InProgress</status>
     </documentProgress>
     <documentProgress>
-      <link rel="self" href=".../files/documents/67890" /> 
-      <status>Error</status> 
+      <link rel="self" href=".../files/documents/67890" />
+      <status>Error</status>
     </documentProgress>
   </documents>
   <folders>
     <folderProgress>
-      <link rel="self" href=".../files/folders/54321" />     
+      <link rel="self" href=".../files/folders/54321" />
       <status>Complete</status>
     </folderProgress>
   </folders>
@@ -297,16 +294,16 @@ Content-Type: application/vnd.huddle.data+xml
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/12345" />
-      <status>Complete</status>   
+      <status>Complete</status>
     </documentProgress>
     <documentProgress>
-      <link rel="self" href=".../files/documents/67890" /> 
-      <status>Error</status> 
+      <link rel="self" href=".../files/documents/67890" />
+      <status>Error</status>
     </documentProgress>
   </documents>
   <folders>
     <folderProgress>
-      <link rel="self" href=".../files/folders/54321" />     
+      <link rel="self" href=".../files/folders/54321" />
       <status>Complete</status>
     </folderProgress>
   </folders>
@@ -419,11 +416,11 @@ Content-Type: application/vnd.huddle.data+xml
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/3512" />
-      <status>InProgress</status>   
+      <status>InProgress</status>
     </documentProgress>
     <documentProgress>
-      <link rel="self" href=".../files/documents/4955" /> 
-      <status>Error</status> 
+      <link rel="self" href=".../files/documents/4955" />
+      <status>Error</status>
     </documentProgress>
   </documents>
   <invalidItems>
@@ -445,11 +442,11 @@ Content-Type: application/vnd.huddle.data+xml
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/3512" />
-      <status>Complete</status>   
+      <status>Complete</status>
     </documentProgress>
     <documentProgress>
-      <link rel="self" href=".../files/documents/4955" /> 
-      <status>Error</status> 
+      <link rel="self" href=".../files/documents/4955" />
+      <status>Error</status>
     </documentProgress>
   </documents>
   <invalidItems>
@@ -479,8 +476,6 @@ If the caller provides a folder link, all documents in that folder will be publi
 
 Because bulk publishing may affect many documents, it can take some time, so it is treated as an asynchronous process. A successful POST to the publish endpoint will initiate the process and return a 202 Accepted response.
 
-For the alpha release of this API, it is an error to provide more than one folder. Document URIs will be ignored. The beta release of this endpoint will support multiple folders and individual documents.
-
 ### Initiating a bulk publish operation ###
 
 Bulk publish folder 67890.
@@ -495,7 +490,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 <publish>
   <filesCollection>
     <folders recurse="true">
-      <link rel="member" href=".../files/folders/67890" />   
+      <link rel="member" href=".../files/folders/67890" />
     </folders>
   </filesCollection>
 </publish>
@@ -541,7 +536,7 @@ HTTP/1.1 202 Accepted
 Location: <.../documents/6738/versions/download/1234>
 ```
 
-###  Getting the progress of a download all operation ### 
+###  Getting the progress of a download all operation ###
 
 Clients can issue GET requests to the URI in the 202 response to query the progress of the zipping operation. A status flag will indicate if the processing of the download all request is complete.
 

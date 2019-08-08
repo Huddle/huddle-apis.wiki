@@ -3,8 +3,8 @@
 The Members Autocomplete API provides a list of Members (from a specific company) filtered by a query. It is intended for fast-feedback as-you-type scenarios.
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
+| **Operation** |
+|:--------------|
 |Autocomplete Members|200         |
 
 # Operations #
@@ -13,7 +13,7 @@ The Members Autocomplete API provides a list of Members (from a specific company
 
 When autocompleting Members, the response will contain an array of Members that match the query across the start of firstname, lastname or email. Members are filtered by their CompanyIds of which must contain the CompanyId of the request. Actor is an abbreviated Member resource.
 
-Autocomplete results are also dependent on whether the requestor is an internal or external member of the company. If the requestor is an external member then they will receive no autocomplete results. If the requestor was internal, then the autocomplete results should contain all the members (internal or external) of the company. 
+Autocomplete results are also dependent on whether the requestor is an internal or external member of the company. If the requestor is an external member then they will receive no autocomplete results. If the requestor was internal, then the autocomplete results should contain all the members (internal or external) of the company.
 
 ### Example ###
 

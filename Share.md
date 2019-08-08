@@ -1,12 +1,12 @@
 # Summary #
 
-It is possible for a user to share a resource with a set of specified recipients. 
+It is possible for a user to share a resource with a set of specified recipients.
 
 The user can optionally share a resource directly with a list of email users, those email users will be invited to join Huddle if they are not already in Huddle. To use this feature you must also specify which team(s) the new email users should be invited to.
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
+| **Operation** |
+|:--------------|
 |Sharing a resource|Live        |
 
 # Resources that support Sharing #
@@ -153,7 +153,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
             "href" : "..."
         }],
         "emails": [ "newuser@huddle.com", "existinguser@huddle.com" ]
-    },   
+    },
     "message" : "Hey, take a look at this exhilarating TPS report!"
 }
 ```
@@ -188,9 +188,9 @@ If the resource could not be shared with any of the recipients, the share will n
 
 If the message is longer than 5000 characters then the share will not take place and the response will return a 400 BAD REQUEST.
 
-When email addresses are supplied in the request a 400 BAD REQUEST response is sent if: 
-* any of the email addresses in the request are invalid 
-* more than 300 email addresses are supplied 
+When email addresses are supplied in the request a 400 BAD REQUEST response is sent if:
+* any of the email addresses in the request are invalid
+* more than 300 email addresses are supplied
 * no teams are supplied
 * at least one of the teams provided must have permission to view the document
 

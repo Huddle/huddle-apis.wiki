@@ -4,8 +4,7 @@ MIME media types are a standard way of describing the format of content on the i
 
 The Huddle API makes extensive use of media types to advertise and control the format of requests and responses. Every Http response that includes a body will contain a [content type header](HttpHeaders) that specifies the media-type of the response. [Link](Link) elements may include a @type attribute to specify the media-type of the linked resource.
 
-|  |
-|:-|
+
 
 # Media type structure #
 
@@ -32,7 +31,7 @@ The media-type `application/vnd.huddle.data` is documented on the [resources ove
 ## Example media types ##
 
 | **Document type** | Media-Type |
-|:------------------|:-----------|
+|:------------------|
 | Jpeg image        | image/jpeg |
 | Word document     | application/msword |
 | Plain text        | text/plain |
@@ -52,7 +51,7 @@ In order to use [JSONP](http://en.wikipedia.org/wiki/JSONP) (where supported) yo
 
 #### Example Request ####
 ```
-GET /localisation/categories/filesappdetails?callback=myfunction HTTP/1.1 
+GET /localisation/categories/filesappdetails?callback=myfunction HTTP/1.1
 ```
 
 myfunction is the name of the javascript function that will be invoked when the response is sent to the client
@@ -77,7 +76,7 @@ In this example we request xml data from the API.
 #### Request ####
 ```
 GET /someresource HTTP/1.1
-Accept: application/vnd.huddle.data+xml  
+Accept: application/vnd.huddle.data+xml
 ```
 
 #### Response ####
@@ -86,7 +85,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 ```
-<foo> 
+<foo>
   <bar baz="qux" />
 </foo>
 ```

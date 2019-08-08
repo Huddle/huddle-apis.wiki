@@ -285,7 +285,7 @@ Content-Type: application/vnd.huddle.data+xml
 | estimatedSecondsRemaining | Estimate of the remaining time to finish the upload. |
 | percentageComplete | Estimate of what percentage of the document has been uploaded to Huddle. |
 | documentStatus | Complete = the document is not processing | Processing = the document is empty or an upload is in progress | Moving = the document is being moved in another location | Error = a processing error occurred |
-| uploadStatus (BETA) | Pending = the upload has been initiated but we have not received any bytes yet; Uploading = the upload is in progress, bytes have been recieved and the server is waiting for the next bytes; Processing = all bytes have been received and we are now processing the file; Complete = the upload and subsequent processing is complete; Cancelled = the upload has been cancelled; Error = a processing error occurred; Expired = The upload has not received any bytes within an expected period of time and has therefore presumed to be aborted.  Note, this value may not be included in the reponse until ready for GA. |
+| uploadStatus | Pending = the upload has been initiated but we have not received any bytes yet; Uploading = the upload is in progress, bytes have been recieved and the server is waiting for the next bytes; Processing = all bytes have been received and we are now processing the file; Complete = the upload and subsequent processing is complete; Cancelled = the upload has been cancelled; Error = a processing error occurred; Expired = The upload has not received any bytes within an expected period of time and has therefore presumed to be aborted.  Note, this value may not be included in the reponse until ready for GA. |
 
 ### Link relations ###
 

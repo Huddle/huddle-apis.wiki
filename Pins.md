@@ -2,13 +2,13 @@
 'Pinned' items are a list of either [Documents](Document) or [Folders](Folder), curated by Workspace Managers, but visible to all members of the workspace.  Folder permissions are respected, so when a call is made for a particular user, only items the user is permitted to see will be returned.
 
 # Status #
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|[Retrieving the pins for a workspace](#retrieving-the-pins-for-a-workspace)|Draft        |
-|[Pinning a document](#pinning-a-document)|Draft        |
-|[Unpinning a document](#unpinning-a-document)|Draft        |
+| **Operation** |
+|:--------------|
+|[Retrieving the pins for a workspace](#retrieving-the-pins-for-a-workspace)|
+|[Pinning a document](#pinning-a-document)|
+|[Unpinning a document](#unpinning-a-document)|
 |[Pinning a folder](#pinning-a-folder)| Draft |
-|[Unpinning a document](#unpinning-a-folder)|Draft        |
+|[Unpinning a document](#unpinning-a-folder)|
 
 ## Retrieving the pins for a workspace ##
 
@@ -74,7 +74,7 @@ Content-Type: application/vnd.huddle.data+json
 ```
 
 ---
-## Pinning a document ## 
+## Pinning a document ##
 (Workspace Managers only)
 
 If it is possible to pin this document, the document resource will advertise a link with a @rel of _pin_.
@@ -107,7 +107,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 200 OK
 ```
 
-## Unpinning a document ## 
+## Unpinning a document ##
 (Workspace Managers only)
 If pinned, the document resource will have a Pin element.  A `DELETE` request to the advertised _delete_ uri will remove the pin.
 

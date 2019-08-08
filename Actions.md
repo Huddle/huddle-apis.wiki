@@ -4,14 +4,14 @@ Actions API is for retrieving the status, details and assignment status of actio
 
 # Status #
 
-| **Operation**                                                         | **Status** |
-|:----------------------------------------------------------------------|:-----------|
-|[Retrieve the actions summary collection](#retrieve-actions-summary)   |      Alpha |
-|[Retrieve the actions stats](#retrieve-actions-stats)                  |      Alpha |
+| **Operation**                                                         |
+|:----------------------------------------------------------------------|
+|[Retrieve the actions summary collection](#retrieve-actions-summary)   |
+|[Retrieve the actions stats](#retrieve-actions-stats)                  |
 
 # Operations
 
-## Retrieve actions summary 
+## Retrieve actions summary
 
 This endpoint returns the title, type, status, target, due date, and assignments of all Tasks in a [Workspace](Workspace).
 
@@ -24,7 +24,7 @@ In this example, we request the workspace summary for workspace 123
 ```http
 GET /tasks/actions/workspace/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty 
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -67,7 +67,7 @@ Content-Type: application/vnd.huddle.data+json
                                 { "rel": "avatar", "href": "https://api.huddle.local/files/users/56/avatar" },
                                 { "rel": "alternate", "href": "https://my.huddle.local/user/id/56" }
                             ]
-                        }, 
+                        },
                         {
                             "name": "Wing",
                             "email": "wing@huddle.com",
@@ -157,7 +157,7 @@ Content-Type: application/vnd.huddle.data+json
                         { "rel": "alternate", "href": "https://my.huddle.local/workspaces/2145332871/files/148" type="text/html"}
                     ]
                 }
-            ], 
+            ],
             "dueDate": "Thu, 28 June 2018 12:34:56 GMT",
             "assignments": [
                 {
@@ -172,7 +172,7 @@ Content-Type: application/vnd.huddle.data+json
                                 { "rel": "avatar", "href": "https://api.huddle.local/files/users/56/avatar" },
                                 { "rel": "alternate", "href": "https://my.huddle.local/user/id/56" }
                             ]
-                        }, 
+                        },
                         {
                             "name": "Wing",
                             "email": "wing@huddle.com",
@@ -229,10 +229,10 @@ GET /tasks/actions/workspace/123?types=all&createdByUsers=123,456&assignedToUser
 |:--------------|:------------------|:---------------------------------------------------------------------------------------------------|
 |`types`         |             `all` | Available fields: `all`, `filerequest`, `todo`, `approval`                                         |
 |`createdByUsers`|                   | Comma separated list of user ids, e.g. `123,456,789`                                               |
-|`assignedToUsers`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789`   | 
+|`assignedToUsers`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789`   |
 |`statuses`       |             `any` | Available fields: `notstarted`,`inprogress`, or `complete`                                  |
 |`sort`         |           `asc`  | Due date `desc` or `asc`. No due date is considered to be end of time.                             |
-|`skipItems`         |               `0` |                                                                                                    | 
+|`skipItems`         |               `0` |                                                                                                    |
 |`pagesize`     |               `10`| Minimum value: 1; Maximum value: 500                                                               |
 
 ### Error Responses
@@ -255,7 +255,7 @@ In this example, we request the action stats for workspace 123
 ```http
 GET /tasks/actions/workspace/123/stats HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty 
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response

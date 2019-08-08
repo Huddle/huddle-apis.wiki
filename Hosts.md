@@ -4,8 +4,7 @@ This endpoint is for managing email hosts of a registered SAML partner.
 
 Currently this endpoint can only be consumed with admin permissions.
 
-|  |
-|:-|
+
 
 # Operations #
 ## Adding a new email host for SAML partner ##
