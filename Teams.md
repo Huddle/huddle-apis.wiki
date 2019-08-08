@@ -2,13 +2,6 @@
 
 The Teams API is a representation of Teams in a Workspace within Huddle.
 
-## Beta warning ##
-
-The Teams API is in Beta
-
-|  |
-|:-|
-
 # Operations #
 
 ## Retrieve the Teams of a given Workspace ##
