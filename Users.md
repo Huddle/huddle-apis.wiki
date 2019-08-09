@@ -17,6 +17,64 @@ The Membership Users API is in Alpha
 
 ### Retrieving a User
 
+Request:
+
+```http
+GET /users/123 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Response:
+
+```http
+HTTP/1.1 200 OK
+```
+
+```json
+{
+    "links": [
+        { "rel" : "self", "href": "/users/123" },
+        { "rel" : "edit", "href": "/users/123/editable" }
+    ],
+    "user":{
+        "firstName": "Joe",
+        "lastName": "Bloggs",
+        "emailAddress": "joe.bloggs@huddle.docs",
+        "company": "Huddle",
+        "position": "Document Writer",
+        "bio": "Some interesting information about me",
+        "secondaryEmailAddress": "joe.bloggs@personaldomain.com",
+        "address": "Joe's Desk, Joes's Office, Joe's town...",
+        "telephone": "01234 567890",
+        "fax": "09876 543210",
+        "mobile": "07712 345678",
+        "status": "Active"
+    }
+}
+```
+
+Response Properties:
+
+| **Name** | **Description**                                            |
+|:---------|:-----------------------------------------------------------|
+| WIP      | WIP                                                        |
+
+Response Link Relations:
+
+| **Name** | **Description**                                                                                          | **Methods** |
+|:---------|:---------------------------------------------------------------------------------------------------------|:------------|
+| self     | The URI of this User Profiles editable fields                                                            | GET         |
+| edit     | If you have permission, the URI to get editable fields to [Update a User Profile](#update-a-user-profile)| GET         |
+| edit     | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)                       | PUT         |
+
+Other Responses:
+
+| **Name**                        | **Response**     |
+|:--------------------------------|:-----------------|
+| Invalid authorization token     | 401 Unauthorized |
+| User does not exist             | 404 Not Found    |
+
 ### Updating a User
 
 Updating a User Profile has two stages. The first is retrieve which User fields are editable, and second is to update all of those fields.
