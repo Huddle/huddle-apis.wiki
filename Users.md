@@ -1,5 +1,3 @@
-# Users
-
 ## Summary
 
 The Membership Users API is a representation of a given User within Huddle
