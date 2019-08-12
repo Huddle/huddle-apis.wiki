@@ -40,7 +40,7 @@ HTTP/1.1 200 OK
     "user":{
         "firstName": "Joe",
         "lastName": "Bloggs",
-        "emailAddress": "joe.bloggs@huddle.docs",
+        "email": "joe.bloggs@huddle.docs",
         "company": "Huddle",
         "role": "Document Writer",
         "aboutMe": "Some interesting information about me",
@@ -109,7 +109,7 @@ HTTP/1.1 200 OK
     "user":{
         "firstName": "Joe",
         "lastName": "Bloggs",
-        "emailAddress": "joe.bloggs@huddle.docs",
+        "email": "joe.bloggs@huddle.docs",
         "company": "Huddle",
         "role": "Document Writer",
         "aboutMe": "Some interesting information about me",
@@ -161,7 +161,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 {
     "firstName": "Joe",
     "lastName": "Bloggs",
-    "emailAddress": "joe.bloggs@huddle.docs",
+    "email": "joe.bloggs@huddle.docs",
     "company": "Huddle - Development",
     "role": "Document Writer",
     "aboutMe": "Some interesting information about me",
@@ -188,7 +188,7 @@ Content-Location: /users/123
     "user": {
         "firstName": "Joe",
         "lastName": "Bloggs",
-        "emailAddress": "joe.bloggs@huddle.docs",
+        "email": "joe.bloggs@huddle.docs",
         "company": "Huddle - Development",
         "role": "Document Writer",
         "aboutMe": "Some interesting information about me",
