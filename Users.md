@@ -8,10 +8,10 @@ The Membership Users API is in Alpha
 
 ## Status
 
-| **Operation**           | **Status** |
-|:------------------------|------------|
-| Retrieving a User       | Alpha      |
-| Updating User Profile   | Alpha      |
+| **Operation**                             | **Status** |
+|:------------------------------------------|------------|
+| [Retrieving a User](#retieving-a-user)    | Alpha      |
+| [Updating User Profile](#updating-a-user) | Alpha      |
 
 ## Operations
 
