@@ -104,7 +104,7 @@ HTTP/1.1 200 OK
     "links": [
         { "rel" : "self", "href": "/users/123/editable" },
         { "rel" : "parent", "href": "/users/123" },
-        { "rel" : "edit", "href": "/users/123/editable" }
+        { "rel" : "update", "href": "/users/123/editable" }
     ],
     "user":{
         "firstName": "Joe",
@@ -183,7 +183,7 @@ Content-Location: /users/123
 {
     links: [
         { "rel" : "self", "href": "/users/123" },
-        { "rel" : "edit", "href": "/users/123/editable" }
+        { "rel" : "update", "href": "/users/123/editable" }
     ],
     "user": {
         "firstName": "Joe",
