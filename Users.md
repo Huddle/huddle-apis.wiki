@@ -84,8 +84,8 @@ Response Link Relations:
 | **Name** | **Description**                                                                                          | **Methods** |
 |:---------|:---------------------------------------------------------------------------------------------------------|:------------|
 | self     | The URI of this User Profiles editable fields                                                            | GET         |
-| edit     | If you have permission, the URI to get editable fields to [Update a User Profile](#update-a-user-profile)| GET         |
-| edit     | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)                       | PUT         |
+| update   | If you have permission, the URI to get editable fields to [Update a User Profile](#update-a-user-profile)| GET         |
+| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)                       | PUT         |
 
 Other Responses:
 
@@ -153,7 +153,7 @@ Response Link Relations:
 |:---------|:----------------------------------------------------------------------------------|:------------|
 | self     | The URI of this User Profiles editable fields                                     | GET         |
 | parent   | The URI of this User resource                                                     | GET         |
-| edit     | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)| PUT         |
+| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)| PUT         |
 
 Other Responses:
 
@@ -231,7 +231,7 @@ Response Link Relations:
 | **Name** | **Description**                                                                    | **Methods** |
 |:---------|:-----------------------------------------------------------------------------------|:------------|
 | self     | The URI of this User resource                                                      | GET         |
-| edit     | If you have permission, the URI to [Update a User Profile](#update-a-user-profile) | GET         |
+| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile) | GET         |
 
 Other Responses:
 
