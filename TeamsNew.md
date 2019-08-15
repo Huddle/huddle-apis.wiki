@@ -393,6 +393,7 @@ Response:
 
 ```HTTP
 HTTP/1.1 204 No Content
+Content-Location: /workspaces/123/teams/456
 ```
 ### Request Properties ###
 
