@@ -11,12 +11,12 @@ The Membership Team API is in Alpha
 | **Operation**                                                    | **Status** |
 |:-----------------------------------------------------------------|:-----------|
 |[List of Teams in Workspace](TeamsNew#List-of-Teams-in-Workspace) | Alpha      |
-|[Retrieving a Team](TeamsNew#Retrieve-a-Team)                     | Alpha      |
+|[Retrieve a Team](TeamsNew#Retrieve-a-Team)                       | Alpha      |
 |[Create a Team](TeamsNew#Create-a-Team)                           | Alpha      |
 |[Update a Team](TeamsNew#Update-a-Team)                           | Alpha      |
 |[Delete a Team](TeamsNew#Delete-a-Team)                           | Alpha      |
-|[Add a User to a Team](TeamsNew#add-a-user-to-a-team)             | Alpha      |
-|[Delete Team Members](TeamsNew#Delete-Team-Members)               |Alpha       |
+|[Add Members to a Team](TeamsNew#Add-Members-To-A-Team)           | Alpha      |
+|[Delete Members from a Team](TeamsNew#Delete-Members-From-A-Team) | Alpha      |
 |[Retrieve Team Members](TeamsNew#retrieve-team-members)           | Alpha      |
 
 ## Operations ##
@@ -319,7 +319,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 | Workspace does not exist           | 404 Not Found    |
 | Team has one or more members       | 409 Conflict     |
 
-## Add a user to a team ##
+## Add Members to a Team ##
 
 You can POST users (only their `self` link needs to be included) to add them as team members
 
@@ -365,6 +365,8 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 |:---------------------------------|:--------------|
 | Actor is not a Workspace Manager | 403 Forbidden |
 | Team does not exist              | 404 Not Found |
+
+## Delete Members from a Team ##
 
 ## Retrieve Team Members ##
 
