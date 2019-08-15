@@ -368,6 +368,33 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 
 ## Delete Members from a Team ##
 
+Only Workspace Managers have the permissions to delete members from a team (including themselves). However, if the Workspace Manager belongs to one team only, then they cannot be deleted from that.
+
+### Example ###
+
+The following example deletes a member from a team. The team ID in this example is 456.
+
+Request:
+
+```http
+DELETE /workspaces/123/teams/456/members HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+    "links": [{
+        "rel": "member",
+        "href": "..."
+    }]
+}
+```
+Response:
+
+```HTTP
+HTTP/1.1 204 No Content
+```
+
 ## Retrieve Team Members ##
 
 You can GET all team members and the metadata of the members and the team.
