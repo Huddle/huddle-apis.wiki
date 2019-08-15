@@ -16,6 +16,7 @@ The Membership Team API is in Alpha
 |[Update a Team](TeamsNew#Update-a-Team)                           | Alpha      |
 |[Delete a Team](TeamsNew#Delete-a-Team)                           | Alpha      |
 |[Add a User to a Team](TeamsNew#add-a-user-to-a-team)             | Alpha      |
+|[Delete Team Members](TeamsNew#Delete-Team-Members)               |Alpha       |
 |[Retrieve Team Members](TeamsNew#retrieve-team-members)           | Alpha      |
 
 ## Operations ##
