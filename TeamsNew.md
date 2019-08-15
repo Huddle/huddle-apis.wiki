@@ -366,62 +366,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 | Actor is not a Workspace Manager | 403 Forbidden |
 | Team does not exist              | 404 Not Found |
 
-## Remove Members from a Team ##
 
-Only Workspace Managers have the permissions to remove members from a team (including themselves). 
-
-### Example ###
-
-The following example removes a member from a team. The team ID in this example is 456.
-
-Request:
-
-```http
-DELETE /workspaces/123/teams/456/members HTTP/1.1
-Accept: application/vnd.huddle.data+json
-Content-Type: application/vnd.huddle.data+json
-Authorization: Bearer frootymcnooty/vonbootycherooty
-
-{
-    "links": [{
-        "rel": "member",
-        "href": "..."
-    }]
-}
-```
-Response:
-
-```HTTP
-HTTP/1.1 200 OK
-Content-Location: /workspaces/123/teams/456
-
-{
-  "links" : [
-    { "rel" : "self", "href" : "/workspaces/123/teams/456" },
-    { "rel" : "parent", "href" : "/workspaces/123" },
-    { "rel" : "members", "href" : "/workspaces/123/teams/456/members" },
-    { "rel" : "add-member", "href" : "/workspaces/123/teams/456/members" },
-    { "rel" : "update", "href": "/workspaces/123/teams/456" },
-    { "rel" : "delete", "href": "/workspaces/123/teams/456" }
-  ],
-  "name" : "My Important team",
-  "description" : "My team description"
-}
-```
-### Request Properties ###
-
-| **Name** | **Description**                                        |
-|:---------|:-------------------------------------------------------|
-| links    | An array containing the "self" links of the members to remove|
-
-### Other Responses ###
-
-Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
-
-| **Case**                         | **Response**  |
-|:---------------------------------|:--------------|
-| Actor is not a Workspace Manager | 403 Forbidden |
-| Team does not exist              | 404 Not Found |
 
 ## Retrieve Team Members ##
 
@@ -495,3 +440,70 @@ Content-Type: application/vnd.huddle.data+json
 | Invalid authorization token                        | 401 Unauthorized |
 | Actor is not a Workspace Member or Company Manager | 403 Forbidden    |
 | Team or Workspace does not exist                   | 404 Not Found    |
+
+## Remove Members from a Team ##
+
+Only Workspace Managers have the permissions to remove members from a team (including themselves). 
+
+### Example ###
+
+The following example removes a member from a team. The team ID in this example is 456.
+
+Request:
+
+```http
+DELETE /workspaces/123/teams/456/members HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+    "links": [{
+        "rel": "member",
+        "href": "..."
+    }]
+}
+```
+Response:
+
+```HTTP
+HTTP/1.1 200 OK
+Content-Location: /workspaces/123/teams/456/members
+Content-Type: application/vnd.huddle.data+json
+
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "add-member", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "next", "href" : "..." },
+    { "rel" : "previous", "href" : "..." }
+  ],
+  "members" : [
+    {
+        "name" : "Serious Sam",
+        "email" : "really.serious@huddle.com",
+        "links" : [
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel": "alternate", "href": "..." }
+        ]
+    }
+  ]
+}
+```
+### Request Properties ###
+
+| **Name** | **Description**                                        |
+|:---------|:-------------------------------------------------------|
+| links    | An array containing the "self" links of the members to remove|
+
+### Other Responses ###
+
+Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
+
+| **Case**                         | **Response**  |
+|:---------------------------------|:--------------|
+| Actor is not a Workspace Manager | 403 Forbidden |
+| Team does not exist              | 404 Not Found |
