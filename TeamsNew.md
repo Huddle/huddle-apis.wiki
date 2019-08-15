@@ -368,7 +368,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 
 ## Remove Members from a Team ##
 
-Only Workspace Managers have the permissions to remove members from a team (including themselves). However, if the Workspace Manager belongs to one team only, then they cannot be removed from that.
+Only Workspace Managers have the permissions to remove members from a team (including themselves). 
 
 ### Example ###
 
@@ -408,6 +408,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 |:---------------------------------|:--------------|
 | Actor is not a Workspace Manager | 403 Forbidden |
 | Team does not exist              | 404 Not Found |
+| User does not exist              | 404 Not Found |
 
 ## Retrieve Team Members ##
 
