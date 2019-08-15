@@ -16,7 +16,7 @@ The Membership Team API is in Alpha
 |[Update a Team](TeamsNew#Update-a-Team)                           | Alpha      |
 |[Delete a Team](TeamsNew#Delete-a-Team)                           | Alpha      |
 |[Add Members to a Team](TeamsNew#Add-Members-To-A-Team)           | Alpha      |
-|[Delete Members from a Team](TeamsNew#Delete-Members-From-A-Team) | Alpha      |
+|[Remove Members from a Team](TeamsNew#Remove-Members-From-A-Team) | Alpha      |
 |[Retrieve Team Members](TeamsNew#retrieve-team-members)           | Alpha      |
 
 ## Operations ##
@@ -366,13 +366,13 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 | Actor is not a Workspace Manager | 403 Forbidden |
 | Team does not exist              | 404 Not Found |
 
-## Delete Members from a Team ##
+## Remove Members from a Team ##
 
-Only Workspace Managers have the permissions to delete members from a team (including themselves). However, if the Workspace Manager belongs to one team only, then they cannot be deleted from that.
+Only Workspace Managers have the permissions to remove members from a team (including themselves). However, if the Workspace Manager belongs to one team only, then they cannot be removed from that.
 
 ### Example ###
 
-The following example deletes a member from a team. The team ID in this example is 456.
+The following example removes a member from a team. The team ID in this example is 456.
 
 Request:
 
@@ -398,7 +398,7 @@ HTTP/1.1 204 No Content
 
 | **Name** | **Description**                                        |
 |:---------|:-------------------------------------------------------|
-| links    | An array containing the "self" links of the members to add |
+| links    | An array containing the "self" links of the members to remove|
 
 ### Other Responses ###
 
