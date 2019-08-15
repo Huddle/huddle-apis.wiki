@@ -422,7 +422,6 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 |:---------------------------------|:--------------|
 | Actor is not a Workspace Manager | 403 Forbidden |
 | Team does not exist              | 404 Not Found |
-| User does not exist              | 404 Not Found |
 
 ## Retrieve Team Members ##
 
