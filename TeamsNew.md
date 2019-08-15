@@ -392,8 +392,21 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 Response:
 
 ```HTTP
-HTTP/1.1 204 No Content
+HTTP/1.1 200 OK
 Content-Location: /workspaces/123/teams/456
+
+{
+  "links" : [
+    { "rel" : "self", "href" : "/workspaces/123/teams/456" },
+    { "rel" : "parent", "href" : "/workspaces/123" },
+    { "rel" : "members", "href" : "/workspaces/123/teams/456/members" },
+    { "rel" : "add-member", "href" : "/workspaces/123/teams/456/members" },
+    { "rel" : "update", "href": "/workspaces/123/teams/456" },
+    { "rel" : "delete", "href": "/workspaces/123/teams/456" }
+  ],
+  "name" : "My Important team",
+  "description" : "My team description"
+}
 ```
 ### Request Properties ###
 
