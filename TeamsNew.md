@@ -368,7 +368,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 
 ## Delete Members from a Team ##
 
-Only Workspace Managers have the permissions to delete members from a team (including themselves). However, if the Workspace Manager belongs to one team only, then they cannot be deleted from that.
+Deletes all members from a team. Only Workspace Managers have the permissions to delete members from a team (including themselves). However, if the Workspace Manager belongs to one team only, then they cannot be deleted from that.
 
 ### Example ###
 
@@ -394,6 +394,20 @@ Response:
 ```HTTP
 HTTP/1.1 204 No Content
 ```
+### Request Properties ###
+
+| **Name** | **Description**                                        |
+|:---------|:-------------------------------------------------------|
+| links    | An array containing the "self" links of the members to add |
+
+### Other Responses ###
+
+Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
+
+| **Case**                         | **Response**  |
+|:---------------------------------|:--------------|
+| Actor is not a Workspace Manager | 403 Forbidden |
+| Team does not exist              | 404 Not Found |
 
 ## Retrieve Team Members ##
 
