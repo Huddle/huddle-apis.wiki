@@ -35,7 +35,7 @@ HTTP/1.1 200 OK
 {
     "links": [
         { "rel" : "self", "href": "/users/123" },
-        { "rel" : "edit", "href": "/users/123/editable" }
+        { "rel" : "update", "href": "/users/123/editable" }
     ],
     "user":{
         "firstName": "Joe",
@@ -49,6 +49,25 @@ HTTP/1.1 200 OK
         "telephone": "01234 567890",
         "fax": "09876 543210",
         "mobile": "07712 345678",
+        "status": "Active"
+    }
+}
+```
+
+**NB**
+Any fields with null values will be omitted in the response. For example:
+
+```json
+{
+    "links": [
+        { "rel" : "self", "href": "/users/123" },
+        { "rel" : "update", "href": "/users/123/editable" }
+    ],
+    "user":{
+        "firstName": "Joe",
+        "lastName": "Bloggs",
+        "email": "joe.bloggs@huddle.docs",
+        "company": "Huddle",
         "status": "Active"
     }
 }
