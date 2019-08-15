@@ -368,7 +368,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 
 ## Delete Members from a Team ##
 
-Deletes all members from a team. Only Workspace Managers have the permissions to delete members from a team (including themselves). However, if the Workspace Manager belongs to one team only, then they cannot be deleted from that.
+Only Workspace Managers have the permissions to delete members from a team (including themselves). However, if the Workspace Manager belongs to one team only, then they cannot be deleted from that.
 
 ### Example ###
 
