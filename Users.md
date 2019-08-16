@@ -157,11 +157,13 @@ Response Link Relations:
 
 Other Responses:
 
-| **Name**                        | **Response**     |
-|:--------------------------------|:-----------------|
-| Invalid authorization token     | 401 Unauthorized |
-| Actor is not the User requested | 403 Forbidden    |
-| User does not exist             | 404 Not Found    |
+| **Name**                                     | **Response**     |
+|:-------------------------------------------- |:-----------------|
+| First name, last name, or Email not supplied | 400 Bad Request  |
+| Invalid authorization token                  | 401 Unauthorized |
+| Actor is not the User requested              | 403 Forbidden    |
+| User does not exist                          | 404 Not Found    |
+| Users email is already in use                | 409 Conflict     |
 
 #### Update a User Profile
 
