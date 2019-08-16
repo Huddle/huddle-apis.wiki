@@ -42,7 +42,6 @@ HTTP/1.1 200 OK
     "secondaryEmail": "joe.bloggs@personaldomain.com",
     "address": "Joe's Desk, Joes's Office, Joe's town...",
     "telephone": "01234 567890",
-    "fax": "09876 543210",
     "mobile": "07712 345678",
     "status": "Active",
     "links": [
@@ -126,7 +125,6 @@ HTTP/1.1 200 OK
     "secondaryEmail": "joe.bloggs@personaldomain.com",
     "address": "Joe's Desk, Joes's Office, Joe's town...",
     "telephone": "01234 567890",
-    "fax": "09876 543210",
     "mobile": "07712 345678",
     "links": [
         { "rel" : "self", "href": "/users/123/editable" },
@@ -184,7 +182,6 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
     "secondaryEmail": "joe.bloggs@personaldomain.com",
     "address": "Joe's Desk, Joes's Office, Joe's town...",
     "telephone": "01234 567890",
-    "fax": "09876 543210",
     "mobile": "07712 345678"
 }
 ```
@@ -206,7 +203,6 @@ Content-Location: /users/123
     "secondaryEmail": "joe.bloggs@personaldomain.com",
     "address": "Joe's Desk, Joes's Office, Joe's town...",
     "telephone": "01234 567890",
-    "fax": "09876 543210",
     "mobile": "07712 345678",
     links: [
         { "rel" : "self", "href": "/users/123" },
