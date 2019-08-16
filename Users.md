@@ -197,13 +197,14 @@ Content-Location: /users/123
     "firstName": "Joe",
     "lastName": "Bloggs",
     "email": "joe.bloggs@huddle.docs",
-    "company": "Huddle - Development",
+    "company": "Huddle",
     "role": "Document Writer",
     "aboutMe": "Some interesting information about me",
     "secondaryEmail": "joe.bloggs@personaldomain.com",
     "address": "Joe's Desk, Joes's Office, Joe's town...",
     "telephone": "01234 567890",
     "mobile": "07712 345678",
+    "status": "Active",
     links: [
         { "rel" : "self", "href": "/users/123" },
         { "rel" : "update", "href": "/users/123/editable" }
