@@ -33,24 +33,22 @@ HTTP/1.1 200 OK
 
 ```json
 {
+    "firstName": "Joe",
+    "lastName": "Bloggs",
+    "email": "joe.bloggs@huddle.docs",
+    "company": "Huddle",
+    "role": "Document Writer",
+    "aboutMe": "Some interesting information about me",
+    "secondaryEmail": "joe.bloggs@personaldomain.com",
+    "address": "Joe's Desk, Joes's Office, Joe's town...",
+    "telephone": "01234 567890",
+    "fax": "09876 543210",
+    "mobile": "07712 345678",
+    "status": "Active",
     "links": [
         { "rel" : "self", "href": "/users/123" },
         { "rel" : "update", "href": "/users/123/editable" }
-    ],
-    "user":{
-        "firstName": "Joe",
-        "lastName": "Bloggs",
-        "email": "joe.bloggs@huddle.docs",
-        "company": "Huddle",
-        "role": "Document Writer",
-        "aboutMe": "Some interesting information about me",
-        "secondaryEmail": "joe.bloggs@personaldomain.com",
-        "address": "Joe's Desk, Joes's Office, Joe's town...",
-        "telephone": "01234 567890",
-        "fax": "09876 543210",
-        "mobile": "07712 345678",
-        "status": "Active"
-    }
+    ]
 }
 ```
 
@@ -59,17 +57,15 @@ Any fields with null values will be omitted in the response. For example:
 
 ```json
 {
+    "firstName": "Joe",
+    "lastName": "Bloggs",
+    "email": "joe.bloggs@huddle.docs",
+    "company": "Huddle",
+    "status": "Active",
     "links": [
         { "rel" : "self", "href": "/users/123" },
         { "rel" : "update", "href": "/users/123/editable" }
-    ],
-    "user":{
-        "firstName": "Joe",
-        "lastName": "Bloggs",
-        "email": "joe.bloggs@huddle.docs",
-        "company": "Huddle",
-        "status": "Active"
-    }
+    ]
 }
 ```
 
@@ -120,24 +116,22 @@ HTTP/1.1 200 OK
 
 ```json
 {
+    "firstName": "Joe",
+    "lastName": "Bloggs",
+    "email": "joe.bloggs@huddle.docs",
+    "company": "Huddle",
+    "role": "Document Writer",
+    "aboutMe": "Some interesting information about me",
+    "secondaryEmail": "joe.bloggs@personaldomain.com",
+    "address": "Joe's Desk, Joes's Office, Joe's town...",
+    "telephone": "01234 567890",
+    "fax": "09876 543210",
+    "mobile": "07712 345678",
     "links": [
         { "rel" : "self", "href": "/users/123/editable" },
         { "rel" : "parent", "href": "/users/123" },
         { "rel" : "update", "href": "/users/123/editable" }
-    ],
-    "user":{
-        "firstName": "Joe",
-        "lastName": "Bloggs",
-        "email": "joe.bloggs@huddle.docs",
-        "company": "Huddle",
-        "role": "Document Writer",
-        "aboutMe": "Some interesting information about me",
-        "secondaryEmail": "joe.bloggs@personaldomain.com",
-        "address": "Joe's Desk, Joes's Office, Joe's town...",
-        "telephone": "01234 567890",
-        "fax": "09876 543210",
-        "mobile": "07712 345678"
-    }
+    ]
 }
 ```
 
@@ -202,23 +196,21 @@ Content-Type: application/vnd.huddle.data+json
 Content-Location: /users/123
 
 {
+    "firstName": "Joe",
+    "lastName": "Bloggs",
+    "email": "joe.bloggs@huddle.docs",
+    "company": "Huddle - Development",
+    "role": "Document Writer",
+    "aboutMe": "Some interesting information about me",
+    "secondaryEmail": "joe.bloggs@personaldomain.com",
+    "address": "Joe's Desk, Joes's Office, Joe's town...",
+    "telephone": "01234 567890",
+    "fax": "09876 543210",
+    "mobile": "07712 345678",
     links: [
         { "rel" : "self", "href": "/users/123" },
         { "rel" : "update", "href": "/users/123/editable" }
-    ],
-    "user": {
-        "firstName": "Joe",
-        "lastName": "Bloggs",
-        "email": "joe.bloggs@huddle.docs",
-        "company": "Huddle - Development",
-        "role": "Document Writer",
-        "aboutMe": "Some interesting information about me",
-        "secondaryEmail": "joe.bloggs@personaldomain.com",
-        "address": "Joe's Desk, Joes's Office, Joe's town...",
-        "telephone": "01234 567890",
-        "fax": "09876 543210",
-        "mobile": "07712 345678"
-    }
+    ]
 }
 ```
 
