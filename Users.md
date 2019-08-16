@@ -71,9 +71,9 @@ Any fields with null values will be omitted in the response. For example:
 
 Response Properties:
 
-| **Name** | **Description**                                            |
-|:---------|:-----------------------------------------------------------|
-| WIP      | WIP                                                        |
+| **Name** | **Description**          |
+|:---------|:-------------------------|
+| user     | The User resource        |
 
 Response Link Relations:
 
