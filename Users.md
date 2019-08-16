@@ -156,7 +156,7 @@ Other Responses:
 |:-------------------------------------------- |:-----------------|
 | First name, last name, or Email not supplied | 400 Bad Request  |
 | Invalid authorization token                  | 401 Unauthorized |
-| Insufficient permissions to view User       | 403 Forbidden    |
+| Insufficient permissions to view User        | 403 Forbidden    |
 | User does not exist                          | 404 Not Found    |
 | Users email is already in use                | 409 Conflict     |
 
@@ -230,10 +230,10 @@ Response Link Relations:
 
 Other Responses:
 
-| **Name**                               | **Response**     |
-|:---------------------------------------|:-----------------|
-| Empty required fields                  | 400 Bad Request  |
-| Invalid authorization token            | 401 Unauthorized |
-| Insufficient permissions to view User | 403 Forbidden    |
-| User does not exist                    | 404 Not Found    |
-| Email already in use                   | 409 Conflict     |
+| **Name**                                | **Response**     |
+|:----------------------------------------|:-----------------|
+| Empty required fields                   | 400 Bad Request  |
+| Invalid authorization token             | 401 Unauthorized |
+| Insufficient permissions to update User | 403 Forbidden    |
+| User does not exist                     | 404 Not Found    |
+| Email already in use                    | 409 Conflict     |
