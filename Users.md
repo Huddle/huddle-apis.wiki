@@ -41,7 +41,7 @@ HTTP/1.1 200 OK
     "aboutMe": "Some interesting information about me",
     "secondaryEmail": "joe.bloggs@personaldomain.com",
     "address": "Joe's Desk, Joes's Office, Joe's town...",
-    "telephone": "01234 567890",
+    "phone": "01234 567890",
     "mobile": "07712 345678",
     "status": "Active",
     "links": [
@@ -124,7 +124,7 @@ HTTP/1.1 200 OK
     "aboutMe": "Some interesting information about me",
     "secondaryEmail": "joe.bloggs@personaldomain.com",
     "address": "Joe's Desk, Joes's Office, Joe's town...",
-    "telephone": "01234 567890",
+    "phone": "01234 567890",
     "mobile": "07712 345678",
     "links": [
         { "rel" : "self", "href": "/users/123/editable" },
@@ -181,7 +181,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
     "aboutMe": "Some interesting information about me",
     "secondaryEmail": "joe.bloggs@personaldomain.com",
     "address": "Joe's Desk, Joes's Office, Joe's town...",
-    "telephone": "01234 567890",
+    "phone": "01234 567890",
     "mobile": "07712 345678"
 }
 ```
@@ -202,7 +202,7 @@ Content-Location: /users/123
     "aboutMe": "Some interesting information about me",
     "secondaryEmail": "joe.bloggs@personaldomain.com",
     "address": "Joe's Desk, Joes's Office, Joe's town...",
-    "telephone": "01234 567890",
+    "phone": "01234 567890",
     "mobile": "07712 345678",
     "status": "Active",
     links: [
