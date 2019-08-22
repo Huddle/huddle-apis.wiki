@@ -29,9 +29,8 @@ Response:
 
 ```http
 HTTP/1.1 200 OK
-```
+Content-Type: application/vnd.huddle.data+json
 
-```json
 {
     "firstName": "Joe",
     "lastName": "Bloggs",
@@ -52,7 +51,7 @@ HTTP/1.1 200 OK
 ```
 
 **NB**
-Any fields with null values will be omitted in the response. For example:
+Any fields with null values will be omitted in the response body. For example:
 
 ```json
 {
@@ -78,7 +77,7 @@ Response Link Relations:
 
 | **Name** | **Description**                                                                                          | **Methods** |
 |:---------|:---------------------------------------------------------------------------------------------------------|:------------|
-| self     | The URI of this User Profiles editable fields                                                            | GET         |
+| self     | The URI of this User resource                                                                            | GET         |
 | update   | If you have permission, the URI to get editable fields to [Update a User Profile](#update-a-user-profile)| GET         |
 | update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)                       | PUT         |
 
@@ -87,7 +86,7 @@ Other Responses:
 | **Name**                               | **Response**     |
 |:---------------------------------------|:-----------------|
 | Invalid authorization token            | 401 Unauthorized |
-| Insufficient permissions to view User | 403 Forbidden    |
+| Insufficient permissions to view User  | 403 Forbidden    |
 | User does not exist                    | 404 Not Found    |
 
 ### Updating a User
@@ -112,9 +111,8 @@ Response:
 
 ```http
 HTTP/1.1 200 OK
-```
+Content-Type: application/vnd.huddle.data+json
 
-```json
 {
     "firstName": "Joe",
     "lastName": "Bloggs",
@@ -142,11 +140,11 @@ Response Properties:
 
 Response Link Relations:
 
-| **Name** | **Description**                                                                   | **Methods** |
-|:---------|:----------------------------------------------------------------------------------|:------------|
-| self     | The URI of this User Profiles editable fields                                     | GET         |
-| parent   | The URI of this User resource                                                     | GET         |
-| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)| PUT         |
+| **Name** | **Description**                                                                                          | **Methods** |
+|:---------|:---------------------------------------------------------------------------------------------------------|:------------|
+| self     | The URI of editable fields for this User's Profile                                                       | GET         |
+| parent   | The URI of this User resource                                                                            | GET         |
+| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)                       | PUT         |
 
 Other Responses:
 
@@ -220,10 +218,11 @@ Response Properties:
 
 Response Link Relations:
 
-| **Name** | **Description**                                                                    | **Methods** |
-|:---------|:-----------------------------------------------------------------------------------|:------------|
-| self     | The URI of this User resource                                                      | GET         |
-| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile) | GET         |
+| **Name** | **Description**                                                                                          | **Methods** |
+|:---------|:---------------------------------------------------------------------------------------------------------|:------------|
+| self     | The URI of this User resource                                                                            | GET         |
+| update   | If you have permission, the URI to get editable fields to [Update a User Profile](#update-a-user-profile)| GET         |
+| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)                       | PUT         |
 
 Other Responses:
 
