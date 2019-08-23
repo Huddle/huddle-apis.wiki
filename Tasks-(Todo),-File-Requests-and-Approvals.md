@@ -8,18 +8,19 @@ To add or remove attachments, once a task is created, see [Task Attachments](htt
 To add or remove comments, once a task is created, see [Task Comments](https://github.com/Huddle/huddle-apis/wiki/TaskComments).
 
 # Status #
-| **Operation**                                                   |
-|:----------------------------------------------------------------|
-| [Retrieve a file request](#retrieve-a-file-request)             |
-| [Retrieve all file requests in a workspace](#retrieve-all-file-requests-in-a-workspace) |
+| **Operation**                                                                                       |
+|:----------------------------------------------------------------------------------------------------|
+| [Retrieve a file request](#retrieve-a-file-request)                                                 |
+| [Retrieve all file requests in a workspace](#retrieve-all-file-requests-in-a-workspace)             |
 | [Retrieve all file requests for the current user](#retrieve-all-file-requests-for-the-current-user) |
-| [Retrieve workspace task stats](#retrieve-workspace-task-stats) |
-| [Create a file request](#create-a-file-request)                 |
-| [Edit a file request](#edit-a-file-request)                     |
-| [Edit a To-Do](#edit-a-to-do)                                   |
-| [Update Task Status](#update-task-status)                       |
-| [Delete a file request](#delete-a-file-request)                 |
-| [Restore a file request](#restore-a-file-request)               |
+| [Retrieve workspace task stats](#retrieve-workspace-task-stats)                                     |
+| [Create a file request](#create-a-file-request)                                                     |
+| [Create a Task (Todo)](#create-a-task-todo)                                                                |
+| [Edit a file request](#edit-a-file-request)                                                         |
+| [Edit a To-Do](#edit-a-to-do)                                                                       |
+| [Update Task Status](#update-task-status)                                                           |
+| [Delete a file request](#delete-a-file-request)                                                     |
+| [Restore a file request](#restore-a-file-request)                                                   |
 
 # Operations
 
@@ -425,6 +426,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
 {
+  "type": "approval",
   "status": "InProgress",
   "dueDate": "2011-05-10",
   "documentContentVersion": 123
@@ -523,14 +525,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
 {
+  "type": "todo",
   "title": "A new task",
   "status": "NotStarted",
-  "dueDate": "2011-05-10",
-  "links":
-    [{
-        "rel": "target-document",
-        "href": "..."
-    }]
+  "dueDate": "2011-05-10"
 }
 ```
 
@@ -609,7 +607,6 @@ HTTP/1.1 204 No Content
 | User is not Task Owner or Workspace Manager           |   `403 Forbidden` |       `InsufficientPermissions` |
 
 ---
-
 
 ## Edit a To-Do
 
