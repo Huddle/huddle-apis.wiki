@@ -4,7 +4,7 @@ The Membership Team API is a representation of a given Team within Huddle.
 
 ## Beta warning ##
 
-The Membership Team API is in Alpha 
+The Membership Team API is in Alpha
 
 ## Status ##
 
@@ -73,7 +73,7 @@ Content-Type: application/vnd.huddle.data+json
                 { "rel" : "parent", "href" : "/workspaces/123" },
                 etc...
             ],
-            "name": "My Team 1", 
+            "name": "My Team 1",
             "description": "Description of My Team 1"
         },
         {
@@ -168,11 +168,11 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Other Responses
 
-| **Case**                                           | **Response**     |
-|:---------------------------------------------------|:-----------------|
-| Invalid authorization token                        | 401 Unauthorized |
-| Actor is not a Workspace Member or Company Manager | 403 Forbidden    |
-| Team or Workspace does not exist                   | 404 Not Found    |
+| **Case**                           | **Response**     |
+|:-----------------------------------|:-----------------|
+| Invalid authorization token        | 401 Unauthorized |
+| Actor has insufficient permissions | 403 Forbidden    |
+| Team or Workspace does not exist   | 404 Not Found    |
 
 ## Create a Team ##
 
@@ -225,11 +225,11 @@ Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource:
 
-| **Case**                         | **Response**  |
-|:---------------------------------|:--------------|
-| Actor is not a Workspace Manager | 403 Forbidden |
-| Workspace does not exist         | 404 Not Found |
-| Name already exists              | 409 Conflict  |
+| **Case**                           | **Response**  |
+|:-----------------------------------|:--------------|
+| Actor has insufficient permissions | 403 Forbidden |
+| Workspace does not exist           | 404 Not Found |
+| Name already exists                | 409 Conflict  |
 
 ## Update a Team ##
 
@@ -285,7 +285,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 | **Case**                                     | **Response**     |
 |:---------------------------------------------|:-----------------|
 | Invalid authorization token                  | 401 Unauthorized |
-| Actor does not have permission to Update     | 403 Forbidden    |
+| Actor has insufficient permission            | 403 Forbidden    |
 | Actor is not a member of the workspace       | 403 Forbidden    |
 | New Team name matches and existing team name | 409 Conflict     |
 
@@ -315,7 +315,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 | **Case**                           | **Response**     |
 |:-----------------------------------|:-----------------|
 | Invalid authorization token        | 401 Unauthorized |
-| Actor is not the Workspace Manager | 403 Forbidden    |
+| Actor has insufficient permission  | 403 Forbidden    |
 | Workspace does not exist           | 404 Not Found    |
 | Team has one or more members       | 409 Conflict     |
 
@@ -361,16 +361,14 @@ Link: /workspaces/123/teams/456
 
 Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
 
-| **Case**                         | **Response**  |
-|:---------------------------------|:--------------|
-| Actor is not a Workspace Manager | 403 Forbidden |
-| Team does not exist              | 404 Not Found |
-
-
+| **Case**                          | **Response**  |
+|:----------------------------------|:--------------|
+| Actor has insufficient permission | 403 Forbidden |
+| Team does not exist               | 404 Not Found |
 
 ## Retrieve Team Members ##
 
-You can GET all team members and the metadata of the members and the team.
+You can GET all team members and the metadata of the members in a team.
 
 ### Example ###
 
@@ -408,7 +406,53 @@ Content-Type: application/vnd.huddle.data+json
             { "rel" : "avatar", "href" : "..." },
             { "rel": "alternate", "href": "..." }
         ]
-    }
+    },
+    ...
+  ]
+}
+```
+
+## Searching for Team Members ##
+
+Narrow down your results of team members by querying across the start of firstname, lastname or email
+Can return empty list of `members` if no members where found that match your query.
+
+### Example ###
+
+Request:
+
+```http
+GET /workspaces/123/teams/456/members?q=ser HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "add-member", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "next", "href" : "..." },
+    { "rel" : "previous", "href" : "..." }
+  ],
+  "members" : [
+    {
+        "name" : "Serious Sam",
+        "email" : "really.serious@huddle.com",
+        "links" : [
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel": "alternate", "href": "..." }
+        ]
+    },
+    ...
   ]
 }
 ```
@@ -435,15 +479,16 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Other Responses ###
 
-| **Case**                                           | **Response**     |
-|:---------------------------------------------------|:-----------------|
-| Invalid authorization token                        | 401 Unauthorized |
-| Actor is not a Workspace Member or Company Manager | 403 Forbidden    |
-| Team or Workspace does not exist                   | 404 Not Found    |
+| **Case**                                                       | **Response**     |
+|:---------------------------------------------------------------|:-----------------|
+| Invalid authorization token                                    | 401 Unauthorized |
+| Actor has insufficient permissions                             | 403 Forbidden    |
+| Team or Workspace does not exist                               | 404 Not Found    |
+| The query specified contains invalid characters or is too long | 400 Bad Request |
 
 ## Remove Members from a Team ##
 
-Only Workspace Managers have the permissions to remove members from a team (including themselves). 
+Only Workspace Managers have the permissions to remove members from a team (including themselves).
 
 ### Example ###
 
@@ -503,7 +548,7 @@ Content-Type: application/vnd.huddle.data+json
 
 Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
 
-| **Case**                         | **Response**  |
-|:---------------------------------|:--------------|
-| Actor is not a Workspace Manager | 403 Forbidden |
-| Team does not exist              | 404 Not Found |
+| **Case**                          | **Response**  |
+|:----------------------------------|:--------------|
+| Actor has insufficient permission | 403 Forbidden |
+| Team does not exist               | 404 Not Found |
