@@ -40,13 +40,13 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 Filters are query string parameters that are used to filter the list of teams returned, e.g.
 
 ```http
-GET /workspaces/123/teams?pagesize=20&skip=0
+GET /workspaces/123/teams?name=my&pagesize=20&skip=0
 ```
 
-| **Parameter** | **Default value**                     |**Description**|
+| **Parameter** | **Default value**                     |**Additional Notes**|
 |:--------------|:--------------------------------------|:--------------|
-| `name`        |                                       |               |
-| `pagesize`    | `20`                                  |               |
+| `name`        |                                       |    Searches team names within a workspace (if a workspace member). Searches for team names beginning with name query.<br><br> If the user is a Company Manager a search will be carried out for teams across all workspaces within the comapny (whether a workspace member or not).           |
+| `pagesize`    | `20`                                  |   The maximum number of elements to return, between 1 - 100.           |
 | `skipitems`   | `0`                                   |               | 
 
 Response:
@@ -413,25 +413,22 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-### Filters ###
+## Searching for Team Members ##
 
-Query string parameters are used to filter the team members in a team. Returns empty list of `members` if no members were found that match your query.
+Narrow down your results of team members by querying across the start of firstname, lastname or email
+Can return empty list of `members` if no members where found that match your query.
+
+### Example ###
 
 Request:
 
 ```http
-GET /workspaces/123/teams/456/members?q=ser&pagesize=20&skip=0 HTTP/1.1
+GET /workspaces/123/teams/456/members?q=ser HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-| **Parameter** | **Default value**  | **Additional notes**                                    |
-|:--------------|:-------------------|:--------------------------------------------------------|
-| `q`           |                    | Match a team member on `firstname`, `lastname`, `email` |
-| `pagesize`    | `20`               |                                                         |
-| `skipitems`   | `0`                |                                                         |
-
-Response shape is the same as in [Retrieve Team Members](TeamsNew#retrieve-team-members)
+Response:
 
 ```http
 HTTP/1.1 200 OK
