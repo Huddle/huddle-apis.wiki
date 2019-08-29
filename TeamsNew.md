@@ -47,7 +47,7 @@ GET /workspaces/123/teams?name=my&pagesize=20&skip=0
 |:--------------|:--------------------------------------|:--------------|
 | `name`        |                                       |    Searches for team names within a workspace which begin with the name query string.<br><br> The user needs to be a member of a workspace or if a Company Manager, a search will be carried out for teams across all workspaces within the company (whether a workspace member or not).           |
 | `pagesize`    | `20`                                  |   The maximum number of elements to return, between 1 - 100.           |
-| `skipitems`   | `0`                                   |               | 
+| `skipitems`   | `0`                                   |               |
 
 Response:
 
@@ -413,22 +413,25 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-## Searching for Team Members ##
+### Filters ###
 
-Narrow down your results of team members by querying across the start of firstname, lastname or email
-Can return empty list of `members` if no members where found that match your query.
-
-### Example ###
+Query string parameters are used to filter the team members in a team. Returns empty list of `members` if no members were found that match your query.
 
 Request:
 
 ```http
-GET /workspaces/123/teams/456/members?q=ser HTTP/1.1
+GET /workspaces/123/teams/456/members?q=ser&pagesize=20&skip=0 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-Response:
+| **Parameter** | **Default value**  | **Additional notes**                                    |
+|:--------------|:-------------------|:--------------------------------------------------------|
+| `q`           |                    | Match a team member on `firstname`, `lastname`, `email` |
+| `pagesize`    | `20`               |                                                         |
+| `skipitems`   | `0`                |                                                         |
+
+Response shape is the same as in [Retrieve Team Members](TeamsNew#retrieve-team-members)
 
 ```http
 HTTP/1.1 200 OK
