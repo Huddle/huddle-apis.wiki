@@ -45,7 +45,7 @@ GET /workspaces/123/teams?pagesize=20&skip=0
 
 | **Parameter** | **Default value**                     |
 |:--------------|:--------------------------------------|
-| `title`       |                                       |
+| `query`       |                                       |
 | `pagesize`    | `20`                                  |
 | `skipitems`   | `0`                                   |
 
