@@ -43,9 +43,10 @@ Filters are query string parameters that are used to filter the list of teams re
 GET /workspaces/123/teams?pagesize=20&skip=0
 ```
 
-| **Parameter** | **Default value**                     |
-|:--------------|:--------------------------------------|
-| `query`       |                                       |
+| **Parameter** | **Default value**                     |**Description**|
+|:--------------|:--------------------------------------|:--------------|
+| `name`        |                                       | Searches team names within a workspace (if a workspace member). If the user is a Company Manager they will be able to search for teams across all workspaces (whether a workspace member or not.|
+
 | `pagesize`    | `20`                                  |
 | `skipitems`   | `0`                                   |
 
