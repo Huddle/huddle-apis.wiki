@@ -45,7 +45,7 @@ GET /workspaces/123/teams?name=my&pagesize=20&skip=0
 
 | **Parameter** | **Default value**                     |**Additional Notes**|
 |:--------------|:--------------------------------------|:--------------|
-| `name`        |                                       |    Searches for team names within a workspace which begin with the name query string.<br><br> The user needs to be a member of a workspace or a Company Manager of a company that contains the specified workspace.          |
+| `name`        |                                       |    Searches for team names within a workspace which begin with the name query string.          |
 | `pagesize`    | `20`                                  |   The maximum number of elements to return, between 1 - 100.           |
 | `skipitems`   | `0`                                   |               |
 
