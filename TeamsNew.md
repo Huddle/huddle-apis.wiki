@@ -43,10 +43,11 @@ Filters are query string parameters that are used to filter the list of teams re
 GET /workspaces/123/teams?pagesize=20&skip=0
 ```
 
-| **Parameter** | **Default value**                     |
-|:--------------|:--------------------------------------|
-| `pagesize`    | `20`                                  |
-| `skipitems`   | `0`                                   |
+| **Parameter** | **Default value**                     |**Description**|
+|:--------------|:--------------------------------------|:--------------|
+| `name`        |                                       |               |
+| `pagesize`    | `20`                                  |               |
+| `skipitems`   | `0`                                   |               | 
 
 Response:
 
