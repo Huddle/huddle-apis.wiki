@@ -112,9 +112,9 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Case**                       | **Response**     |
 |:-------------------------------|:-----------------|
-|Invalid authorization token     | 401 Unauthorized |
-|Actor is not a workspace member | 403 Forbidden    |
-|Workspace does not exist        | 404 Not Found    |
+|Invalid authorization token           | 401 Unauthorized |
+|Insufficient permissions to get teams | 403 Forbidden    |
+|Workspace does not exist              | 404 Not Found    |
 
 ## Retrieve a Team ##
 
