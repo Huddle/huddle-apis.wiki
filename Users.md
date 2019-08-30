@@ -247,7 +247,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
     "email": "joe.bloggs@huddle.docs",
-    "password" "4jbef5£$nfhjvd",
+    "password": "4jbef5£$nfhjvd",
     "firstName": "Joe",
     "lastName": "Bloggs",
     "company": "Huddle",
