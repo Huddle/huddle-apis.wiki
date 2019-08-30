@@ -488,7 +488,6 @@ Content-Type: application/vnd.huddle.data+json
 | Invalid authorization token                                    | 401 Unauthorized |
 | Actor has insufficient permissions                             | 403 Forbidden    |
 | Team or Workspace does not exist                               | 404 Not Found    |
-| The query specified contains invalid characters or is too long | 400 Bad Request |
 
 ## Remove Members from a Team ##
 
