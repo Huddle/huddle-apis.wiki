@@ -236,7 +236,7 @@ Other Responses:
 
 ### Creating a User
 
-Only Huddle employees can create a user. An email address (that will be the user's username) and a password are required, all other fields are optional.
+Only Huddle support can create a user. An email address (that will be the user's username) and a password are required, all other fields are optional.
 
 Example request:
 
@@ -247,7 +247,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
     "email": "joe.bloggs@huddle.docs",
-    "password": "4jbef5£$nfhjvd",
+    "password": "4jbef5Â£$nfhjvd",
     "firstName": "Joe",
     "lastName": "Bloggs",
     "company": "Huddle",
