@@ -1,35 +1,35 @@
-# Summary #
+# Summary
 
 The Membership Workspaces API is a representation of a given Workspace within Huddle.
 
-## Beta warning ##
+## Beta warning
 
 The Membership Workspace API is in Alpha 
 
-# Status #
+# Status
+
 | **Operation** | **Status** |
 |:--------------|:-----------|
 |[Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)|Alpha        |
 |[Create a workspace](WorkspaceNew#Create-a-Workspace)|Alpha        |
 
-# Operations #
+# Operations
 
-## Retrieve a Workspace ##
+## Retrieve a Workspace
 
-You can GET a given Workspace and it will display the information for that Workspace.
+You can GET a given Workspace by its ID.
 
-### Example getting a workspace ###
+### Example
 
-In this example we are asking for a Workspace with id 123
+Example request, asking for the Workspace with ID 123:
 
-#### Request ####
 ```http
 GET /membership/workspaces/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+Example response:
 
 ```http
 HTTP/1.1 200 OK
@@ -46,22 +46,23 @@ Content-Type: application/vnd.huddle.data+json
   "createdDate" : "2014-07-04T14:13:57.447Z",
 }
 ```
-## Response Properties ##
+
+### Response Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | name    | The name of the workspace |
 | createdDate | The date the workspace was created |
 
-## Response Link relations ##
+### Response Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The URI of this Workspace. | GET         |
-| parent  | The URI of the Account the Workspace belongs to. | GET    |
-| teams | The URI to request the list of Teams for the Workspace.| GET |
+| parent   | The URI of the Account the Workspace belongs to. | GET    |
+| teams    | The URI to request the list of Teams for the Workspace.| GET |
 
-#### Other Responses ####
+### Other Responses
 
 |Case|Response|
 |:---|:-------|
@@ -69,9 +70,16 @@ Content-Type: application/vnd.huddle.data+json
 |Actor is not a workspace member or Account Manager or Company Manager|403 Forbidden|
 |Workspace does not exist|404 Not Found|
 
-## Create a Workspace ##
+## Create a Workspace
 
-#### Request ####
+Workspaces can be created by account managers - or any account member if the account is configured to allow anyone to create workspaces.
+
+The workspace creator will be added as a workspace manager of the new workspace by default.
+
+### Example
+
+Example request:
+
 ```http
 POST /membership/accounts/456/workspaces HTTP/1.1
 Accept: application/vnd.huddle.data+json
@@ -83,12 +91,13 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "name": "My first workspace!"
 }
 ```
-#### Response ####
+
+Example response:
+
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
 Location: .../membership/workspaces/12345
-
 ```
 ```json
 {
@@ -102,21 +111,20 @@ Location: .../membership/workspaces/12345
 }
 ```
 
+### Request Properties
 
-## Request Properties ##
+| **Name** | **Description**           |
+|:---------|:--------------------------|
+| name     | The name of the workspace |
 
-| **Name** | **Description** |
-|:---------|:----------------|
-| name    | The name of the workspace |
+### Other Responses
 
-
-#### Other Responses ####
 Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource
 
 |Case|Response|
 |:---|:-------|
-|Actor is not a workspace member or Account Manager or Company Manager|403 Forbidden|
+|Actor is not permitted to create a workspace in this account|403 Forbidden|
 
 
