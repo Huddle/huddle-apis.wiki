@@ -12,6 +12,7 @@ The Membership Users API is in Alpha
 |:------------------------------------------|------------|
 | [Retrieving a User](#retieving-a-user)    | Alpha      |
 | [Updating User Profile](#updating-a-user) | Alpha      |
+| [Creating a User](#creating-a-user)       | Alpha      |
 
 ## Operations
 
