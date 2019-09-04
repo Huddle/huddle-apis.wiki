@@ -2,15 +2,16 @@
 
 The Membership Workspaces API is a representation of a given Workspace within Huddle.
 
-## Beta warning ##
+## Warning ##
 
-The Membership Workspace API is in Alpha 
+The Membership Workspace API is in Alpha
 
 # Status #
 | **Operation** | **Status** |
 |:--------------|:-----------|
 |[Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)|Alpha        |
 |[Create a workspace](WorkspaceNew#Create-a-Workspace)|Alpha        |
+|[Leave a workspace](WorkspaceNew#Leave-a-Workspace)
 
 # Operations #
 
@@ -26,7 +27,7 @@ In this example we are asking for a Workspace with id 123
 ```http
 GET /membership/workspaces/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
@@ -46,20 +47,21 @@ Content-Type: application/vnd.huddle.data+json
   "createdDate" : "2014-07-04T14:13:57.447Z",
 }
 ```
+
 ## Response Properties ##
 
-| **Name** | **Description** |
-|:---------|:----------------|
-| name    | The name of the workspace |
+| **Name**    | **Description**                    |
+|:------------|:-----------------------------------|
+| name        | The name of the workspace          |
 | createdDate | The date the workspace was created |
 
 ## Response Link relations ##
 
 | **Name** | **Description** | **Methods** |
-|:---------|:----------------|:------------|
-| self     | The URI of this Workspace. | GET         |
-| parent  | The URI of the Account the Workspace belongs to. | GET    |
-| teams | The URI to request the list of Teams for the Workspace.| GET |
+|:---------|:-------------------------------------------------------|:------------|
+| self     | The URI of this Workspace.                             | GET         |
+| parent   | The URI of the Account the Workspace belongs to.       | GET         |
+| teams    | The URI to request the list of Teams for the Workspace.| GET         |
 
 #### Other Responses ####
 
@@ -72,24 +74,27 @@ Content-Type: application/vnd.huddle.data+json
 ## Create a Workspace ##
 
 #### Request ####
+
 ```http
 POST /membership/accounts/456/workspaces HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
+
 ```json
 {
     "name": "My first workspace!"
 }
 ```
+
 #### Response ####
+
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
 Location: .../membership/workspaces/12345
-
 ```
+
 ```json
 {
   "links" : [
@@ -102,15 +107,14 @@ Location: .../membership/workspaces/12345
 }
 ```
 
-
 ## Request Properties ##
 
 | **Name** | **Description** |
 |:---------|:----------------|
-| name    | The name of the workspace |
-
+| name     | The name of the workspace |
 
 #### Other Responses ####
+
 Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource
@@ -119,4 +123,28 @@ Below are responses related to this resource
 |:---|:-------|
 |Actor is not a workspace member or Account Manager or Company Manager|403 Forbidden|
 
+## Leave a Workspace ##
 
+#### Request ####
+
+```http
+POST /workspaces/123/leave HTTP/1.1
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+#### Response ####
+
+```http
+HTTP/1.1 202 Accepted
+```
+
+#### Other Responses ####
+
+Refer to [General HTTP Status Codes](HttpStatusCodes).
+
+Below are responses related to this resource
+
+|Case                                             |Response       |
+|:------------------------------------------------|:--------------|
+| Workspace not found                             | 404 Not Found |
+| You're the last person/manager in the Workspace | 409 Conflict  |
