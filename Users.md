@@ -12,6 +12,7 @@ The Membership Users API is in Alpha
 |:------------------------------------------|------------|
 | [Retrieving a User](#retieving-a-user)    | Alpha      |
 | [Updating User Profile](#updating-a-user) | Alpha      |
+| [Creating a User](#creating-a-user)       | Alpha      |
 
 ## Operations
 
@@ -233,3 +234,79 @@ Other Responses:
 | Insufficient permissions to update User | 403 Forbidden    |
 | User does not exist                     | 404 Not Found    |
 | Email already in use                    | 409 Conflict     |
+
+### Creating a User
+
+Only Huddle support can create a user. An email address (that will be the user's username) and a password are required, all other fields are optional.
+
+Example request:
+
+```http
+POST /users HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+    "email": "joe.bloggs@huddle.docs",
+    "password": "4jbef5£$nfhjvd",
+    "firstName": "Joe",
+    "lastName": "Bloggs",
+    "company": "Huddle",
+    "role": "Document Writer",
+    "aboutMe": "Some interesting information about me",
+    "secondaryEmail": "joe.bloggs@personaldomain.com",
+    "address": "Joe's Desk, Joes's Office, Joe's town...",
+    "phone": "01234 567890",
+    "mobile": "07712 345678"
+}
+```
+
+Example response:
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/vnd.huddle.data+json
+
+{
+    "firstName": "Joe",
+    "lastName": "Bloggs",
+    "email": "joe.bloggs@huddle.docs",
+    "company": "Huddle",
+    "role": "Document Writer",
+    "aboutMe": "Some interesting information about me",
+    "secondaryEmail": "joe.bloggs@personaldomain.com",
+    "address": "Joe's Desk, Joes's Office, Joe's town...",
+    "phone": "01234 567890",
+    "mobile": "07712 345678",
+    "status": "Active",
+    "links": [
+        { "rel" : "self", "href": "/users/123" },
+        { "rel" : "update", "href": "/users/123/editable" }
+    ]
+}
+```
+
+**NB** As with user retrieval, any fields with null values will be omitted in the response body.
+
+Response Properties:
+
+| **Name** | **Description**          |
+|:---------|:-------------------------|
+| user     | The User resource        |
+
+Response Link Relations:
+
+| **Name** | **Description**                                                                                          | **Methods** |
+|:---------|:---------------------------------------------------------------------------------------------------------|:------------|
+| self     | The URI of this User resource                                                                            | GET         |
+| update   | If you have permission, the URI to get editable fields to [Update a User Profile](#update-a-user-profile)| GET         |
+| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)                       | PUT         |
+
+Other Responses:
+
+| **Name**                                  | **Response**     |
+|:------------------------------------------|:-----------------|
+| Missing required fields or invalid fields | 400 Bad Request  |
+| Invalid authorization token               | 401 Unauthorized |
+| Insufficient permissions to create User (only Huddle administrators can create a user) | 403 Forbidden    |
+| Email already in use                      | 409 Conflict     |

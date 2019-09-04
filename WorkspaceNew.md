@@ -1,4 +1,4 @@
-# Summary #
+# Summary
 
 The Membership Workspaces API is a representation of a given Workspace within Huddle.
 
@@ -6,36 +6,37 @@ The Membership Workspaces API is a representation of a given Workspace within Hu
 
 The Membership Workspace API is in Alpha
 
-# Status #
+# Status
+
 | **Operation** | **Status** |
 |:--------------|:-----------|
-|[Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)|Alpha        |
-|[Create a workspace](WorkspaceNew#Create-a-Workspace)|Alpha        |
-|[Leave a workspace](WorkspaceNew#Leave-a-Workspace)
+|[Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)|Alpha |
+|[Create a workspace](WorkspaceNew#Create-a-Workspace)      |Alpha |
+|[Leave a workspace](WorkspaceNew#Leave-a-Workspace)        |Alpha |
 
-# Operations #
+# Operations
 
-## Retrieve a Workspace ##
+## Retrieve a Workspace
 
-You can GET a given Workspace and it will display the information for that Workspace.
+You can GET a given Workspace by its ID.
 
-### Example getting a workspace ###
+### Example
 
-In this example we are asking for a Workspace with id 123
+Example request, asking for the Workspace with ID 123:
 
-#### Request ####
 ```http
 GET /membership/workspaces/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+Example response:
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
+
 ```json
 {
   "links" : [
@@ -55,7 +56,7 @@ Content-Type: application/vnd.huddle.data+json
 | name        | The name of the workspace          |
 | createdDate | The date the workspace was created |
 
-## Response Link relations ##
+### Response Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:-------------------------------------------------------|:------------|
@@ -63,15 +64,21 @@ Content-Type: application/vnd.huddle.data+json
 | parent   | The URI of the Account the Workspace belongs to.       | GET         |
 | teams    | The URI to request the list of Teams for the Workspace.| GET         |
 
-#### Other Responses ####
+### Other Responses
 
-|Case|Response|
-|:---|:-------|
-|Invalid authorization token|401 Unauthorized|
-|Actor is not a workspace member or Account Manager or Company Manager|403 Forbidden|
-|Workspace does not exist|404 Not Found|
+|Case                                                                 |Response        |
+|:--------------------------------------------------------------------|:---------------|
+|Invalid authorization token                                          |401 Unauthorized|
+|Actor is not a workspace member or Account Manager or Company Manager|403 Forbidden   |
+|Workspace does not exist                                             |404 Not Found   |
 
-## Create a Workspace ##
+## Create a Workspace
+
+Workspaces can be created by account managers - or any account member if the account is configured to allow anyone to create workspaces.
+
+The workspace creator will be added as a workspace manager of the new workspace by default.
+
+### Example
 
 #### Request ####
 
@@ -109,8 +116,8 @@ Location: .../membership/workspaces/12345
 
 ## Request Properties ##
 
-| **Name** | **Description** |
-|:---------|:----------------|
+| **Name** | **Description**           |
+|:---------|:--------------------------|
 | name     | The name of the workspace |
 
 #### Other Responses ####
@@ -119,9 +126,9 @@ Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource
 
-|Case|Response|
-|:---|:-------|
-|Actor is not a workspace member or Account Manager or Company Manager|403 Forbidden|
+|Case                                                         |Response     |
+|:------------------------------------------------------------|:------------|
+|Actor is not permitted to create a workspace in this account |403 Forbidden|
 
 ## Leave a Workspace ##
 
