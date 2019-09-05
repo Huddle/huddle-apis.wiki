@@ -154,4 +154,3 @@ Below are responses related to this resource
 |Case                                             |Response       |
 |:------------------------------------------------|:--------------|
 | Workspace not found                             | 404 Not Found |
-| You're the last person/manager in the Workspace | 409 Conflict  |
