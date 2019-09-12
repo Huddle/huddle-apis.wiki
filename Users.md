@@ -13,6 +13,7 @@ The Membership Users API is in Alpha
 | [Retrieving a User](#retieving-a-user)    | Alpha      |
 | [Updating User Profile](#updating-a-user) | Alpha      |
 | [Creating a User](#creating-a-user)       | Alpha      |
+| [Updating User Status](#updating-user-status)| Alpha   |
 
 ## Operations
 
@@ -310,3 +311,37 @@ Other Responses:
 | Invalid authorization token               | 401 Unauthorized |
 | Insufficient permissions to create User (only Huddle administrators can create a user) | 403 Forbidden    |
 | Email already in use                      | 409 Conflict     |
+
+### Updating User Status
+
+Allows user status to be set to active or suspended.
+
+Request:  
+```http
+POST /users/123/status HTTP/1.1  
+Accept: application/json  
+Authorization: Bearer frootymcnooty/vonbootycherooty  
+
+{  
+    status: "suspended"  
+}
+```
+|**Status**|**Description**                           |
+|:---------|:-----------------------------------------|
+|active    | Set user status to active                |
+|suspended | Set user status to suspended (not active)|
+
+Response:
+
+```http
+HTTP/1.1 204 No Content
+Content-Location: /users/123
+```
+Other Responses:
+
+| **Name**                                | **Response**     |
+|:----------------------------------------|:-----------------|
+| Status not recognised                   | 400 Bad Request  |
+| Invalid authorization token             | 401 Unauthorized |
+| Insufficient permissions to update user | 403 Forbidden    |
+| User does not exist                     | 404 Not Found    |
