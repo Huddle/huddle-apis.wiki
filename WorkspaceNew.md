@@ -42,6 +42,7 @@ Content-Type: application/vnd.huddle.data+json
   "links" : [
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
+    { "rel" : "leave", "href" : "..." },
     { "rel" : "teams", "href" : "..." }
   ],
   "name" : "My Important Workspace",
@@ -107,6 +108,7 @@ Location: .../membership/workspaces/12345
   "links" : [
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..."},
+    { "rel" : "leave", "href" : "..." },
     { "rel" : "teams", "href" : "..." }
   ],
   "name" : "My first workspace!",
