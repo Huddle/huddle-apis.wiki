@@ -63,6 +63,7 @@ Content-Type: application/vnd.huddle.data+json
 |:---------|:-------------------------------------------------------|:------------|
 | self     | The URI of this Workspace.                             | GET         |
 | parent   | The URI of the Account the Workspace belongs to.       | GET         |
+| leave    | The URI to leave this Workspace.                       | GET         |
 | teams    | The URI to request the list of Teams for the Workspace.| GET         |
 
 ### Other Responses
