@@ -205,7 +205,7 @@ Content-Location: /users/123
     "phone": "01234 567890",
     "mobile": "07712 345678",
     "status": "Active",
-    links: [
+    "links": [
         { "rel" : "self", "href": "/users/123" },
         { "rel" : "update", "href": "/users/123/editable" }
     ]
@@ -323,7 +323,7 @@ Accept: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty  
 
 {  
-    status: "suspended"  
+    "status": "suspended"  
 }
 ```
 |**Status**|**Description**                           |
