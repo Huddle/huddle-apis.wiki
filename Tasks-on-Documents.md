@@ -52,16 +52,16 @@ Content-Type: application/vnd.huddle.data+json
                     "links": [
                         {
                             "rel": "self",
-                            "href": "https://api.huddle.local/users/123"
+                            "href": "..."
                         },
                         {
                             "rel": "avatar",
-                            "href": "https://api.huddle.local/files/users/123/avatar",
+                            "href": "...",
                             "type": "image/jpeg"
                         },
                         {
                             "rel": "alternate",
-                            "href": "https://my.huddle.local/users/id/123",
+                            "href": "...",
                             "type": "text/html"
                         }
                     ]
@@ -73,16 +73,16 @@ Content-Type: application/vnd.huddle.data+json
                     "links": [
                         {
                             "rel": "self",
-                            "href": "https://api.huddle.local/users/123"
+                            "href": "..."
                         },
                         {
                             "rel": "avatar",
-                            "href": "https://api.huddle.local/files/users/123/avatar",
+                            "href": "...",
                             "type": "image/jpeg"
                         },
                         {
                             "rel": "alternate",
-                            "href": "https://my.huddle.local/users/id/123",
+                            "href": "...",
                             "type": "text/html"
                         }
                     ]
@@ -91,32 +91,38 @@ Content-Type: application/vnd.huddle.data+json
             "links": [
                 {
                     "rel": "self",
-                    "href": "https://api.huddle.local/tasks/987"
+                    "href": "..."
                 },
                 {
                     "rel": "alternate",
-                    "href": "https://my.huddle.local/workspace/238/tasks/987"
+                    "type": "text/html",
+                    "href": "..."
                 },
                 {
                     "rel": "parent",
-                    "href": "https://api.huddle.local/workspaces/238",
+                    "href": "...",
                     "title": "The Workspace this take belongs to"
                 },
                 {
                     "rel": "edit",
-                    "href": "https://api.huddle.local/tasks/987"
+                    "href": "..."
                 },
                 {
                     "rel": "replace",
-                    "href": "https://api.huddle.local/tasks/69656/assignments/replace"
+                    "href": "..."
                 },
                 {
                     "rel": "update-status",
-                    "href": "https://api.huddle.local/tasks/987"
+                    "href": "..."
                 },
                 {
                     "rel": "delete",
-                    "href": "https://api.huddle.local/tasks/987"
+                    "href": "..."
+                },
+                {
+                    "rel": "comments",
+                    "count": 2,
+                    "href": "..."
                 }
             ]
         }
@@ -124,15 +130,15 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         {
             "rel": "self",
-            "href": "https://api.huddle.local/tasks/document/123/todo"
+            "href": "..."
         },
         {
             "rel": "parent",
-            "href": "https://api.huddle.local/files/documents/123"
+            "href": "..."
         },
         {
             "rel": "create",
-            "href": "https://api.huddle.local/tasks/document/123/todo"
+            "href": "..."
         }
     ]
 }
@@ -188,7 +194,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   "links": [
       {
           "rel": "assignee",
-          "href": "https://api.huddle.local/users/123"
+          "href": "..."
       }
   ]
 }
