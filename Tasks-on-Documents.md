@@ -123,6 +123,11 @@ Content-Type: application/vnd.huddle.data+json
                     "rel": "comments",
                     "count": 2,
                     "href": "..."
+                },
+                {
+                    "rel": "attachments",
+                    "count": 1,
+                    "href": "..."
                 }
             ]
         }
