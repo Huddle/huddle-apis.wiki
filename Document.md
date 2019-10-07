@@ -36,7 +36,7 @@ Additionally the `previews` link will return a boolean value indicating if the d
 ```
 GET .../files/documents/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
@@ -182,7 +182,7 @@ If a document with the same title and the same extension already exists within t
 PUT .../files/documents/123/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Content-Length: 102
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```
 <document xmlns="http://schema.huddle.net/2011/02/" title="new title" description="new description" >
@@ -299,7 +299,7 @@ Note, the type of [lock](Lock) (either 'Exclusive or 'CoAuthoring') has an impac
 POST .../files/documents/12345/version HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Content-Length: 102
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 X-Upload-Content-Type: application/msword
 X-Upload-Content-Length: 54126
 ```
@@ -363,7 +363,7 @@ If the authenticated user can promote a version, the document resource will adve
 ```
 POST .../files/documents/12345/promote/latest HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
@@ -406,7 +406,7 @@ This resource supports deleting a document. If the authenticated user can delete
 #### Request ####
 ```
 DELETE .../files/documents/123 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
@@ -430,7 +430,7 @@ This resource supports restoring a document. If the authenticated user can resto
 #### Request ####
 ```
 PUT .../files/documents/123/restore HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
@@ -471,7 +471,7 @@ In this example, we will copy document 123 to folder 456.
 ```
 GET .../files/documents/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ##### Response #####
@@ -493,7 +493,7 @@ _Please note that only the relevant parts of the GET Document response are inclu
 ```
 POST .../files/documents/123/copy HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```
 <copyDocument>
@@ -546,7 +546,7 @@ In this example we have the thumbnail link from the document resource, and issue
 
 ```
 GET ../files/documents/versions/123/thumbnails/medium/content; HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
@@ -576,7 +576,7 @@ In this example, the user wishes to tag a document which has a _self_ uri of `..
 ```
 POST .../files/documents/1/tags HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```
 <tag>
@@ -607,7 +607,7 @@ In this example, the user wishes to tag a document which has a _self_ uri of `..
 ```
 DELETE .../files/documents/1/tags/documentation HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
