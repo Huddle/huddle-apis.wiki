@@ -24,7 +24,7 @@ You can GET a given company by its ID.
 Example request, asking for the company with ID 123:
 
 ```http
-GET /membership/companies/123 HTTP/1.1
+GET /companies/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -74,7 +74,7 @@ Companies can be created by Huddle admins only.
 #### Request ####
 
 ```http
-POST /membership/companies HTTP/1.1
+POST /companies HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -90,7 +90,6 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
-Location: .../membership/workspaces/12345
 ```
 
 ```json
