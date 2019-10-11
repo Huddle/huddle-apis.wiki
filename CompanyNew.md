@@ -90,6 +90,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
+Location: .../companies/123
 ```
 
 ```json
