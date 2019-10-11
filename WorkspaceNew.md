@@ -25,7 +25,7 @@ You can GET a given Workspace by its ID.
 Example request, asking for the Workspace with ID 123:
 
 ```http
-GET /membership/workspaces/123 HTTP/1.1
+GET /workspaces/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -85,7 +85,7 @@ The workspace creator will be added as a workspace manager of the new workspace 
 #### Request ####
 
 ```http
-POST /membership/accounts/456/workspaces HTTP/1.1
+POST /accounts/456/workspaces HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -101,7 +101,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
-Location: .../membership/workspaces/12345
+Location: .../workspaces/12345
 ```
 
 ```json
