@@ -75,7 +75,7 @@ Companies can be created by Huddle admins only.
 
 ```http
 POST /companies HTTP/1.1
-Accept: application/vnd.huddle.data+json
+Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
