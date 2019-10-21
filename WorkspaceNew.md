@@ -10,9 +10,12 @@ The Membership Workspace API is in Alpha
 
 | **Operation** | **Status** |
 |:--------------|:-----------|
-|[Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)|Alpha |
-|[Create a workspace](WorkspaceNew#Create-a-Workspace)      |Alpha |
-|[Leave a workspace](WorkspaceNew#Leave-a-Workspace)        |Alpha |
+|[Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)        |Alpha |
+|[Create a workspace](WorkspaceNew#Create-a-Workspace)              |Alpha |
+|[Leave a workspace](WorkspaceNew#Leave-a-Workspace)                |Alpha |
+|[View workspace managers](WorkspaceNew#Retrieve-Workspace-managers)|Alpha |
+|[Add workspace managers](WorkspaceNew#Add-Workspace-managers)      |Alpha |
+|[Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)|Alpha |
 
 # Operations
 
