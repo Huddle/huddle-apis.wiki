@@ -671,7 +671,7 @@ PUT /tasks/12345/status HTTP/1.1
 Content-Type: text/plain
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
-InProgress
+{"status": "InProgress"}
 ```
 
 #### Valid statuses
