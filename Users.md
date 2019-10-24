@@ -48,6 +48,7 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         { "rel" : "self", "href": "/users/123" },
         { "rel" : "update", "href": "/users/123/editable" }
+        { "rel" : "update-status", "href": "/users/123/status" } 
     ]
 }
 ```
