@@ -219,12 +219,12 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Link relations
 
-| **Name** | **Description** | **Methods** |
-|:---------|:-------------------------------------------------------|:------------|
-| self     | The URI of this Workspace.                             | GET         |
-| parent   | The URI of the Account the Workspace belongs to.       | GET         |
-| add-managers    | The URI to add managers to this Workspace.                       | GET         |
-| remove-managers    | The URI to remove managers from the Workspace.| GET         |
+| **Name**        | **Description**                                        | **Methods** |
+|:----------------|:-------------------------------------------------------|:------------|
+| self            | The URI of this workspace managers view.               | GET         |
+| parent          | The URI of the Workspace that the managers belongs to. | GET         |
+| add-managers    | The URI to add managers to the Workspace.              | PATCH-POST  |
+| remove-managers | The URI to remove managers from the Workspace.         | DELETE      |
 
 ### Other Responses
 
@@ -304,19 +304,19 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Request Properties ##
 
-| **Name**    | **Description**                    |
-|:------------|:-----------------------------------|
+| **Name**    | **Description**                                         |
+|:------------|:--------------------------------------------------------|
 | rel         | The relationship of the resource for the given context  |
-| href        | The URI of the specified resource |
+| href        | The URI of the specified resource                       |
 
 ### Other Responses
 
-|Case                                                                 |Response        |
-|:--------------------------------------------------------------------|:---------------|
-|Invalid authorization token                                          |401 Unauthorized|
-|Actor is not a workspace manager or Account Manager or Company Manager|403 Forbidden  |
-|Workspace does not exist                                             |404 Not Found   |
-|User/s manager/s does not exist                                      |404 Not Found   |
+|Case                                                                   |Response        |
+|:----------------------------------------------------------------------|:---------------|
+|Invalid authorization token                                            |401 Unauthorized|
+|Actor is not a workspace manager or Account Manager or Company Manager |403 Forbidden   |
+|Workspace does not exist                                               |404 Not Found   |
+|User/s manager/s does not exist                                        |404 Not Found   |
 
 ## Remove Workspace managers
 
@@ -373,16 +373,16 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Request Properties ##
 
-| **Name**    | **Description**                    |
-|:------------|:-----------------------------------|
+| **Name**    | **Description**                                         |
+|:------------|:--------------------------------------------------------|
 | rel         | The relationship of the resource for the given context  |
-| href        | The URI of the specified resource |
+| href        | The URI of the specified resource                       |
 
 ### Other Responses
 
-|Case                                                                 |Response        |
-|:--------------------------------------------------------------------|:---------------|
-|Invalid authorization token                                          |401 Unauthorized|
-|Actor is not a workspace manager or Account Manager or Company Manager|403 Forbidden  |
-|Workspace does not exist                                             |404 Not Found   |
-|User/s manager/s does not exist                                      |404 Not Found   |
+|Case                                                                   |Response        |
+|:----------------------------------------------------------------------|:---------------|
+|Invalid authorization token                                            |401 Unauthorized|
+|Actor is not a workspace manager or Account Manager or Company Manager |403 Forbidden   |
+|Workspace does not exist                                               |404 Not Found   |
+|User/s manager/s does not exist                                        |404 Not Found   |
