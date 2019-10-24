@@ -46,7 +46,10 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
     { "rel" : "leave", "href" : "..." },
-    { "rel" : "teams", "href" : "..." }
+    { "rel" : "teams", "href" : "..." },
+    { "rel" : "managers", "href" : "..." },
+    { "rel" : "add-managers", "href" : "..." },
+    { "rel" : "remove-managers", "href" : "..." },
   ],
   "name" : "My Important Workspace",
   "createdDate" : "2014-07-04T14:13:57.447Z",
@@ -62,12 +65,15 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Link relations
 
-| **Name** | **Description** | **Methods** |
-|:---------|:-------------------------------------------------------|:------------|
-| self     | The URI of this Workspace.                             | GET         |
-| parent   | The URI of the Account the Workspace belongs to.       | GET         |
-| leave    | The URI to leave this Workspace.                       | GET         |
-| teams    | The URI to request the list of Teams for the Workspace.| GET         |
+| **Name**        | **Description**                                           | **Methods** |
+|:----------------|:----------------------------------------------------------|:------------|
+| self            | The URI of this Workspace.                                | GET         |
+| parent          | The URI of the Account the Workspace belongs to.          | GET         |
+| leave           | The URI to leave this Workspace.                          | GET         |
+| teams           | The URI to request the list of Teams for the Workspace.   | GET         |
+| managers        | The URI to request the list of Managers for the Workspace.| GET         |
+| add-managers    | The URI to request the list of Teams for the Workspace.   | PATCH-POST  |
+| remove-managers | The URI to request the list of Teams for the Workspace.   | DELETE      |
 
 ### Other Responses
 
