@@ -528,7 +528,18 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   "type": "todo",
   "title": "A new task",
   "status": "NotStarted",
-  "dueDate": "2011-05-10"
+  "plannedStartDate": "2011-05-01",
+  "dueDate": "2011-05-10",
+  "links": [
+    {
+      "rel": "assignee",
+      "href": "..."
+    },
+    {
+      "rel": "attachment"
+      "href": "..."
+    }
+  ]
 }
 ```
 
