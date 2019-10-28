@@ -202,7 +202,9 @@ Content-Type: application/vnd.huddle.data+json
       "name" : "Peter Parker",
       "email" : "im_spiderman@huddle.com",
       "links" : [
-            { "rel" : "self", "href" : "..." }
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel" : "alternate", "href": "..." }
       ]
     },
     ...
@@ -294,7 +296,9 @@ Content-Type: application/vnd.huddle.data+json
       "name" : "Joseph Alligator",
       "email" : "joseph.alligator@huddle.org",
       "links" : [
-            { "rel" : "self", "href" : "..." }
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel" : "alternate", "href": "..." }
       ]
     },
     ...
@@ -363,7 +367,9 @@ Content-Type: application/vnd.huddle.data+json
       "name" : "Joseph Alligator",
       "email" : "joseph.alligator@huddle.org",
       "links" : [
-            { "rel" : "self", "href" : "..." }
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel": "alternate", "href": "..." }
       ]
     },
     ...
