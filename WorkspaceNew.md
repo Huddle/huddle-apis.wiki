@@ -331,7 +331,7 @@ You can remove the managers of workspace.
 Example request for removing Workspace managers from the Workspace with ID 123:
 
 ```http
-DELETE /workspaces/123/managers HTTP/1.1
+POST /workspaces/123/managers HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
