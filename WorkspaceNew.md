@@ -49,7 +49,7 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "teams", "href" : "..." },
     { "rel" : "managers", "href" : "..." },
     { "rel" : "add-managers", "href" : "..." },
-    { "rel" : "remove-managers", "href" : "..." },
+    { "rel" : "remove-managers", "href" : "..." }
   ],
   "name" : "My Important Workspace",
   "createdDate" : "2014-07-04T14:13:57.447Z",
@@ -119,7 +119,10 @@ Location: .../workspaces/12345
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..."},
     { "rel" : "leave", "href" : "..." },
-    { "rel" : "teams", "href" : "..." }
+    { "rel" : "teams", "href" : "..." },
+    { "rel" : "managers", "href" : "..." },
+    { "rel" : "add-managers", "href" : "..." },
+    { "rel" : "remove-managers", "href" : "..." }
   ],
   "name" : "My first workspace!",
   "createdDate" : "2019-05-04T14:13:57.447Z",
