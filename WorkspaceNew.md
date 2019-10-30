@@ -280,7 +280,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 Example response:
-If successful, this method will return with a 200 OK status code. The response body will be the updated Team. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
+If successful, this method will return with a 200 OK status code. The response body will be the updated Workspace Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
 
 ```http
 HTTP/1.1 200 OK
@@ -334,7 +334,7 @@ You can remove the managers of workspace.
 Example request for removing Workspace managers from the Workspace with ID 123:
 
 ```http
-POST /workspaces/123/managers HTTP/1.1
+POST /workspaces/123/managers/remove HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
@@ -351,7 +351,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 Example response:
-If successful, this method will return with a 200 OK status code. The response body will be the updated Team. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
+If successful, this method will return with a 200 OK status code. The response body will be the updated Workspace Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
 
 ```http
 HTTP/1.1 200 OK
