@@ -2,20 +2,20 @@
 
 The Membership Workspaces API is a representation of a given Workspace within Huddle.
 
-## Warning ##
+## Warning
 
 The Membership Workspace API is in Alpha
 
 # Status
 
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|[Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)                |Alpha |
-|[Create a workspace](WorkspaceNew#Create-a-Workspace)                      |Alpha |
-|[Leave a workspace](WorkspaceNew#Leave-a-Workspace)                        |Alpha |
-|[Retrieving workspace managers](WorkspaceNew#Retrieve-Workspace-managers)  |Alpha |
-|[Add workspace managers](WorkspaceNew#Add-Workspace-managers)              |Alpha |
-|[Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)        |Alpha |
+| **Operation**                                                             | **Status** |
+| :------------------------------------------------------------------------ | :--------- |
+| [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)               | Alpha      |
+| [Create a workspace](WorkspaceNew#Create-a-Workspace)                     | Alpha      |
+| [Leave a workspace](WorkspaceNew#Leave-a-Workspace)                       | Alpha      |
+| [Retrieving workspace managers](WorkspaceNew#Retrieve-Workspace-managers) | Alpha      |
+| [Add workspace managers](WorkspaceNew#Add-Workspace-managers)             | Alpha      |
+| [Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)       | Alpha      |
 
 # Operations
 
@@ -42,46 +42,46 @@ Content-Type: application/vnd.huddle.data+json
 
 ```json
 {
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    { "rel" : "leave", "href" : "..." },
-    { "rel" : "teams", "href" : "..." },
-    { "rel" : "managers", "href" : "..." },
-    { "rel" : "add-managers", "href" : "..." },
-    { "rel" : "remove-managers", "href" : "..." }
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "leave", "href": "..." },
+    { "rel": "teams", "href": "..." },
+    { "rel": "managers", "href": "..." },
+    { "rel": "add-managers", "href": "..." },
+    { "rel": "remove-managers", "href": "..." }
   ],
-  "name" : "My Important Workspace",
-  "createdDate" : "2014-07-04T14:13:57.447Z",
+  "name": "My Important Workspace",
+  "createdDate": "2014-07-04T14:13:57.447Z"
 }
 ```
 
-## Response Properties ##
+## Response Properties
 
 | **Name**    | **Description**                    |
-|:------------|:-----------------------------------|
+| :---------- | :--------------------------------- |
 | name        | The name of the workspace          |
 | createdDate | The date the workspace was created |
 
 ### Response Link relations
 
-| **Name**        | **Description**                                           | **Methods** |
-|:----------------|:----------------------------------------------------------|:------------|
-| self            | The URI of this Workspace.                                | GET         |
-| parent          | The URI of the Account the Workspace belongs to.          | GET         |
-| leave           | The URI to leave this Workspace.                          | GET         |
-| teams           | The URI to request the list of Teams for the Workspace.   | GET         |
-| managers        | The URI to request the list of Managers for the Workspace.| GET         |
-| add-managers    | The URI to request the list of Teams for the Workspace.   | PATCH-POST  |
-| remove-managers | The URI to request the list of Teams for the Workspace.   | DELETE      |
+| **Name**        | **Description**                                            | **Methods** |
+| :-------------- | :--------------------------------------------------------- | :---------- |
+| self            | The URI of this Workspace.                                 | GET         |
+| parent          | The URI of the Account the Workspace belongs to.           | GET         |
+| leave           | The URI to leave this Workspace.                           | GET         |
+| teams           | The URI to request the list of Teams for the Workspace.    | GET         |
+| managers        | The URI to request the list of Managers for the Workspace. | GET         |
+| add-managers    | The URI to request the list of Teams for the Workspace.    | PATCH-POST  |
+| remove-managers | The URI to request the list of Teams for the Workspace.    | DELETE      |
 
 ### Other Responses
 
-|Case                                                                 |Response        |
-|:--------------------------------------------------------------------|:---------------|
-|Invalid authorization token                                          |401 Unauthorized|
-|Actor is not a workspace member or Account Manager or Company Manager|403 Forbidden   |
-|Workspace does not exist                                             |404 Not Found   |
+| Case                                                                  | Response         |
+| :-------------------------------------------------------------------- | :--------------- |
+| Invalid authorization token                                           | 401 Unauthorized |
+| Actor is not a workspace member or Account Manager or Company Manager | 403 Forbidden    |
+| Workspace does not exist                                              | 404 Not Found    |
 
 ## Create a Workspace
 
@@ -91,7 +91,7 @@ The workspace creator will be added as a workspace manager of the new workspace 
 
 ### Example
 
-#### Request ####
+#### Request
 
 ```http
 POST /accounts/456/workspaces HTTP/1.1
@@ -101,11 +101,11 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 ```json
 {
-    "name": "My first workspace!"
+  "name": "My first workspace!"
 }
 ```
 
-#### Response ####
+#### Response
 
 ```http
 HTTP/1.1 201 Created
@@ -115,60 +115,60 @@ Location: .../workspaces/12345
 
 ```json
 {
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..."},
-    { "rel" : "leave", "href" : "..." },
-    { "rel" : "teams", "href" : "..." },
-    { "rel" : "managers", "href" : "..." },
-    { "rel" : "add-managers", "href" : "..." },
-    { "rel" : "remove-managers", "href" : "..." }
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "leave", "href": "..." },
+    { "rel": "teams", "href": "..." },
+    { "rel": "managers", "href": "..." },
+    { "rel": "add-managers", "href": "..." },
+    { "rel": "remove-managers", "href": "..." }
   ],
-  "name" : "My first workspace!",
-  "createdDate" : "2019-05-04T14:13:57.447Z",
+  "name": "My first workspace!",
+  "createdDate": "2019-05-04T14:13:57.447Z"
 }
 ```
 
-## Request Properties ##
+## Request Properties
 
 | **Name** | **Description**           |
-|:---------|:--------------------------|
+| :------- | :------------------------ |
 | name     | The name of the workspace |
 
-#### Other Responses ####
+#### Other Responses
 
 Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource
 
-|Case                                                         |Response     |
-|:------------------------------------------------------------|:------------|
-|Actor is not permitted to create a workspace in this account |403 Forbidden|
+| Case                                                         | Response      |
+| :----------------------------------------------------------- | :------------ |
+| Actor is not permitted to create a workspace in this account | 403 Forbidden |
 
-## Leave a Workspace ##
+## Leave a Workspace
 
-#### Request ####
+#### Request
 
 ```http
 POST /workspaces/123/leave HTTP/1.1
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```http
 HTTP/1.1 202 Accepted
 ```
 
-#### Other Responses ####
+#### Other Responses
 
 Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource
 
-|Case                                             |Response       |
-|:------------------------------------------------|:--------------|
-| Workspace not found                             | 404 Not Found |
+| Case                | Response      |
+| :------------------ | :------------ |
+| Workspace not found | 404 Not Found |
 
 ## Retrieve Workspace managers
 
@@ -219,49 +219,54 @@ Content-Type: application/vnd.huddle.data+json
 ```
 
 ### Filters
+
 Query string parameters are used to filter the managers in a workspace. Returns empty list of managers if no managers were found that match your query.
 
 Request:
+
 ```http
 GET /workpaces/123/managers?query=jon&pagesize=20&skip=0 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-| **Parameter** | **Default value**  | **Additional notes**                                          |
-|:--------------|:-------------------|:--------------------------------------------------------------|
-| `q`           |                    | Match a workspace manager on `firstname`, `lastname`, `email` |
-| `pagesize`    | `20`               |                                                               |
-| `skipitems`   | `0`                |                                                               |
+| **Parameter** | **Default value** | **Additional notes**                                          |
+| :------------ | :---------------- | :------------------------------------------------------------ |
+| `q`           |                   | Match a workspace manager on `firstname`, `lastname`, `email` |
+| `pagesize`    | `20`              |                                                               |
+| `skipitems`   | `0`               |                                                               |
 
 Response shape is the same as in [Retrieve Workspace Managers](WorkspaceNew#retrieve-workspace-managers)
 
-## Response Properties ##
+## Response Properties
 
-| **Name**    | **Description**                              |
-|:------------|:---------------------------------------------|
-| name        | The name of the workspace                    |
-| managers    | The list of managers for the given workspace |
+| **Name** | **Description**                              |
+| :------- | :------------------------------------------- |
+| name     | The name of the workspace                    |
+| managers | The list of managers for the given workspace |
 
 ### Response Link relations
 
-| **Name**        | **Description**                                        | **Methods** |
-|:----------------|:-------------------------------------------------------|:------------|
-| self            | The URI of this workspace managers view.               | GET         |
-| parent          | The URI of the Workspace that the managers belongs to. | GET         |
-| add-managers    | The URI to add managers to the Workspace.              | PATCH-POST  |
-| remove-managers | The URI to remove managers from the Workspace.         | DELETE      |
-| first           | The URI of the first page of managers.                 | GET         |
-| previous        | The URI of the previous page of managers.              | GET         |
-| next            | The URI of the next page of managers.                  | GET         |
+| **Property** | **Name**        | **Description**                                        | **Methods** |
+| :----------- | :-------------- | :----------------------------------------------------- | :---------- |
+|              | self            | The URI of this workspace managers view.               | GET         |
+|              | parent          | The URI of the Workspace that the managers belongs to. | GET         |
+|              | add-managers    | The URI to add managers to the Workspace.              | PATCH-POST  |
+|              | remove-managers | The URI to remove managers from the Workspace.         | DELETE      |
+|              | first           | The URI of the first page of managers.                 | GET         |
+|              | previous        | The URI of the previous page of managers.              | GET         |
+|              | next            | The URI of the next page of managers.                  | GET         |
+| managers     | self            | The URI of the user                                    | GET         |
+| managers     | avatar          | The URI of the user's avatar                           | GET         |
+| managers     | alternate       | The URI of the user's profile                          | GET         |
 
 ### Other Responses
 
-|Case                                                                 |Response        |
-|:--------------------------------------------------------------------|:---------------|
-|Invalid authorization token                                          |401 Unauthorized|
-|Actor is not a workspace member or Account Manager or Company Manager|403 Forbidden   |
-|Workspace does not exist                                             |404 Not Found   |
+| Case                                                                  | Response         |
+| :-------------------------------------------------------------------- | :--------------- |
+| Invalid authorization token                                           | 401 Unauthorized |
+| Actor is not a workspace member or Account Manager or Company Manager | 403 Forbidden    |
+| Workspace does not exist                                              | 404 Not Found    |
 
 ## Add Workspace managers
 
@@ -307,47 +312,26 @@ Example response:
 If successful, this method will return with a 200 OK status code. The response body will be the updated Workspace Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+json
-
-{
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    { "rel" : "add-managers", "href" : "..." },
-    { "rel" : "remove-managers", "href" : "..." }
-  ],
-  "name" : "My Workspace",
-  "managers" : [
-    {
-      "name" : "Joseph Alligator",
-      "email" : "joseph.alligator@huddle.org",
-      "links" : [
-            { "rel" : "self", "href" : "..." },
-            { "rel" : "avatar", "href" : "..." },
-            { "rel" : "alternate", "href": "..." }
-      ]
-    },
-    ...
-  ]
-}
+Link: /workspaces/123/managers
 ```
 
-## Request Properties ##
+## Request Properties
 
-| **Name**    | **Description**                                         |
-|:------------|:--------------------------------------------------------|
-| rel         | The relationship of the resource for the given context  |
-| href        | The URI of the specified resource                       |
+| **Name** | **Description**                                        |
+| :------- | :----------------------------------------------------- |
+| rel      | The relationship of the resource for the given context |
+| href     | The URI of the specified resource                      |
 
 ### Other Responses
 
-|Case                                                                   |Response        |
-|:----------------------------------------------------------------------|:---------------|
-|Invalid authorization token                                            |401 Unauthorized|
-|Actor is not a workspace manager or Account Manager or Company Manager |403 Forbidden   |
-|Workspace does not exist                                               |404 Not Found   |
-|User/s manager/s does not exist                                        |404 Not Found   |
+| Case                                                                   | Response         |
+| :--------------------------------------------------------------------- | :--------------- |
+| Invalid authorization token                                            | 401 Unauthorized |
+| Actor is not a workspace manager or Account Manager or Company Manager | 403 Forbidden    |
+| Workspace does not exist                                               | 404 Not Found    |
+| User/s manager/s does not exist                                        | 404 Not Found    |
 
 ## Remove Workspace managers
 
@@ -380,13 +364,17 @@ If successful, this method will return with a 200 OK status code. The response b
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+Content-Location: /workspaces/123/managers
 
 {
   "links" : [
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
     { "rel" : "add-managers", "href" : "..." },
-    { "rel" : "remove-managers", "href" : "..." }
+    { "rel" : "remove-managers", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "previous", "href" : "..." },
+    { "rel" : "next", "href" : "..." }
   ],
   "name" : "My Workspace",
   "managers" : [
@@ -404,18 +392,18 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-## Request Properties ##
+## Request Properties
 
-| **Name**    | **Description**                                         |
-|:------------|:--------------------------------------------------------|
-| rel         | The relationship of the resource for the given context  |
-| href        | The URI of the specified resource                       |
+| **Name** | **Description**                                        |
+| :------- | :----------------------------------------------------- |
+| rel      | The relationship of the resource for the given context |
+| href     | The URI of the specified resource                      |
 
 ### Other Responses
 
-|Case                                                                   |Response        |
-|:----------------------------------------------------------------------|:---------------|
-|Invalid authorization token                                            |401 Unauthorized|
-|Actor is not a workspace manager or Account Manager or Company Manager |403 Forbidden   |
-|Workspace does not exist                                               |404 Not Found   |
-|User/s manager/s does not exist                                        |404 Not Found   |
+| Case                                                                   | Response         |
+| :--------------------------------------------------------------------- | :--------------- |
+| Invalid authorization token                                            | 401 Unauthorized |
+| Actor is not a workspace manager or Account Manager or Company Manager | 403 Forbidden    |
+| Workspace does not exist                                               | 404 Not Found    |
+| User/s manager/s does not exist                                        | 404 Not Found    |
