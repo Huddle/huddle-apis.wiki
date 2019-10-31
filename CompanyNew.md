@@ -49,7 +49,7 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Name**    | **Description**                    |
 |:------------|:-----------------------------------|
-| name        | The name of the workspace          |
+| name        | The name of the company            |
 
 ### Response Link relations
 
@@ -62,8 +62,8 @@ Content-Type: application/vnd.huddle.data+json
 |Case                                                                 |Response        |
 |:--------------------------------------------------------------------|:---------------|
 |Invalid authorization token                                          |401 Unauthorized|
-|Actor is not a workspace member or Account Manager or Company Manager|403 Forbidden   |
-|Workspace does not exist                                             |404 Not Found   |
+|Actor is not a Company Manager or a Huddle admin                     |403 Forbidden   |
+|Company does not exist                                               |404 Not Found   |
 
 ## Create a Company
 
@@ -120,4 +120,5 @@ Below are responses related to this resource
 |A non admin user request to create a company                 |403 Forbidden|
 |Admin is sending the request without a name                  |400 Bad Request|
 |The company name exceeds 255 characters                      | 400 Bad Request|
+|The company name already exits                               | 409 Conflict|
 
