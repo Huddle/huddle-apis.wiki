@@ -197,7 +197,10 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
     { "rel" : "add-managers", "href" : "..." },
-    { "rel" : "remove-managers", "href" : "..." }
+    { "rel" : "remove-managers", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "previous", "href" : "..." },
+    { "rel" : "next", "href" : "..." }
   ],
   "name" : "My Workspace",
   "managers" : [
@@ -215,11 +218,29 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
+### Filters
+Query string parameters are used to filter the managers in a workspace. Returns empty list of managers if no managers were found that match your query.
+
+Request:
+```http
+GET /workpaces/123/managers?query=jon&pagesize=20&skip=0 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+| **Parameter** | **Default value**  | **Additional notes**                                          |
+|:--------------|:-------------------|:--------------------------------------------------------------|
+| `q`           |                    | Match a workspace manager on `firstname`, `lastname`, `email` |
+| `pagesize`    | `20`               |                                                               |
+| `skipitems`   | `0`                |                                                               |
+
+Response shape is the same as in [Retrieve Workspace Managers](WorkspaceNew#retrieve-workspace-managers)
+
 ## Response Properties ##
 
-| **Name**    | **Description**                    |
-|:------------|:-----------------------------------|
-| name        | The name of the workspace          |
+| **Name**    | **Description**                              |
+|:------------|:---------------------------------------------|
+| name        | The name of the workspace                    |
 | managers    | The list of managers for the given workspace |
 
 ### Response Link relations
@@ -230,6 +251,9 @@ Content-Type: application/vnd.huddle.data+json
 | parent          | The URI of the Workspace that the managers belongs to. | GET         |
 | add-managers    | The URI to add managers to the Workspace.              | PATCH-POST  |
 | remove-managers | The URI to remove managers from the Workspace.         | DELETE      |
+| first           | The URI of the first page of managers.                 | GET         |
+| previous        | The URI of the previous page of managers.              | GET         |
+| next            | The URI of the next page of managers.                  | GET         |
 
 ### Other Responses
 
