@@ -308,13 +308,41 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-Example response:
+### Example response:
+
 If successful, this method will return with a 200 OK status code. The response body will be the updated Workspace Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
 
 ```http
-HTTP/1.1 204 No Content
+HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Link: /workspaces/123/managers
+Content-Location: /workspaces/123/managers
+```
+
+```json
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "add-managers", "href" : "..." },
+    { "rel" : "remove-managers", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "previous", "href" : "..." },
+    { "rel" : "next", "href" : "..." }
+  ],
+  "name" : "My Workspace",
+  "managers" : [
+    {
+      "name" : "Peter Parker",
+      "email" : "im_spiderman@huddle.com",
+      "links" : [
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel" : "alternate", "href": "..." }
+      ]
+    },
+    ...
+  ]
+}
 ```
 
 ## Request Properties
@@ -358,7 +386,8 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-Example response:
+### Example response:
+
 If successful, this method will return with a 200 OK status code. The response body will be the updated Workspace Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
 
 ```http
