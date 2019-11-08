@@ -433,6 +433,6 @@ Content-Location: /workspaces/123/managers
 | Case                                                                   | Response         |
 | :--------------------------------------------------------------------- | :--------------- |
 | Invalid authorization token                                            | 401 Unauthorized |
-| Actor is not a workspace manager or Account Manager or Company Manager | 403 Forbidden    |
+| Actor is not an authorised user                                         | 403 Forbidden    |
 | Workspace does not exist                                               | 404 Not Found    |
 | User/s manager/s does not exist                                        | 404 Not Found    |
