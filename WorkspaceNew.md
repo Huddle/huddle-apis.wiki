@@ -225,7 +225,7 @@ Query string parameters are used to filter the managers in a workspace. Returns 
 Request:
 
 ```http
-GET /workpaces/123/managers?query=jon&pagesize=20&skip=0 HTTP/1.1
+GET /workpaces/123/managers?q=jon&pagesize=20&skip=0 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
