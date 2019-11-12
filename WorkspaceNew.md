@@ -77,11 +77,11 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Other Responses
 
-| Case                                                                  | Response         |
-| :-------------------------------------------------------------------- | :--------------- |
-| Invalid authorization token                                           | 401 Unauthorized |
-| Actor is not a workspace member or Account Manager or Company Manager | 403 Forbidden    |
-| Workspace does not exist                                              | 404 Not Found    |
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Workspace does not exist        | 404 Not Found    |
 
 ## Create a Workspace
 
@@ -141,9 +141,11 @@ Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource
 
-| Case                                                         | Response      |
-| :----------------------------------------------------------- | :------------ |
-| Actor is not permitted to create a workspace in this account | 403 Forbidden |
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Account does not exist          | 404 Not Found    |
+| Actor is not an authorised user | 403 Forbidden    |
 
 ## Leave a Workspace
 
@@ -166,9 +168,10 @@ Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource
 
-| Case                | Response      |
-| :------------------ | :------------ |
-| Workspace not found | 404 Not Found |
+| Case                        | Response         |
+| :-------------------------- | :--------------- |
+| Invalid authorization token | 401 Unauthorized |
+| Workspace does not exist    | 404 Not Found    |
 
 ## Retrieve Workspace managers
 
@@ -202,7 +205,6 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "previous", "href" : "..." },
     { "rel" : "next", "href" : "..." }
   ],
-  "name" : "My Workspace",
   "managers" : [
     {
       "name" : "Peter Parker",
@@ -251,8 +253,8 @@ Response shape is the same as in [Retrieve Workspace Managers](WorkspaceNew#retr
 | :----------- | :-------------- | :----------------------------------------------------- | :---------- |
 |              | self            | The URI of this workspace managers view.               | GET         |
 |              | parent          | The URI of the Workspace that the managers belongs to. | GET         |
-|              | add-managers    | The URI to add managers to the Workspace.              | PATCH-POST  |
-|              | remove-managers | The URI to remove managers from the Workspace.         | DELETE      |
+|              | add-managers    | The URI to add managers to the Workspace.              | POST        |
+|              | remove-managers | The URI to remove managers from the Workspace.         | POST        |
 |              | first           | The URI of the first page of managers.                 | GET         |
 |              | previous        | The URI of the previous page of managers.              | GET         |
 |              | next            | The URI of the next page of managers.                  | GET         |
@@ -262,47 +264,28 @@ Response shape is the same as in [Retrieve Workspace Managers](WorkspaceNew#retr
 
 ### Other Responses
 
-| Case                                                                  | Response         |
-| :-------------------------------------------------------------------- | :--------------- |
-| Invalid authorization token                                           | 401 Unauthorized |
-| Actor is not a workspace member or Account Manager or Company Manager | 403 Forbidden    |
-| Workspace does not exist                                              | 404 Not Found    |
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Workspace does not exist        | 404 Not Found    |
 
-## Add Workspace managers
+## Add Workspace Managers
 
-You can add the managers of workspace.
+You can add managers to a workspace.
 
 ### Example
 
-Example request with PATCH and POST, adding the Workspace managers for the Workspace with ID 123:
+Example request to add workspace managers for the Workspace with ID 123:
 
 ```http
-PATCH /workspaces/123/managers HTTP/1.1
+POST /workspaces/123/managers/add HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
   "links" : [
-    {
-      "rel" : "manager",
-      "href" : "...",
-    },
-    ...
-  ]
-}
-```
-
-```http
-POST /workspaces/123/managers HTTP/1.1
-Content-Type: application/json
-Authorization: Bearer frootymcnooty/vonbootycherooty
-
-{
-  "links" : [
-    {
-      "rel" : "manager",
-      "href" : "..."
-    },
+    { "rel" : "manager", "href" : "..." },
     ...
   ]
 }
@@ -329,7 +312,6 @@ Content-Location: /workspaces/123/managers
     { "rel" : "previous", "href" : "..." },
     { "rel" : "next", "href" : "..." }
   ],
-  "name" : "My Workspace",
   "managers" : [
     {
       "name" : "Peter Parker",
@@ -354,20 +336,20 @@ Content-Location: /workspaces/123/managers
 
 ### Other Responses
 
-| Case                                                                   | Response         |
-| :--------------------------------------------------------------------- | :--------------- |
-| Invalid authorization token                                            | 401 Unauthorized |
-| Actor is not a workspace manager or Account Manager or Company Manager | 403 Forbidden    |
-| Workspace does not exist                                               | 404 Not Found    |
-| User/s manager/s does not exist                                        | 404 Not Found    |
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Workspace does not exist        | 404 Not Found    |
+| User/s manager/s does not exist | 404 Not Found    |
 
-## Remove Workspace managers
+## Remove Workspace Managers
 
-You can remove the managers of workspace.
+You can remove managers from a workspace.
 
 ### Example
 
-Example request for removing Workspace managers from the Workspace with ID 123:
+Example request for removing workspace managers from the workspace with ID 123:
 
 ```http
 POST /workspaces/123/managers/remove HTTP/1.1
@@ -376,11 +358,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
   "links" : [
-    {
-      "rel" : "manager",
-      "href" : "...",
-      ...
-    },
+    { "rel" : "manager", "href" : "..." },
     ...
   ]
 }
@@ -405,7 +383,6 @@ Content-Location: /workspaces/123/managers
     { "rel" : "previous", "href" : "..." },
     { "rel" : "next", "href" : "..." }
   ],
-  "name" : "My Workspace",
   "managers" : [
     {
       "name" : "Joseph Alligator",
@@ -430,9 +407,9 @@ Content-Location: /workspaces/123/managers
 
 ### Other Responses
 
-| Case                                                                   | Response         |
-| :--------------------------------------------------------------------- | :--------------- |
-| Invalid authorization token                                            | 401 Unauthorized |
-| Actor is not an authorised user                                         | 403 Forbidden    |
-| Workspace does not exist                                               | 404 Not Found    |
-| User/s manager/s does not exist                                        | 404 Not Found    |
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Workspace does not exist        | 404 Not Found    |
+| User/s manager/s does not exist | 404 Not Found    |
