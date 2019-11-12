@@ -72,8 +72,8 @@ Content-Type: application/vnd.huddle.data+json
 | leave           | The URI to leave this Workspace.                           | GET         |
 | teams           | The URI to request the list of Teams for the Workspace.    | GET         |
 | managers        | The URI to request the list of Managers for the Workspace. | GET         |
-| add-managers    | The URI to request the list of Teams for the Workspace.    | PATCH-POST  |
-| remove-managers | The URI to request the list of Teams for the Workspace.    | DELETE      |
+| add-managers    | The URI to request the list of Teams for the Workspace.    | POST        |
+| remove-managers | The URI to request the list of Teams for the Workspace.    | POST        |
 
 ### Other Responses
 
@@ -131,9 +131,10 @@ Location: .../workspaces/12345
 
 ## Request Properties
 
-| **Name** | **Description**           |
-| :------- | :------------------------ |
-| name     | The name of the workspace |
+| **Name**    | **Description**                    |
+| :---------- | :--------------------------------- |
+| name        | The name of the workspace          |
+| createdDate | The date the workspace was created |
 
 #### Other Responses
 
@@ -220,6 +221,35 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
+## Response Properties
+
+| **Name** | **Description**                              |
+| :------- | :------------------------------------------- |
+| managers | The list of managers for the given workspace |
+
+### Response Link relations
+
+| **Property** | **Name**        | **Description**                                        | **Methods** |
+| :----------- | :-------------- | :----------------------------------------------------- | :---------- |
+|              | self            | The URI of the workspace managers collection.          | GET         |
+|              | parent          | The URI of the Workspace that the managers belongs to. | GET         |
+|              | add-managers    | The URI to add managers to the Workspace.              | POST        |
+|              | remove-managers | The URI to remove managers from the Workspace.         | POST        |
+|              | first           | The URI of the first page of managers.                 | GET         |
+|              | previous        | The URI of the previous page of managers.              | GET         |
+|              | next            | The URI of the next page of managers.                  | GET         |
+| managers     | self            | The URI of the user                                    | GET         |
+| managers     | avatar          | The URI of the user's avatar                           | GET         |
+| managers     | alternate       | The URI of the user's profile                          | GET         |
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Workspace does not exist        | 404 Not Found    |
+
 ### Filters
 
 Query string parameters are used to filter the managers in a workspace. Returns empty list of managers if no managers were found that match your query.
@@ -239,36 +269,6 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | `skipitems`   | `0`               |                                                               |
 
 Response shape is the same as in [Retrieve Workspace Managers](WorkspaceNew#retrieve-workspace-managers)
-
-## Response Properties
-
-| **Name** | **Description**                              |
-| :------- | :------------------------------------------- |
-| name     | The name of the workspace                    |
-| managers | The list of managers for the given workspace |
-
-### Response Link relations
-
-| **Property** | **Name**        | **Description**                                        | **Methods** |
-| :----------- | :-------------- | :----------------------------------------------------- | :---------- |
-|              | self            | The URI of this workspace managers view.               | GET         |
-|              | parent          | The URI of the Workspace that the managers belongs to. | GET         |
-|              | add-managers    | The URI to add managers to the Workspace.              | POST        |
-|              | remove-managers | The URI to remove managers from the Workspace.         | POST        |
-|              | first           | The URI of the first page of managers.                 | GET         |
-|              | previous        | The URI of the previous page of managers.              | GET         |
-|              | next            | The URI of the next page of managers.                  | GET         |
-| managers     | self            | The URI of the user                                    | GET         |
-| managers     | avatar          | The URI of the user's avatar                           | GET         |
-| managers     | alternate       | The URI of the user's profile                          | GET         |
-
-### Other Responses
-
-| Case                            | Response         |
-| :------------------------------ | :--------------- |
-| Invalid authorization token     | 401 Unauthorized |
-| Actor is not an authorised user | 403 Forbidden    |
-| Workspace does not exist        | 404 Not Found    |
 
 ## Add Workspace Managers
 
