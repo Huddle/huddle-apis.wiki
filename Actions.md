@@ -231,6 +231,7 @@ GET /tasks/actions/workspace/123?types=all&createdByUsers=123,456&assignedToUser
 |`createdByUsers`|                   | Comma separated list of user ids, e.g. `123,456,789`                                               |
 |`assignedToUsers`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789`   |
 |`statuses`       |             `any` | Available fields: `notstarted`,`inprogress`, or `complete`                                  |
+|`title`| | Tasks with titles containing the text. Empty strings turn the filter off.|
 |`sort`         |           `asc`  | Due date `desc` or `asc`. No due date is considered to be end of time.                             |
 |`skipItems`         |               `0` |                                                                                                    |
 |`pagesize`     |               `10`| Minimum value: 1; Maximum value: 500                                                               |
