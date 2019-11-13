@@ -334,6 +334,7 @@ GET /tasks/actions/workspace/123/stats?types=all&createdByUsers=123,456&assigned
 | **Parameter** | **Default value** | **Additional notes**                                                                             |
 |:--------------|:------------------|:-------------------------------------------------------------------------------------------------|
 |`types`         |             `all` | Available fields: `all`, `filerequest`, `todo`, `approval`                                       |
+| `title` | | Tasks with titles containing the text. Empty strings turn the filter off.
 |`createdByUsers`    |                   | Comma separated list of user ids, e.g. `123,456,789`                                             |
 |`assignedToUsers`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789` |
 |`statuses`       |             `any` | Available fields: `notstarted`,`inprogress`, or `complete`                                |
