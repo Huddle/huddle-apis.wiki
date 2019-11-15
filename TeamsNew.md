@@ -523,9 +523,9 @@ The following example removes a member from a team. The team ID in this example 
 Request:
 
 ```http
-DELETE /workspaces/123/teams/456/members HTTP/1.1
-Accept: application/vnd.huddle.data+json
-Content-Type: application/vnd.huddle.data+json
+POST /workspaces/123/teams/456/members/remove HTTP/1.1
+Accept: application/json
+Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
@@ -541,13 +541,14 @@ Response:
 ```HTTP
 HTTP/1.1 200 OK
 Content-Location: /workspaces/123/teams/456/members
-Content-Type: application/vnd.huddle.data+json
+Content-Type: application/json
 
 {
   "links" : [
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
     { "rel" : "add-member", "href" : "..." },
+    { "rel" : "remove-members", "href" : "..." },
     { "rel" : "first", "href" : "..." },
     { "rel" : "next", "href" : "..." },
     { "rel" : "previous", "href" : "..." }
