@@ -47,7 +47,7 @@ GET /workspaces/123/teams?name=my&pagesize=20&skip=0
 | :------------ | :---------------- | :--------------------------------------------------------------------------------- |
 | `name`        |                   | Searches for team names within a workspace which begin with the name query string. |
 | `pagesize`    | `20`              | The maximum number of elements to return, between 1 - 100.                         |
-| `skipitems`   | `0`               |                                                                                    |
+| `skip`   | `0`               |                                                                                    |
 
 Response:
 
@@ -452,7 +452,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | :------------ | :---------------- | :------------------------------------------------------ |
 | `q`           |                   | Match a team member on `firstname`, `lastname`, `email` |
 | `pagesize`    | `20`              |                                                         |
-| `skipitems`   | `0`               |                                                         |
+| `skip`   | `0`               |                                                         |
 
 Response shape is the same as in [Retrieve Team Members](TeamsNew#retrieve-team-members)
 

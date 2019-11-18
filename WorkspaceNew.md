@@ -266,7 +266,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | :------------ | :---------------- | :------------------------------------------------------------ |
 | `q`           |                   | Match a workspace manager on `firstname`, `lastname`, `email` |
 | `pagesize`    | `20`              |                                                               |
-| `skipitems`   | `0`               |                                                               |
+| `skip`   | `0`               |                                                               |
 
 Response shape is the same as in [Retrieve Workspace Managers](WorkspaceNew#retrieve-workspace-managers)
 
