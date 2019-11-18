@@ -356,6 +356,7 @@ Link: /workspaces/123/teams/456
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
     { "rel" : "add-member", "href" : "..." },
+    { "rel" : "remove-members", "href" : "..." }, 
     { "rel" : "first", "href" : "..." },
     { "rel" : "next", "href" : "..." },
     { "rel" : "previous", "href" : "..." }
