@@ -19,7 +19,7 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 | [Edit a file request](#edit-a-file-request)                                                         |
 | [Edit a To-Do](#edit-a-to-do)                                                                       |
 | [Update Task Status](#update-task-status)                                                           |
-| [Export tasks to CSV] (#export-tasks-to-csv)                                                        |
+| [Export tasks to CSV](#export-tasks-to-csv)                                                        |
 | [Delete a file request](#delete-a-file-request)                                                     |
 | [Restore a file request](#restore-a-file-request)                                                   |
 
