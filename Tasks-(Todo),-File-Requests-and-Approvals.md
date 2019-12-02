@@ -780,7 +780,7 @@ Query string parameters are used to filter the tasks to be retrieved in the CSV.
 Request:
 
 ```http
-GET /tasks/workspace/123/csv?assignedtousers=john&assignedtoteams=ateam&earliestduedate=MMddyyyy&&latestduedate=MMddyyyy&statuses={statuses}" HTTP/1.1
+GET /tasks/workspace/123/csv?assignedtousers=123&assignedtoteams=456&earliestduedate=MMddyyyy&&latestduedate=MMddyyyy&statuses=InProgress HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
