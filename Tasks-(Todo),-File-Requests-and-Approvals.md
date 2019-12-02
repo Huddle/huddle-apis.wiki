@@ -15,10 +15,11 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 | [Retrieve all file requests for the current user](#retrieve-all-file-requests-for-the-current-user) |
 | [Retrieve workspace task stats](#retrieve-workspace-task-stats)                                     |
 | [Create a file request](#create-a-file-request)                                                     |
-| [Create a Task (Todo)](#create-a-task-todo)                                                                |
+| [Create a Task (Todo)](#create-a-task-todo)                                                         |
 | [Edit a file request](#edit-a-file-request)                                                         |
 | [Edit a To-Do](#edit-a-to-do)                                                                       |
 | [Update Task Status](#update-task-status)                                                           |
+| [Export tasks to CSV] (#export-tasks-to-csv)                                                        |
 | [Delete a file request](#delete-a-file-request)                                                     |
 | [Restore a file request](#restore-a-file-request)                                                   |
 
@@ -732,6 +733,44 @@ Content-Location: /tasks/12345
 | Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
 | User is not Task Owner or Workspace Manager           |   `403 Forbidden` |       `InsufficientPermissions` |
 
+---
+
+## Export Tasks to CSV
+This endpoint retrieves all the tasks in a workspace in a CSV file.
+
+#### Request
+
+```http
+GET /tasks/workspace/123/csv HTTP/1.1
+Accept: text/csv
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+#### Response
+If successful, this method will return with a OK status code. The reponse body will contain the CSV file to download.
+
+```http
+HTTP/1.1 200 OK
+Cache-Control: private
+Content-Type: text/csv
+Content-Encoding: gzip
+Vary: Accept-Encoding
+Server: Microsoft-IIS/10.0
+Content-Disposition: attachment; filename="Your first workspace_Tasks_20021212.csv"
+X-Powered-By: ASP.NET
+Date: Fri, 13 Dec 2053 12:00:00 GMT
+Connection: close
+Content-Length: 123
+
+Id,Title,Description,PlannedStartDate,DueDate,Completed,AssignedTo,CreatedDate,CreatedBy,CompletedOn,CompletedBy,AttachedFileUrl,DocumentForApprovalUrl
+```
+
+### Error Responses ###
+
+| **Case**                                              | **Response Code** |                  **Error Code** |
+|-------------------------------------------------------|-------------------|---------------------------------|
+| Workspace does not exist                              |   `404 Not Found` |                `TaskNotFound`   |
+| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 ---
 
 ## Delete a file request
