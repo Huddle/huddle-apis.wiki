@@ -766,7 +766,7 @@ Content-Length: 123
 [CSV content]
 ```
 
-### Headers example
+### CSV header row example
 
 `Id,Title,Description,PlannedStartDate,DueDate,Completed,AssignedTo,CreatedDate,CreatedBy,CompletedOn,CompletedBy,AttachedFileUrl,DocumentForApprovalUrl,CustomField1,CustomField2,CustomFieldN`
 
