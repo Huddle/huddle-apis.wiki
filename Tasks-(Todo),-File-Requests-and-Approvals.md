@@ -762,15 +762,16 @@ Date: Fri, 13 Dec 2053 12:00:00 GMT
 Connection: close
 Content-Length: 123
 
-Id,Title,Description,PlannedStartDate,DueDate,Completed,AssignedTo,CreatedDate,CreatedBy,CompletedOn,CompletedBy,AttachedFileUrl,DocumentForApprovalUrl
+[Tasks headers]
+[CSV content]
 ```
 
 ### Error Responses ###
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
-| Workspace does not exist                              |   `404 Not Found` |                `TaskNotFound`   |
-| User is not a member of the Workspace                 |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+| Workspace does not exist                              |   `404 Not Found` |           `WorkspaceNotFound`   |
+| User has no permission                                |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
 ---
 
 ## Delete a file request
