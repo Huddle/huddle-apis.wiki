@@ -772,6 +772,27 @@ Content-Length: 123
 |-------------------------------------------------------|-------------------|---------------------------------|
 | Workspace does not exist                              |   `404 Not Found` |           `WorkspaceNotFound`   |
 | User has no permission                                |   `403 Forbidden` |   `WorkspaceMembershipRequired` |
+
+### Filters
+
+Query string parameters are used to filter the tasks to be retrieved in the CSV. Returns empty list of `tasks` if no tasks were found that match your query.
+
+Request:
+
+```http
+GET /tasks/workspace/123/csv?assignedtousers=john&assignedtoteams=ateam&earliestduedate=MMddyyyy&&latestduedate=MMddyyyy&statuses={statuses}" HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+| **Parameter**        | **Default value** | **Additional notes**                                    |
+| :------------------- | :---------------- | :------------------------------------------------------ |
+| `assignedtousers`    |                   | List of user IDs                                        |
+| `assignedtoteams`    |                   | List of team IDs                                        |
+| `earliestduedate`    |                   | DateTime value                                          |
+| `latestduedate`      |                   | DateTime value                                          |
+| `statuses`           |                   | `NotStarted`, `InProgress`, `Complete`                  |
+
 ---
 
 ## Delete a file request
