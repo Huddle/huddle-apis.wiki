@@ -101,7 +101,8 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 ```json
 {
-  "name": "My first workspace!"
+  "name": "My first workspace!",
+  "description": "My first workspace description"
 }
 ```
 
@@ -125,6 +126,7 @@ Location: .../workspaces/12345
     { "rel": "remove-managers", "href": "..." }
   ],
   "name": "My first workspace!",
+  "description": "My first workspace description",
   "createdDate": "2019-05-04T14:13:57.447Z"
 }
 ```
@@ -134,6 +136,7 @@ Location: .../workspaces/12345
 | **Name**    | **Description**                    |
 | :---------- | :--------------------------------- |
 | name        | The name of the workspace          |
+| description | The description of the workspace   |
 | createdDate | The date the workspace was created |
 
 #### Other Responses
@@ -147,6 +150,84 @@ Below are responses related to this resource
 | Invalid authorization token     | 401 Unauthorized |
 | Account does not exist          | 404 Not Found    |
 | Actor is not an authorised user | 403 Forbidden    |
+
+
+### Example - Copy From Template Workspace
+
+#### Request
+
+```http
+POST /accounts/456/workspaces HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+```json
+{
+  "name": "My first workspace!",
+  "description": "My first workspace description",
+  "copy": {
+    "sourceWorkspace": "...accounts/456/workspaces/12345",
+    "files": {
+      "copyFolders": true,
+      "copyDocuments": true
+    },
+    "tasks": {
+      "copyTasks": true,
+      "dueDateOfFirstTask": "2019-12-06"
+    },
+    "teams": {
+      "copyTeams": true
+    }
+  }
+}
+```
+
+#### Response
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/vnd.huddle.data+json
+Location: .../workspaces/12345
+```
+
+```json
+{
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "leave", "href": "..." },
+    { "rel": "teams", "href": "..." },
+    { "rel": "managers", "href": "..." },
+    { "rel": "add-managers", "href": "..." },
+    { "rel": "remove-managers", "href": "..." }
+  ],
+  "name": "My first workspace!",
+  "createdDate": "2019-12-06T00:00:00.000Z"
+}
+```
+
+## Request Properties
+
+| **Name**    | **Description**                    |
+| :---------- | :--------------------------------- |
+| name        | The name of the workspace          |
+| description | The description of the workspace   |
+| createdDate | The date the workspace was created |
+
+#### Other Responses
+
+Refer to [General HTTP Status Codes](HttpStatusCodes).
+
+Below are responses related to this resource
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Account does not exist          | 404 Not Found    |
+| Actor is not an authorised user | 403 Forbidden    |
+
+
 
 ## Leave a Workspace
 
