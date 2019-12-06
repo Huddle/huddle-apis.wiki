@@ -188,7 +188,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
-Location: .../workspaces/12345
+Location: .../workspaces/12346
 ```
 
 ```json
