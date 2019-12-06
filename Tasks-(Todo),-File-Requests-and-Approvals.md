@@ -1,5 +1,5 @@
 # Summary
-Tasks represent work items to be completed by an arbitrary set of assignees. A File Request is a Task that is linked to a Folder location.
+Tasks represent work items to be completed by an arbitrary set of assignees. A task is subdived in three types: To-Do (task), file request, and approval.
 
 To add or remove assignees, once a task is created, see [Task Assignments](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments).
 
@@ -10,43 +10,51 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 # Status #
 | **Operation**                                                                                       |
 |:----------------------------------------------------------------------------------------------------|
-| [Retrieve a file request](#retrieve-a-file-request)                                                 |
-| [Retrieve all file requests in a workspace](#retrieve-all-file-requests-in-a-workspace)             |
-| [Retrieve all file requests for the current user](#retrieve-all-file-requests-for-the-current-user) |
-| [Retrieve workspace task stats](#retrieve-workspace-task-stats)                                     |
-| [Create a file request](#create-a-file-request)                                                     |
-| [Create a Task (Todo)](#create-a-task-todo)                                                         |
-| [Edit a file request](#edit-a-file-request)                                                         |
-| [Edit a To-Do](#edit-a-to-do)                                                                       |
-| [Update Task Status](#update-task-status)                                                           |
-| [Export tasks to CSV](#export-tasks-to-csv)                                                        |
-| [Delete a file request](#delete-a-file-request)                                                     |
-| [Restore a file request](#restore-a-file-request)                                                   |
+| [Retrieve a Task](#retrieve-a-task)                                                                 |
+| [Retrieve all Tasks in a workspace](#retrieve-all-tasks-in-a-workspace)                             |
+| [Retrieve all Tasks for the current user](#retrieve-all-tasks-for-the-current-user)                 |
+| [Retrieve Workspace Task stats](#retrieve-workspace-task-stats)                                     |
+| [Create a Task](#create-a-task)                                                                     |
+| [Edit a Task](#edit-a-task)                                                                         |
+| [Update Task status](#update-task-status)                                                           |
+| [Export Tasks to CSV](#export-tasks-to-csv)                                                         |
+| [Delete a Task](#delete-a-task)                                                                     |
+| [Restore a Task](#restore-a-task)                                                                   |
 
 # Operations
 
-## Retrieve a file request
+## Retrieve a task
 
 ### Link relations ###
-| **Name** | **Description**                                     | **Methods** |
-|:---------|:----------------------------------------------------|:------------|
-| `self`   | The URI of the Task.                                |       `GET` |
-| `alternate` | The Web URI of the Task.                         |       `GET` |
-| `parent` | The URI of the [Workspace](Workspace).              |       `GET` |
-| `destination-folder` | The URI of the [Destination Folder](Folder). |  `GET` |
-| `edit`   | The URI to edit the Task.                           |       `PUT` |
-| `delete` | The URI to delete the Task.                         |    `DELETE` |
-| `audit-trail` | The URI of the Task's audit trail.             |       `GET` |
-| `comments` | The URI of the Task's comments.                 | `GET`, `POST` |
-| `attachments` | The URI of the Task's attachments.           | `GET`, `POST` |
-| `assignments` | The URI of the Task's assignments.           | `GET`, `POST` |
+| **Name**                                | **Description**                                     | **Methods**   |
+|:----------------------------------------|:----------------------------------------------------|:--------------|
+| `self`                                  | The URI of the Task.                                |         `GET` |
+| `parent`                                | The URI of the [Workspace](Workspace).              |         `GET` |
+| `audit-trail`                           | The URI of the Task's audit trail.                  |         `GET` |
+| `comments`                              | The URI of the Task's comments.                     | `GET`, `POST` |
+| `attachments`                           | The URI of the Task's attachments.                  | `GET`, `POST` |
+| `assignments`                           | The URI of the Task's assignments.                  | `GET`, `POST` |
+| `edit`                                  | The URI to edit the Task.                           |         `PUT` |
+| `update-status`                         | The URI to update Task status.                      |         `PUT` |
+| `delete`                                | The URI to delete the Task.                         |      `DELETE` |
+| `document` (Only Approval)              | The URI to delete the document to approve.          |         `GET` |
+| `workflow` (Only Approval)              | The URI to get the Task workflow                    |         `GET` |
+| `destination-folder` (Only File Request)| The URI of the [Destination Folder](Folder).        |         `GET` |
+
 
 ### Example
 
-#### Request
+#### Request XML
 ```http
 GET /tasks/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Request JSON
+```http
+GET /tasks/12345 HTTP/1.1
+Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
@@ -56,37 +64,13 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 
 ```http
 HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml
+Content-Type: application/vnd.huddle.data+json
 ```
-```xml
-<task title="A new task" type="FileRequest">
-    <link rel="self" href="..."/>
-    <link rel="alternate" href="..." type="text/html"/>
-    <link rel="parent" href="..." title="..."/>
-    <link rel="destination-folder" href="..."/>
-    <link rel="edit" href="..."/>
-    <link rel="delete" href="..."/>
-    <link rel="audit-trail" href="..."/>
-    <link rel="comments" href="..." count="2"/>
-    <link rel="attachments" href="..." count="2" latestUpdatedDate="2011-05-05T09:48:35.1577000Z"/>
-    <link rel="assignments" href="..." count="2"/>
-    <created>2011-05-05T09:48:35.0151000Z</created>
-    <updated>2011-05-05T09:48:35.1577000Z</updated>
-    <dueDate>2011-05-10T00:00:00Z</dueDate>
-    <completed>2011-05-10T09:48:35.0151000Z</completed>
-    <status>NotStarted</status>
-    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
-        <link rel="self" href="..."/>
-        <link rel="avatar" href="..." type="image/jpeg"/>
-        <link rel="alternate" href="..." type="text/html"/>
-    </actor>
-    <actor name="Barry Potter" email="barry.potter@example.com" rel="completed-by">
-        <link rel="self" href="..."/>
-        <link rel="avatar" href="..." type="image/jpeg"/>
-        <link rel="alternate" href="..." type="text/html"/>
-    </actor>
-</task>
 ```
+ todo: create json body response
+```
+
+
 
 ### Error Responses ###
 
