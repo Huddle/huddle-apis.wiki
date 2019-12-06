@@ -168,17 +168,11 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
   "description": "My first workspace description",
   "copy": {
     "sourceWorkspace": "...accounts/456/workspaces/12345",
-    "files": {
-      "copyFolders": true,
-      "copyDocuments": true
-    },
-    "tasks": {
-      "copyTasks": true,
-      "dueDateOfFirstTask": "2019-12-06"
-    },
-    "teams": {
-      "copyTeams": true
-    }
+    "copyFolders": true,
+    "copyDocuments": true,
+    "copyTasks": true,
+    "dueDateOfFirstTask": "2019-12-06",
+    "copyTeams": true
   }
 }
 ```
