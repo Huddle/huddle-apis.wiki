@@ -1,1 +1,1 @@
-Shows all APIs available for the current user.
+Shows all APIs available for the authenticated user.
