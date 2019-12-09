@@ -29,6 +29,7 @@
     - [Workspaces](WorkspaceNew)
     - [Teams](TeamsNew)
     - [Users](Users)
+    - [Entry](Entry)
   - [Company](Company)
     - [Bulk Email Validation](Bulk-Email-Validation)
     - [BusinessUnits](BusinessUnits)
