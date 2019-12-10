@@ -1,7 +1,7 @@
 # Summary
 
 Tasks represent work items to be completed by an arbitrary set of assignees. A task is subdived in three types: To-Do (task), file request, and approval.
-The default response format is JSON, but XML is also support.
+The default response format is JSON, but XML is also supported.
 
 To add or remove assignees, once a task is created, see [Task Assignments](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments).
 To add or remove attachments, once a task is created, see [Task Attachments](https://github.com/Huddle/huddle-apis/wiki/TaskAttachments).
@@ -21,7 +21,6 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 | [Export Tasks to CSV](#export-tasks-to-csv)                                         |
 | [Delete a Task](#delete-a-task)                                                     |
 | [Restore a Task](#restore-a-task)                                                   |
-| [XML examples](#xml-examples)                                                       |
 
 # Operations
 
@@ -953,7 +952,3 @@ HTTP/1.1 204 No Content
 | Workspace is archived                       | `403 Forbidden`   | `WorkspaceArchived`           |
 | Workspace is deleted                        | `404 Not Found`   | `WorkspaceDeleted`            |
 | User is not Task Owner or Workspace Manager | `403 Forbidden`   | `InsufficientPermissions`     |
-
-## XML Examples
-
-WIP: write here the XML examples
