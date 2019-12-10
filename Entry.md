@@ -8,7 +8,7 @@ Shows all APIs available for the current authenticated user.
 |:--------------|:-----------|
 |Retrieve available APIs|Alpha|
 
-# Opertions
+# Operations
 
 ## Retrieve Available APIs
 
