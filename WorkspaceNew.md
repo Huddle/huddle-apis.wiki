@@ -11,6 +11,7 @@ The Membership Workspace API is in Alpha
 | **Operation**                                                             | **Status** |
 | :------------------------------------------------------------------------ | :--------- |
 | [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)               | Alpha      |
+| [Retrieving user workspaces](WorkspaceNew#Retrieve-User-Workspaces)                 | Alpha      |
 | [Create a workspace](WorkspaceNew#Create-a-Workspace)                     | Alpha      |
 | [Leave a workspace](WorkspaceNew#Leave-a-Workspace)                       | Alpha      |
 | [Retrieving workspace managers](WorkspaceNew#Retrieve-Workspace-managers) | Alpha      |
@@ -83,6 +84,78 @@ Content-Type: application/vnd.huddle.data+json
 | Actor is not an authorised user | 403 Forbidden    |
 | Workspace does not exist        | 404 Not Found    |
 
+## Retrieve User Workspaces
+
+Gets all workspaces the authorised user has access to.
+
+### Example
+
+An example of a request to get all workspaces accessible to an authorised user.
+
+#### Request
+
+```http
+GET /workspaces HTTP/1.1
+Accept: application/json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+## Request Properties
+
+There is no request body and therefore no request properties for this API endpoint.
+
+#### Response
+
+```http
+HTTP/1.1 200 Ok
+Content-Type: application/json
+```
+
+```json
+{
+    "links": [
+        {"rel" : "self", "href" : "..."},
+        {"rel" : "parent", "href" : "..."}
+    ],
+    "workspaces": [
+        {
+            "links": [
+                ...
+
+            ],
+            "name": "Workspace 1",
+            "createdDate": "2019-12-11T00:00:00.000Z"
+        },
+        {
+            "links": [
+                ...
+
+            ],
+            "name": "Workspace 2",
+            "createdDate": "2019-12-10T00:00:00.000Z"
+        }
+    ]
+}
+```
+## Response Properties
+
+| **Name**    | **Description**                    |
+| :---------- | :--------------------------------- |
+| workspaces  | Individual links to each workspace the authorised user has access to          |
+
+### Response Link relations
+
+See [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)
+
+#### Other Responses
+
+Refer to [General HTTP Status Codes](HttpStatusCodes).
+
+Below are responses related to this resource
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+
 ## Create a Workspace
 
 Workspaces can be created by account managers - or any account member if the account is configured to allow anyone to create workspaces.
@@ -131,7 +204,7 @@ Location: .../workspaces/12345
 }
 ```
 
-## Request Properties
+## Response Properties
 
 | **Name**    | **Description**                    |
 | :---------- | :--------------------------------- |
@@ -201,7 +274,7 @@ Location: .../workspaces/12346
 }
 ```
 
-## Request Properties
+## Response Properties
 
 | **Name**    | **Description**                    |
 | :---------- | :--------------------------------- |
@@ -402,7 +475,7 @@ Content-Location: /workspaces/123/managers
 }
 ```
 
-## Request Properties
+## Response Properties
 
 | **Name** | **Description**                                        |
 | :------- | :----------------------------------------------------- |
@@ -473,7 +546,7 @@ Content-Location: /workspaces/123/managers
 }
 ```
 
-## Request Properties
+## Response Properties
 
 | **Name** | **Description**                                        |
 | :------- | :----------------------------------------------------- |
