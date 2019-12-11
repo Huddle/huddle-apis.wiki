@@ -65,7 +65,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 If successful, this method will return a response with an OK status code.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
-This response shows an example of a Task of type Todo, the three types are represented in the example for [Retrieve all Tasks in a workspace](#retrieve-all-tasks-in-a-workspace).
+This response shows an example of a Task of type Todo.
 
 ```http
 HTTP/1.1 200 OK
@@ -125,7 +125,7 @@ This endpoint returns all the tasks in a [Workspace](Workspace).
 Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
 
 ```http
-GET /tasks/workspace/123?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=desc
+GET /tasks/workspace/123?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=desc&include=assignments
 ```
 
 | **Parameter**         | **Default value** | **Additional notes**                                                                                                                     |
@@ -144,6 +144,7 @@ GET /tasks/workspace/123?types=todo&destinationfolderid=456&approvaldocumentId=7
 | `pagesize`            | `50`              | Minimum value: 1; Maximum value: 500.                                                                                                    |
 | `skipitems`           | `0`               |                                                                                                                                          |
 | `sort`                | `duedate,desc`    | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `updateddate`; Available directions: `asc`, `desc`. |
+| `include`             |                   | At the moment only `assignments` is supported.                                                                                           |
 
 All filters are disabled by default.
 If there are more tasks than the current page size, the link collection will contain a `next` link.
@@ -177,6 +178,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 If successful, this method will return a response with an OK status code.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+This response shows an example of type FileRequest.
 
 ```http
 HTTP/1.1 200 OK
@@ -192,103 +194,6 @@ Content-Type: application/json
     { "rel": "create", "href": "..." }
   ],
   "tasks": [
-    {
-      "title": "Have a video chat with the CEO",
-      "description": "Let's review the last income reports.",
-      "type": "Todo",
-      "links": [
-        { "rel": "self", "href": "..." },
-        {
-          "rel": "parent",
-          "href": "...",
-          "title": "Business intelligence workspace"
-        },
-        { "rel": "audit-trail", "href": "..." },
-        { "rel": "comments", "href": "...", "count": 0 },
-        { "rel": "attachments", "href": "...", "count": 0 },
-        { "rel": "assignments", "href": "...", "count": 1 },
-        { "rel": "edit", "href": "..." },
-        { "rel": "update-status", "href": "..." },
-        { "rel": "delete", "href": "..." }
-      ],
-      "actors": [
-        {
-          "name": "Jon Osterman",
-          "email": "doc.manhattan@huddle.com",
-          "rel": "owner",
-          "links": [
-            { "rel": "self", "href": "..." },
-            { "rel": "avatar", "href": "...", "type": "image/jpeg" },
-            { "rel": "alternate", "href": "...", "type": "text/html" }
-          ]
-        },
-        {
-          "name": "Peter Griffin",
-          "email": "peter.griffin@huddle.com",
-          "rel": "completed-by",
-          "links": [
-            { "rel": "self", "href": "..." },
-            { "rel": "avatar", "href": "...", "type": "image/jpeg" },
-            { "rel": "alternate", "href": "...", "type": "text/html" }
-          ]
-        }
-      ],
-      "status": "Complete",
-      "created": "Thu, 03 Jan 2019 00:00:00 GMT",
-      "updated": "Fri, 04 Jan 2019 00:00:00 GMT",
-      "completed": "Fri, 04 Jan 2019 00:00:00 GMT"
-    },
-    {
-      "title": "",
-      "description": "",
-      "type": "Approval",
-      "links": [
-        { "rel": "self", "href": "..." },
-        { "rel": "parent", "href": "...", "title": "Sales workspace" },
-        { "rel": "audit-trail", "href": "..." },
-        { "rel": "comments", "href": "...", "count": 0 },
-        { "rel": "attachments", "href": "...", "count": 0 },
-        { "rel": "assignments", "href": "...", "count": 1 },
-        { "rel": "edit", "href": "..." },
-        { "rel": "update-status", "href": "..." },
-        { "rel": "delete", "href": "..." },
-        { "rel": "document", "href": "..." },
-        { "rel": "workflow", "href": "..." }
-      ],
-      "actors": [
-        {
-          "name": "Valentin Casanova",
-          "email": "valentin.casanova@huddle.com",
-          "rel": "owner",
-          "links": [
-            { "rel": "self", "href": "..." },
-            { "rel": "avatar", "href": "...", "type": "image/jpeg" },
-            { "rel": "alternate", "href": "...", "type": "text/html" }
-          ]
-        }
-      ],
-      "status": "InProgress",
-      "created": "Mon, 09 Dec 2019 14:42:13 GMT",
-      "updated": "Mon, 09 Dec 2019 14:42:13 GMT",
-      "dueDate": "Fri, 10 Jan 2020 00:00:00 GMT",
-      "createdDocumentContentVersion": 1,
-      "document": {
-        "title": "X-File",
-        "contentType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-        "version": 1,
-        "links": [
-          { "rel": "self", "href": "..." },
-          { "rel": "alternate", "href": "...", "type": "text/html" }
-        ],
-        "workspace": {
-          "title": "Secret dep workspace",
-          "links": [
-            { "rel": "self", "href": "..." },
-            { "rel": "alternate", "href": "...", "type": "text/html" }
-          ]
-        }
-      }
-    },
     {
       "title": "Engineering supervise",
       "description": "",
@@ -327,15 +232,25 @@ Content-Type: application/json
           ]
         }
       ],
+      "assignments": [
+        {
+          ...See assignment response*
+        }
+      ],
       "status": "Complete",
       "created": "Mon, 25 Nov 2019 00:00:00 GMT",
       "updated": "Mon, 25 Nov 2019 00:00:00 GMT",
       "completed": "Mon, 25 Nov 2019 00:00:00 GMT",
       "dueDate": "Thu, 13 Dec 2029 00:00:00 GMT"
+    },
+    {
+      ...Another task element
     }
   ]
 }
 ```
+
+\*[See Task Assignments response](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments)
 
 ### Error Responses
 
@@ -344,8 +259,6 @@ Content-Type: application/json
 | User is not a member of the Workspace | `403 Forbidden`   | `WorkspaceMembershipRequired` |
 | Workspace is locked                   | `403 Forbidden`   | `WorkspaceLocked`             |
 | Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
-
----
 
 ## Retrieve all Tasks for the current user
 
@@ -356,7 +269,7 @@ This endpoint returns all the tasks visible to the current [User](User), regardl
 Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
 
 ```http
-GET /tasks?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=desc
+GET /tasks?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=desc&include=assignments
 ```
 
 | **Parameter**         | **Default value** | **Additional notes**                                                                                                                     |
@@ -375,6 +288,7 @@ GET /tasks?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=
 | `pagesize`            | `50`              | Minimum value: 1; Maximum value: 500.                                                                                                    |
 | `skipitems`           | `0`               |                                                                                                                                          |
 | `sort`                | `duedate,desc`    | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `updateddate`; Available directions: `asc`, `desc`. |
+| `include`             |                   | At the moment only `assignments` is supported.                                                                                           |
 
 All filters are disabled by default.
 If there are more tasks than the current page size, the link collection will contain a `next` link.
@@ -406,6 +320,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 If successful, this method will return a response with an OK status code.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+This response shows an example of type Approval.
 
 ```http
 HTTP/1.1 200 OK
@@ -421,22 +336,31 @@ Content-Type: application/json
   ],
   "tasks": [
     {
-      "title": "Demo",
+      "title": "",
       "description": "",
-      "type": "FileRequest",
+      "type": "Approval",
       "links": [
         { "rel": "self", "href": "..." },
-        { "rel": "parent", "href": "...", "title": "Engineering workspace" },
+        { "rel": "parent", "href": "...", "title": "Sales workspace" },
         { "rel": "audit-trail", "href": "..." },
         { "rel": "comments", "href": "...", "count": 0 },
         { "rel": "attachments", "href": "...", "count": 0 },
         { "rel": "assignments", "href": "...", "count": 1 },
-        { "rel": "destination-folder", "href": "..." }
+        { "rel": "edit", "href": "..." },
+        { "rel": "update-status", "href": "..." },
+        { "rel": "delete", "href": "..." },
+        { "rel": "document", "href": "..." },
+        { "rel": "workflow", "href": "..." }
+      ],
+      "assignments": [
+        {
+          ...See assignment response*
+        }
       ],
       "actors": [
         {
-          "name": "Julius MacMillan",
-          "email": "julius.macmillan@huddle.com",
+          "name": "Valentin Casanova",
+          "email": "valentin.casanova@huddle.com",
           "rel": "owner",
           "links": [
             { "rel": "self", "href": "..." },
@@ -445,15 +369,34 @@ Content-Type: application/json
           ]
         }
       ],
-      "status": "Complete",
-      "created": "Thu, 03 Jan 2019 00:00:00 GMT",
-      "updated": "Fri, 04 Jan 2019 00:00:00 GMT",
-      "completed": "Fri, 04 Jan 2019 00:00:00 GMT"
+      "status": "InProgress",
+      "created": "Mon, 09 Dec 2019 14:42:13 GMT",
+      "updated": "Mon, 09 Dec 2019 14:42:13 GMT",
+      "dueDate": "Fri, 10 Jan 2020 00:00:00 GMT",
+      "createdDocumentContentVersion": 1,
+      "document": {
+        "title": "X-File",
+        "contentType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "version": 1,
+        "links": [
+          { "rel": "self", "href": "..." },
+          { "rel": "alternate", "href": "...", "type": "text/html" }
+        ],
+        "workspace": {
+          "title": "Secret dep workspace",
+          "links": [
+            { "rel": "self", "href": "..." },
+            { "rel": "alternate", "href": "...", "type": "text/html" }
+          ]
+        }
+      }
     },
     { ...other tasks elements }
   ]
 }
 ```
+
+\*[See Task Assignments response](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments)
 
 ## Retrieve workspace task stats
 
