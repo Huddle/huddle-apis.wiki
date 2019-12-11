@@ -250,7 +250,7 @@ Content-Type: application/json
 }
 ```
 
-\*[See Task Assignments response](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments)
+\*[See Task Assignments response](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments#json-response)
 
 ### Error Responses
 
@@ -396,7 +396,7 @@ Content-Type: application/json
 }
 ```
 
-\*[See Task Assignments response](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments)
+\*[See Task Assignments response](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments#json-response)
 
 ## Retrieve workspace task stats
 
