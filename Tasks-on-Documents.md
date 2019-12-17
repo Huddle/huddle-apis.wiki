@@ -23,7 +23,7 @@ This endpoint returns the title, description, assignments, status, start and due
 ```http
 GET /tasks/document/123/todo HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Get Response
@@ -191,7 +191,7 @@ This endpoint is used to create new To-do tasks that have the current document a
 ```http
 POST /tasks/document/123/todo HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 {
@@ -251,7 +251,7 @@ This endpoint is used to delete a To-do tasks that have the current document as 
 
 ```http
 DELETE /tasks/document/123/todo/987 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Delete Response
