@@ -128,6 +128,11 @@ Content-Type: application/vnd.huddle.data+json
                     "rel": "attachments",
                     "count": 1,
                     "href": "..."
+                },
+                {
+                    "rel": "custom-fields",
+                    "count": 2,
+                    "href": "..."
                 }
             ]
         }
