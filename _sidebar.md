@@ -92,6 +92,7 @@
     - [Attachments](TaskAttachments)
     - [Audit Trail](TaskAuditTrail)
     - [Bulk Operations](TaskBulkOperations)
+    - [Custom Fields](Custom-Fields)
   - [Tasks on Documents](Tasks-on-Documents)
   - [Actions](Actions)
   - [UserApprovals](UserApprovals)
