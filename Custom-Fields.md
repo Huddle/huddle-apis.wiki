@@ -61,7 +61,7 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Type**     | **Name** | **Description**                                      | **Methods** |
 |:-------------|:---------|:-----------------------------------------------------|:------------|
-| customfields | `parent` | The URI for the Task this Custom Field is on         |        `GET`|
+| customfields | `parent` | The URI for the Custom Field this entry is from      |        `GET`|
 | links        | `self`   | The current API URI for Custom Fields on a Task      |        `GET`|
 | links        | `parent` | The URI for the Task the Custom Fields are linked to |        `GET`|
 
