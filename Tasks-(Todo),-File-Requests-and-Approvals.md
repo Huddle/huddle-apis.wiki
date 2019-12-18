@@ -41,6 +41,7 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 | `delete`                                 | The URI to delete the Task.                  | `DELETE`      |
 | `owner`                                  | The URI of the owner user for the task.      | `GET`         |
 | `completed-by`                           | The URI of the user who completed the task.  | `GET`         |
+| `share-task` (Only FileRequest & Todo)   | The URI to share the task.                   | `GET`         |
 | `document` (Only Approval)               | The URI to delete the document to approve.   | `GET`         |
 | `workflow` (Only Approval)               | The URI to get the Task workflow             | `GET`         |
 | `destination-folder` (Only File Request) | The URI of the [Destination Folder](Folder). | `GET`         |
