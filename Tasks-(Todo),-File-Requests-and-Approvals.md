@@ -15,8 +15,11 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 | [Retrieve all Tasks in a workspace](#retrieve-all-tasks-in-a-workspace)             |
 | [Retrieve all Tasks for the current user](#retrieve-all-tasks-for-the-current-user) |
 | [Retrieve Workspace Task stats](#retrieve-workspace-task-stats)                     |
-| [Create a Task](#create-a-task)                                                     |
-| [Edit a Task](#edit-a-task)                                                         |
+| [Create a Task](#create-a-task-(todo))                                              |
+| [Create an Approval](#create-an-approval)                                           |
+| [Create a File Request](#create-a-file-request)                                     |
+| [Edit a Todo](#edit-a-todo)                                                         |
+| [Edit a File Request](#edit-a-file-request)                                         |
 | [Update Task status](#update-task-status)                                           |
 | [Export Tasks to CSV](#export-tasks-to-csv)                                         |
 | [Delete a Task](#delete-a-task)                                                     |
