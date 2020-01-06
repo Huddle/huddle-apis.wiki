@@ -15,7 +15,7 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 | [Retrieve all Tasks in a workspace](#retrieve-all-tasks-in-a-workspace)             |
 | [Retrieve all Tasks for the current user](#retrieve-all-tasks-for-the-current-user) |
 | [Retrieve Workspace Task stats](#retrieve-workspace-task-stats)                     |
-| [Create a Task](#create-a-task-(todo))                                              |
+| [Create a Todo](#create-a-todo)                                                     |
 | [Create an Approval](#create-an-approval)                                           |
 | [Create a File Request](#create-a-file-request)                                     |
 | [Edit a Todo](#edit-a-todo)                                                         |
@@ -468,7 +468,7 @@ Content-Type: application/vnd.huddle.data+json
 | Workspace is locked                   | `403 Forbidden`   | `WorkspaceLocked`             |
 | Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`            |
 
-## Create a Task (Todo)
+## Create a Todo
 
 #### Request
 
