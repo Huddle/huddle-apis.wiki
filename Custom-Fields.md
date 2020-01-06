@@ -283,8 +283,9 @@ Content-Type: application/vnd.huddle.data+json
 
 ```json
 {
-    "customfields": [
+    "customFields": [
         {
+            "id": 789,
             "name": "Custom Status",
             "value": "Ready to Review",
             "links": [
