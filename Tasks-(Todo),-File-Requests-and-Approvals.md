@@ -168,7 +168,8 @@ Use these links to navigate between pages.
 | `first`   | The URI of the first page, using the specified sort order and filters.                         | `GET`       |
 | `next`    | The URI of the next page, using the specified sort order and filters.                          | `GET`       |
 | `prev`    | The URI of the previous page, using the specified sort order and filters.                      | `GET`       |
-| `create`  | The URI to create Tasks                                                                        | `POST`      |
+| `create`  | The URI to create Tasks.                                                                        | `POST`      |
+| `custom-fields` | The URI to workspace custom fields.                                                       | `GET`|
 
 ### Example
 
