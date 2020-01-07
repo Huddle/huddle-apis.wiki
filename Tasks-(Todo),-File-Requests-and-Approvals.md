@@ -198,7 +198,8 @@ Content-Type: application/json
     { "rel": "self", "href": "..." },
     { "rel": "parent", "href": "..." },
     { "rel": "current", "href": "..." },
-    { "rel": "create", "href": "..." }
+    { "rel": "create", "href": "..." },
+    { "rel": "custom-fields", "href": "..." }
   ],
   "tasks": [
     {
