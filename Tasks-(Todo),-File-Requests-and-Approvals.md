@@ -725,7 +725,7 @@ HTTP/1.1 204 No Content
 
 ```http
 PUT /tasks/12345/status HTTP/1.1
-Content-Type: text/plain
+Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {"status": "InProgress"}
