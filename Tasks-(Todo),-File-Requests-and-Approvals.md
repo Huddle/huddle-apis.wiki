@@ -35,6 +35,7 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 | :--------------------------------------- | :------------------------------------------- | :------------ |
 | `self`                                   | The URI of the Task.                         | `GET`         |
 | `parent`                                 | The URI of the [Workspace](Workspace).       | `GET`         |
+| `alternate`                              | Alternate URI for task                       | `GET`         |
 | `audit-trail`                            | The URI of the Task's audit trail.           | `GET`         |
 | `comments`                               | The URI of the Task's comments.              | `GET`, `POST` |
 | `attachments`                            | The URI of the Task's attachments.           | `GET`, `POST` |
@@ -86,6 +87,7 @@ Content-Type: application/json
   "links": [
     { "rel": "self", "href": "..." },
     { "rel": "parent", "href": "...", "title": "Ramona's workspace" },
+    { "rel": "alternate", "href": "..."},
     { "rel": "audit-trail", "href": "..." },
     { "rel": "comments", "href": "...", "count": 3 },
     { "rel": "attachments", "href": "...", "count": 0 },
@@ -209,6 +211,7 @@ Content-Type: application/json
       "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "...", "title": "Engineering workspace" },
+        { "rel": "alternate", "href": "..."},
         { "rel": "audit-trail", "href": "..." },
         { "rel": "comments", "href": "...", "count": 0 },
         { "rel": "attachments", "href": "...", "count": 0 },
@@ -350,6 +353,7 @@ Content-Type: application/json
       "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "...", "title": "Sales workspace" },
+        { "rel": "alternate", "href": "..."},
         { "rel": "audit-trail", "href": "..." },
         { "rel": "comments", "href": "...", "count": 0 },
         { "rel": "attachments", "href": "...", "count": 0 },
