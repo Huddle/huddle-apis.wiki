@@ -168,7 +168,7 @@ The workspace creator will be added as a workspace manager of the new workspace 
 
 ```http
 POST /accounts/456/workspaces HTTP/1.1
-Accept: application/vnd.huddle.data+json
+Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
