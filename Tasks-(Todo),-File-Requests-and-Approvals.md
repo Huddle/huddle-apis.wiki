@@ -31,24 +31,24 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 
 ### Link relations
 
-| **Name**                                 | **Description**                              | **Methods**   |
-| :--------------------------------------- | :------------------------------------------- | :------------ |
-| `self`                                   | The URI of the Task.                         | `GET`         |
-| `parent`                                 | The URI of the [Workspace](Workspace).       | `GET`         |
-| `alternate`                              | Alternate URI for task                       | `GET`         |
-| `audit-trail`                            | The URI of the Task's audit trail.           | `GET`         |
-| `comments`                               | The URI of the Task's comments.              | `GET`, `POST` |
-| `attachments`                            | The URI of the Task's attachments.           | `GET`, `POST` |
-| `assignments`                            | The URI of the Task's assignments.           | `GET`, `POST` |
-| `edit`                                   | The URI to edit the Task.                    | `PUT`         |
-| `update-status`                          | The URI to update Task status.               | `PUT`         |
-| `delete`                                 | The URI to delete the Task.                  | `DELETE`      |
-| `owner`                                  | The URI of the owner user for the task.      | `GET`         |
-| `completed-by`                           | The URI of the user who completed the task.  | `GET`         |
-| `share-task` (Only FileRequest & Todo)   | The URI to share the task.                   | `GET`         |
-| `document` (Only Approval)               | The URI to delete the document to approve.   | `GET`         |
-| `workflow` (Only Approval)               | The URI to get the Task workflow             | `GET`         |
-| `destination-folder` (Only File Request) | The URI of the [Destination Folder](Folder). | `GET`         |
+|**Type**| **Name**                                 | **Description**                              | **Methods**   |
+| :------|:--------------------------------------- | :------------------------------------------- | :------------ |
+| `task` |`self`                                   | The URI of the Task.                         | `GET`         |
+| `task` |`parent`                                 | The URI of the [Workspace](Workspace).       | `GET`         |
+| `task` |`alternate`                              | Alternate URI for task                       | `GET`         |
+| `task` |`audit-trail`                            | The URI of the Task's audit trail.           | `GET`         |
+| `task` |`comments`                               | The URI of the Task's comments.              | `GET`, `POST` |
+| `task` |`attachments`                            | The URI of the Task's attachments.           | `GET`, `POST` |
+| `task` |`assignments`                            | The URI of the Task's assignments.           | `GET`, `POST` |
+| `task` |`edit`                                   | The URI to edit the Task.                    | `PUT`         |
+| `task` |`update-status`                          | The URI to update Task status.               | `PUT`         |
+| `task` |`delete`                                 | The URI to delete the Task.                  | `DELETE`      |
+| `task` |`completed-by`                           | The URI of the user who completed the task.  | `GET`         |
+| `task` |`share-task` (Only FileRequest & Todo)   | The URI to share the task.                   | `GET`         |
+| `task` |`document` (Only Approval)               | The URI to delete the document to approve.   | `GET`         |
+| `task` |`workflow` (Only Approval)               | The URI to get the Task workflow             | `GET`         |
+| `task` |`destination-folder` (Only File Request) | The URI of the [Destination Folder](Folder). | `GET`         |
+| `actor`|`owner`                                  | The URI of the owner user for the task.      | `GET`         |
 
 ### Example
 
