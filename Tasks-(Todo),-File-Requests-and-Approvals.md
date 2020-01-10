@@ -40,7 +40,9 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 | `task` |`comments`                               | The URI of the Task's comments.              | `GET`, `POST` |
 | `task` |`attachments`                            | The URI of the Task's attachments.           | `GET`, `POST` |
 | `task` |`assignments`                            | The URI of the Task's assignments.           | `GET`, `POST` |
+| `task` |`custom-fields`                          | The URI of the Tasks's custom field entries  | `GET`         |
 | `task` |`edit`                                   | The URI to edit the Task.                    | `PUT`         |
+| `task` |`replace`                                | The URI to allow assignees to be replaced    | 'POST'        | 
 | `task` |`update-status`                          | The URI to update Task status.               | `PUT`         |
 | `task` |`delete`                                 | The URI to delete the Task.                  | `DELETE`      |
 | `task` |`completed-by`                           | The URI of the user who completed the task.  | `GET`         |
