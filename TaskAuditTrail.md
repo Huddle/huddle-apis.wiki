@@ -64,6 +64,7 @@ Content-Type: application/vnd.huddle.data+json
       "actor": {
         "name": "Joe Blogs",
         "email": "joe.bloggs@huddle.local",
+        "rel": "Actor",
         "links": [
             { "rel": "self", "href": ".." },
             { "rel": "avatar", "href": "..", "type": "image/jpeg" },
