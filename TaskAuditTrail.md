@@ -8,19 +8,6 @@
 
 ### Retrieve the Audits for Tasks in a Workspace
 
-#### Link relations
-
-| **Name**    | **Description**                                     | **Methods** |
-|:------------|:----------------------------------------------------|:------------|
-| `self`      | The URI of the Audit Trail.                         |       `GET` |
-| `parent`    | The URI of the [Workspace](Workspace).              |       `GET` |
-| `current`   | The URI of the current page.                        |       `GET` |
-| `first`     | The URI of the first page.                          |       `GET` |
-| `next`      | The URI of the next page.                           |       `GET` |
-| `prev`      | The URI of the previous page.                       |       `GET` |
-
-### Retrieve for Task example
-
 #### Request
 
 ```http
@@ -84,6 +71,20 @@ Content-Type: application/vnd.huddle.data+json
   ]
 }
 ```
+
+#### Link relations
+
+| **Type** | **Name**    | **Description**                                     | **Methods** |
+|:---------|:------------|:----------------------------------------------------|:------------|
+| Actor    | `self`      | The URI of the User.                                |       `GET` |
+| Actor    | `avatar`    | The URI of the Users Avatar.                        |       `GET` |
+| Actor    | `alternate` | The URI of the Users Profile.                       |       `GET` |
+| Links    | `self`      | The URI of the Audit Trail.                         |       `GET` |
+| Links    | `parent`    | The URI of the [Workspace](Workspace).              |       `GET` |
+| Links    | `current`   | The URI of the current page.                        |       `GET` |
+| Links    | `first`     | The URI of the first page.                          |       `GET` |
+| Links    | `next`      | The URI of the next page.                           |       `GET` |
+| Links    | `prev`      | The URI of the previous page.                       |       `GET` |
 
 #### Error Responses
 
