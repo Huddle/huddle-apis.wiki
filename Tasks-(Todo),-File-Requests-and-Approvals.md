@@ -493,13 +493,17 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   "status": "NotStarted",
   "plannedStartDate": "2011-05-01",
   "dueDate": "2011-05-10",
+  "customFields": {
+    "customFieldId": 123,
+    "value": "Value One"
+  },
   "links": [
     {
       "rel": "assignee",
       "href": "..."
     },
     {
-      "rel": "attachment"
+      "rel": "attachment",
       "href": "..."
     }
   ]
@@ -646,7 +650,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   "status": "InProgress",
   "dueDate": "2009-06-15",
   "plannedStartDate": "2009-05-15",
-  "type": "todo"
+  "type": "todo",  
+  "customFields": {
+    "customFieldId": 123,
+    "value": "A different value"
+  }
 }
 ```
 
