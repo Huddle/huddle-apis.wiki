@@ -57,7 +57,7 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name**    | **Description**                    |
 | :---------- | :--------------------------------- |
@@ -225,7 +225,7 @@ Below are responses related to this resource
 | Actor is not an authorised user | 403 Forbidden    |
 
 
-### Create a Workspace Using Another Workspace As a Template 
+### Create a Workspace Using Another Workspace As a Template
 
 #### Request
 
@@ -332,7 +332,7 @@ Example request, asking for the Workspace managers from the Workspace with ID 12
 
 ```http
 GET /workspaces/123/managers HTTP/1.1
-Accept: application/vnd.huddle.data+json
+Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
