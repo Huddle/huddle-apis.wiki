@@ -225,13 +225,13 @@ Below are responses related to this resource
 | Actor is not an authorised user | 403 Forbidden    |
 
 
-### Example - Copy From Template Workspace
+### Create a Workspace Using Another Workspace As a Template 
 
 #### Request
 
 ```http
 POST /accounts/456/workspaces HTTP/1.1
-Accept: application/vnd.huddle.data+json
+Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
