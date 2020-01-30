@@ -41,7 +41,9 @@ Content-Type: application/vnd.huddle.data+json
 
 ```json
 {
-  "links": [{ "rel": "self", "href": "..." }],
+  "links": [
+      { "rel": "self", "href": "..." }
+   ],
   "name": "My company"
 }
 ```
