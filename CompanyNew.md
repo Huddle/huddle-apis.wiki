@@ -98,7 +98,9 @@ Location: .../companies/123
 
 ```json
 {
-  "links": [{ "rel": "self", "href": "..." }],
+  "links": [
+      { "rel": "self", "href": "..." }
+   ],
   "name": "My brand new company!"
 }
 ```
@@ -157,8 +159,8 @@ Content-Type: application/vnd.huddle.data+json
   ],
   "managers" : [
     {
-      "name" : "Peter Parker",
-      "email" : "im_spiderman@huddle.com",
+      "name" : "Rick Sanchez",
+      "email" : "wabalaba.dabdab@huddle.com",
       "links" : [
             { "rel" : "self", "href" : "..." },
             { "rel" : "avatar", "href" : "..." },
@@ -206,7 +208,7 @@ Query string parameters are used to filter the managers in a company. Returns em
 Request:
 
 ```http
-GET /workpaces/123/managers?q=jon&pagesize=20&skip=0 HTTP/1.1
+GET /companies/123/managers?q=jon&pagesize=20&skip=0 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -263,8 +265,8 @@ Content-Location: /companies/123/managers
   ],
   "managers" : [
     {
-      "name" : "Peter Parker",
-      "email" : "im_spiderman@huddle.com",
+      "name" : "Bruce Wayne",
+      "email" : "im_batman@huddle.com",
       "links" : [
             { "rel" : "self", "href" : "..." },
             { "rel" : "avatar", "href" : "..." },
@@ -334,8 +336,8 @@ Content-Location: /companies/123/managers
   ],
   "managers" : [
     {
-      "name" : "Joseph Alligator",
-      "email" : "joseph.alligator@huddle.org",
+      "name" : "Jonny Bravo",
+      "email" : "jonny.bravo@huddle.org",
       "links" : [
             { "rel" : "self", "href" : "..." },
             { "rel" : "avatar", "href" : "..." },
