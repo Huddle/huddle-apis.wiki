@@ -2,16 +2,19 @@
 
 The Membership Companies API is a representation of companies within Huddle.
 
-## Warning ##
+## Warning
 
 The Membership Companies API is in Alpha
 
 # Status
 
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|[Retrieve a company](CompanyNew#Retrieve-a-Company)|Alpha|
-|[Create a company](CompanyNew#Create-a-Company)|Alpha|
+| **Operation**                                                       | **Status** |
+| :------------------------------------------------------------------ | :--------- |
+| [Retrieve a company](CompanyNew#Retrieve-a-Company)                 | Alpha      |
+| [Create a company](CompanyNew#Create-a-Company)                     | Alpha      |
+| [Retrieving company managers](CompanyNew#Retrieve-Company-managers) | Alpha      |
+| [Add company managers](CompanyNew#Add-Company-managers)             | Alpha      |
+| [Remove company managers](CompanyNew#Remove-Company-managers)       | Alpha      |
 
 # Operations
 
@@ -38,32 +41,30 @@ Content-Type: application/vnd.huddle.data+json
 
 ```json
 {
-  "links" : [
-    { "rel" : "self", "href" : "..." }
-  ],
-  "name" : "My company",
+  "links": [{ "rel": "self", "href": "..." }],
+  "name": "My company"
 }
 ```
 
-## Response Properties ##
+## Response Properties
 
-| **Name**    | **Description**                    |
-|:------------|:-----------------------------------|
-| name        | The name of the company            |
+| **Name** | **Description**         |
+| :------- | :---------------------- |
+| name     | The name of the company |
 
 ### Response Link relations
 
-| **Name** | **Description** | **Methods** |
-|:---------|:-------------------------------------------------------|:------------|
-| self     | The URI of this company.                             | GET         |
+| **Name** | **Description**          | **Methods** |
+| :------- | :----------------------- | :---------- |
+| self     | The URI of this company. | GET         |
 
 ### Other Responses
 
-|Case                                                                 |Response        |
-|:--------------------------------------------------------------------|:---------------|
-|Invalid authorization token                                          |401 Unauthorized|
-|Actor is not a Company Manager or a Huddle admin                     |403 Forbidden   |
-|Company does not exist                                               |404 Not Found   |
+| Case                                             | Response         |
+| :----------------------------------------------- | :--------------- |
+| Invalid authorization token                      | 401 Unauthorized |
+| Actor is not a Company Manager or a Huddle admin | 403 Forbidden    |
+| Company does not exist                           | 404 Not Found    |
 
 ## Create a Company
 
@@ -71,7 +72,7 @@ Companies can be created by Huddle admins only.
 
 ### Example
 
-#### Request ####
+#### Request
 
 ```http
 POST /companies HTTP/1.1
@@ -81,11 +82,11 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 ```json
 {
-    "name": "My brand new company!"
+  "name": "My brand new company!"
 }
 ```
 
-#### Response ####
+#### Response
 
 ```http
 HTTP/1.1 201 Created
@@ -95,30 +96,267 @@ Location: .../companies/123
 
 ```json
 {
-  "links" : [
-    { "rel" : "self", "href" : "..." }
-  ],
-  "name" : "My brand new company!"
+  "links": [{ "rel": "self", "href": "..." }],
+  "name": "My brand new company!"
 }
 ```
 
-## Request Properties ##
+### Request Properties
 
-| **Name** | **Description**           |
-|:---------|:--------------------------|
-| name     | The name of the workspace |
+| **Name** | **Description**         |
+| :------- | :---------------------- |
+| name     | The name of the company |
 
-#### Other Responses ####
+#### Other Responses
 
 Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource
 
-|Case                                                         |Response     |
-|:------------------------------------------------------------|:------------|
-|Invalid authorization token                                  |401 Unauthorized|
-|A non admin user request to create a company                 |403 Forbidden|
-|Admin is sending the request without a name                  |400 Bad Request|
-|The company name exceeds 255 characters                      | 400 Bad Request|
-|The company name already exits                               | 409 Conflict|
+| Case                                         | Response         |
+| :------------------------------------------- | :--------------- |
+| Invalid authorization token                  | 401 Unauthorized |
+| A non admin user request to create a company | 403 Forbidden    |
+| Admin is sending the request without a name  | 400 Bad Request  |
+| The company name exceeds 255 characters      | 400 Bad Request  |
+| The company name already exits               | 409 Conflict     |
 
+## Retrieve Company managers
+
+You can GET all company managers and the metadata of the managers in a company.
+
+### Example
+
+Example request, asking for the Company managers from the Company with ID 123:
+
+```http
+GET /companies/123/managers HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Example response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "add-managers", "href" : "..." },
+    { "rel" : "remove-managers", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "previous", "href" : "..." },
+    { "rel" : "next", "href" : "..." }
+  ],
+  "managers" : [
+    {
+      "name" : "Peter Parker",
+      "email" : "im_spiderman@huddle.com",
+      "links" : [
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel" : "alternate", "href": "..." }
+      ]
+    },
+    ...
+  ]
+}
+```
+
+## Response Properties
+
+| **Name** | **Description**                            |
+| :------- | :----------------------------------------- |
+| managers | The list of managers for the given company |
+
+### Response Link relations
+
+| **Property** | **Name**        | **Description**                                      | **Methods** |
+| :----------- | :-------------- | :--------------------------------------------------- | :---------- |
+|              | self            | The URI of the company managers collection.          | GET         |
+|              | parent          | The URI of the Company that the managers belongs to. | GET         |
+|              | add-managers    | The URI to add managers to the Company.              | POST        |
+|              | remove-managers | The URI to remove managers from the Company.         | POST        |
+|              | first           | The URI of the first page of managers.               | GET         |
+|              | previous        | The URI of the previous page of managers.            | GET         |
+|              | next            | The URI of the next page of managers.                | GET         |
+| managers     | self            | The URI of the user                                  | GET         |
+| managers     | avatar          | The URI of the user's avatar                         | GET         |
+| managers     | alternate       | The URI of the user's profile                        | GET         |
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Company does not exist          | 404 Not Found    |
+
+### Filters
+
+Query string parameters are used to filter the managers in a company. Returns empty list of managers if no managers were found that match your query.
+
+Request:
+
+```http
+GET /workpaces/123/managers?q=jon&pagesize=20&skip=0 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+| **Parameter** | **Default value** | **Additional notes**                                        |
+| :------------ | :---------------- | :---------------------------------------------------------- |
+| `q`           |                   | Match a company manager on `firstname`, `lastname`, `email` |
+| `pagesize`    | `20`              |                                                             |
+| `skipitems`   | `0`               |                                                             |
+
+Response shape is the same as in [Retrieve Company Managers](CompanyNew#retrieve-company-managers)
+
+## Add Company Managers
+
+You can add managers to a company.
+
+### Example
+
+Example request to add company managers for the Company with ID 123:
+
+```http
+POST /companies/123/managers/add HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+  "links" : [
+    { "rel" : "manager", "href" : "..." },
+    ...
+  ]
+}
+```
+
+### Example response:
+
+If successful, this method will return with a 200 OK status code. The response body will be the updated Company Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+Content-Location: /companies/123/managers
+```
+
+```json
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "add-managers", "href" : "..." },
+    { "rel" : "remove-managers", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "previous", "href" : "..." },
+    { "rel" : "next", "href" : "..." }
+  ],
+  "managers" : [
+    {
+      "name" : "Peter Parker",
+      "email" : "im_spiderman@huddle.com",
+      "links" : [
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel" : "alternate", "href": "..." }
+      ]
+    },
+    ...
+  ]
+}
+```
+
+## Request Properties
+
+| **Name** | **Description**                                        |
+| :------- | :----------------------------------------------------- |
+| rel      | The relationship of the resource for the given context |
+| href     | The URI of the specified resource                      |
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Company does not exist          | 404 Not Found    |
+| User/s manager/s does not exist | 404 Not Found    |
+
+## Remove Company Managers
+
+You can remove managers from a company.
+
+### Example
+
+Example request for removing company managers from the company with ID 123:
+
+```http
+POST /companies/123/managers/remove HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+  "links" : [
+    { "rel" : "manager", "href" : "..." },
+    ...
+  ]
+}
+```
+
+### Example response:
+
+If successful, this method will return with a 200 OK status code. The response body will be the updated Company Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+Content-Location: /companies/123/managers
+
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "add-managers", "href" : "..." },
+    { "rel" : "remove-managers", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "previous", "href" : "..." },
+    { "rel" : "next", "href" : "..." }
+  ],
+  "managers" : [
+    {
+      "name" : "Joseph Alligator",
+      "email" : "joseph.alligator@huddle.org",
+      "links" : [
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel": "alternate", "href": "..." }
+      ]
+    },
+    ...
+  ]
+}
+```
+
+## Request Properties
+
+| **Name** | **Description**                                        |
+| :------- | :----------------------------------------------------- |
+| rel      | The relationship of the resource for the given context |
+| href     | The URI of the specified resource                      |
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Company does not exist          | 404 Not Found    |
+| User/s manager/s does not exist | 404 Not Found    |
