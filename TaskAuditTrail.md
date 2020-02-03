@@ -81,12 +81,14 @@ Content-Type: application/vnd.huddle.data+json
 #### Link relations
 
 | **Type** | **Name**    | **Description**                                     | **Methods** |
-|:---------|:------------|:----------------------------------------------------|:------------|
-| Actor    | `self`      | The URI of the User.                                |       `GET` |
-| Actor    | `avatar`    | The URI of the Users Avatar.                        |       `GET` |
-| Actor    | `alternate` | The URI of the Users Profile.                       |       `GET` |
+|:------- -|:------------|:----------------------------------------------------|:------------|
+| Actors   | `self`      | The URI of the User.                                |       `GET` |
+| Actors   | `avatar`    | The URI of the Users Avatar.                        |       `GET` |
+| Actors   | `alternate` | The URI of the Users Profile.                       |       `GET` |
+| Changes  | `subject`   | The URI of the Task.                                |       `GET` |
+| Changes  | `workspace` | The URI of the [Workspace](Workspace).              |       `GET` |
 | Links    | `self`      | The URI of the Audit Trail.                         |       `GET` |
-| Links    | `parent`    | The URI of the [Workspace](Workspace).              |       `GET` |
+| Links    | `workspace` | The URI of the [Workspace](Workspace).              |       `GET` |
 | Links    | `current`   | The URI of the current page.                        |       `GET` |
 | Links    | `first`     | The URI of the first page.                          |       `GET` |
 | Links    | `next`      | The URI of the next page.                           |       `GET` |
