@@ -42,28 +42,34 @@ Content-Type: application/vnd.huddle.data+json
 
 ```json
 {
-  "audits": [
+  "changes": [
     {
       "title": "The title of the audited Task",
-      "date": "Mon, 20 Jan 2020 15:58:12 GMT",
-      "action": "TaskCommentCreated",
+      "createdDate": "Mon, 20 Jan 2020 15:58:12 GMT",
+      "type": "TaskCommentCreated",
       "newValue": "Some comment that was added",
-      "actor": {
-        "name": "Joe Blogs",
-        "email": "joe.bloggs@huddle.local",
-        "rel": "Actor",
-        "links": [
-            { "rel": "self", "href": ".." },
-            { "rel": "avatar", "href": "..", "type": "image/jpeg" },
-            { "rel": "alternate", "href": "..", "type": "text/html" }
-        ]
-      }
+      "actors": [
+        {
+          "name": "Joe Blogs",
+          "email": "joe.bloggs@huddle.local",
+          "rel": "Actor",
+          "links": [
+              { "rel": "self", "href": ".." },
+              { "rel": "avatar", "href": "..", "type": "image/jpeg" },
+              { "rel": "alternate", "href": "..", "type": "text/html" }
+          ]
+        }
+      ],
+      "links": [
+        { "rel": "subject", "href": ".." },
+        { "rel": "workspace", "href": ".." }
+      ]
     },
     ...
   ],
   "links": [
     { "rel": "self", "href": "..." },
-    { "rel": "parent", "href": "..." },
+    { "rel": "workspace", "href": "..." },
     { "rel": "current", "href": "..." },
     { "rel": "first", "href": "..." },
     { "rel": "prev", "href": "..." },
