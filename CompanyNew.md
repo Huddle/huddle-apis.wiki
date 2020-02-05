@@ -42,7 +42,8 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
   "links": [
-      { "rel": "self", "href": "..." }
+      { "rel": "self", "href": "..." },
+      { "rel": "managers", "href": "..." }
    ],
   "name": "My company"
 }
@@ -56,9 +57,10 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Link relations
 
-| **Name** | **Description**          | **Methods** |
-| :------- | :----------------------- | :---------- |
-| self     | The URI of this company. | GET         |
+| **Name** | **Description**                                          | **Methods** |
+| :------- | :------------------------------------------------------- | :---------- |
+| self     | The URI of this company.                                 | GET         |
+| managers | The URI to request the list of Managers for the Company. | GET         |
 
 ### Other Responses
 
@@ -99,7 +101,8 @@ Location: .../companies/123
 ```json
 {
   "links": [
-      { "rel": "self", "href": "..." }
+      { "rel": "self", "href": "..." },
+      { "rel": "managers", "href": "..." }
    ],
   "name": "My brand new company!"
 }
