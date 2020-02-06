@@ -42,9 +42,9 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
   "links": [
-      { "rel": "self", "href": "..." },
-      { "rel": "managers", "href": "..." }
-   ],
+    { "rel": "self", "href": "..." },
+    { "rel": "managers", "href": "..." }
+  ],
   "name": "My company"
 }
 ```
@@ -64,11 +64,11 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Other Responses
 
-| Case                                             | Response         |
-| :----------------------------------------------- | :--------------- |
-| Invalid authorization token                      | 401 Unauthorized |
-| Actor is not a Company Manager or a Huddle admin | 403 Forbidden    |
-| Company does not exist                           | 404 Not Found    |
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Company does not exist          | 404 Not Found    |
 
 ## Create a Company
 
@@ -101,9 +101,9 @@ Location: .../companies/123
 ```json
 {
   "links": [
-      { "rel": "self", "href": "..." },
-      { "rel": "managers", "href": "..." }
-   ],
+    { "rel": "self", "href": "..." },
+    { "rel": "managers", "href": "..." }
+  ],
   "name": "My brand new company!"
 }
 ```
