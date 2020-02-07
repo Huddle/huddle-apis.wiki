@@ -11,7 +11,7 @@ The Membership Workspace API is in Alpha
 | **Operation**                                                             | **Status** |
 | :------------------------------------------------------------------------ | :--------- |
 | [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)               | Alpha      |
-| [Retrieving user workspaces](WorkspaceNew#Retrieve-User-Workspaces)                 | Alpha      |
+| [Retrieving user workspaces](WorkspaceNew#Retrieve-User-Workspaces)       | Alpha      |
 | [Create a workspace](WorkspaceNew#Create-a-Workspace)                     | Alpha      |
 | [Leave a workspace](WorkspaceNew#Leave-a-Workspace)                       | Alpha      |
 | [Retrieving workspace managers](WorkspaceNew#Retrieve-Workspace-managers) | Alpha      |
@@ -48,9 +48,7 @@ Content-Type: application/vnd.huddle.data+json
     { "rel": "parent", "href": "..." },
     { "rel": "leave", "href": "..." },
     { "rel": "teams", "href": "..." },
-    { "rel": "managers", "href": "..." },
-    { "rel": "add-managers", "href": "..." },
-    { "rel": "remove-managers", "href": "..." }
+    { "rel": "managers", "href": "..." }
   ],
   "name": "My Important Workspace",
   "createdDate": "2014-07-04T14:13:57.447Z"
@@ -66,15 +64,13 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Link relations
 
-| **Name**        | **Description**                                            | **Methods** |
-| :-------------- | :--------------------------------------------------------- | :---------- |
-| self            | The URI of this Workspace.                                 | GET         |
-| parent          | The URI of the Account the Workspace belongs to.           | GET         |
-| leave           | The URI to leave this Workspace.                           | GET         |
-| teams           | The URI to request the list of Teams for the Workspace.    | GET         |
-| managers        | The URI to request the list of Managers for the Workspace. | GET         |
-| add-managers    | The URI to request the list of Teams for the Workspace.    | POST        |
-| remove-managers | The URI to request the list of Teams for the Workspace.    | POST        |
+| **Name** | **Description**                                            | **Methods** |
+| :------- | :--------------------------------------------------------- | :---------- |
+| self     | The URI of this Workspace.                                 | GET         |
+| parent   | The URI of the Account the Workspace belongs to.           | GET         |
+| leave    | The URI to leave this Workspace.                           | GET         |
+| teams    | The URI to request the list of Teams for the Workspace.    | GET         |
+| managers | The URI to request the list of Managers for the Workspace. | GET         |
 
 ### Other Responses
 
@@ -99,6 +95,7 @@ GET /workspaces HTTP/1.1
 Accept: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
+
 ## Request Properties
 
 There is no request body and therefore no request properties for this API endpoint.
@@ -136,11 +133,12 @@ Content-Type: application/json
     ]
 }
 ```
+
 ## Response Properties
 
-| **Name**    | **Description**                    |
-| :---------- | :--------------------------------- |
-| workspaces  | Individual links to each workspace the authorised user has access to          |
+| **Name**   | **Description**                                                      |
+| :--------- | :------------------------------------------------------------------- |
+| workspaces | Individual links to each workspace the authorised user has access to |
 
 ### Response Link relations
 
@@ -152,9 +150,9 @@ Refer to [General HTTP Status Codes](HttpStatusCodes).
 
 Below are responses related to this resource
 
-| Case                            | Response         |
-| :------------------------------ | :--------------- |
-| Invalid authorization token     | 401 Unauthorized |
+| Case                        | Response         |
+| :-------------------------- | :--------------- |
+| Invalid authorization token | 401 Unauthorized |
 
 ## Create a Workspace
 
@@ -224,7 +222,6 @@ Below are responses related to this resource
 | Account does not exist          | 404 Not Found    |
 | Actor is not an authorised user | 403 Forbidden    |
 
-
 ### Create a Workspace Using Another Workspace As a Template
 
 #### Request
@@ -293,8 +290,6 @@ Below are responses related to this resource
 | Invalid authorization token     | 401 Unauthorized |
 | Account does not exist          | 404 Not Found    |
 | Actor is not an authorised user | 403 Forbidden    |
-
-
 
 ## Leave a Workspace
 
@@ -414,7 +409,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | :------------ | :---------------- | :------------------------------------------------------------ |
 | `q`           |                   | Match a workspace manager on `firstname`, `lastname`, `email` |
 | `pagesize`    | `20`              |                                                               |
-| `skip`   | `0`               |                                                               |
+| `skip`        | `0`               |                                                               |
 
 Response shape is the same as in [Retrieve Workspace Managers](WorkspaceNew#retrieve-workspace-managers)
 
