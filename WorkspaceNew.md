@@ -246,7 +246,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
   }
 }
 ```
-* dueDateOfFirstTask format is yyyy-MM-dd, and can be formed with "-" or "/".
+* dueDateOfFirstTask accepts date according to ISO 8601 format.
 
 #### Response
 
