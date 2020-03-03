@@ -159,6 +159,7 @@ Content-Type: application/vnd.huddle.data+json
                 }
             ],
             "dueDate": "Thu, 28 June 2018 12:34:56 GMT",
+            "startDate": "Sun, 01 Mar 2020 00:00:00 GMT",
             "assignments": [
                 {
                     "status": "InProgress",
