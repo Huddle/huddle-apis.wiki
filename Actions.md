@@ -223,7 +223,7 @@ The dueDate field is only returned in the response if it has been set.
 Filters are query string parameters that are used to filter the actions that are returned in the summary, e.g.
 
 ```http
-GET /tasks/actions/workspace/123?types=all&createdByUsers=123,456&assignedToUsers=me&statuses=notstarted,inprogress&sort=desc&skipItems=1
+GET /tasks/actions/workspace/123?types=all&createdByUsers=123,456&assignedToUsers=me&statuses=notstarted,inprogress&title=my+tasks&fromDate=2020-03-01&toDate=2020-03-31&sort=desc&skipItems=1
 ```
 
 | **Parameter**      | **Default value** | **Additional notes**                                                                                                                                                   |
@@ -233,7 +233,7 @@ GET /tasks/actions/workspace/123?types=all&createdByUsers=123,456&assignedToUser
 |`assignedToUsers`   |             `any` | Available fields: `me`, `none`, `any`, or a comma separated list of user ids, e.g. `123,456,789`                                                                       |
 |`statuses`          |             `any` | Available fields: `notstarted`,`inprogress`, or `complete`                                                                                                             |
 |`title`             |                   | Tasks with titles containing the text. Empty strings turn the filter off.                                                                                              |
-|`fromDate`          |                   | Tasks with Planned Start Dates on or after this date this will be included unless `toDate` is set and they fall after that date.                                       |
+|`fromDate`          |                   | Tasks with Planned Start Dates on or after this date this will be included unless `toDate` is set and they fall after that date. e.g. 2020-03-03                       |
 |`toDate`            |                   | Tasks with Due Dates before or on this date will be included. Additionally if `fromDate` is set Tasks with Planned Start Dates between the two dates will be included. |
 |`sort`              |             `asc` | Due date `desc` or `asc`. No due date is considered to be end of time.                                                                                                 |
 |`skipItems`         |               `0` |                                                                                                                                                                        |
