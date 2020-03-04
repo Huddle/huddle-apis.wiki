@@ -2,21 +2,18 @@
 
 The Membership Workspaces API is a representation of a given Workspace within Huddle.
 
-## Warning
+# Table of contents
 
-The Membership Workspace API is in Alpha
-
-# Status
-
-| **Operation**                                                             | **Status** |
-| :------------------------------------------------------------------------ | :--------- |
-| [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)               | Alpha      |
-| [Retrieving user workspaces](WorkspaceNew#Retrieve-User-Workspaces)       | Alpha      |
-| [Create a workspace](WorkspaceNew#Create-a-Workspace)                     | Alpha      |
-| [Leave a workspace](WorkspaceNew#Leave-a-Workspace)                       | Alpha      |
-| [Retrieving workspace managers](WorkspaceNew#Retrieve-Workspace-managers) | Alpha      |
-| [Add workspace managers](WorkspaceNew#Add-Workspace-managers)             | Alpha      |
-| [Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)       | Alpha      |
+| **Operation**                                                             |
+| :------------------------------------------------------------------------ |
+| [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)               |
+| [Retrieving user workspaces](WorkspaceNew#Retrieve-User-Workspaces)       |
+| [Create a workspace](WorkspaceNew#Create-a-Workspace)                     |
+| [Leave a workspace](WorkspaceNew#Leave-a-Workspace)                       |
+| [Retrieving workspace managers](WorkspaceNew#Retrieve-Workspace-managers) |
+| [Add workspace managers](WorkspaceNew#Add-Workspace-managers)             |
+| [Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)       |
+| [Retrieve workspace users](WorkspaceNew#retrieve-workspace-users)         |
 
 # Operations
 
@@ -628,11 +625,11 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Property** | **Name**                   | **Description**                                        | **Methods** |
 | :----------- | :------------------------- | :----------------------------------------------------- | :---------- |
-|              | self                       | The URI of the workspace managers collection.          | GET         |
-|              | parent                     | The URI of the Workspace that the managers belongs to. | GET         |
-|              | first                      | The URI of the first page of managers.                 | GET         |
-|              | previous                   | The URI of the previous page of managers.              | GET         |
-|              | next                       | The URI of the next page of managers.                  | GET         |
+|              | self                       | The URI of the workspace users collection.             | GET         |
+|              | parent                     | The URI of the Workspace that the users belong to.     | GET         |
+|              | first                      | The URI of the first page of users.                    | GET         |
+|              | previous                   | The URI of the previous page of users.                 | GET         |
+|              | next                       | The URI of the next page of users.                     | GET         |
 | users        | self                       | The URI of the user                                    | GET         |
 | users        | avatar                     | The URI of the user's avatar                           | GET         |
 | users        | alternate                  | The URI of the user's profile                          | GET         |
