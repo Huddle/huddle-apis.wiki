@@ -192,9 +192,7 @@ Location: .../workspaces/12345
     { "rel": "parent", "href": "..." },
     { "rel": "leave", "href": "..." },
     { "rel": "teams", "href": "..." },
-    { "rel": "managers", "href": "..." },
-    { "rel": "add-managers", "href": "..." },
-    { "rel": "remove-managers", "href": "..." }
+    { "rel": "managers", "href": "..." }
   ],
   "name": "My first workspace!",
   "description": "My first workspace description",
@@ -263,9 +261,7 @@ Location: .../workspaces/12346
     { "rel": "parent", "href": "..." },
     { "rel": "leave", "href": "..." },
     { "rel": "teams", "href": "..." },
-    { "rel": "managers", "href": "..." },
-    { "rel": "add-managers", "href": "..." },
-    { "rel": "remove-managers", "href": "..." }
+    { "rel": "managers", "href": "..." }
   ],
   "name": "My first workspace!",
   "createdDate": "2019-12-06T00:00:00.000Z"
