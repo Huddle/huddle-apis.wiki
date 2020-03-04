@@ -553,3 +553,117 @@ Content-Location: /workspaces/123/managers
 | Actor is not an authorised user | 403 Forbidden    |
 | Workspace does not exist        | 404 Not Found    |
 | User/s manager/s does not exist | 404 Not Found    |
+
+## Retrieve Workspace users
+
+You can GET all workspace users and their associated metadata.
+
+### Example
+
+Example request, asking for the Workspace users from the Workspace with ID 123:
+
+```http
+GET /workspaces/123/users HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Example response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "previous", "href" : "..." },
+    { "rel" : "next", "href" : "..." }
+  ],
+  "users" : [
+    {
+      "name" : "Peter Parker",
+      "email" : "im_spiderman@huddle.com",
+      "lastLogin" : "2020-03-03T00:00:00.000Z",
+      "teams" : [
+        {
+          "name" : "Midtown High School",
+          "links" : [
+            { "rel" : "self", "href" : "..." },
+          ]
+        },
+        {
+          "name" : "Super Heroes",
+          "links" : [
+            { "rel" : "self", "href" : "..." },
+          ]
+        },
+        ...
+      ],
+      "isWorkspaceManager" : "true",
+      "links" : [
+        { "rel" : "self", "href" : "..." },
+        { "rel" : "avatar", "href" : "..." },
+        { "rel" : "alternate", "href": "..." },
+        { "rel" : "remove-from-workspace", "href": "..." },
+        { "rel" : "remove-from-account", "href": "..." },
+      ]
+    },
+    ...
+  ]
+}
+```
+
+## Response Properties
+
+| **Name** | **Description**                              |
+| :------- | :------------------------------------------- |
+| users    | The list of users in the given workspace     |
+
+### Response Link relations
+
+| **Property** | **Name**                   | **Description**                                        | **Methods** |
+| :----------- | :------------------------- | :----------------------------------------------------- | :---------- |
+|              | self                       | The URI of the workspace managers collection.          | GET         |
+|              | parent                     | The URI of the Workspace that the managers belongs to. | GET         |
+|              | first                      | The URI of the first page of managers.                 | GET         |
+|              | previous                   | The URI of the previous page of managers.              | GET         |
+|              | next                       | The URI of the next page of managers.                  | GET         |
+| users        | self                       | The URI of the user                                    | GET         |
+| users        | avatar                     | The URI of the user's avatar                           | GET         |
+| users        | alternate                  | The URI of the user's profile                          | GET         |
+| users        | remove-from-workspace      | The URI to remove the user from this workspace         | POST        |
+| users        | remove-from-account        | The URI to remove the user from this account           | POST        |
+
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Workspace does not exist        | 404 Not Found    |
+
+### Filters
+
+Query string parameters are used to filter the users in a workspace. Returns empty list of users if no users were found that match your query.
+
+Request:
+
+```http
+GET /workpaces/123/users?q=jon&pagesize=20&skip=0 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+| **Parameter** | **Default value** | **Additional notes**                                          |
+| :------------ | :---------------- | :------------------------------------------------------------ |
+| `q`           |                   | Match a workspace user on `firstname`, `lastname`, `email`    |
+| `pagesize`    | `20`              |                                                               |
+| `skip`        | `0`               |                                                               |
+
+Response shape is the same as in [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users)
