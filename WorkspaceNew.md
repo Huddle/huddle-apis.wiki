@@ -232,7 +232,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
   "name": "My first workspace!",
   "description": "My first workspace description",
   "template": {
-    "sourceWorkspace": "...accounts/456/workspaces/12345",
+    "sourceWorkspace": ".../workspaces/12345",
     "copyFolders": true,
     "copyDocuments": true,
     "copyTasks": true,
