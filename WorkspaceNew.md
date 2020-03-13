@@ -682,7 +682,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
   "user" : {
     "id" : "999",
     "email" : "im_spiderman@huddle.com",
-    "isWorkspaceManager" : "true"
+    "isWorkspaceManager" : "false"
   },
   "add-to-teams" : [
     { "id" : 424 },
