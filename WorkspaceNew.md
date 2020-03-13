@@ -680,22 +680,16 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
   "user" : {
-    "id" : "999"
+    "id" : "999",
     "email" : "im_spiderman@huddle.com",
     "isWorkspaceManager" : "true"
   },
   "add-to-teams" : [
-    {
-      "id" : 424,
-      "name" : "The Avengers",
-    },
+    { "id" : 424 },
     ...
   ],
   "remove-from-teams" : [
-    {
-      "id" : 234,
-      "name" : "Midtown High School"
-    },
+    { "id" : 234 },
     ...
   ]
 }
@@ -704,7 +698,6 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 Example response:
 
 The response shape and details match [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users), except for in the case of partial success.
-
 
 Example - partial success response:
 
