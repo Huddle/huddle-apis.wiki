@@ -664,3 +664,92 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | `skip`        | `0`               |                                                               |
 
 Response shape is the same as in [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users)
+
+## Update Workspace user
+
+You can UPDATE a workspace user's details and which teams they are in.
+
+### Example
+
+Example request, to update the Workspace user with ID 999 in Workspace with ID 123. The updates are to change the email address, remove them as a workspace manager, add them to a new team and remove them from a team they are currently in.
+
+```http
+PATCH /workspaces/123/users/999 HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+  "user" : {
+    "id" : "999"
+    "email" : "im_spiderman@huddle.com",
+    "isWorkspaceManager" : "true"
+  },
+  "add-to-teams" : [
+    {
+      "id" : 424,
+      "name" : "The Avengers",
+    },
+    ...
+  ],
+  "remove-from-teams" : [
+    {
+      "id" : 234,
+      "name" : "Midtown High School"
+    },
+    ...
+  ]
+}
+```
+
+Example response:
+
+The response shape and details match [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users), except for in the case of partial success.
+
+
+Example - partial success response:
+
+In the case of partial success (e.g. failure to add the user to or remove them from a team, or update the user's details) an error response will be returned with a collection of errors detailing what failed.
+
+```http
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "previous", "href" : "..." },
+    { "rel" : "next", "href" : "..." }
+  ],
+  "errors" : [
+    {
+      "error" : {
+        "name" : "add-to-teams",
+        "message" : "failed to add user with id 999 to teams: The Avengers (id 424)",
+        "teams" : [
+          {
+            "team" : { "id" : "424", "name" : "The Avengers" },
+            ...
+          }
+        ]
+      },
+      "error" : {
+        "name" : "remove-from-teams",
+        "message" : "failed to add user with id 999 to teams: Midtown High School (id 234)",
+        "teams" : [
+          {
+            "team" : { "id" : "234", "name" : "Midtown High School" },
+            ...
+          }
+        ]
+      },
+      "error" : {
+        "name" : "user",
+        "message" : "failed to update details for user with id 999"
+      }
+    }
+  ],
+}
