@@ -15,6 +15,7 @@ The Membership Companies API is in Alpha
 | [Retrieving company managers](CompanyNew#Retrieve-Company-managers) | Alpha      |
 | [Add company managers](CompanyNew#Add-Company-managers)             | Alpha      |
 | [Remove company managers](CompanyNew#Remove-Company-managers)       | Alpha      |
+| [Bulk remove members](CompanyNew#Bulk-Remove-Members)               | Alpha      |
 
 # Operations
 
@@ -43,7 +44,8 @@ Content-Type: application/vnd.huddle.data+json
 {
   "links": [
     { "rel": "self", "href": "..." },
-    { "rel": "managers", "href": "..." }
+    { "rel": "managers", "href": "..." },
+    { "rel": "bulk-delete-members", "href": "..." }
   ],
   "name": "My company"
 }
@@ -57,10 +59,11 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Link relations
 
-| **Name** | **Description**                                          | **Methods** |
-| :------- | :------------------------------------------------------- | :---------- |
-| self     | The URI of this company.                                 | GET         |
-| managers | The URI to request the list of Managers for the Company. | GET         |
+| **Name**            | **Description**                                                  | **Methods** |
+| :------------------ | :--------------------------------------------------------------- | :---------- |
+| self                | The URI of this company.                                         | GET         |
+| managers            | The URI to request the list of Managers for the Company.         | GET         |
+| bulk-delete-members | The URI to request the remove multiple members from the Company. | POST        |
 
 ### Other Responses
 
@@ -102,7 +105,8 @@ Location: .../companies/123
 {
   "links": [
     { "rel": "self", "href": "..." },
-    { "rel": "managers", "href": "..." }
+    { "rel": "managers", "href": "..." },
+    ...
   ],
   "name": "My brand new company!"
 }
@@ -367,3 +371,46 @@ Content-Location: /companies/123/managers
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
 | User/s manager/s does not exist | 404 Not Found    |
+
+## Bulk Remove Members
+
+You can remove multiple members from a company in one call.
+
+### Example
+
+Note that the links provided are for _members_, not _users_.
+For more details read about [how to retrieve members of a company](https://github.com/Huddle/huddle-apis/wiki/Members#retrieve-members-of-a-given-company)
+
+Example request for removing members from the company with ID 123:
+
+```http
+POST /companies/123/bulkdelete HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+  "links" : [
+    { "rel" : "member", "href" : ".../people/companies/123/members/456" },
+    { "rel" : "member", "href" : ".../people/companies/123/members/789" },
+    ...
+  ]
+}
+```
+
+### Example response:
+
+If successful, this method will return with a 204 No Content.
+
+```http
+HTTP/1.1 204 No Content
+```
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Company does not exist          | 404 Not Found    |
+| Member does not exist           | 400 Bad Request  |
+| Member is not in that company   | 400 Bad Request  |
