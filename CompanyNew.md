@@ -45,7 +45,7 @@ Content-Type: application/vnd.huddle.data+json
   "links": [
     { "rel": "self", "href": "..." },
     { "rel": "managers", "href": "..." },
-    { "rel": "bulk-delete-members", "href": "..." }
+    { "rel": "bulk-delete", "href": "..." }
   ],
   "name": "My company"
 }
@@ -59,11 +59,11 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Link relations
 
-| **Name**            | **Description**                                                  | **Methods** |
-| :------------------ | :--------------------------------------------------------------- | :---------- |
-| self                | The URI of this company.                                         | GET         |
-| managers            | The URI to request the list of Managers for the Company.         | GET         |
-| bulk-delete-members | The URI to request the remove multiple members from the Company. | POST        |
+| **Name**    | **Description**                                                  | **Methods** |
+| :---------- | :--------------------------------------------------------------- | :---------- |
+| self        | The URI of this company.                                         | GET         |
+| managers    | The URI to request the list of Managers for the Company.         | GET         |
+| bulk-delete | The URI to request the remove multiple members from the Company. | POST        |
 
 ### Other Responses
 
