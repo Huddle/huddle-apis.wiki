@@ -574,6 +574,43 @@ Content-Type: application/vnd.huddle.data+json
 
 ```json
 {
+  
+  "users" : [
+    {
+      "name" : "Peter Parker",
+      "email" : "im_spiderman@huddle.com",
+      "lastLogin" : "2020-03-03T00:00:00.000Z",
+      "isWorkspaceManager" : "true",
+      "links" : [
+        { 
+          "rel" : "self", 
+          "href" : "..." 
+        },
+        { 
+          "rel" : "avatar", 
+          "href" : "..." 
+        },
+        { 
+          "rel" : "alternate", 
+          "href": "..." 
+        },
+        {
+          "rel"  : "teams",
+          "href" : "...",
+          "count": "..."
+        },
+        { 
+          "rel" : "remove-from-workspace", 
+          "href": "..." 
+        },
+        { 
+          "rel" : "remove-from-account", 
+          "href": "..." 
+        },
+      ]
+    },
+    ...
+  ],
   "links" : [
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
@@ -581,37 +618,6 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "previous", "href" : "..." },
     { "rel" : "next", "href" : "..." }
   ],
-  "users" : [
-    {
-      "name" : "Peter Parker",
-      "email" : "im_spiderman@huddle.com",
-      "lastLogin" : "2020-03-03T00:00:00.000Z",
-      "teams" : [
-        {
-          "name" : "Midtown High School",
-          "links" : [
-            { "rel" : "self", "href" : "..." },
-          ]
-        },
-        {
-          "name" : "Super Heroes",
-          "links" : [
-            { "rel" : "self", "href" : "..." },
-          ]
-        },
-        ...
-      ],
-      "isWorkspaceManager" : "true",
-      "links" : [
-        { "rel" : "self", "href" : "..." },
-        { "rel" : "avatar", "href" : "..." },
-        { "rel" : "alternate", "href": "..." },
-        { "rel" : "remove-from-workspace", "href": "..." },
-        { "rel" : "remove-from-account", "href": "..." },
-      ]
-    },
-    ...
-  ]
 }
 ```
 
@@ -633,6 +639,7 @@ Content-Type: application/vnd.huddle.data+json
 | users        | self                       | The URI of the user                                    | GET         |
 | users        | avatar                     | The URI of the user's avatar                           | GET         |
 | users        | alternate                  | The URI of the user's profile                          | GET         |
+| users        | teams                      | The number of teams a user belongs to | GET      |
 | users        | remove-from-workspace      | The URI to remove the user from this workspace         | POST        |
 | users        | remove-from-account        | The URI to remove the user from this account           | POST        |
 
