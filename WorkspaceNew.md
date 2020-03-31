@@ -574,7 +574,6 @@ Content-Type: application/vnd.huddle.data+json
 
 ```json
 {
-  
   "users" : [
     {
       "name" : "Peter Parker",
