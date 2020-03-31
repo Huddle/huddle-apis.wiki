@@ -583,27 +583,6 @@ Content-Type: application/vnd.huddle.data+json
       "teamsPreview": [
         {
           "name": "team1",
-          "links":[
-            {
-              "rel": "self",
-              "href": "..."
-            }
-          ]
-        },
-        {   
-          "name": "team2",
-          "links":[
-            {
-              "rel": "self",
-              "href": "..."
-            }
-          ]
-        },
-            .
-            .
-            .
-        {
-          "name": "team10",
           "links": [
             {
               "rel": "self",
