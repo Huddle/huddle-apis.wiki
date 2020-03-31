@@ -581,6 +581,40 @@ Content-Type: application/vnd.huddle.data+json
       "email" : "im_spiderman@huddle.com",
       "lastLogin" : "2020-03-03T00:00:00.000Z",
       "isWorkspaceManager" : "true",
+      "teamsPreview": [
+        {
+          "name": "team1",
+          "links":[
+            {
+              "rel": "self",
+              "href": "..."
+            }
+          ]
+        },
+        {   
+          "name": "team2",
+          "links":[
+            {
+              "rel": "self",
+              "href": "..."
+            }
+          ]
+        },
+            .
+            .
+            .
+        {
+          "name": "team10",
+          "links": [
+            {
+              "rel": "self",
+              "href": "..."
+            }
+          ]
+        }
+          ]
+        }
+      ],
       "links" : [
         { 
           "rel" : "self", 
