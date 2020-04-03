@@ -4,16 +4,17 @@ The Membership Workspaces API is a representation of a given Workspace within Hu
 
 # Table of contents
 
-| **Operation**                                                             |
-| :------------------------------------------------------------------------ |
-| [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)               |
-| [Retrieving user workspaces](WorkspaceNew#Retrieve-User-Workspaces)       |
-| [Create a workspace](WorkspaceNew#Create-a-Workspace)                     |
-| [Leave a workspace](WorkspaceNew#Leave-a-Workspace)                       |
-| [Retrieving workspace managers](WorkspaceNew#Retrieve-Workspace-managers) |
-| [Add workspace managers](WorkspaceNew#Add-Workspace-managers)             |
-| [Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)       |
-| [Retrieve workspace users](WorkspaceNew#retrieve-workspace-users)         |
+| **Operation**                                                                 |
+| :---------------------------------------------------------------------------- |
+| [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)                   |
+| [Retrieving user workspaces](WorkspaceNew#Retrieve-User-Workspaces)           |
+| [Create a workspace](WorkspaceNew#Create-a-Workspace)                         |
+| [Leave a workspace](WorkspaceNew#Leave-a-Workspace)                           |
+| [Retrieving workspace managers](WorkspaceNew#Retrieve-Workspace-managers)     |
+| [Add workspace managers](WorkspaceNew#Add-Workspace-managers)                 |
+| [Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)           |
+| [Retrieve workspace users](WorkspaceNew#retrieve-workspace-users)             |
+| [Remove a user from a workspace](WorkspaceNew#Remove-a-user-from-a-workspace) |
 
 # Operations
 
@@ -241,7 +242,8 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
   }
 }
 ```
-* dueDateOfFirstTask accepts date according to ISO 8601 format.
+
+- dueDateOfFirstTask accepts date according to ISO 8601 format.
 
 #### Response
 
@@ -583,42 +585,17 @@ Content-Type: application/vnd.huddle.data+json
       "teamsPreview": [
         {
           "name": "team1",
-          "links": [
-            {
-              "rel": "self",
-              "href": "..."
-            }
-          ]
-        }
-          ]
-        }
+          "links": [{"rel": "self", "href": "..."}]
+        },
+        ...
       ],
       "links" : [
-        { 
-          "rel" : "self", 
-          "href" : "..." 
-        },
-        { 
-          "rel" : "avatar", 
-          "href" : "..." 
-        },
-        { 
-          "rel" : "alternate", 
-          "href": "..." 
-        },
-        {
-          "rel"  : "teams",
-          "href" : "...",
-          "count": "..."
-        },
-        { 
-          "rel" : "remove-from-workspace", 
-          "href": "..." 
-        },
-        { 
-          "rel" : "remove-from-account", 
-          "href": "..." 
-        },
+        { "rel" : "self", "href" : "..." },
+        { "rel" : "avatar", "href" : "..." },
+        { "rel" : "alternate", "href": "..." },
+        { "rel"  : "teams", "href" : "...", "count": "..." },
+        { "rel" : "remove-from-workspace", "href": "..." },
+        { "rel" : "remove-from-account", "href": "..." }
       ]
     },
     ...
@@ -629,32 +606,31 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "first", "href" : "..." },
     { "rel" : "previous", "href" : "..." },
     { "rel" : "next", "href" : "..." }
-  ],
+  ]
 }
 ```
 
 ## Response Properties
 
-| **Name** | **Description**                              |
-| :------- | :------------------------------------------- |
-| users    | The list of users in the given workspace     |
+| **Name** | **Description**                          |
+| :------- | :--------------------------------------- |
+| users    | The list of users in the given workspace |
 
 ### Response Link relations
 
-| **Property** | **Name**                   | **Description**                                        | **Methods** |
-| :----------- | :------------------------- | :----------------------------------------------------- | :---------- |
-|              | self                       | The URI of the workspace users collection.             | GET         |
-|              | parent                     | The URI of the Workspace that the users belong to.     | GET         |
-|              | first                      | The URI of the first page of users.                    | GET         |
-|              | previous                   | The URI of the previous page of users.                 | GET         |
-|              | next                       | The URI of the next page of users.                     | GET         |
-| users        | self                       | The URI of the user                                    | GET         |
-| users        | avatar                     | The URI of the user's avatar                           | GET         |
-| users        | alternate                  | The URI of the user's profile                          | GET         |
-| users        | teams                      | The number of teams a user belongs to | GET      |
-| users        | remove-from-workspace      | The URI to remove the user from this workspace         | POST        |
-| users        | remove-from-account        | The URI to remove the user from this account           | POST        |
-
+| **Property** | **Name**              | **Description**                                    | **Methods** |
+| :----------- | :-------------------- | :------------------------------------------------- | :---------- |
+|              | self                  | The URI of the workspace users collection.         | GET         |
+|              | parent                | The URI of the Workspace that the users belong to. | GET         |
+|              | first                 | The URI of the first page of users.                | GET         |
+|              | previous              | The URI of the previous page of users.             | GET         |
+|              | next                  | The URI of the next page of users.                 | GET         |
+| users        | self                  | The URI of the user                                | GET         |
+| users        | avatar                | The URI of the user's avatar                       | GET         |
+| users        | alternate             | The URI of the user's profile                      | GET         |
+| users        | teams                 | The number of teams a user belongs to              | GET         |
+| users        | remove-from-workspace | The URI to remove the user from this workspace     | POST        |
+| users        | remove-from-account   | The URI to remove the user from this account       | POST        |
 
 ### Other Responses
 
@@ -676,11 +652,11 @@ Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-| **Parameter** | **Default value** | **Additional notes**                                          |
-| :------------ | :---------------- | :------------------------------------------------------------ |
-| `q`           |                   | Match a workspace user on `firstname`, `lastname`, `email`    |
-| `pagesize`    | `20`              |                                                               |
-| `skip`        | `0`               |                                                               |
+| **Parameter** | **Default value** | **Additional notes**                                       |
+| :------------ | :---------------- | :--------------------------------------------------------- |
+| `q`           |                   | Match a workspace user on `firstname`, `lastname`, `email` |
+| `pagesize`    | `20`              |                                                            |
+| `skip`        | `0`               |                                                            |
 
 Response shape is the same as in [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users)
 
@@ -765,3 +741,32 @@ Content-Type: application/vnd.huddle.data+json
     }
   ],
 }
+```
+
+## Remove a user from a workspace
+
+You can GET all workspace users and their associated metadata.
+
+### Example
+
+Example request, asking for the Workspace users from the Workspace with ID 123:
+
+```http
+DELETE /workspaces/123/users/456 HTTP/1.1
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Example response:
+
+```http
+HTTP/1.1 204 No Content
+```
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Workspace does not exist        | 404 Not Found    |
+| User does not exist             | 404 Not Found    |
