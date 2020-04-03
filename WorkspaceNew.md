@@ -745,6 +745,8 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Remove a user from a workspace
 
+You can get the required URL from [Retrieve workspace users](WorkspaceNew#retrieve-workspace-users) response link for `remove-from-workspace`
+
 ### Example
 
 Example request, asking to remove a user from a workspace:
