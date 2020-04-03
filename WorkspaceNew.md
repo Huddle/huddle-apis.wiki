@@ -747,7 +747,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Example
 
-Example request, asking to remove a user with ID `456` from a workspace with ID `123`:
+Example request, asking to remove a user from a workspace:
 
 ```http
 DELETE /workspaces/123/users/456 HTTP/1.1
