@@ -767,4 +767,3 @@ HTTP/1.1 204 No Content
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Workspace does not exist        | 404 Not Found    |
-| User does not exist             | 404 Not Found    |
