@@ -745,11 +745,9 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Remove a user from a workspace
 
-You can GET all workspace users and their associated metadata.
-
 ### Example
 
-Example request, asking for the Workspace users from the Workspace with ID 123:
+Example request, asking to remove a user with ID `456` from a workspace with ID `123`:
 
 ```http
 DELETE /workspaces/123/users/456 HTTP/1.1
