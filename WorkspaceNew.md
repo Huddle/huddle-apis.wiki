@@ -14,6 +14,7 @@ The Membership Workspaces API is a representation of a given Workspace within Hu
 | [Add workspace managers](WorkspaceNew#Add-Workspace-managers)                 |
 | [Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)           |
 | [Retrieve workspace users](WorkspaceNew#retrieve-workspace-users)             |
+| [Retrieve workspace user](WorkspaceNew#retrieve-workspace-user)             |
 | [Remove a user from a workspace](WorkspaceNew#Remove-a-user-from-a-workspace) |
 
 # Operations
@@ -581,24 +582,22 @@ Content-Type: application/vnd.huddle.data+json
       "name" : "Peter Parker",
       "email" : "im_spiderman@huddle.com",
       "lastLogin" : "2020-03-03T00:00:00.000Z",
-      "isWorkspaceManager" : "true",
+      "workspaceManager" : true,
       "teamsPreview": [
         {
           "name": "team1",
           "links": [{"rel": "self", "href": "..."}]
         },
-        ...
       ],
       "links" : [
         { "rel" : "self", "href" : "..." },
         { "rel" : "avatar", "href" : "..." },
         { "rel" : "alternate", "href": "..." },
-        { "rel"  : "teams", "href" : "...", "count": "..." },
+        { "rel" : "teams", "href" : "...", "count": "..." },
         { "rel" : "remove-from-workspace", "href": "..." },
         { "rel" : "remove-from-account", "href": "..." }
       ]
     },
-    ...
   ],
   "links" : [
     { "rel" : "self", "href" : "..." },
@@ -660,9 +659,57 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 Response shape is the same as in [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users)
 
+### Retrieve Workspace user
+
+```
+GET /workspaces/123/users/999 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+```
+
+```json
+{
+  "links": [
+        { "rel" : "self", "href" : "..." },
+        { "rel" : "avatar", "href" : "..." },
+        { "rel" : "alternate", "href": "..." },
+        { "rel" : "teams", "href" : "...", "count": "..." },
+        { "rel" : "remove-from-workspace", "href": "..." },
+        { "rel" : "remove-from-account", "href": "..." }
+    ],
+  "name": "Peter Parker",
+  "email": "im_spiderman@huddle.com",
+  "lastLogin": "2020-03-03T00:00:00.000Z",
+  "workspaceManager": true,
+  "teamsPreview": [
+      {
+          "name": "team1",
+          "links": [
+              { "rel": "self", "href": "..." }
+          ]
+      }
+  ]
+}
+```
+### Response Link relations
+
+| **Property** | **Name**        | **Description**                                        | **Methods** |
+| :----------- | :-------------- | :----------------------------------------------------- | :----------  |
+|              | self                  | The URI of the user                                | GET        |
+|              | avatar                | The URI of the user's avatar                       | GET        |
+|              | alternate             | The URI of the user's profile                      | GET        |
+|              | teams                 | The number of teams a user belongs to              | GET        |
+|              | remove-from-workspace | The URI to remove the user from this workspace     | POST       |
+|              | remove-from-account   | The URI to remove the user from this account       | POST       |
+
 ## Update Workspace user
 
-You can update a workspace user's workspace manager role and which teams they are in.
+If you have permission, you can update a workspace user's workspace manager role and which teams they belong to.
 
 ### Example
 
@@ -686,68 +733,20 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-Example response:
+response:
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
 
-```json
-{
-  
-}
-```
 The response shape and details match [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users), except for in the case of partial success.
 
 Example - partial success response:
 
 In the case of partial success (e.g. failure to add the user to or remove them from a team, or update the user's details) an error response will be returned with a collection of errors detailing what failed.
 
-```http
-HTTP/1.1 500 Internal Server Error
-Content-Type: application/vnd.huddle.data+json
-```
 
-```json
-{
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    { "rel" : "first", "href" : "..." },
-    { "rel" : "previous", "href" : "..." },
-    { "rel" : "next", "href" : "..." }
-  ],
-  "errors" : [
-    {
-      "error" : {
-        "name" : "add-to-teams",
-        "message" : "failed to add user with id 999 to teams: The Avengers (id 424)",
-        "teams" : [
-          {
-            "team" : { "id" : "424", "name" : "The Avengers" },
-            ...
-          }
-        ]
-      },
-      "error" : {
-        "name" : "remove-from-teams",
-        "message" : "failed to add user with id 999 to teams: Midtown High School (id 234)",
-        "teams" : [
-          {
-            "team" : { "id" : "234", "name" : "Midtown High School" },
-            ...
-          }
-        ]
-      },
-      "error" : {
-        "name" : "user",
-        "message" : "failed to update details for user with id 999"
-      }
-    }
-  ],
-}
-```
 
 ## Remove a user from a workspace
 
