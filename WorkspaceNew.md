@@ -662,36 +662,42 @@ Response shape is the same as in [Retrieve Workspace Users](WorkspaceNew#retriev
 
 ## Update Workspace user
 
-You can UPDATE a workspace user's details and which teams they are in.
+You can update a workspace user's workspace manager role and which teams they are in.
 
 ### Example
 
-Example request, to update the Workspace user with ID 999 in Workspace with ID 123. The updates are to change the email address, remove them as a workspace manager, add them to a new team and remove them from a team they are currently in.
+Example request to update the Workspace user. The updates are to; remove them as a workspace manager, add them to a new team and remove them from a team.
 
 ```http
-PATCH /workspaces/123/users/999 HTTP/1.1
+POST /workspaces/123/users/999 HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
+```
 
+```json
 {
-  "user" : {
-    "id" : "999",
-    "email" : "im_spiderman@huddle.com",
-    "isWorkspaceManager" : "false"
-  },
-  "add-to-teams" : [
-    { "id" : 424 },
-    ...
+  "workspaceManager" : false,
+  "addToTeams" : [
+    {"rel" : "team", "href" : ".../teams/10"}
   ],
-  "remove-from-teams" : [
-    { "id" : 234 },
-    ...
+  "removeFromTeams" : [
+    {"rel" : "team", "href" : ".../teams/11"}
   ]
 }
 ```
 
 Example response:
 
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+```
+
+```json
+{
+  
+}
+```
 The response shape and details match [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users), except for in the case of partial success.
 
 Example - partial success response:
