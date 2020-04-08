@@ -26,6 +26,7 @@
   - [Calendar](Calendar)
   - [Membership](MembershipNew)
     - [Companies](CompanyNew)
+    - [Accounts](Accounts)
     - [Workspaces](WorkspaceNew)
     - [Teams](TeamsNew)
     - [Users](Users)
