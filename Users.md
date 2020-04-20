@@ -14,7 +14,6 @@ The Membership Users API is in Alpha
 | [Updating User Profile](#updating-a-user)       |
 | [Creating a User](#creating-a-user)             |
 | [Updating User Status](#updating-user-status)   |
-| [Retrieving User Teams](#retrieving-user-teams) |
 
 ## Operations
 
@@ -350,80 +349,3 @@ Other Responses:
 | Invalid authorization token             | 401 Unauthorized |
 | Insufficient permissions to update user | 403 Forbidden    |
 | User does not exist                     | 404 Not Found    |
-
-### Retrieving User Teams
-
-Retrieves a collection of [Teams](https://github.com/Huddle/huddle-apis/wiki/TeamsNew) that the User belongs to.
-
-#### Request
-
-Retrive a list of Teams for User Id `123`.
-
-```http
-GET /users/123/teams HTTP/1.1
-Accept: application/json
-Authorization: Bearer frootymcnooty/vonbootycherooty
-```
-
-#### Request Filters
-
-Filters are query string parameters that are used to filter the list of teams returned, e.g.
-
-```http
-GET /users/123/teams?pagesize=20&skip=0
-```
-
-| **Parameter** | **Default value** | **Additional Notes**                                                               |
-| :------------ | :---------------- | :--------------------------------------------------------------------------------- |
-| `pagesize`    | `20`              | The maximum number of elements to return, between 1 - 100.                         |
-| `skip`        | `0`               | The number of results to skip                                                      |
-
-#### Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+json
-
-{
-    "teams": [
-        {
-            "links": [
-                { "rel" : "self", "href": "/workspaces/123/teams/12" },
-                { "rel" : "parent", "href" : "/workspaces/123" },
-                etc...
-            ],
-            "name": "My Team 1",
-            "description": "Description of My Team 1"
-        },
-        ...
-    ],
-    "links": [
-        { "rel" : "self", "href": "/users/123/teams" },
-        { "rel" : "parent", "href": "/users/123" },
-        { "rel" : "first", "href" : "..." },
-        { "rel" : "previous", "href" : "..." },
-        { "rel" : "next", "href" : "..." }
-    ]
-}
-```
-
-#### Response Properties
-
-| **Name** | **Description**                  |
-|:---------|:---------------------------------|
-| teams    | The collection of Team resources |
-
-#### Response Link Relations
-
-| **Name** | **Description**                                                                                          | **Methods** |
-|:---------|:---------------------------------------------------------------------------------------------------------|:------------|
-| self     | The URI of this User Teams resource                                                                      | GET         |
-| parent   | The URI of the User resource                                                                             | GET         |
-
-#### Other Responses
-
-| **Name**                               | **Response**     |
-|:---------------------------------------|:-----------------|
-| Invalid authorization token            | 401 Unauthorized |
-| Insufficient permissions to view User  | 403 Forbidden    |
-| User does not exist                    | 404 Not Found    |

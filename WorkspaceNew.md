@@ -14,7 +14,9 @@ The Membership Workspaces API is a representation of a given Workspace within Hu
 | [Add workspace managers](WorkspaceNew#Add-Workspace-managers)                 |
 | [Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)           |
 | [Retrieve workspace users](WorkspaceNew#retrieve-workspace-users)             |
-| [Retrieve workspace user](WorkspaceNew#retrieve-workspace-user)             |
+| [Retrieve workspace user](WorkspaceNew#retrieve-workspace-user)               |
+| [Retrieving User Teams](#retrieving-user-teams)                               |
+| [Update Workspace User](#update-workspace-user)                               |
 | [Remove a user from a workspace](WorkspaceNew#Remove-a-user-from-a-workspace) |
 
 # Operations
@@ -696,6 +698,7 @@ Content-Type: application/json
   ]
 }
 ```
+
 ### Response Link relations
 
 | **Property** | **Name**        | **Description**                                        | **Methods** |
@@ -706,6 +709,83 @@ Content-Type: application/json
 |              | teams                 | The number of teams a user belongs to              | GET        |
 |              | remove-from-workspace | The URI to remove the user from this workspace     | POST       |
 |              | remove-from-account   | The URI to remove the user from this account       | POST       |
+
+### Retrieving User Teams
+
+Retrieves a collection of [Teams](https://github.com/Huddle/huddle-apis/wiki/TeamsNew) that the User belongs to.
+
+#### Request
+
+Retrive a list of Teams for User Id `456` belongs to in Workspace `123`.
+
+```http
+GET /workspaces/123/users/456/teams HTTP/1.1
+Accept: application/json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+#### Request Filters
+
+Filters are query string parameters that are used to filter the list of teams returned, e.g.
+
+```http
+GET /workspaces/123/users/456/teams?pagesize=20&skip=0
+```
+
+| **Parameter** | **Default value** | **Additional Notes**                                                               |
+| :------------ | :---------------- | :--------------------------------------------------------------------------------- |
+| `pagesize`    | `20`              | The maximum number of elements to return, between 1 - 100.                         |
+| `skip`        | `0`               | The number of results to skip                                                      |
+
+#### Response
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+
+{
+    "teams": [
+        {
+            "links": [
+                { "rel" : "self", "href": "/workspaces/123/teams/12" },
+                { "rel" : "parent", "href" : "/workspaces/123" },
+                etc...
+            ],
+            "name": "My Team 1",
+            "description": "Description of My Team 1"
+        },
+        ...
+    ],
+    "links": [
+        { "rel" : "self", "href": /workspaces/123/users/456/teams" },
+        { "rel" : "parent", "href": "/workspaces/123/users/456" },
+        { "rel" : "first", "href" : "..." },
+        { "rel" : "previous", "href" : "..." },
+        { "rel" : "next", "href" : "..." }
+    ]
+}
+```
+
+#### Response Properties
+
+| **Name** | **Description**                  |
+|:---------|:---------------------------------|
+| teams    | The collection of Team resources |
+
+#### Response Link Relations
+
+| **Name** | **Description**                                                                                          | **Methods** |
+|:---------|:---------------------------------------------------------------------------------------------------------|:------------|
+| self     | The URI of this User Teams resource                                                                      | GET         |
+| parent   | The URI of the User resource                                                                             | GET         |
+
+#### Other Responses
+
+| **Name**                               | **Response**     |
+|:---------------------------------------|:-----------------|
+| Invalid authorization token            | 401 Unauthorized |
+| Insufficient permissions to view User  | 403 Forbidden    |
+| User does not exist                    | 404 Not Found    |
 
 ## Update Workspace user
 
@@ -745,8 +825,6 @@ The response shape and details match [Retrieve Workspace Users](WorkspaceNew#ret
 Example - partial success response:
 
 In the case of partial success (e.g. failure to add the user to or remove them from a team, or update the user's details) an error response will be returned with a collection of errors detailing what failed.
-
-
 
 ## Remove a user from a workspace
 
