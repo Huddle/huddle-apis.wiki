@@ -6,6 +6,7 @@ The Membership Accounts API is a representation of a given Account within Huddle
 
 | **Operation**                                                           |
 | :---------------------------------------------------------------------- |
+| [Retrieve an Account](Accounts#Retrieve-an-account)
 | [Remove a user from an account](Accounts#Remove-a-user-from-an-account) |
 
 # Operations
@@ -28,6 +29,60 @@ Example response:
 ```http
 HTTP/1.1 204 No Content
 ```
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Account does not exist          | 404 Not Found    |
+
+## Retrieve an Account
+
+You can GET a given Account by its ID.
+
+### Example
+
+Example request, asking for the Account with ID 123:
+
+```http
+GET /accounts/123 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Example response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "owner", "href": "..." }
+  ],
+  "name": "My Account"
+}
+```
+
+## Response Properties
+
+| **Name** | **Description**         |
+| :------- | :---------------------- |
+| name     | The name of the account |
+
+### Response Link relations
+
+| **Name**    | **Description**                                                  | **Methods** |
+| :---------- | :--------------------------------------------------------------- | :---------- |
+| self        | The URI of this account.                                         | GET         |
+| parent      | The URI to request the company that this account belongs to.     | GET         |
+| owner       | The URI to request the owner of the account.                     | GET         |
 
 ### Other Responses
 
