@@ -630,8 +630,8 @@ Content-Type: application/vnd.huddle.data+json
 | users        | avatar                | The URI of the user's avatar                       | GET         |
 | users        | alternate             | The URI of the user's profile                      | GET         |
 | users        | teams                 | The number of teams a user belongs to              | GET         |
-| users        | remove-from-workspace | The URI to remove the user from this workspace     | POST        |
-| users        | remove-from-account   | The URI to remove the user from this account       | POST        |
+| users        | remove-from-workspace | The URI to remove the user from this workspace     | DELETE      |
+| users        | remove-from-account   | The URI to remove the user from this account       | DELETE      |
 
 ### Other Responses
 
@@ -707,8 +707,8 @@ Content-Type: application/json
 |              | avatar                | The URI of the user's avatar                       | GET        |
 |              | alternate             | The URI of the user's profile                      | GET        |
 |              | teams                 | The number of teams a user belongs to              | GET        |
-|              | remove-from-workspace | The URI to remove the user from this workspace     | POST       |
-|              | remove-from-account   | The URI to remove the user from this account       | POST       |
+|              | remove-from-workspace | The URI to remove the user from this workspace     | DELETE     |
+|              | remove-from-account   | The URI to remove the user from this account       | DELETE     |
 
 ### Retrieving User Teams
 
