@@ -648,16 +648,17 @@ Query string parameters are used to filter the users in a workspace. Returns emp
 Request:
 
 ```http
-GET /workpaces/123/users?q=jon&pagesize=20&skip=0 HTTP/1.1
+GET /workpaces/123/users?q=jon&pagesize=20&skip=0&isWorkspaceManager=true HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-| **Parameter** | **Default value** | **Additional notes**                                       |
-| :------------ | :---------------- | :--------------------------------------------------------- |
-| `q`           |                   | Match a workspace user on `firstname`, `lastname`, `email` |
-| `pagesize`    | `20`              |                                                            |
-| `skip`        | `0`               |                                                            |
+| **Parameter**       | **Default value** | **Additional notes**                                       |
+| :------------------ | :---------------- | :--------------------------------------------------------- |
+| `q`                 |                   | Match a workspace user on `firstname`, `lastname`, `email` |
+| `isWorkspaceManager`| `false`           | Match a user if they are also a Workspace Manager          |
+| `pagesize`          | `20`              |                                                            |
+| `skip`              | `0`               |                                                            |
 
 Response shape is the same as in [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users)
 
