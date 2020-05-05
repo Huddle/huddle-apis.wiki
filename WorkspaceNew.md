@@ -681,6 +681,7 @@ Content-Type: application/json
         { "rel" : "self", "href" : "..." },
         { "rel" : "avatar", "href" : "..." },
         { "rel" : "alternate", "href": "..." },
+        { "rel" : "update", "href" : "..." },
         { "rel" : "teams", "href" : "...", "count": "..." },
         { "rel" : "remove-from-workspace", "href": "..." },
         { "rel" : "remove-from-account", "href": "..." }
@@ -707,6 +708,7 @@ Content-Type: application/json
 |              | self                  | The URI of the user                                | GET        |
 |              | avatar                | The URI of the user's avatar                       | GET        |
 |              | alternate             | The URI of the user's profile                      | GET        |
+|              | update                | The URI to update workspace user                   | POST       |
 |              | teams                 | The number of teams a user belongs to              | GET        |
 |              | remove-from-workspace | The URI to remove the user from this workspace     | DELETE     |
 |              | remove-from-account   | The URI to remove the user from this account       | DELETE     |
