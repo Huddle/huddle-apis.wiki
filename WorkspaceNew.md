@@ -595,6 +595,7 @@ Content-Type: application/vnd.huddle.data+json
         { "rel" : "self", "href" : "..." },
         { "rel" : "avatar", "href" : "..." },
         { "rel" : "alternate", "href": "..." },
+        { "rel" : "update", "href": "..." },
         { "rel" : "teams", "href" : "...", "count": "..." },
         { "rel" : "remove-from-workspace", "href": "..." },
         { "rel" : "remove-from-account", "href": "..." }
@@ -630,6 +631,7 @@ Content-Type: application/vnd.huddle.data+json
 | users        | avatar                | The URI of the user's avatar                       | GET         |
 | users        | alternate             | The URI of the user's profile                      | GET         |
 | users        | teams                 | The number of teams a user belongs to              | GET         |
+| users        | update                | The URI to update workspace user                   | POST        |
 | users        | remove-from-workspace | The URI to remove the user from this workspace     | DELETE      |
 | users        | remove-from-account   | The URI to remove the user from this account       | DELETE      |
 
