@@ -818,7 +818,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-response:
+### Response:
 
 ```http
 HTTP/1.1 200 OK
@@ -827,9 +827,17 @@ Content-Type: application/json
 
 The response shape and details match [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users), except for in the case of partial success.
 
-Example - partial success response:
+### Other Responses
 
-In the case of partial success (e.g. failure to add the user to or remove them from a team, or update the user's details) an error response will be returned with a collection of errors detailing what failed.
+| **Name**                                 | **Response**     |
+|:-----------------------------------------|:-----------------|
+| Operation succeeded, and user is no longer a member of the workspace as a result | 204 No Content |
+| Malformed request                        | 400 Bad Request  |
+| Invalid authorization token              | 401 Unauthorized |
+| Insufficient permissions to update user  | 403 Forbidden    |
+| Workspace, user or team does not exist   | 404 Not Found    |
+
+NB: In the case of an error code, partial success is possible when using this endpoint. That is, some changes may have been successfully applied.
 
 ## Remove a user from a workspace
 
