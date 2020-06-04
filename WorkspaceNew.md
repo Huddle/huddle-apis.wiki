@@ -593,6 +593,7 @@ Content-Type: application/vnd.huddle.data+json
       ],
       "links" : [
         { "rel" : "self", "href" : "..." },
+        { "rel" : "user", "href" : "..." },
         { "rel" : "avatar", "href" : "..." },
         { "rel" : "alternate", "href": "..." },
         { "rel" : "update", "href": "..." },
@@ -627,7 +628,8 @@ Content-Type: application/vnd.huddle.data+json
 |              | first                 | The URI of the first page of users.                | GET         |
 |              | previous              | The URI of the previous page of users.             | GET         |
 |              | next                  | The URI of the next page of users.                 | GET         |
-| users        | self                  | The URI of the user                                | GET         |
+| users        | self                  | The URI of the workspace user                      | GET         |
+| users        | user                  | The URI of the user                                | GET         |
 | users        | avatar                | The URI of the user's avatar                       | GET         |
 | users        | alternate             | The URI of the user's profile                      | GET         |
 | users        | teams                 | The number of teams a user belongs to              | GET         |
@@ -681,6 +683,7 @@ Content-Type: application/json
 {
   "links": [
         { "rel" : "self", "href" : "..." },
+        { "rel" : "user", "href" : "..." },
         { "rel" : "avatar", "href" : "..." },
         { "rel" : "alternate", "href": "..." },
         { "rel" : "update", "href" : "..." },
@@ -707,7 +710,8 @@ Content-Type: application/json
 
 | **Property** | **Name**        | **Description**                                        | **Methods** |
 | :----------- | :-------------- | :----------------------------------------------------- | :----------  |
-|              | self                  | The URI of the user                                | GET        |
+|              | self                  | The URI of the workspace user                      | GET        |
+|              | user                  | The URI of the user                                | GET        |
 |              | avatar                | The URI of the user's avatar                       | GET        |
 |              | alternate             | The URI of the user's profile                      | GET        |
 |              | update                | The URI to update workspace user                   | POST       |
