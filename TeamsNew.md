@@ -81,6 +81,10 @@ Content-Type: application/vnd.huddle.data+json
                   "name": "Alice",
                   "links": [
                       {
+                          "rel": "self", 
+                          "href": "https://api.huddle.test/files/users/111/avatar"
+                      },                    
+                      {
                           "rel": "avatar", 
                           "href": "https://api.huddle.test/files/users/111/avatar"
                       }
