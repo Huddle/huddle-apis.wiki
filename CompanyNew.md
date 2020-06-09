@@ -2,20 +2,18 @@
 
 The Membership Companies API is a representation of companies within Huddle.
 
-## Warning
-
-The Membership Companies API is in Alpha
-
 # Status
 
-| **Operation**                                                       | **Status** |
-| :------------------------------------------------------------------ | :--------- |
-| [Retrieve a company](CompanyNew#Retrieve-a-Company)                 | Alpha      |
-| [Create a company](CompanyNew#Create-a-Company)                     | Alpha      |
-| [Retrieving company managers](CompanyNew#Retrieve-Company-managers) | Alpha      |
-| [Add company managers](CompanyNew#Add-Company-managers)             | Alpha      |
-| [Remove company managers](CompanyNew#Remove-Company-managers)       | Alpha      |
-| [Bulk remove members](CompanyNew#Bulk-Remove-Members)               | Alpha      |
+| **Operation**                                                       |
+| :------------------------------------------------------------------ |
+| [Retrieve a company](CompanyNew#Retrieve-a-Company)                 |
+| [Create a company](CompanyNew#Create-a-Company)                     |
+| [Retrieving company managers](CompanyNew#Retrieve-Company-managers) |
+| [Add company managers](CompanyNew#Add-Company-managers)             |
+| [Remove company managers](CompanyNew#Remove-Company-managers)       |
+| [Bulk remove members](CompanyNew#Bulk-Remove-Members)               |
+| [Retrieve Company Settings](CompanyNew#Retrieve-Company-Settings)   |
+| [Update Company Settings](CompanyNew#Update-Company-Settings)       |
 
 # Operations
 
@@ -51,7 +49,7 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name** | **Description**         |
 | :------- | :---------------------- |
@@ -118,7 +116,7 @@ Location: .../companies/123
 | :------- | :---------------------- |
 | name     | The name of the company |
 
-#### Other Responses
+### Other Responses
 
 Refer to [General HTTP Status Codes](HttpStatusCodes).
 
@@ -179,7 +177,7 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name** | **Description**                            |
 | :------- | :----------------------------------------- |
@@ -414,3 +412,129 @@ HTTP/1.1 204 No Content
 | Company does not exist          | 404 Not Found    |
 | Member does not exist           | 400 Bad Request  |
 | Member is not in that company   | 400 Bad Request  |
+
+## Retrieve Company Settings
+
+You can retrieve the status of Company settings.
+
+### Example
+
+Example request for retrieveing company settings and their status for Company with ID 123:
+
+```http
+GET /companies/123/settings HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Example response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "settings": {
+      "loginLogoutReport": false,
+      "mobilePin": true,
+      "workspaceInvitationInternalOnly": true
+  },
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "update", "href": "..." }
+  ]
+}
+```
+
+### Response Properties
+
+| **Name** | **Description**                                          |
+| :------- | :------------------------------------------------------- |
+| settings | The list of settings and whether they are enabled or not |
+
+### Response Link relations
+
+| **Name**        | **Description**                                      | **Methods** |
+| :-------------- | :--------------------------------------------------- | :---------- |
+| self            | The URI of the Company settings.                     | GET         |
+| parent          | The URI of the Company that the settings belongs to. | GET         |
+| update          | The URI for updating the Company settings.           | PUT         |
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Company does not exist          | 404 Not Found    |
+
+## Update Company Settings
+
+Company settings can be toggled on or off.
+
+### Example
+
+#### Request
+
+```http
+PUT /companies/123/settings HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+```json
+{
+  "settings": {
+      "loginLogoutReport": true,
+      "mobilePin": false,
+      "workspaceInvitationInternalOnly": false
+  }
+}
+
+Note: Missing settings will be treated as `false`.
+```
+
+#### Response
+
+```http
+HTTP/1.1 200 Ok
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "settings": {
+      "loginLogoutReport": false,
+      "mobilePin": false,
+      "workspaceInvitationInternalOnly": false
+  },
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "update", "href": "..." }
+  ]
+}
+```
+
+### Request Properties
+
+| **Property** | **Name**                        | **Description**                                                                                     |
+| :----------- | :-------------------------------| :-------------------------------------------------------------------------------------------------- |
+| settings     | loginLogoutReport               | Enabled or disable the Login/Logout Report                                                          |
+| settings     | mobilePin                       | Enabled or disable requirement to use a pin in Huddle mobile apps                                   |
+| settings     | workspaceInvitationInternalOnly | Enabled or disable whitelist of email addresses or domains that can be invited into your workspaces |
+
+### Other responses
+
+Refer to [General HTTP Status Codes](HttpStatusCodes).
+
+Below are responses related to this resource
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Company does not exist          | 404 Not Found    |
