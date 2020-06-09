@@ -82,11 +82,11 @@ Content-Type: application/vnd.huddle.data+json
                   "links": [
                       {
                           "rel": "self", 
-                          "href": "https://api.huddle.test/files/users/111/avatar"
+                          "href": "/workspaces/123/users/1"
                       },                    
                       {
                           "rel": "avatar", 
-                          "href": "https://api.huddle.test/files/users/111/avatar"
+                          "href": "/files/users/111/avatar"
                       }
                   ]
               },
