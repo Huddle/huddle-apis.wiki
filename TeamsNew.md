@@ -75,7 +75,26 @@ Content-Type: application/vnd.huddle.data+json
                 etc...
             ],
             "name": "My Team 1",
-            "description": "Description of My Team 1"
+            "description": "Description of My Team 1",
+            "membersPreview": [
+              {
+                  "name": "Alice",
+                  "links": [
+                      {
+                          "rel": "avatar", 
+                          "href": "https://api.huddle.test/files/users/111/avatar"
+                      }
+                  ]
+              },
+              {
+                  "name": "Bob",
+                  "links": etc ...
+              },
+              {
+                  "name": "Colin",
+                  "links": etc ...
+              }
+            ]
         },
         {
             "links": [
@@ -84,7 +103,8 @@ Content-Type: application/vnd.huddle.data+json
                 etc...
             ],
             "name": "My Team 2",
-            "description": "Description of My Team 2"
+            "description": "Description of My Team 2",
+            "membersPreview": etc...
         }
     ]
 }
