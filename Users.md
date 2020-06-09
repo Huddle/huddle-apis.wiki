@@ -2,10 +2,6 @@
 
 The Membership Users API is a representation of a given User within Huddle
 
-## Beta warning
-
-The Membership Users API is in Alpha
-
 ## Status
 
 | **Operation**                                   |
