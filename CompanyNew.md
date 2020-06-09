@@ -451,12 +451,12 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Properties
 
-| **Property** | **Name**                        | **Description**                                                                                     |
-| :----------- | :------------------------------------------------------------------------------------------------------------------------------------ |
-|              | settings                        | The list of settings and whether they are enabled or not                                            |
-| settings     | loginLogoutReport               | Enabled or disable the Login/Logout Report                                                          |
-| settings     | mobilePin                       | Enabled or disable requirement to use a pin in Huddle mobile apps                                   |
-| settings     | workspaceInvitationInternalOnly | Enabled or disable whitelist of email addresses or domains that can be invited into your workspaces |
+| **Property** | **Name**                        | **Description**                                                                                      |
+| :----------- | :-------------------------------| :--------------------------------------------------------------------------------------------------- |
+|              | settings                        | The list of settings and whether they are enabled or disabled                                        |
+| settings     | loginLogoutReport               | Enabled or disabled the Login/Logout Report                                                          |
+| settings     | mobilePin                       | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
+| settings     | workspaceInvitationInternalOnly | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
 
 ### Response Link relations
 
@@ -522,11 +522,11 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Request Properties
 
-| **Property** | **Name**                        | **Description**                                                                                     |
-| :----------- | :-------------------------------| :-------------------------------------------------------------------------------------------------- |
-| settings     | loginLogoutReport               | Enabled or disable the Login/Logout Report                                                          |
-| settings     | mobilePin                       | Enabled or disable requirement to use a pin in Huddle mobile apps                                   |
-| settings     | workspaceInvitationInternalOnly | Enabled or disable whitelist of email addresses or domains that can be invited into your workspaces |
+| **Property** | **Name**                        | **Description**                                                                                      |
+| :----------- | :-------------------------------| :--------------------------------------------------------------------------------------------------- |
+| settings     | loginLogoutReport               | Enabled or disabled the Login/Logout Report                                                          |
+| settings     | mobilePin                       | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
+| settings     | workspaceInvitationInternalOnly | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
 
 ### Other responses
 
