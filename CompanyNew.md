@@ -419,7 +419,7 @@ You can retrieve the status of Company settings.
 
 ### Example
 
-Example request for retrieveing company settings and their status for Company with ID 123:
+Example request for retrieving company settings and their status for Company with ID 123:
 
 ```http
 GET /companies/123/settings HTTP/1.1
@@ -451,9 +451,12 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Properties
 
-| **Name** | **Description**                                          |
-| :------- | :------------------------------------------------------- |
-| settings | The list of settings and whether they are enabled or not |
+| **Property** | **Name**                        | **Description**                                                                                     |
+| :----------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+|              | settings                        | The list of settings and whether they are enabled or not                                            |
+| settings     | loginLogoutReport               | Enabled or disable the Login/Logout Report                                                          |
+| settings     | mobilePin                       | Enabled or disable requirement to use a pin in Huddle mobile apps                                   |
+| settings     | workspaceInvitationInternalOnly | Enabled or disable whitelist of email addresses or domains that can be invited into your workspaces |
 
 ### Response Link relations
 
@@ -493,8 +496,6 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
       "workspaceInvitationInternalOnly": false
   }
 }
-
-Note: Missing settings will be treated as `false`.
 ```
 
 #### Response
@@ -507,7 +508,7 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
   "settings": {
-      "loginLogoutReport": false,
+      "loginLogoutReport": true,
       "mobilePin": false,
       "workspaceInvitationInternalOnly": false
   },
@@ -535,6 +536,7 @@ Below are responses related to this resource
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
+| Missing settings from request   | 400 Bad Request  |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
