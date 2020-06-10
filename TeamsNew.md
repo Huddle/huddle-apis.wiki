@@ -72,7 +72,7 @@ Content-Type: application/vnd.huddle.data+json
             "links": [
                 { "rel" : "self", "href": "..." },
                 { "rel" : "parent", "href" : "..." },
-                etc...
+                ...
             ],
             "name": "My Team 1",
             "description": "Description of My Team 1",
@@ -102,11 +102,11 @@ Content-Type: application/vnd.huddle.data+json
             "links": [
                 { "rel" : "self", "href": "..." },
                 { "rel" : "parent", "href" : "..." },
-                etc...
+                ...
             ],
             "name": "My Team 2",
             "description": "Description of My Team 2",
-            "membersPreview": etc...
+            "membersPreview": ...
         }
     ]
 }
@@ -296,7 +296,7 @@ Content-Type: application/vnd.huddle.data+json
   "links" : [
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
-    etc...
+    ...
   ],
   "name": "New name for Team 1",
   "description": "New description of Team 1"
