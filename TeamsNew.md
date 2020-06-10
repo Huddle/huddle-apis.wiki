@@ -56,13 +56,13 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
 
-```json
+```http
 {
   "links" : [
-    { "rel" : "self", "href" : "/workspaces/123/teams" },
-    { "rel" : "parent", "href" : "/workspaces/123" },
-    { "rel" : "create-team", "href": "/workspaces/123/teams" },
-    { "rel" : "bulk-invitation", "href": "/people/workspaces/123/invitations" }
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "create-team", "href": "..." },
+    { "rel" : "bulk-invitation", "href": "..." }
     { "rel" : "first", "href" : "..." },
     { "rel" : "previous", "href" : "..." },
     { "rel" : "next", "href" : "..." },
@@ -70,8 +70,8 @@ Content-Type: application/vnd.huddle.data+json
   "teams": [
         {
             "links": [
-                { "rel" : "self", "href": "/workspaces/123/teams/12" },
-                { "rel" : "parent", "href" : "/workspaces/123" },
+                { "rel" : "self", "href": "..." },
+                { "rel" : "parent", "href" : "..." },
                 etc...
             ],
             "name": "My Team 1",
@@ -81,29 +81,27 @@ Content-Type: application/vnd.huddle.data+json
                   "name": "Alice",
                   "links": [
                       {
-                          "rel": "self", 
-                          "href": "/workspaces/123/users/1"
+                          "rel": "self", "href": "..."
                       },                    
                       {
-                          "rel": "avatar", 
-                          "href": "/files/users/111/avatar"
+                          "rel": "avatar", "href": "..."
                       }
                   ]
               },
               {
                   "name": "Bob",
-                  "links": etc ...
+                  "links": ...
               },
               {
                   "name": "Colin",
-                  "links": etc ...
+                  "links": ...
               }
             ]
         },
         {
             "links": [
-                { "rel" : "self", "href": "/workspaces/123/teams/13" },
-                { "rel" : "parent", "href" : "/workspaces/123" },
+                { "rel" : "self", "href": "..." },
+                { "rel" : "parent", "href" : "..." },
                 etc...
             ],
             "name": "My Team 2",
@@ -122,15 +120,23 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Link relations
 
-| **Name**          | **Description**                                                                          | **Methods** |
-| :---------------- | :--------------------------------------------------------------------------------------- | :---------- |
-| `self`            | The URI of this collection of teams                                                      | `GET`       |
-| `parent`          | The URI of the workspace the teams collection belongs to                                 | `GET`       |
-| `create-team`     | If you have permission, the URI to [create a new Team](TeamsNew#Create-a-Team)           | `POST`      |
-| `bulk-invitation` | If you have permission, the URI to [bulk invite people to Teams](BulkInvitationsToTeams) | `POST`      |
-| `first`           | The URI of the first page of teams.                                                      | `GET`       |
-| `previous`        | The URI of the previous page of teams.                                                   | `GET`       |
-| `next`            | The URI of the next page of teams.                                                       | `GET`       |
+|**Property**        |**Name**          | **Description**                                                                          | **Methods** |
+|:-------------------|:---------------- | :--------------------------------------------------------------------------------------- | :---------- |
+|                    | `self`           | The URI of this collection of teams                                                      | `GET`       |
+|                    | `parent`         | The URI of the workspace the teams collection belongs to                                 | `GET`       |
+|                    | `create-team`    | If you have permission, the URI to [create a new Team](TeamsNew#Create-a-Team)           | `POST`      |
+|                    | `bulk-invitation`| If you have permission, the URI to [bulk invite people to Teams](BulkInvitationsToTeams) | `POST`      |
+|                    | `first`          | The URI of the first page of teams.                                                      | `GET`       |
+|                    | `previous`       | The URI of the previous page of teams.                                                   | `GET`       |
+|                    | `next`           | The URI of the next page of teams.                                                       | `GET`       |
+| `teams`            | `parent`         | The URI of the workspace the team belongs to                                             | `GET`       |
+| `teams`            | `self`           | The URI of the team                                                                      | `GET`       |
+| `teams`            | `members`        | The URI for members of the team                                                          | `GET`       |
+| `teams`            | `add-member`     | The URI to add members to a team                                                         | `POST`      |
+| `teams`            | `update`         | The URI to update team details                                                           | `PATCH`     |
+| `teams`            | `remove-members` | The URI to remove members from a team                                                    | `POST`      |
+| `membersPreview`   | `self`           | The URI for the member in the team                                                       | `GET`       |
+| `membersPreview`   | `avatar`         | The URI for the member's avatar                                                          | `GET`       |
 
 ### Other Responses
 
@@ -146,7 +152,7 @@ You can GET a given team and it will display the information for that team.
 
 ### Example
 
-The following example requests information for a team with id 456 within a workspace with id 123.
+The following example requests information for a team with ID 456 within a workspace with id 123.
 
 Request:
 
@@ -164,12 +170,12 @@ Content-Type: application/vnd.huddle.data+json
 
 {
   "links" : [
-    { "rel" : "self", "href" : "/workspaces/123/teams/456" },
-    { "rel" : "parent", "href" : "/workspaces/123" },
-    { "rel" : "members", "href" : "/workspaces/123/teams/456/members", "count": 3 },
-    { "rel" : "add-member", "href" : "/workspaces/123/teams/456/members" },
-    { "rel" : "update", "href": "/workspaces/123/teams/456" },
-    { "rel" : "delete", "href": "/workspaces/123/teams/456" }
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "members", "href" : "...", "count": 3 },
+    { "rel" : "add-member", "href" : "..." },
+    { "rel" : "update", "href": "..." },
+    { "rel" : "delete", "href": "..." }
   ],
   "name" : "My Important team",
   "description" : "My team description"
@@ -228,9 +234,9 @@ Location: /workspaces/123/teams/456
 
 {
   "links" : [
-    { "rel" : "self", "href" : "/teams/456" },
-    { "rel" : "parent", "href" : "/workspaces/123"},
-    { "rel" : "add-member", "href" : "/workspaces/123/teams/456/members"}
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "add-member", "href" : "..." }
 
   ],
   "name" : "My first team!",
@@ -288,8 +294,8 @@ Content-Type: application/vnd.huddle.data+json
 
 {
   "links" : [
-    { "rel" : "self", "href" : "/workspaces/123/teams/456" },
-    { "rel" : "parent", "href" : "/workspaces/123" },
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
     etc...
   ],
   "name": "New name for Team 1",
