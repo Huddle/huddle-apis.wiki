@@ -81,7 +81,7 @@ Content-Type: application/vnd.huddle.data+json
 #### Link relations
 
 | **Type** | **Name**    | **Description**                                     | **Methods** |
-|:------- -|:------------|:----------------------------------------------------|:------------|
+|:---------|:------------|:----------------------------------------------------|:------------|
 | Actors   | `self`      | The URI of the User.                                |       `GET` |
 | Actors   | `avatar`    | The URI of the Users Avatar.                        |       `GET` |
 | Actors   | `alternate` | The URI of the Users Profile.                       |       `GET` |
