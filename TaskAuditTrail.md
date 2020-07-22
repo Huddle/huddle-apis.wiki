@@ -16,6 +16,16 @@ Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
+### Retrieve the Audits in a CSV file
+
+#### Request
+
+```http
+GET /tasks/workspace/123/audits HTTP/1.1
+Accept: text/csv
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
 ### Filters
 
 Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
