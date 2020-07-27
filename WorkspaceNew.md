@@ -4,21 +4,21 @@ The Membership Workspaces API is a representation of a given Workspace within Hu
 
 # Table of contents
 
-| **Operation**                                                                               |
-| :------------------------------------------------------------------------------------------ |
-| [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)                                 |
-| [Retrieving user workspaces](WorkspaceNew#Retrieve-User-Workspaces)                         |
-| [Create a workspace](WorkspaceNew#Create-a-Workspace)                                       |
-| [Create a workspace](WorkspaceNew#create-a-workspace-using-another-workspace-as-a-template) |
-| [Leave a workspace](WorkspaceNew#Leave-a-Workspace)                                         |
-| [Retrieving workspace managers](WorkspaceNew#Retrieve-Workspace-managers)                   |
-| [Add workspace managers](WorkspaceNew#Add-Workspace-managers)                               |
-| [Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)                         |
-| [Retrieve workspace users](WorkspaceNew#retrieve-workspace-users)                           |
-| [Retrieve workspace user](WorkspaceNew#retrieve-workspace-user)                             |
-| [Retrieving User Teams](#retrieving-user-teams)                                             |
-| [Update Workspace User](#update-workspace-user)                                             |
-| [Remove a user from a workspace](WorkspaceNew#Remove-a-user-from-a-workspace)               |
+| **Operation**                                                                                          |
+| :----------------------------------------------------------------------------------------------------- |
+| [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)                                            |
+| [Retrieving user workspaces](WorkspaceNew#Retrieve-User-Workspaces)                                    |
+| [Create a workspace](WorkspaceNew#Create-a-Workspace)                                                  |
+| [Create a workspace (Template)](WorkspaceNew#create-a-workspace-using-another-workspace-as-a-template) |
+| [Leave a workspace](WorkspaceNew#Leave-a-Workspace)                                                    |
+| [Retrieving workspace managers](WorkspaceNew#Retrieve-Workspace-managers)                              |
+| [Add workspace managers](WorkspaceNew#Add-Workspace-managers)                                          |
+| [Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)                                    |
+| [Retrieve workspace users](WorkspaceNew#retrieve-workspace-users)                                      |
+| [Retrieve workspace user](WorkspaceNew#retrieve-workspace-user)                                        |
+| [Retrieving User Teams](#retrieving-user-teams)                                                        |
+| [Update Workspace User](#update-workspace-user)                                                        |
+| [Remove a user from a workspace](WorkspaceNew#Remove-a-user-from-a-workspace)                          |
 
 # Operations
 
