@@ -228,10 +228,9 @@ HTTP/1.1 204 No Content
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
-| Attachment does not exist                                   | `404 Not Found`   | `AttachmentNotFound`              |
-| Task does not exist                                   | `404 Not Found`   | `TaskNotFound`              |
-| Task is deleted                                       | `404 Not Found`   | `TaskDeleted`              |
+| Attachment does not exist                             | `404 Not Found`   | `AttachmentNotFound`          |
+| Task does not exist                                   | `404 Not Found`   | `TaskNotFound`                |
 | User is not a member of the Workspace                 | `403 Forbidden`   | `WorkspaceMembershipRequired` |
 | Workspace is locked                                   | `403 Forbidden`   | `WorkspaceLocked`             |
 | Workspace is archived                                 | `403 Forbidden`   | `WorkspaceArchived`           |
-| Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`              |
+| Workspace is deleted                                  | `404 Not Found`   | `WorkspaceDeleted`            |
