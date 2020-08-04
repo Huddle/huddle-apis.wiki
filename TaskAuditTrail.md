@@ -37,7 +37,7 @@ GET /tasks/workspace/123/audits?daysBack=5&pagesize=50&skipitems=0
 | **Parameter**         | **Default value** | **Additional notes**                         |
 | :-------------------- | :---------------- | :--------------------------------------------|
 | `daysBack`            | `30`              | Number of days worth of Audits to bring back |
-| `pagesize`            | `50`              | Minimum value: 1; Maximum value: 500.        |
+| `pagesize`            | `50`              | Minimum value: 1; Maximum value: 1000.       |
 | `skipitems`           | `0`               |                                              |
 
 #### Response
