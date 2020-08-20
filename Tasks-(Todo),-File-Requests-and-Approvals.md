@@ -135,7 +135,7 @@ This endpoint returns all the tasks in a [Workspace](Workspace).
 Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
 
 ```http
-GET /tasks/workspace/123?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=desc&include=assignments
+GET /tasks/workspace/123?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=desc&include=assignments&customfield=3,Red
 ```
 
 | **Parameter**         | **Default value** | **Additional notes**                                                                                                                     |
@@ -155,6 +155,7 @@ GET /tasks/workspace/123?types=todo&destinationfolderid=456&approvaldocumentId=7
 | `skipitems`           | `0`               |                                                                                                                                          |
 | `sort`                | `duedate,desc`    | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `updateddate`; Available directions: `asc`, `desc`. |
 | `include`             |                   | At the moment only `assignments` is supported.                                                                                           |
+| `customfield`         | `3,Red`           | Two values comma separated, the first is the `customFieldId` and the second is the `customFieldValue` you want to filter on              |
 
 All filters are disabled by default.
 If there are more tasks than the current page size, the link collection will contain a `next` link.
@@ -172,8 +173,10 @@ Use these links to navigate between pages.
 | `first`   | The URI of the first page, using the specified sort order and filters.                         | `GET`       |
 | `next`    | The URI of the next page, using the specified sort order and filters.                          | `GET`       |
 | `prev`    | The URI of the previous page, using the specified sort order and filters.                      | `GET`       |
-| `create`  | The URI to create Tasks.                                                                        | `POST`      |
-| `custom-fields` | The URI to workspace custom fields.                                                       | `GET`|
+| `create`  | The URI to create Tasks.                                                                       | `POST`      |
+| `custom-fields` | The URI to workspace custom fields.                                                      | `GET`       |
+| `audit-trail` | The URI to workspace audits.                                                               | `GET`       |
+
 
 ### Example
 
