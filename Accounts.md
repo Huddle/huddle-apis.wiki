@@ -6,8 +6,9 @@ The Membership Accounts API is a representation of a given Account within Huddle
 
 | **Operation**                                                           |
 | :---------------------------------------------------------------------- |
-| [Retrieve an Account](Accounts#Retrieve-an-account)
+| [Retrieve an Account](Accounts#Retrieve-an-account)                     |
 | [Remove a user from an account](Accounts#Remove-a-user-from-an-account) |
+| [Retrieving account managers](Accounts#Retrieve-account-managers) |
 
 # Operations
 
@@ -92,3 +93,69 @@ HTTP/1.1 204 No Content
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 
+
+## Retrieve Account managers
+
+You can GET all account managers and the metadata of the managers in a account.
+
+### Example
+
+Example request, asking for the Account managers from the Account with ID 123:
+
+```http
+GET /accounts/123/managers HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Example response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." }
+  ],
+  "managers" : [
+    {
+      "name" : "Clark Ken",
+      "email" : "superman@huddle.com",
+      "links" : [
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel" : "alternate", "href": "..." }
+      ]
+    },
+    ...
+  ]
+}
+```
+
+## Response Properties
+
+| **Name** | **Description**                              |
+| :------- | :------------------------------------------- |
+| managers | The list of managers for the given account   |
+
+### Response Link relations
+
+| **Property** | **Name**        | **Description**                                        | **Methods** |
+| :----------- | :-------------- | :----------------------------------------------------- | :---------- |
+|              | self            | The URI of the account managers collection.            | GET         |
+|              | parent          | The URI of the account that the managers belongs to.   | GET         |
+| managers     | self            | The URI of the user                                    | GET         |
+| managers     | avatar          | The URI of the user's avatar                           | GET         |
+| managers     | alternate       | The URI of the user's profile                          | GET         |
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Account does not exist          | 404 Not Found    |
