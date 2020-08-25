@@ -119,7 +119,10 @@ Content-Type: application/vnd.huddle.data+json
 {
   "links" : [
     { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." }
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "previous", "href" : "..." },
+    { "rel" : "next", "href" : "..." }
   ],
   "managers" : [
     {
@@ -148,6 +151,9 @@ Content-Type: application/vnd.huddle.data+json
 | :----------- | :-------------- | :----------------------------------------------------- | :---------- |
 |              | self            | The URI of the account managers collection.            | GET         |
 |              | parent          | The URI of the account that the managers belongs to.   | GET         |
+|              | first           | The URI of the first page of managers.                 | GET         |
+|              | previous        | The URI of the previous page of managers.              | GET         |
+|              | next            | The URI of the next page of managers.                  | GET         |
 | managers     | self            | The URI of the user                                    | GET         |
 | managers     | avatar          | The URI of the user's avatar                           | GET         |
 | managers     | alternate       | The URI of the user's profile                          | GET         |
