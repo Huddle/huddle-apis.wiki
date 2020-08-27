@@ -255,7 +255,7 @@ Location: /tasks/12345/assignments
 
 ## Replacing assignees on a task
 
-Replaces the current assignees with the new list of assignees which adds and removing existing assignees as needed. Assignees can be provided individually or from one or multiple teams.
+Replaces the current assignees with the new list of assignees which adds and removes existing assignees as needed. Assignees can be provided individually or from one or multiple teams.
 
 ### Example
 #### JSON Request
