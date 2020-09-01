@@ -10,20 +10,21 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 # Status
 
 | **Operation**                                                                       |
-| :---------------------------------------------------------------------------------- |
-| [Retrieve a Task](#retrieve-a-task)                                                 |
-| [Retrieve all Tasks in a workspace](#retrieve-all-tasks-in-a-workspace)             |
-| [Retrieve all Tasks for the current user](#retrieve-all-tasks-for-the-current-user) |
-| [Retrieve Workspace Task stats](#retrieve-workspace-task-stats)                     |
-| [Create a Todo](#create-a-todo)                                                     |
-| [Create an Approval](#create-an-approval)                                           |
-| [Create a File Request](#create-a-file-request)                                     |
-| [Edit a Todo](#edit-a-todo)                                                         |
-| [Edit a File Request](#edit-a-file-request)                                         |
-| [Update Task status](#update-task-status)                                           |
-| [Export Tasks to CSV](#export-tasks-to-csv)                                         |
-| [Delete a Task](#delete-a-task)                                                     |
-| [Restore a Task](#restore-a-task)                                                   |
+| :------------------------------------------------------------------------------------------------------------------------|
+| [Retrieve a Task](#retrieve-a-task)                                                                                      |
+| [Retrieve all Tasks in a workspace](#retrieve-all-tasks-in-a-workspace)                                                  |
+| [Retrieve all Tasks for the current user](#retrieve-all-tasks-for-the-current-user)                                      |
+| [Retrieve Workspace Task stats](#retrieve-workspace-task-stats)                                                          |
+| [Create a Todo](#create-a-todo)                                                                                          |
+| [Create an Approval](#create-an-approval)                                                                                |
+| [Create a File Request](#create-a-file-request)                                                                          |
+| [Edit a Todo](#edit-a-todo)                                                                                              |
+| [Edit a File Request](#edit-a-file-request)                                                                              |
+| [Update Task status](#update-task-status)                                                                                |
+| [Export Tasks to CSV](#export-tasks-to-csv)                                                                              |
+| [Delete a Task](#delete-a-task)                                                                                          |
+| [Restore a Task](#restore-a-task)                                                                                        |
+| [Update a Task's assignments, attachments and custom fields](#update-a-tasks-assignments-attachments-and-custom-fields)|
 
 # Operations
 
@@ -920,3 +921,77 @@ HTTP/1.1 204 No Content
 | Workspace is archived                       | `403 Forbidden`   | `WorkspaceArchived`           |
 | Workspace is deleted                        | `404 Not Found`   | `WorkspaceDeleted`            |
 | User is not Task Owner or Workspace Manager | `403 Forbidden`   | `InsufficientPermissions`     |
+
+## Update a Task's assignments, attachments and custom fields
+
+Allows the assignments, attachments and custom fields of a Task to be modified.
+
+### Example
+
+#### Request
+
+```
+PATCH /tasks/12345 HTTP/1.1
+Content-Type: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```json
+{
+    "links" : [
+        { "rel": "self", "href": "..." },
+        { "rel": "parent", "href": "..." },
+    .
+    .
+    .
+    ],
+    "title": "Updated Task Title",
+    "description": "Updated Description",
+    "status": "InProgress",
+    "dueDate": "2020-06-19",
+    "plannedStartDate": "2020-05-15",
+    "type": "todo",
+    "replaceAssignments" : [
+        { "rel": "assignee", "href": "..." },
+        { "rel": "assignee", "href": "..." }
+    .
+    .
+    .
+    ],
+    "addAttachments": [
+        { "rel": "document", "href": "..."},
+        { "rel": "document", "href": "..."}
+    .
+    .
+    .
+    ],
+    "removeAttachments": [
+        { "rel": "document", "href": "..."},
+        { "rel": "document", "href": "..."}
+    .
+    .
+    .
+    ],
+    "updateCustomFields": [
+        {
+            "customFieldId": 123,
+            "value": "value1"
+        },
+        {
+            "customFieldId": 456,
+            "value": "value2"
+        },
+    .
+    .
+    .
+    ]
+}
+```
+#### Response
+
+If successful, this method will return with a No Content status code. This response uses the standard error codes and returns standard response headers.
+
+```
+HTTP/1.1 204 OK
+Content-Type: application/json
+Content-Location: /tasks/12345
+```
