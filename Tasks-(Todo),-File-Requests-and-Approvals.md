@@ -949,7 +949,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "status": "InProgress",
     "dueDate": "2020-06-19",
     "plannedStartDate": "2020-05-15",
-    "type": "todo",
     "replaceAssignments" : [
         { "rel": "assignee", "href": "..." },
         { "rel": "assignee", "href": "..." }
