@@ -931,7 +931,7 @@ Allows the assignments, attachments and custom fields of a Task to be modified.
 #### Request
 
 ```
-PATCH /tasks/12345 HTTP/1.1
+POST /tasks/12345 HTTP/1.1
 Content-Type: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -948,8 +948,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "description": "Updated Description",
     "status": "InProgress",
     "dueDate": "2020-06-19",
-    "plannedStartDate": "2020-05-15",
-    "replaceAssignments" : [
+    "addAssignments" : [
+        { "rel": "assignee", "href": "..." },
+        { "rel": "assignee", "href": "..." }
+    .
+    .
+    .
+    ],
+    "removeAssignments" : [
         { "rel": "assignee", "href": "..." },
         { "rel": "assignee", "href": "..." }
     .
@@ -990,7 +996,63 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 If successful, this method will return with a No Content status code. This response uses the standard error codes and returns standard response headers.
 
 ```
-HTTP/1.1 204 OK
+HTTP/1.1 200 OK
 Content-Type: application/json
 Content-Location: /tasks/12345
 ```
+
+#### Response
+If successful, this method will return with a OK status code. The reponse body will contain the the same as if you did a GET /tasks/12345
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "title": "Updated Task Title",
+  "description": "Updated Description",
+  "type": "Todo",
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "...", "title": "Workspace1" },
+    { "rel": "alternate", "href": "..."},
+    { "rel": "audit-trail", "href": "..." },
+    { "rel": "comments", "href": "...", "count": 3 },
+    { "rel": "attachments", "href": "...", "count": 2 },
+    { "rel": "assignments", "href": "...", "count": 2 },
+    { "rel": "edit", "href": "..." },
+    { "rel": "update-status", "href": "..." },
+    { "rel": "delete", "href": "..." }
+  ],
+  "actors": [
+    {
+      "name": "Bob",
+      "email": "bob@huddle.com",
+      "rel": "owner",
+      "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "avatar", "href": "...", "type": "image/jpeg" },
+        { "rel": "alternate", "href": "...", "type": "text/html" }
+      ]
+    }
+  ],
+  "status": "NotStarted",
+  "created": "Mon, 15 Jul 2020 00:00:00 GMT",
+  "updated": "Mon, 28 Jul 2020 00:00:00 GMT"
+}
+```
+
+
+### Error Responses
+
+| **Case**                                                               | **Response Code** |
+| -----------------------------------------------------------------------| ------------------|
+| User is not authorised                                                 | `401 Unauthorised`|
+| User is either not a workspace manager, task owner or task assignee    | `403 Forbidden`   |
+| User is either not a workspace manager or task owner                   | `403 Forbidden`   |
+| Team with specified ID does not exist                                  | `404 Not found`   |
+| Assignee with specified ID does not exist                              | `404 Not found`   |
+| Attachment with specified ID does not exist                            | `404 Not found`   |
+| Task with specified ID does not exist                                  | `404 Not found`   |
+| Custom field with specfied ID either doesn't exist, is not enabled, has invalid workspace or specified value is not active |`400 Bad request`|
+| Task title, description, status or due date are missing or invalid     | `400 Bad request`|
