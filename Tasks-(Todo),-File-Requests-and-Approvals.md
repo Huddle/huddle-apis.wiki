@@ -1045,14 +1045,14 @@ Content-Type: application/json
 
 ### Error Responses
 
-| **Case**                                                               | **Response Code** |
-| -----------------------------------------------------------------------| ------------------|
-| User is not authorised                                                 | `401 Unauthorised`|
-| User is either not a workspace manager, task owner or task assignee    | `403 Forbidden`   |
-| User is either not a workspace manager or task owner                   | `403 Forbidden`   |
-| Team with specified ID does not exist                                  | `404 Not found`   |
-| Assignee with specified ID does not exist                              | `404 Not found`   |
-| Attachment with specified ID does not exist                            | `404 Not found`   |
-| Task with specified ID does not exist                                  | `404 Not found`   |
-| Custom field with specfied ID either doesn't exist, is not enabled, has invalid workspace or specified value is not active |`400 Bad request`|
-| Task title, description, status or due date are missing or invalid     | `400 Bad request`|
+| **Case**                                                               |**Related to**                                                       | **Response Code** |
+| -----------------------------------------------------------------------|---------------------------------------------------------------------| ------------------|
+| User is not authorised                                                 |                                                                     | `401 Unauthorised`|
+| User is either not a workspace manager, task owner or task assignee    |Modifying the task status, attachments or assignments                | `403 Forbidden`   |
+| User is either not a workspace manager or task owner                   |Modifying title, description, due date or custom field               | `403 Forbidden`   |
+| Team with specified ID does not exist                                  |                                                                     | `404 Not found`   |
+| Assignee with specified ID does not exist                              |                                                                     | `404 Not found`   |
+| Attachment with specified ID does not exist                            |                                                                     | `404 Not found`   |
+| Task with specified ID does not exist                                  |                                                                     | `404 Not found`   |
+| Custom field with specfied ID either doesn't exist, is not enabled, has| invalid workspace or specified value is not active                  |`400 Bad request`  |
+| Task title, description, status or due date are missing or invalid     |                                                                     | `400 Bad request`|
