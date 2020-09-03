@@ -947,6 +947,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "title": "Updated Task Title",
     "description": "Updated Description",
     "status": "InProgress",
+    "plannedStartDate": "2020-06-18",
     "dueDate": "2020-06-19",
     "addAssignments" : [
         { "rel": "assignee", "href": "..." },
