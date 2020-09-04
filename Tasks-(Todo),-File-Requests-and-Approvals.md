@@ -937,13 +937,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 ```json
 {
-    "links" : [
-        { "rel": "self", "href": "..." },
-        { "rel": "parent", "href": "..." },
-    .
-    .
-    .
-    ],
     "title": "Updated Task Title",
     "description": "Updated Description",
     "status": "InProgress",
