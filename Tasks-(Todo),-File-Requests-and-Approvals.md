@@ -207,7 +207,7 @@ Content-Type: application/json
     { "rel": "parent", "href": "..." },
     { "rel": "current", "href": "..." },
     { "rel": "create", "href": "..." },
-    { "rel": "custom-fields", "href": "...", "count": 0 }
+    { "rel": "custom-fields", "href": "..." }
   ],
   "tasks": [
     {
