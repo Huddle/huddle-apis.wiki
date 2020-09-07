@@ -93,13 +93,24 @@ Content-Type: application/vnd.huddle.data+xml
 ---
 
 ## Retrieve all comments on a task
+
 This is limited to your 500 most recent comments.
+
+| **Parameter** | **Default value** | **Additional notes** |
+| pagesize | 500 | Minimum: 1, Maximum: 500 |
+| skipitems | 0 | Minimum: 0 |
+
 ### Link relations ###
+
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
 | `self`   | The URI of the Comments on the Task.                |       `GET` |
 | `parent` | The URI of the [Task](Task).                        |       `GET` |
 | `create` | The URI to add a Comment to the Task.               |      `POST` |
+| `current` | The URI of the current page.                       | `GET`       |
+| `first`   | The URI of the first page.                         | `GET`       |
+| `next`    | The URI of the next page.                          | `GET`       |
+| `prev`    | The URI of the previous page.                      | `GET`       |
 
 ### Example
 
