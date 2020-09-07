@@ -96,9 +96,10 @@ Content-Type: application/vnd.huddle.data+xml
 
 This is limited to your 500 most recent comments.
 
-| **Parameter** | **Default value** | **Additional notes** |
-| pagesize | 500 | Minimum: 1, Maximum: 500 |
-| skipitems | 0 | Minimum: 0 |
+| **Parameter** | **Default value** | **Additional notes**     |
+| :------------ | :---------------- | :----------------------- |
+| pagesize      | 500               | Minimum: 1, Maximum: 500 |
+| skipitems     | 0                 |                          |
 
 ### Link relations ###
 
