@@ -135,7 +135,9 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
-        { "rel": "create", "href": "..." }
+        { "rel": "create", "href": "..." },
+        { "rel": "current", "href": "..." },
+        { "rel": "next", "href": "..." }
     ],
     "comments": [{
         "links": [
