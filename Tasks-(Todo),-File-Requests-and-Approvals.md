@@ -942,33 +942,26 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "status": "InProgress",
     "plannedStartDate": "2020-06-18",
     "dueDate": "2020-06-19",
+    "destinationFolderId": "823823",
     "addAssignments" : [
         { "rel": "assignee", "href": "..." },
         { "rel": "assignee", "href": "..." }
-    .
-    .
-    .
+    ...
     ],
     "removeAssignments" : [
         { "rel": "assignee", "href": "..." },
         { "rel": "assignee", "href": "..." }
-    .
-    .
-    .
+    ...
     ],
     "addAttachments": [
         { "rel": "document", "href": "..."},
         { "rel": "document", "href": "..."}
-    .
-    .
-    .
+    ...
     ],
     "removeAttachments": [
         { "rel": "document", "href": "..."},
         { "rel": "document", "href": "..."}
-    .
-    .
-    .
+    ...
     ],
     "updateCustomFields": [
         {
@@ -979,12 +972,19 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
             "customFieldId": 456,
             "value": "value2"
         },
-    .
-    .
-    .
+    ...
     ]
 }
 ```
+
+#### Task Specific Request Properties
+
+| **Property**          | **Task Type** |
+|:----------------------|:--------------|
+| `destinationFolderId` | `FileRequest` |
+| `updateCustomFields`  | `Todo`        |
+
+
 #### Response
 
 If successful, this method will return with a No Content status code. This response uses the standard error codes and returns standard response headers.
@@ -1039,13 +1039,14 @@ Content-Type: application/json
 
 ### Error Responses
 
-| **Case**                                                               |**Related to**                                                       | **Response Code** |
-| -----------------------------------------------------------------------|---------------------------------------------------------------------| ------------------|
-| User is not authorised                                                 |                                                                     | `401 Unauthorised`|
-| User is either not a workspace manager or task owner                   |               | `403 Forbidden`   |
-| Team with specified ID does not exist                                  |                                                                     | `404 Not found`   |
-| Assignee with specified ID does not exist                              |                                                                     | `404 Not found`   |
-| Attachment with specified ID does not exist                            |                                                                     | `404 Not found`   |
-| Task with specified ID does not exist                                  |                                                                     | `404 Not found`   |
-| Custom field with specfied ID either doesn't exist, is not enabled, has| invalid workspace or specified value is not active                  |`400 Bad request`  |
-| Task title, description, status or due date are missing or invalid     |                                                                     | `400 Bad request`|
+| **Case**                                                                                                                   | **Response Code** |
+|:---------------------------------------------------------------------------------------------------------------------------|:------------------|
+| User is not authorised                                                                                                     | `401 Unauthorised`|
+| User is either not a workspace manager or task owner                                                                       | `403 Forbidden`   |
+| Team with specified ID does not exist                                                                                      | `404 Not Found`   |
+| Assignee with specified ID does not exist                                                                                  | `404 Not Found`   |
+| Attachment with specified ID does not exist                                                                                | `404 Not Found`   |
+| Task with specified ID does not exist                                                                                      | `404 Not Found`   |
+| Custom field with specfied ID either doesn't exist, is not enabled, has invalid workspace or specified value is not active | `400 Bad Request` |
+| Task title, description, status or due date are missing or invalid                                                         | `400 Bad Request` |
+| A Task Type specific property was specified but the Task was not of that type                                              | `400 Bad Request` |
