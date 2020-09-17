@@ -959,8 +959,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     ...
     ],
     "removeAttachments": [
-        { "rel": "document", "href": "..."},
-        { "rel": "document", "href": "..."}
+        { "rel": "attachment", "href": "..."},
+        { "rel": "attachment", "href": "..."}
     ...
     ],
     "updateCustomFields": [
