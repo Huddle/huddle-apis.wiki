@@ -963,7 +963,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
         { "rel": "attachment", "href": "..."}
     ...
     ],
-    "updateCustomFields": [
+    "customFields": [
         {
             "customFieldId": 123,
             "value": "value1"
