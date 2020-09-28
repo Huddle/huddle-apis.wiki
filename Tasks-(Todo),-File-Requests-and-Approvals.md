@@ -945,7 +945,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "destinationFolderId": "823823",
     "addAssignments" : [
         { "rel": "assignee", "href": "..." },
-        { "rel": "assignee", "href": "..." }
+        { "rel": "assignee", "href": "..." },
+        { "rel": "team", "href": "..." }
     ...
     ],
     "removeAssignments" : [
