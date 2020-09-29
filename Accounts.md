@@ -38,7 +38,8 @@ Content-Type: application/vnd.huddle.data+json
   "links": [
     { "rel": "self", "href": "..." },
     { "rel": "parent", "href": "..." },
-    { "rel": "owner", "href": "..." }
+    { "rel": "owner", "href": "..." },
+    { "rel": "create-workspace", "href": "..." }
   ],
   "name": "My Account"
 }
@@ -52,11 +53,12 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Link relations
 
-| **Name**    | **Description**                                                  | **Methods** |
-| :---------- | :--------------------------------------------------------------- | :---------- |
-| self        | The URI of this account.                                         | GET         |
-| parent      | The URI to request the company that this account belongs to.     | GET         |
-| owner       | The URI to request the owner of the account.                     | GET         |
+| **Name**         | **Description**                                                  | **Methods** |
+| :--------------- | :--------------------------------------------------------------- | :---------- |
+| self             | The URI of this account.                                         | GET         |
+| parent           | The URI to request the company that this account belongs to.     | GET         |
+| owner            | The URI to request the owner of the account.                     | GET         |
+| create-workspace | The URI to [create a workspace in the account](https://github.com/Huddle/huddle-apis/wiki/WorkspaceNew#create-a-workspace) | POST |
 
 ### Other Responses
 
