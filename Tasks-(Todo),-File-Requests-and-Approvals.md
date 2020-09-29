@@ -931,7 +931,7 @@ Allows the assignments, attachments and custom fields of a Task to be modified.
 #### Request
 
 ```
-POST /tasks/12345 HTTP/1.1
+POST /tasks/12345/update HTTP/1.1
 Content-Type: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
