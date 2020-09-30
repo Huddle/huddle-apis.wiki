@@ -943,23 +943,23 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "plannedStartDate": "2020-06-18",
     "dueDate": "2020-06-19",
     "destinationFolderId": "823823",
-    "addAssignments" : [
+    "assignmentsToAdd" : [
         { "rel": "assignee", "href": "..." },
         { "rel": "assignee", "href": "..." },
         { "rel": "team", "href": "..." }
     ...
     ],
-    "removeAssignments" : [
+    "assignmentsToRemove" : [
         { "rel": "assignee", "href": "..." },
         { "rel": "assignee", "href": "..." }
     ...
     ],
-    "addAttachments": [
+    "attachmentsToAdd": [
         { "rel": "document", "href": "..."},
         { "rel": "document", "href": "..."}
     ...
     ],
-    "removeAttachments": [
+    "attachmentsToRemove": [
         { "rel": "attachment", "href": "..."},
         { "rel": "attachment", "href": "..."}
     ...
