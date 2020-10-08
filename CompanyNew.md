@@ -10,10 +10,8 @@ The Membership Companies API is a representation of companies within Huddle.
 | [Create a company](CompanyNew#Create-a-Company)                     |
 | [Retrieving company managers](CompanyNew#Retrieve-Company-managers) |
 | [Add company managers](CompanyNew#Add-Company-managers)             |
-| [Remove company managers](CompanyNew#Remove-Company-managers)       |
 | [Bulk remove members](CompanyNew#Bulk-Remove-Members)               |
 | [Retrieve Company Settings](CompanyNew#Retrieve-Company-Settings)   |
-| [Update Company Settings](CompanyNew#Update-Company-Settings)       |
 
 # Operations
 
@@ -43,7 +41,11 @@ Content-Type: application/vnd.huddle.data+json
   "links": [
     { "rel": "self", "href": "..." },
     { "rel": "managers", "href": "..." },
-    { "rel": "bulk-delete", "href": "..." }
+    { "rel": "bulk-delete", "href": "..." },
+    { "rel": "add-managers", "href": "..."},
+    { "rel": "company-settings", "href": "..."}
+    { "rel": "create-company", "href": "..."}
+
   ],
   "name": "My company"
 }
@@ -57,11 +59,14 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Link relations
 
-| **Name**    | **Description**                                                  | **Methods** |
-| :---------- | :--------------------------------------------------------------- | :---------- |
-| self        | The URI of this company.                                         | GET         |
-| managers    | The URI to request the list of Managers for the Company.         | GET         |
-| bulk-delete | The URI to request the remove multiple members from the Company. | POST        |
+| **Name**         | **Description**                                                  | **Methods** |
+| :----------------| :--------------------------------------------------------------- | :---------- |
+| self             | The URI of this company.                                         | GET         |
+| managers         | The URI to request the list of Managers for the Company.         | GET         |
+| bulk-delete      | The URI to request the remove multiple members from the Company. | POST        |
+| add-managers     | The URI to request adding company managers                       | POST        |
+| company-settings | The URI to request retrieving company settings                   | GET         |
+| create-company   | The URI to request creating a company                            | POST        |
 
 ### Other Responses
 
@@ -157,7 +162,6 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
     { "rel" : "add-managers", "href" : "..." },
-    { "rel" : "remove-managers", "href" : "..." },
     { "rel" : "first", "href" : "..." },
     { "rel" : "previous", "href" : "..." },
     { "rel" : "next", "href" : "..." }
@@ -190,7 +194,6 @@ Content-Type: application/vnd.huddle.data+json
 |              | self            | The URI of the company managers collection.          | GET         |
 |              | parent          | The URI of the Company that the managers belongs to. | GET         |
 |              | add-managers    | The URI to add managers to the Company.              | POST        |
-|              | remove-managers | The URI to remove managers from the Company.         | POST        |
 |              | first           | The URI of the first page of managers.               | GET         |
 |              | previous        | The URI of the previous page of managers.            | GET         |
 |              | next            | The URI of the next page of managers.                | GET         |
@@ -263,7 +266,6 @@ Content-Location: /companies/123/managers
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
     { "rel" : "add-managers", "href" : "..." },
-    { "rel" : "remove-managers", "href" : "..." },
     { "rel" : "first", "href" : "..." },
     { "rel" : "previous", "href" : "..." },
     { "rel" : "next", "href" : "..." }
@@ -276,77 +278,6 @@ Content-Location: /companies/123/managers
             { "rel" : "self", "href" : "..." },
             { "rel" : "avatar", "href" : "..." },
             { "rel" : "alternate", "href": "..." }
-      ]
-    },
-    ...
-  ]
-}
-```
-
-## Request Properties
-
-| **Name** | **Description**                                        |
-| :------- | :----------------------------------------------------- |
-| rel      | The relationship of the resource for the given context |
-| href     | The URI of the specified resource                      |
-
-### Other Responses
-
-| Case                            | Response         |
-| :------------------------------ | :--------------- |
-| Invalid authorization token     | 401 Unauthorized |
-| Actor is not an authorised user | 403 Forbidden    |
-| Company does not exist          | 404 Not Found    |
-| User/s manager/s does not exist | 404 Not Found    |
-
-## Remove Company Managers
-
-You can remove managers from a company.
-
-### Example
-
-Example request for removing company managers from the company with ID 123:
-
-```http
-POST /companies/123/managers/remove HTTP/1.1
-Content-Type: application/json
-Authorization: Bearer frootymcnooty/vonbootycherooty
-
-{
-  "links" : [
-    { "rel" : "manager", "href" : "..." },
-    ...
-  ]
-}
-```
-
-### Example response:
-
-If successful, this method will return with a 200 OK status code. The response body will be the updated Company Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+json
-Content-Location: /companies/123/managers
-
-{
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    { "rel" : "add-managers", "href" : "..." },
-    { "rel" : "remove-managers", "href" : "..." },
-    { "rel" : "first", "href" : "..." },
-    { "rel" : "previous", "href" : "..." },
-    { "rel" : "next", "href" : "..." }
-  ],
-  "managers" : [
-    {
-      "name" : "Jonny Bravo",
-      "email" : "jonny.bravo@huddle.org",
-      "links" : [
-            { "rel" : "self", "href" : "..." },
-            { "rel" : "avatar", "href" : "..." },
-            { "rel": "alternate", "href": "..." }
       ]
     },
     ...
@@ -470,73 +401,6 @@ Content-Type: application/vnd.huddle.data+json
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
-| Invalid authorization token     | 401 Unauthorized |
-| Actor is not an authorised user | 403 Forbidden    |
-| Company does not exist          | 404 Not Found    |
-
-## Update Company Settings
-
-Company settings can be toggled on or off.
-
-### Example
-
-#### Request
-
-```http
-PUT /companies/123/settings HTTP/1.1
-Content-Type: application/vnd.huddle.data+json
-Authorization: Bearer frootymcnooty/vonbootycherooty
-```
-
-```json
-{
-  "settings": {
-      "loginLogoutReport": true,
-      "mobilePin": false,
-      "workspaceInvitationInternalOnly": false
-  }
-}
-```
-
-#### Response
-
-```http
-HTTP/1.1 200 Ok
-Content-Type: application/vnd.huddle.data+json
-```
-
-```json
-{
-  "settings": {
-      "loginLogoutReport": true,
-      "mobilePin": false,
-      "workspaceInvitationInternalOnly": false
-  },
-  "links": [
-    { "rel": "self", "href": "..." },
-    { "rel": "parent", "href": "..." },
-    { "rel": "update", "href": "..." }
-  ]
-}
-```
-
-### Request Properties
-
-| **Property** | **Name**                        | **Description**                                                                                      |
-| :----------- | :-------------------------------| :--------------------------------------------------------------------------------------------------- |
-| settings     | loginLogoutReport               | Enabled or disabled the Login/Logout Report                                                          |
-| settings     | mobilePin                       | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
-| settings     | workspaceInvitationInternalOnly | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
-
-### Other responses
-
-Refer to [General HTTP Status Codes](HttpStatusCodes).
-
-Below are responses related to this resource
-
-| Case                            | Response         |
-| :------------------------------ | :--------------- |
-| Missing settings from request   | 400 Bad Request  |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
