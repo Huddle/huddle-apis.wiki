@@ -6,7 +6,7 @@ The Membership Users API is a representation of a given User within Huddle
 
 | **Operation**                                   |
 |:------------------------------------------------|
-| [Retrieving a User](#retieving-a-user)          |
+| [Retrieving a User](#retrieving-a-user)          |
 | [Updating User Profile](#updating-a-user)       |
 | [Creating a User](#creating-a-user)             |
 | [Updating User Status](#updating-user-status)   |
