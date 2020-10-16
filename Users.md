@@ -93,8 +93,8 @@ Other Responses:
 Updating a User Profile has two to three stages depending on whether the email address is being updated. 
 
 * The first is retrieve which User fields are editable
-* The second will update if the email address hasn't changed. If it has changed, it will check the confirmupdate flag in the query string. By default this will be false, or assumed false if not present. At this point, if the user changing their email address will cause them to lose access to whitelisted workspaces, or they cannot change their email address it will return a 404. 
-* The third will be if the user will lose access to whitelisted workspaces, and confirms they wish to go ahead, which will contain a confirmupdate flag of true. This will do the update including the email, revoking access to the whitespaces.
+* The second will update if the email address hasn't changed. If it has changed, it will check the confirmupdate flag in the query string. By default this will be false, or assumed false if not present. At this point, if the user changing their email address will cause them to lose access to whitelisted workspaces, or they cannot change their email address it will return a 400. 
+* The third will be if the user will lose access to whitelisted workspaces, and confirms they wish to go ahead, which will contain a confirmupdate flag of true. This will do the update including the email, revoking access to the workspaces.
 
 #### Retrieve editable User Profile fields
 
@@ -153,6 +153,7 @@ Other Responses:
 
 | **Name**                                     | **Response**     |
 |:-------------------------------------------- |:-----------------|
+| Email address can't be changed               | 400 Bad Request  |
 | First name, last name, or Email not supplied | 400 Bad Request  |
 | Invalid authorization token                  | 401 Unauthorized |
 | Insufficient permissions to view User        | 403 Forbidden    |
