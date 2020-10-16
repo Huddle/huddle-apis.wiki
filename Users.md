@@ -240,6 +240,22 @@ Content-Location: /users/123
         { "rel" : "self", "href": "/users/123" },
         { "rel" : "update", "href": "/users/123/editable" }
     ]
+    "workspaces": [
+        {
+            "links": [
+                { "rel" : "self", "href": "/workspace/123" },
+                { "rel" : "leave", "href": "/workspace/123" }
+            ],
+            "name": "Workspace 1",
+        },
+        {
+            "links": [
+                ...
+
+            ],
+            "name": "Workspace 2",
+        }
+    ]
 }
 ```
 Example with flag set to true, confirming email address change:
