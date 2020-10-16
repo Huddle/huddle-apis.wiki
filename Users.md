@@ -94,19 +94,15 @@ Updating a User Profile has two to three stages depending on whether the email a
 
 * The first is retrieve which User fields are editable
 * The second will update if the email address hasn't changed. If it has changed, it will check the confirmupdate flag in the query string.
-* The third will only occur if the second stage returned and user confirms they wish to go ahead with an email address update, which will contain a confirmupdate flag of true.
+* The third will only occur if the second stage returned status 400 and user confirms they wish to go ahead with an email address update, which will contain a confirmupdate flag of true.
 
 ### Request Parameters
 
-Filters are query string parameters that are used to filter the list of teams returned, e.g.
-
-```http
-GET /workspaces/123/teams?name=my&pagesize=20&skip=0
-```
+The following request parameter is required to make changes to email address if the email address requires confirmation.
 
 | **Parameter** | **Default value** | **Additional Notes**                                                               |
 | :------------ | :---------------- | :--------------------------------------------------------------------------------- |
-|`confirmupdate`| 'false'           | Will return a 400 if the user's email address needs confirmation of workspaces changes |                                                              
+|`confirmupdate`| 'false'           | Will return a 400 if the user's email address needs confirmation of workspaces changes. Value of true confirms update of email address can go ahead, removing the user from workspaces they no longer are whitelisted for. |                                                              
 
                                          
 #### Retrieve editable User Profile fields
