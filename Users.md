@@ -243,8 +243,8 @@ Content-Location: /users/123
     "workspaces": [
         {
             "links": [
-                { "rel" : "self", "href": "/workspace/123" },
-                { "rel" : "leave", "href": "/workspace/123" }
+                { "rel" : "self", "href": "/workspaces/123" },
+                { "rel" : "leave", "href": "/workspaces/123/leave" }
             ],
             "name": "Workspace 1",
         },
