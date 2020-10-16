@@ -96,8 +96,6 @@ Updating a User Profile has two to three stages depending on whether the email a
 * The second will update if the email address hasn't changed. If it has changed, it will check the confirmupdate flag in the query string. By default this will be false, or assumed false if not present. At this point, if the user changing their email address will cause them to lose access to whitelisted workspaces, or they cannot change their email address it will return a 404. 
 * The third will be if the user will lose access to whitelisted workspaces, and confirms they wish to go ahead, which will contain a confirmupdate flag of true. This will do the update including the email, revoking access to the whitespaces.
 
-and second is to update all of those fields while checking the confirmupdate flag. If the flag is false or not provided and the email address has changed, it will return 404. 
-
 #### Retrieve editable User Profile fields
 
 ##### *Retrieve Example*
