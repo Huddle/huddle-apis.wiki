@@ -93,9 +93,22 @@ Other Responses:
 Updating a User Profile has two to three stages depending on whether the email address is being updated. 
 
 * The first is retrieve which User fields are editable
-* The second will update if the email address hasn't changed. If it has changed, it will check the confirmupdate flag in the query string. By default this will be false, or assumed false if not present. At this point, if the user changing their email address will cause them to lose access to whitelisted workspaces, or they cannot change their email address it will return a 400. 
-* The third will be if the user will lose access to whitelisted workspaces, and confirms they wish to go ahead, which will contain a confirmupdate flag of true. This will do the update including the email, revoking access to the workspaces.
+* The second will update if the email address hasn't changed. If it has changed, it will check the confirmupdate flag in the query string.
+* The third will only occur if the second stage returned and user confirms they wish to go ahead with an email address update, which will contain a confirmupdate flag of true.
 
+### Request Parameters
+
+Filters are query string parameters that are used to filter the list of teams returned, e.g.
+
+```http
+GET /workspaces/123/teams?name=my&pagesize=20&skip=0
+```
+
+| **Parameter** | **Default value** | **Additional Notes**                                                               |
+| :------------ | :---------------- | :--------------------------------------------------------------------------------- |
+|`confirmupdate`| 'false'           | Will return a 400 if the user's email address needs confirmation of workspaces changes |                                                              
+
+                                         
 #### Retrieve editable User Profile fields
 
 ##### *Retrieve Example*
@@ -168,7 +181,7 @@ Other Responses:
 The following examples updates a User Profile for User with Id 123.
 
 Example with flag set to false and email address that has not changed or has changed and there is nothing to confirm:
-
+                                   
 Request:
 
 ```http
@@ -225,20 +238,9 @@ HTTP/1.1 400 Bad Request
 Content-Type: application/vnd.huddle.data+json
 Content-Location: /users/123
 {
-    "firstName": "Joe",
-    "lastName": "Bloggs",
-    "email": "joe.bloggs@huddle.docs",
-    "company": "Huddle",
-    "role": "Document Writer",
-    "aboutMe": "Some interesting information about me",
-    "secondaryEmail": "joe.bloggs@personaldomain.com",
-    "address": "Joe's Desk, Joes's Office, Joe's town...",
-    "phone": "01234 567890",
-    "mobile": "07712 345678",
-    "status": "Active",
     "links": [
-        { "rel" : "self", "href": "/users/123" },
-        { "rel" : "update", "href": "/users/123/editable" }
+        { "rel" : "self", "href": "/users/123/editable" },
+        { "rel" : "parent", "href": "/users/123" }
     ],
     "workspaces": [
         {
@@ -255,55 +257,6 @@ Content-Location: /users/123
             ],
             "name": "Workspace 2",
         }
-    ]
-}
-```
-Example with flag set to true, confirming email address change:
-
-Request:
-
-```http
-PUT /users/123/editable?confirmupdate=true HTTP/1.1
-Accept: application/vnd.huddle.data+json
-Content-Type: application/vnd.huddle.data+json
-Authorization: Bearer frootymcnooty/vonbootycherooty
-
-{
-    "firstName": "Joe",
-    "lastName": "Bloggs",
-    "email": "joe.bloggs@huddle.docs",
-    "company": "Huddle - Development",
-    "role": "Document Writer",
-    "aboutMe": "Some interesting information about me",
-    "secondaryEmail": "joe.bloggs@personaldomain.com",
-    "address": "Joe's Desk, Joes's Office, Joe's town...",
-    "phone": "01234 567890",
-    "mobile": "07712 345678"
-}
-```
-
-Response:
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+json
-Content-Location: /users/123
-
-{
-    "firstName": "Joe",
-    "lastName": "Bloggs",
-    "email": "joe.bloggs@huddle.docs",
-    "company": "Huddle",
-    "role": "Document Writer",
-    "aboutMe": "Some interesting information about me",
-    "secondaryEmail": "joe.bloggs@personaldomain.com",
-    "address": "Joe's Desk, Joes's Office, Joe's town...",
-    "phone": "01234 567890",
-    "mobile": "07712 345678",
-    "status": "Active",
-    "links": [
-        { "rel" : "self", "href": "/users/123" },
-        { "rel" : "update", "href": "/users/123/editable" }
     ]
 }
 ```
