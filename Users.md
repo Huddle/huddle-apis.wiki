@@ -239,7 +239,7 @@ Content-Location: /users/123
     "links": [
         { "rel" : "self", "href": "/users/123" },
         { "rel" : "update", "href": "/users/123/editable" }
-    ]
+    ],
     "workspaces": [
         {
             "links": [
