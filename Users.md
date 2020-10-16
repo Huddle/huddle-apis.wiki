@@ -153,6 +153,7 @@ Other Responses:
 
 | **Name**                                     | **Response**     |
 |:-------------------------------------------- |:-----------------|
+| Email address change requires confirmation   | 400 Bad Request  |
 | Email address can't be changed               | 400 Bad Request  |
 | First name, last name, or Email not supplied | 400 Bad Request  |
 | Invalid authorization token                  | 401 Unauthorized |
