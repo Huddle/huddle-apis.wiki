@@ -167,15 +167,87 @@ Other Responses:
 
 The following examples updates a User Profile for User with Id 123.
 
-The confirmupdate query string parameter set to true is required to complete the update. If not provided or set to false, status code 400 will be returned. This ensures checks will be made on the email address and whether it can be updated. If there are no conflicts, it will update. If the user is an SSO user or the new email domain does not have access to the same workspaces, it will not update and return 400.
-
-
-Example with flag set to false and email address that cannot be changed.
+Example with flag set to false and email address that has not changed or has changed and there is nothing to confirm:
 
 Request:
 
 ```http
 PUT /users/123/editable?confirmupdate=false HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+    "firstName": "Joe",
+    "lastName": "Bloggs",
+    "email": "joe.bloggs@huddle.docs",
+    "company": "Huddle - Development",
+    "role": "Document Writer",
+    "aboutMe": "Some interesting information about me",
+    "secondaryEmail": "joe.bloggs@personaldomain.com",
+    "address": "Joe's Desk, Joes's Office, Joe's town...",
+    "phone": "01234 567890",
+    "mobile": "07712 345678"
+}
+```
+
+Response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+Content-Location: /users/123
+
+{
+    "firstName": "Joe",
+    "lastName": "Bloggs",
+    "email": "joe.bloggs@huddle.docs",
+    "company": "Huddle",
+    "role": "Document Writer",
+    "aboutMe": "Some interesting information about me",
+    "secondaryEmail": "joe.bloggs@personaldomain.com",
+    "address": "Joe's Desk, Joes's Office, Joe's town...",
+    "phone": "01234 567890",
+    "mobile": "07712 345678",
+    "status": "Active",
+    "links": [
+        { "rel" : "self", "href": "/users/123" },
+        { "rel" : "update", "href": "/users/123/editable" }
+    ]
+}
+```
+Example response with flag set to false and email address has changed and requires user confirmation:
+
+Response:
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/vnd.huddle.data+json
+Content-Location: /users/123
+{
+    "firstName": "Joe",
+    "lastName": "Bloggs",
+    "email": "joe.bloggs@huddle.docs",
+    "company": "Huddle",
+    "role": "Document Writer",
+    "aboutMe": "Some interesting information about me",
+    "secondaryEmail": "joe.bloggs@personaldomain.com",
+    "address": "Joe's Desk, Joes's Office, Joe's town...",
+    "phone": "01234 567890",
+    "mobile": "07712 345678",
+    "status": "Active",
+    "links": [
+        { "rel" : "self", "href": "/users/123" },
+        { "rel" : "update", "href": "/users/123/editable" }
+    ]
+}
+```
+Example with flag set to true, confirming email address change:
+
+Request:
+
+```http
+PUT /users/123/editable?confirmupdate=true HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
