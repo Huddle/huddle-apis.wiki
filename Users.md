@@ -90,7 +90,13 @@ Other Responses:
 
 ### Updating a User
 
-Updating a User Profile has two stages. The first is retrieve which User fields are editable, and second is to update all of those fields.
+Updating a User Profile has two to three stages depending on whether the email address is being updated. 
+
+* The first is retrieve which User fields are editable
+* The second will update if the email address hasn't changed. If it has changed, it will check the confirmupdate flag in the query string. By default this will be false, or assumed false if not present. At this point, if the user changing their email address will cause them to lose access to whitelisted workspaces, or they cannot change their email address it will return a 404. 
+* The third will be if the user will lose access to whitelisted workspaces, and confirms they wish to go ahead, which will contain a confirmupdate flag of true. This will do the update including the email, revoking access to the whitespaces.
+
+and second is to update all of those fields while checking the confirmupdate flag. If the flag is false or not provided and the email address has changed, it will return 404. 
 
 #### Retrieve editable User Profile fields
 
@@ -159,12 +165,17 @@ Other Responses:
 
 ##### *Update Example*
 
-The following example updates a User Profile for User with Id 123.
+The following examples updates a User Profile for User with Id 123.
+
+The confirmupdate query string parameter set to true is required to complete the update. If not provided or set to false, status code 400 will be returned. This ensures checks will be made on the email address and whether it can be updated. If there are no conflicts, it will update. If the user is an SSO user or the new email domain does not have access to the same workspaces, it will not update and return 400.
+
+
+Example with flag set to false and email address that cannot be changed.
 
 Request:
 
 ```http
-PUT /users/123/editable HTTP/1.1
+PUT /users/123/editable?confirmupdate=false HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -227,6 +238,7 @@ Other Responses:
 
 | **Name**                                | **Response**     |
 |:----------------------------------------|:-----------------|
+| Email address cannot be changed         | 400 Bad Request  |
 | Empty required fields                   | 400 Bad Request  |
 | Invalid authorization token             | 401 Unauthorized |
 | Insufficient permissions to update User | 403 Forbidden    |
