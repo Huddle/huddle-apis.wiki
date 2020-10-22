@@ -39,6 +39,7 @@ Content-Type: application/vnd.huddle.data+json
     { "rel": "self", "href": "..." },
     { "rel": "parent", "href": "..." },
     { "rel": "owner", "href": "..." },
+    { "rel": "managers", "href": "..."},
     { "rel": "create-workspace", "href": "..." }
   ],
   "name": "My Account"
