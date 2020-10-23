@@ -4,14 +4,15 @@ The Membership Companies API is a representation of companies within Huddle.
 
 # Status
 
-| **Operation**                                                       |
-| :------------------------------------------------------------------ |
-| [Retrieve a company](CompanyNew#Retrieve-a-Company)                 |
-| [Create a company](CompanyNew#Create-a-Company)                     |
-| [Retrieving company managers](CompanyNew#Retrieve-Company-managers) |
-| [Add company managers](CompanyNew#Add-Company-managers)             |
-| [Bulk remove members](CompanyNew#Bulk-Remove-Members)               |
-| [Retrieve Company Settings](CompanyNew#Retrieve-Company-Settings)   |
+| **Operation**                                                                 |
+| :---------------------------------------------------------------------------- |
+| [Retrieve a company](CompanyNew#Retrieve-a-Company)                           |
+| [Create a company](CompanyNew#Create-a-Company)                               |
+| [Retrieving company managers](CompanyNew#Retrieve-Company-managers)           |
+| [Add company managers](CompanyNew#Add-Company-managers)                       |
+| [Bulk remove members](CompanyNew#Bulk-Remove-Members)                         |
+| [Retrieve Company Settings](CompanyNew#Retrieve-Company-Settings)             |
+| [Remove a member from a company](CompanyNew#Remove-a-member-from-a-company)   |
 
 # Operations
 
@@ -402,3 +403,28 @@ Content-Type: application/vnd.huddle.data+json
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
+
+## Remove a member from a company
+
+### Example
+
+Example request, asking to remove a user from a company:
+
+```http
+DELETE /companies/123/members/456 HTTP/1.1
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Example response:
+
+```http
+HTTP/1.1 204 No Content
+```
+
+### Other Responses
+
+| Case                                  | Response         |
+| :------------------------------------ | :--------------- |
+| Invalid authorization token           | 401 Unauthorized |
+| Actor is not an authorised user       | 403 Forbidden    |
+| Company or User does not exist        | 404 Not Found    |
