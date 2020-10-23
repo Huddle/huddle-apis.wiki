@@ -368,10 +368,9 @@ Content-Type: application/vnd.huddle.data+json
 
 ```json
 {
-  "settings": {
-      "loginLogoutReportIsEnabled": false,
-      "mobilePinIsEnabled ": true,
-      "workspaceInvitationInternalOnlyEnabled": true
+  "loginLogoutReportIsEnabled": false,
+  "mobilePinIsEnabled ": true,
+  "workspaceInvitationInternalOnlyEnabled": true
   },
   "links": [
     { "rel": "self", "href": "..." },
@@ -382,12 +381,12 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Properties
 
-| **Property** | **Name**                        | **Description**                                                                                      |
-| :----------- | :-------------------------------| :--------------------------------------------------------------------------------------------------- |
-|              | settings                               | The list of settings and whether they are enabled or disabled                                        |
-| settings     | loginLogoutReportIsEnabled             | Enabled or disabled the Login/Logout Report                                                          |
-| settings     | mobilePinIsEnabled                     | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
-| settings     | workspaceInvitationInternalOnlyEnabled | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
+| **Name**                        | **Description**                                                                                      |
+| :-------------------------------| :--------------------------------------------------------------------------------------------------- |
+| settings                               | The list of settings and whether they are enabled or disabled                                        |
+| loginLogoutReportIsEnabled             | Enabled or disabled the Login/Logout Report                                                          |
+| mobilePinIsEnabled                     | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
+| workspaceInvitationInternalOnlyEnabled | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
 
 ### Response Link relations
 
