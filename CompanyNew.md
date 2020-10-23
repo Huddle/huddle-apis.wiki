@@ -370,8 +370,7 @@ Content-Type: application/vnd.huddle.data+json
 {
   "loginLogoutReportIsEnabled": false,
   "mobilePinIsEnabled ": true,
-  "workspaceInvitationInternalOnlyEnabled": true
-  },
+  "workspaceInvitationInternalOnlyEnabled": true,
   "links": [
     { "rel": "self", "href": "..." },
     { "rel": "parent", "href": "..." }
@@ -381,9 +380,8 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Properties
 
-| **Name**                        | **Description**                                                                                      |
+| **Settings**                        | **Description**                                                                                      |
 | :-------------------------------| :--------------------------------------------------------------------------------------------------- |
-| settings                               | The list of settings and whether they are enabled or disabled                                        |
 | loginLogoutReportIsEnabled             | Enabled or disabled the Login/Logout Report                                                          |
 | mobilePinIsEnabled                     | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
 | workspaceInvitationInternalOnlyEnabled | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
