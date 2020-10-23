@@ -865,8 +865,8 @@ HTTP/1.1 204 No Content
 
 ### Other Responses
 
-| Case                            | Response         |
-| :------------------------------ | :--------------- |
-| Invalid authorization token     | 401 Unauthorized |
-| Actor is not an authorised user | 403 Forbidden    |
-| Workspace does not exist        | 404 Not Found    |
+| Case                                    | Response         |
+| :-------------------------------------- | :--------------- |
+| Invalid authorization token             | 401 Unauthorized |
+| Actor is not an authorised user         | 403 Forbidden    |
+| Workspace or User does not exist        | 404 Not Found    |
