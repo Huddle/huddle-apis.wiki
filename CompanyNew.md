@@ -368,9 +368,9 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
   "settings": {
-      "loginLogoutReport": false,
-      "mobilePin": true,
-      "workspaceInvitationInternalOnly": true
+      "LoginLogoutReportIsEnabled": false,
+      "MobilePinIsEnabled": true,
+      "WorkspaceInvitationInternalOnlyEnabled": true
   },
   "links": [
     { "rel": "self", "href": "..." },
@@ -383,10 +383,10 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Property** | **Name**                        | **Description**                                                                                      |
 | :----------- | :-------------------------------| :--------------------------------------------------------------------------------------------------- |
-|              | settings                        | The list of settings and whether they are enabled or disabled                                        |
-| settings     | loginLogoutReport               | Enabled or disabled the Login/Logout Report                                                          |
-| settings     | mobilePin                       | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
-| settings     | workspaceInvitationInternalOnly | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
+|              | settings                               | The list of settings and whether they are enabled or disabled                                        |
+| settings     | LoginLogoutReportIsEnabled             | Enabled or disabled the Login/Logout Report                                                          |
+| settings     | MobilePinIsEnabled                     | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
+| settings     | WorkspaceInvitationInternalOnlyEnabled | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
 
 ### Response Link relations
 
