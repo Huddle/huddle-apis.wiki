@@ -408,7 +408,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Example
 
-Example request, asking to remove a user from a company:
+Example request, asking to remove a member from a company:
 
 ```http
 DELETE /companies/123/members/456 HTTP/1.1
@@ -423,8 +423,8 @@ HTTP/1.1 204 No Content
 
 ### Other Responses
 
-| Case                                  | Response         |
-| :------------------------------------ | :--------------- |
-| Invalid authorization token           | 401 Unauthorized |
-| Actor is not an authorised user       | 403 Forbidden    |
-| Company or User does not exist        | 404 Not Found    |
+| Case                                    | Response         |
+| :-------------------------------------- | :--------------- |
+| Invalid authorization token             | 401 Unauthorized |
+| Actor is not an authorised user         | 403 Forbidden    |
+| Company or Member does not exist        | 404 Not Found    |
