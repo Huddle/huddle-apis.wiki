@@ -424,4 +424,4 @@ HTTP/1.1 204 No Content
 | :-------------------------------------- | :--------------- |
 | Invalid authorization token             | 401 Unauthorized |
 | Actor is not an authorised user         | 403 Forbidden    |
-| Company or Member does not exist        | 404 Not Found    |
+| Company does not exist                  | 404 Not Found    |
