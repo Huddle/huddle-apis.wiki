@@ -90,20 +90,7 @@ Other Responses:
 
 ### Updating a User
 
-Updating a User Profile has two to three stages depending on whether the email address is being updated. 
-
-* The first is retrieve which User fields are editable
-* The second will update if the email address hasn't changed. If it has changed, it will check the confirmupdate flag in the query string.
-* The third will only occur if the second stage returned status 400 and user confirms they wish to go ahead with an email address update, which will contain a confirmupdate flag of true.
-
-### Request Parameters
-
-The following request parameter is required to make changes to email address if the email address requires confirmation.
-
-| **Parameter** | **Default value** | **Additional Notes**                                                               |
-| :------------ | :---------------- | :--------------------------------------------------------------------------------- |
-|`confirmupdate`| 'false'           | Will return a 400 if the user's email address needs confirmation of workspaces changes. Value of true confirms update of email address can go ahead, removing the user from workspaces they no longer are whitelisted for. |                                                              
-
+Updating a User Profile has two stages.
                                          
 #### Retrieve editable User Profile fields
 
