@@ -162,7 +162,6 @@ Other Responses:
 
 | **Name**                                     | **Response**     |
 |:-------------------------------------------- |:-----------------|
-| Email address change requires confirmation   | 400 Bad Request  |
 | Email address can't be changed               | 400 Bad Request  |
 | First name, last name, or Email not supplied | 400 Bad Request  |
 | Invalid authorization token                  | 401 Unauthorized |
@@ -175,13 +174,11 @@ Other Responses:
 ##### *Update Example*
 
 The following examples updates a User Profile for User with Id 123.
-
-Example with flag set to false and email address that has not changed or has changed and there is nothing to confirm:
                                    
 Request:
 
 ```http
-PUT /users/123/editable?confirmupdate=false HTTP/1.1
+PUT /users/123/editable HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -225,7 +222,7 @@ Content-Location: /users/123
     ]
 }
 ```
-Example response with flag set to false and email address has changed and requires user confirmation:
+Example where user's email address change means that domain whitelisting would be affected.
 
 Response:
 
@@ -234,25 +231,8 @@ HTTP/1.1 400 Bad Request
 Content-Type: application/vnd.huddle.data+json
 Content-Location: /users/123
 {
-    "links": [
-        { "rel" : "self", "href": "/users/123/editable" },
-        { "rel" : "parent", "href": "/users/123" }
-    ],
-    "workspaces": [
-        {
-            "links": [
-                { "rel" : "self", "href": "/workspaces/123" },
-                { "rel" : "leave", "href": "/workspaces/123/leave" }
-            ],
-            "name": "Workspace 1",
-        },
-        {
-            "links": [
-                ...
-
-            ],
-            "name": "Workspace 2",
-        }
+    "errors": [
+        { "email" : "self", "message": "Existing email address is part of a workspace whitelist. It cannot be changed." }
     ]
 }
 ```
