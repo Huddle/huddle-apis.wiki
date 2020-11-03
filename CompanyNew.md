@@ -12,6 +12,7 @@ The Membership Companies API is a representation of companies within Huddle.
 | [Add company managers](CompanyNew#Add-Company-managers)                       |
 | [Bulk remove members](CompanyNew#Bulk-Remove-Members)                         |
 | [Retrieve Company Settings](CompanyNew#Retrieve-Company-Settings)             |
+| [Update Company Settings](CompanyNew#Update-Company-Settings)                 |
 | [Remove a member from a company](CompanyNew#Remove-a-member-from-a-company)   |
 
 # Operations
@@ -380,8 +381,72 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Properties
 
-| **Settings**                        | **Description**                                                                                      |
-| :-------------------------------| :--------------------------------------------------------------------------------------------------- |
+| **Settings**                           | **Description**                                                                                      |
+| :--------------------------------------| :--------------------------------------------------------------------------------------------------- |
+| loginLogoutReportIsEnabled             | Enabled or disabled the Login/Logout Report                                                          |
+| mobilePinIsEnabled                     | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
+| workspaceInvitationInternalOnlyEnabled | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
+
+### Response Link relations
+
+| **Name**        | **Description**                                      | **Methods** |
+| :-------------- | :--------------------------------------------------- | :---------- |
+| self            | The URI of the Company settings.                     | GET         |
+| parent          | The URI of the Company that the settings belongs to. | GET         |
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Company does not exist          | 404 Not Found    |
+
+
+## Update Company Settings
+
+You can update the Company Settings by first [getting the current settings](CompanyNew#Retrieve-Company-Settings) and the sending the updated values back
+
+### Example
+
+Example request for updating Company settings for Company with ID 123
+
+```http
+PUT /companies/123/settings
+Content-Type: application/vnd.huddle.data+json
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+  "loginLogoutReportIsEnabled": true,
+  "mobilePinIsEnabled ": true,
+  "workspaceInvitationInternalOnlyEnabled": true
+}
+```
+
+Example response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+```json
+{
+  "loginLogoutReportIsEnabled": true,
+  "mobilePinIsEnabled ": true,
+  "workspaceInvitationInternalOnlyEnabled": true,
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." }
+  ]
+}
+}
+```
+
+### Response Properties
+
+| **Settings**                           | **Description**                                                                                      |
+| :--------------------------------------| :--------------------------------------------------------------------------------------------------- |
 | loginLogoutReportIsEnabled             | Enabled or disabled the Login/Logout Report                                                          |
 | mobilePinIsEnabled                     | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
 | workspaceInvitationInternalOnlyEnabled | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
