@@ -466,6 +466,7 @@ Content-Type: application/vnd.huddle.data+json
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
+| Missing fields in request       | 400 Bad Request  |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
