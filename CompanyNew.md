@@ -374,7 +374,8 @@ Content-Type: application/vnd.huddle.data+json
   "workspaceInvitationInternalOnlyEnabled": true,
   "links": [
     { "rel": "self", "href": "..." },
-    { "rel": "parent", "href": "..." }
+    { "rel": "parent", "href": "..." },
+    { "rel": "update", "href": "..." }
   ]
 }
 ```
@@ -393,6 +394,7 @@ Content-Type: application/vnd.huddle.data+json
 | :-------------- | :--------------------------------------------------- | :---------- |
 | self            | The URI of the Company settings.                     | GET         |
 | parent          | The URI of the Company that the settings belongs to. | GET         |
+| update          | The URI to update Company settings.                  | PUT         |
 
 ### Other Responses
 
@@ -437,7 +439,8 @@ Content-Type: application/vnd.huddle.data+json
   "workspaceInvitationInternalOnlyEnabled": true,
   "links": [
     { "rel": "self", "href": "..." },
-    { "rel": "parent", "href": "..." }
+    { "rel": "parent", "href": "..." },
+    { "rel": "update", "href": "..." }
   ]
 }
 }
@@ -457,6 +460,7 @@ Content-Type: application/vnd.huddle.data+json
 | :-------------- | :--------------------------------------------------- | :---------- |
 | self            | The URI of the Company settings.                     | GET         |
 | parent          | The URI of the Company that the settings belongs to. | GET         |
+| update          | The URI to update Company settings.                  | PUT         |
 
 ### Other Responses
 
