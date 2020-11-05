@@ -168,3 +168,25 @@ Content-Type: application/vnd.huddle.data+json
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
+
+### Filters
+
+Query string parameters are used to filter the managers in a account. Returns empty list of managers if no managers were found that match your query.
+
+Request:
+
+```http
+GET /accounts/123/managers?q=jon&pagesize=20&skip=0&sort=email&order=asc HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+| **Parameter** | **Default value** | **Additional notes**                                                |
+| :------------ | :---------------- | :------------------------------------------------------------------ |
+| `q`           |                   | Match an account manager on `firstname`, `lastname`, `email`        |
+| `pagesize`    | `20`              |                                                                     |
+| `skip`        | `0`               |                                                                     |
+| `sort`        | `email`           | Sort account managers by `email` or by `name`                       |
+| `order`       | `asc`             | Order the account managers ascending (`asc`) or descending (`desc`) |
+
+Response shape is the same as in [Retrieve Workspace Managers](WorkspaceNew#retrieve-workspace-managers)
