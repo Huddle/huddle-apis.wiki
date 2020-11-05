@@ -8,7 +8,7 @@ The Membership Accounts API is a representation of a given Account within Huddle
 | :---------------------------------------------------------------------- |
 | [Retrieve an Account](Accounts#Retrieve-an-account)                     |
 | [Remove a user from an account](Accounts#Remove-a-user-from-an-account) |
-| [Retrieving account managers](Accounts#Retrieve-account-managers) |
+| [Retrieving account managers](Accounts#Retrieve-account-managers)       |
 
 # Operations
 
@@ -189,4 +189,4 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | `sort`        | `email`           | Sort account managers by `email` or by `name`                       |
 | `order`       | `asc`             | Order the account managers ascending (`asc`) or descending (`desc`) |
 
-Response shape is the same as in [Retrieve Workspace Managers](WorkspaceNew#retrieve-workspace-managers)
+Response shape is the same as in [Retrieve Account Managers](Accounts#Retrieve-account-managers)
