@@ -211,26 +211,6 @@ Content-Type: application/vnd.huddle.data+json
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
 
-### Filters
-
-Query string parameters are used to filter the managers in a company. Returns empty list of managers if no managers were found that match your query.
-
-Request:
-
-```http
-GET /companies/123/managers?q=jon&pagesize=20&skip=0 HTTP/1.1
-Accept: application/vnd.huddle.data+json
-Authorization: Bearer frootymcnooty/vonbootycherooty
-```
-
-| **Parameter** | **Default value** | **Additional notes**                                        |
-| :------------ | :---------------- | :---------------------------------------------------------- |
-| `q`           |                   | Match a company manager on `firstname`, `lastname`, `email` |
-| `pagesize`    | `20`              |                                                             |
-| `skipitems`   | `0`               |                                                             |
-
-Response shape is the same as in [Retrieve Company Managers](CompanyNew#retrieve-company-managers)
-
 ## Add Company Managers
 
 You can add managers to a company.
