@@ -40,14 +40,15 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 Filters are query string parameters that are used to filter the list of teams returned, e.g.
 
 ```http
-GET /workspaces/123/teams?name=my&pagesize=20&skip=0
+GET /workspaces/123/teams?name=my&hasUser=123&pagesize=20&skip=0
 ```
 
-| **Parameter** | **Default value** | **Additional Notes**                                                               |
-| :------------ | :---------------- | :--------------------------------------------------------------------------------- |
-| `name`        |                   | Searches for team names within a workspace which begin with the name query string. |
-| `pagesize`    | `20`              | The maximum number of elements to return, between 1 - 100.                         |
-| `skip`   | `0`               |                                                                                    |
+| **Parameter** | **Default value** | **Additional Notes**                                                                                           |
+| :------------ | :---------------- | :------------------------------------------------------------------------------------------------------------- |
+| `name`        |                   | Searches for team names within a workspace which begin with the name query string.                             |
+| `hasUser`     |                   | Checks wether or not a given user belongs to a team or not, indicated by the optional property `userIsMember`. |
+| `pagesize`    | `20`              | The maximum number of elements to return, between 1 - 100.                                                     |
+| `skip`        | `0`               | The number of elements to skip.                                                                                |
 
 Response:
 
@@ -76,6 +77,7 @@ Content-Type: application/vnd.huddle.data+json
             ],
             "name": "My Team 1",
             "description": "Description of My Team 1",
+            "userIsMember": true,
             "membersPreview": [
               {
                   "name": "Alice",
@@ -106,6 +108,7 @@ Content-Type: application/vnd.huddle.data+json
             ],
             "name": "My Team 2",
             "description": "Description of My Team 2",
+            "userIsMember": false,
             "membersPreview": ...
         }
     ]
