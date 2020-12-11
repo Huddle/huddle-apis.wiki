@@ -77,7 +77,7 @@ Content-Type: application/vnd.huddle.data+json
             ],
             "name": "My Team 1",
             "description": "Description of My Team 1",
-            "userIsMember": true,
+            "userIsMember": true, // optional property, will appear query param hasUser is passed
             "membersPreview": [
               {
                   "name": "Alice",
