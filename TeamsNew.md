@@ -73,32 +73,15 @@ Content-Type: application/vnd.huddle.data+json
             "links": [
                 { "rel" : "self", "href": "..." },
                 { "rel" : "parent", "href" : "..." },
-                ...
+                { "rel" : "add-member", "href" : "..." },
+                { "rel" : "update", "href" : "..." },
+                { "rel" : "delete", "href" : "..." },
+                { "rel" : "remove", "href" : "..." }
             ],
             "name": "My Team 1",
             "description": "Description of My Team 1",
             "userIsMember": true, // optional property, will appear query param hasUser is passed
-            "membersPreview": [
-              {
-                  "name": "Alice",
-                  "links": [
-                      {
-                          "rel": "self", "href": "..."
-                      },                    
-                      {
-                          "rel": "avatar", "href": "..."
-                      }
-                  ]
-              },
-              {
-                  "name": "Bob",
-                  "links": ...
-              },
-              {
-                  "name": "Colin",
-                  "links": ...
-              }
-            ]
+            
         },
         {
             "links": [
@@ -108,8 +91,7 @@ Content-Type: application/vnd.huddle.data+json
             ],
             "name": "My Team 2",
             "description": "Description of My Team 2",
-            "userIsMember": false,
-            "membersPreview": ...
+            "userIsMember": false
         }
     ]
 }
@@ -134,12 +116,11 @@ Content-Type: application/vnd.huddle.data+json
 |                    | `next`           | The URI of the next page of teams.                                                       | `GET`       |
 | `teams`            | `parent`         | The URI of the workspace the team belongs to                                             | `GET`       |
 | `teams`            | `self`           | The URI of the team                                                                      | `GET`       |
-| `teams`            | `members`        | The URI for members of the team                                                          | `GET`       |
 | `teams`            | `add-member`     | The URI to add members to a team                                                         | `POST`      |
 | `teams`            | `update`         | The URI to update team details                                                           | `PATCH`     |
+| `teams`            | `delete`         | The URI to delete the team                                                               | `DELETE`    |
 | `teams`            | `remove-members` | The URI to remove members from a team                                                    | `POST`      |
-| `membersPreview`   | `self`           | The URI for the member in the team                                                       | `GET`       |
-| `membersPreview`   | `avatar`         | The URI for the member's avatar                                                          | `GET`       |
+
 
 ### Other Responses
 
