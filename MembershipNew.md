@@ -1,2 +1,6 @@
-# Section for the new membership project
-# this is early alpha documentation and all apis are subject to change 
+- [Companies](https://github.com/Huddle/huddle-apis/wiki/CompanyNew)
+- [Accounts](https://github.com/Huddle/huddle-apis/wiki/Accounts)
+- [Workspaces](https://github.com/Huddle/huddle-apis/wiki/WorkspaceNew)
+- [Teams](https://github.com/Huddle/huddle-apis/wiki/TeamsNew)
+- [Users](https://github.com/Huddle/huddle-apis/wiki/Users)
+- [Entry](https://github.com/Huddle/huddle-apis/wiki/Entry)
