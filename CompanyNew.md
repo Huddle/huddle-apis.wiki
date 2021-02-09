@@ -7,6 +7,7 @@ The Membership Companies API is a representation of companies within Huddle.
 | **Operation**                                                                 |
 | :---------------------------------------------------------------------------- |
 | [Retrieve a company](CompanyNew#Retrieve-a-Company)                           |
+| [Retrieve all companies](CompanyNew#Retrieve-all-Companies)                   |
 | [Create a company](CompanyNew#Create-a-Company)                               |
 | [Retrieving company managers](CompanyNew#Retrieve-Company-managers)           |
 | [Add company managers](CompanyNew#Add-Company-managers)                       |
@@ -77,6 +78,74 @@ Content-Type: application/vnd.huddle.data+json
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
+
+## Retrieve all companies
+
+You can GET all given companies for user calling the endpoint.
+
+### Example
+
+Example request, asking for the companies that the user manages:
+
+```http
+GET /companies HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Example response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "links": [
+    { "rel": "self", "href": "..."}
+  ],
+  "companies": [
+    {
+      "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "managers", "href": "..." },
+        { "rel": "bulk-delete", "href": "..." },
+        { "rel": "add-managers", "href": "..."},
+        { "rel": "company-settings", "href": "..."}
+        { "rel": "create-company", "href": "..."}
+      ],
+      "name": "My company 1"
+    },
+    {
+      "links": [ ... ],
+      "name": "My company 2"
+    }
+  ]
+}
+```
+
+### Response Properties
+
+| **Name** | **Description**                      |
+| :------- | :----------------------------------- |
+| companies| Set of companies managed by the user |
+
+### Response Link relations
+
+| **Name**         | **Description**                                                  | **Methods** |
+| :----------------| :--------------------------------------------------------------- | :---------- |
+| self             | The URI of the set of companies.                                 | GET         |
+|                  | See [Retrieve a company](CompanyNew#Retrieve-a-Company)          |             |
+
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+
 
 ## Create a Company
 
