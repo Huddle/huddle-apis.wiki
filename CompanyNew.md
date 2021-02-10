@@ -81,7 +81,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Retrieve all companies
 
-You can GET all given companies for user calling the endpoint.
+You can GET all companies you manage.
 
 ### Example
 
@@ -111,9 +111,17 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "self", "href": "..." },
         { "rel": "managers", "href": "..." },
         { "rel": "bulk-delete", "href": "..." },
-        { "rel": "add-managers", "href": "..."},
-        { "rel": "company-settings", "href": "..."}
-        { "rel": "create-company", "href": "..."}
+        { "rel": "add-managers", "href": "..." },
+        { "rel": "company-settings", "href": "..." },
+        { "rel": "create-company", "href": "..." },
+        { "rel": "members", "href": "..." },
+        { "rel": "members-search", "href": "..." },
+        { "rel": "businessunits", "href": "..." },
+        { "rel": "workspaces", "href": "..." },
+        { "rel": "published-documents", "href": "..." },
+        { "rel": "whitelist", "href": "..." },
+        { "rel": "edit", "href": "..." },
+        { "rel": "internal-domains", "href": "..." }
       ],
       "name": "My company 1"
     },
