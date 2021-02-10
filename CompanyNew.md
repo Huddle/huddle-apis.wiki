@@ -4,17 +4,18 @@ The Membership Companies API is a representation of companies within Huddle.
 
 # Status
 
-| **Operation**                                                                 |
-| :---------------------------------------------------------------------------- |
-| [Retrieve a company](CompanyNew#Retrieve-a-Company)                           |
-| [Retrieve all companies](CompanyNew#Retrieve-all-Companies)                   |
-| [Create a company](CompanyNew#Create-a-Company)                               |
-| [Retrieving company managers](CompanyNew#Retrieve-Company-managers)           |
-| [Add company managers](CompanyNew#Add-Company-managers)                       |
-| [Bulk remove members](CompanyNew#Bulk-Remove-Members)                         |
-| [Retrieve Company Settings](CompanyNew#Retrieve-Company-Settings)             |
-| [Update Company Settings](CompanyNew#Update-Company-Settings)                 |
-| [Remove a member from a company](CompanyNew#Remove-a-member-from-a-company)   |
+| **Operation**                                                                       |
+| :----------------------------------------------------------------------------       |
+| [Retrieve a company](CompanyNew#Retrieve-a-Company)                                 |
+| [Retrieve all companies](CompanyNew#Retrieve-all-Companies)                         |
+| [Create a company](CompanyNew#Create-a-Company)                                     |
+| [Retrieving company managers](CompanyNew#Retrieve-Company-managers)                 |
+| [Add company managers](CompanyNew#Add-Company-managers)                             |
+| [Bulk remove members](CompanyNew#Bulk-Remove-Members)                               |
+| [Retrieve Company Settings](CompanyNew#Retrieve-Company-Settings)                   |
+| [Retrieve Editable Company Settings](CompanyNew#Retrieve-Editable-Compant-Settings) |
+| [Update Company Settings](CompanyNew#Update-Company-Settings)                       |
+| [Remove a member from a company](CompanyNew#Remove-a-member-from-a-company)         |
 
 # Operations
 
@@ -454,6 +455,55 @@ Content-Type: application/vnd.huddle.data+json
 | update          | The URI to update Company settings.                  | PUT         |
 
 ### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Company does not exist          | 404 Not Found    |
+
+
+## Retrieve Editable Company Settings ##
+
+If the company settings has not been created for a company then a default template with settings disabled will be returned.
+
+### Example
+
+Example request asking for editable settings for company with ID 123:
+
+```http
+GET /companies/123/settings/edit HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization:  Bearer frootymcnooty/vonbootycherooty
+```
+
+Example response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "settings": [
+                {
+                    "name" : "MobilePin",
+                    "enabled" : true
+                },
+                {
+                    "name" : "WorkspaceInvitationInternalOnly",
+                    "enabled" : true
+                }
+                {
+                    "name" : "LoginLogoutReport",
+                    "enabled" : true
+                }
+            ]
+}
+```
+
+### Other Responses ###
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
