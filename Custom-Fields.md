@@ -39,6 +39,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
         "can be used",
         "on a Task"
     ],
+    "sortOrder": 1,
     "links": [
         {
             "rel": "self",
