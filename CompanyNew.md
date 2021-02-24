@@ -117,12 +117,18 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "create", "href": "..." },
         { "rel": "members", "href": "..." },
         { "rel": "members-search", "href": "..." },
-        { "rel": "businessunits", "href": "..." },
+        { "rel": "members-export", "href": "..." },
         { "rel": "workspaces", "href": "..." },
-        { "rel": "published-documents", "href": "..." },
+        { "rel": "workspaces-export", "href": "..." },
+        { "rel": "businessunits", "href": "..." },
         { "rel": "whitelist", "href": "..." },
+        { "rel": "memberautocomplete", "href": "..." },
+        { "rel": "published-documents", "href": "..." },
         { "rel": "edit", "href": "..." },
-        { "rel": "internal-domains", "href": "..." }
+        { "rel": "internal-domains", "href": "..." },
+        { "rel": "security-audit", "href": "..." },
+        { "rel": "bulk-email-validation", "href": "..." },
+        { "rel": "clients", "href": "..." }
       ],
       "name": "My company 1"
     },
