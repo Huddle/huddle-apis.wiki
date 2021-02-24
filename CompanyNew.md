@@ -486,20 +486,18 @@ Content-Type: application/vnd.huddle.data+json
 
 ```json
 {
-   "settings":  {
-                    "mobilePin":  
-                     {
-                         "enabled" : true,
-                     },
-                     "loginLogoutReport":
-                     {
-                         "enabled" : false,
-                     },
-                     "workspaceInvitationInternalOnly" :
-                     {
-                         "enabled" : true,
-                     }
-                }
+    "mobilePin":  
+    {
+        "enabled" : true,
+    },
+    "loginLogoutReport":
+    {
+        "enabled" : false,
+    },
+    "workspaceInvitationInternalOnly" :
+    {
+        "enabled" : true,
+    }
 }
 ```
 
