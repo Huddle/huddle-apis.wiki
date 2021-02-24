@@ -47,8 +47,8 @@ Content-Type: application/vnd.huddle.data+json
     { "rel": "managers", "href": "..." },
     { "rel": "bulk-delete", "href": "..." },
     { "rel": "add-managers", "href": "..."},
-    { "rel": "company-settings", "href": "..."}
-    { "rel": "create-company", "href": "..."}
+    { "rel": "settings", "href": "..."}
+    { "rel": "create", "href": "..."}
 
   ],
   "name": "My company"
@@ -69,8 +69,8 @@ Content-Type: application/vnd.huddle.data+json
 | managers         | The URI to request the list of Managers for the Company.         | GET         |
 | bulk-delete      | The URI to request the remove multiple members from the Company. | POST        |
 | add-managers     | The URI to request adding company managers                       | POST        |
-| company-settings | The URI to request retrieving company settings                   | GET         |
-| create-company   | The URI to request creating a company                            | POST        |
+| settings         | The URI to request retrieving company settings                   | GET         |
+| create           | The URI to request creating a company                            | POST        |
 
 ### Other Responses
 
@@ -113,8 +113,8 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "managers", "href": "..." },
         { "rel": "bulk-delete", "href": "..." },
         { "rel": "add-managers", "href": "..." },
-        { "rel": "company-settings", "href": "..." },
-        { "rel": "create-company", "href": "..." },
+        { "rel": "settings", "href": "..." },
+        { "rel": "create", "href": "..." },
         { "rel": "members", "href": "..." },
         { "rel": "members-search", "href": "..." },
         { "rel": "businessunits", "href": "..." },
