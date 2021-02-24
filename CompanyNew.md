@@ -472,7 +472,7 @@ If the company settings has not been created for a company then a default templa
 Example request asking for editable settings for company with ID 123:
 
 ```http
-GET /companies/123/settings/edit HTTP/1.1
+GET /companies/123/settings/editable HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization:  Bearer frootymcnooty/vonbootycherooty
 ```
