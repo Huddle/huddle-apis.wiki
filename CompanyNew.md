@@ -47,9 +47,9 @@ Content-Type: application/vnd.huddle.data+json
     { "rel": "managers", "href": "..." },
     { "rel": "bulk-delete", "href": "..." },
     { "rel": "add-managers", "href": "..."},
-    { "rel": "settings", "href": "..."}
+    { "rel": "remove-managers", "href": "..." },
+    { "rel": "settings", "href": "..."},
     { "rel": "create", "href": "..."}
-
   ],
   "name": "My company"
 }
@@ -69,6 +69,7 @@ Content-Type: application/vnd.huddle.data+json
 | managers         | The URI to request the list of Managers for the Company.         | GET         |
 | bulk-delete      | The URI to request the remove multiple members from the Company. | POST        |
 | add-managers     | The URI to request adding company managers                       | POST        |
+| remove-managers  | The URI to request removing company managers                     | POST        |
 | settings         | The URI to request retrieving company settings                   | GET         |
 | create           | The URI to request creating a company                            | POST        |
 
@@ -113,6 +114,7 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "managers", "href": "..." },
         { "rel": "bulk-delete", "href": "..." },
         { "rel": "add-managers", "href": "..." },
+        { "rel": "remove-managers", "href": "..." },
         { "rel": "settings", "href": "..." },
         { "rel": "create", "href": "..." },
         { "rel": "members", "href": "..." },
@@ -248,6 +250,7 @@ Content-Type: application/vnd.huddle.data+json
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
     { "rel" : "add-managers", "href" : "..." },
+    { "rel" : "remove-managers", "href" : "..." },
     { "rel" : "first", "href" : "..." },
     { "rel" : "previous", "href" : "..." },
     { "rel" : "next", "href" : "..." }
@@ -280,6 +283,7 @@ Content-Type: application/vnd.huddle.data+json
 |              | self            | The URI of the company managers collection.          | GET         |
 |              | parent          | The URI of the Company that the managers belongs to. | GET         |
 |              | add-managers    | The URI to add managers to the Company.              | POST        |
+|              | remove-managers | The URI to remove managers to the Company.           | POST        |
 |              | first           | The URI of the first page of managers.               | GET         |
 |              | previous        | The URI of the previous page of managers.            | GET         |
 |              | next            | The URI of the next page of managers.                | GET         |
@@ -332,6 +336,7 @@ Content-Location: /companies/123/managers
     { "rel" : "self", "href" : "..." },
     { "rel" : "parent", "href" : "..." },
     { "rel" : "add-managers", "href" : "..." },
+    { "rel" : "remove-managers", "href" : "..." },
     { "rel" : "first", "href" : "..." },
     { "rel" : "previous", "href" : "..." },
     { "rel" : "next", "href" : "..." }
@@ -344,6 +349,79 @@ Content-Location: /companies/123/managers
             { "rel" : "self", "href" : "..." },
             { "rel" : "avatar", "href" : "..." },
             { "rel" : "alternate", "href": "..." }
+      ]
+    },
+    ...
+  ]
+}
+```
+
+## Request Properties
+
+| **Name** | **Description**                                        |
+| :------- | :----------------------------------------------------- |
+| rel      | The relationship of the resource for the given context |
+| href     | The URI of the specified resource                      |
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Company does not exist          | 404 Not Found    |
+| User/s manager/s does not exist | 404 Not Found    |
+
+## Remove Company Managers
+
+You can remove managers from a company.
+
+### Example
+
+Example request for removing company managers from the company with ID 123:
+
+```http
+POST /companies/123/managers/remove HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+  "links" : [
+    { "rel" : "manager", "href" : "..." },
+    ...
+  ]
+}
+```
+
+### Example response:
+
+If successful, this method will return with a 200 OK status code. The response body will be the updated Company Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+Content-Location: /companies/123/managers
+```
+
+```json
+{
+  "links" : [
+    { "rel" : "self", "href" : "..." },
+    { "rel" : "parent", "href" : "..." },
+    { "rel" : "add-managers", "href" : "..." },
+    { "rel" : "remove-managers", "href" : "..." },
+    { "rel" : "first", "href" : "..." },
+    { "rel" : "previous", "href" : "..." },
+    { "rel" : "next", "href" : "..." }
+  ],
+  "managers" : [
+    {
+      "name" : "David Bravo",
+      "email" : "jonny.bravo@huddle.org",
+      "links" : [
+            { "rel" : "self", "href" : "..." },
+            { "rel" : "avatar", "href" : "..." },
+            { "rel": "alternate", "href": "..." }
       ]
     },
     ...
