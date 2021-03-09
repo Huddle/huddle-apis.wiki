@@ -11,6 +11,7 @@ The Membership Companies API is a representation of companies within Huddle.
 | [Create a company](CompanyNew#Create-a-Company)                                     |
 | [Retrieving company managers](CompanyNew#Retrieve-Company-managers)                 |
 | [Add company managers](CompanyNew#Add-Company-managers)                             |
+| [Remove company managers](CompanyNew#Remove-Company-managers)                       |
 | [Bulk remove members](CompanyNew#Bulk-Remove-Members)                               |
 | [Retrieve Company Settings](CompanyNew#Retrieve-Company-Settings)                   |
 | [Retrieve Editable Company Settings](CompanyNew#Retrieve-Editable-Company-Settings) |
