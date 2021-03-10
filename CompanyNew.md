@@ -594,7 +594,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Update Company Settings
 
-You can update the Company Settings by first [getting the current settings](CompanyNew#Retrieve-Company-Settings) and the sending the updated values back
+You can update the company settings by first [getting the current settings](CompanyNew#Retrieve-Company-Settings) so that the current state can be known. Then use the following company settings URL to update them.
 
 ### Example
 
@@ -627,9 +627,9 @@ Content-Type: application/vnd.huddle.data+json
   "links": [
     { "rel": "self", "href": "..." },
     { "rel": "parent", "href": "..." },
-    { "rel": "update", "href": "..." }
+    { "rel": "retrieve", "href": "..." },
+    { "rel": "retrieve-editable", "href": "..." }
   ]
-}
 }
 ```
 
@@ -637,9 +637,9 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Settings**                           | **Description**                                                                                      |
 | :--------------------------------------| :--------------------------------------------------------------------------------------------------- |
-| loginLogoutReportIsEnabled             | Enabled or disabled the Login/Logout Report                                                          |
-| mobilePinIsEnabled                     | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
-| workspaceInvitationInternalOnlyEnabled | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
+| loginLogoutReportIsEnabled             | Enable or disable the Login/Logout Report                                                          |
+| mobilePinIsEnabled                     | Enable or disable requirement to use a pin in Huddle mobile apps                                   |
+| workspaceInvitationInternalOnlyEnabled | Enable or disable list of allowed email addresses or domains that can be invited into your workspaces |
 
 ### Response Link relations
 
@@ -647,13 +647,12 @@ Content-Type: application/vnd.huddle.data+json
 | :-------------- | :--------------------------------------------------- | :---------- |
 | self            | The URI of the Company settings.                     | GET         |
 | parent          | The URI of the Company that the settings belongs to. | GET         |
-| update          | The URI to update Company settings.                  | PUT         |
 
 ### Other Responses
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
-| Missing fields in request       | 400 Bad Request  |
+| Invalid company settings        | 400 Bad Request  |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
