@@ -627,8 +627,7 @@ Content-Type: application/vnd.huddle.data+json
   "links": [
     { "rel": "self", "href": "..." },
     { "rel": "parent", "href": "..." },
-    { "rel": "retrieve", "href": "..." },
-    { "rel": "retrieve-editable", "href": "..." }
+    { "rel": "editable", "href": "..." }
   ]
 }
 ```
@@ -643,10 +642,11 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Link relations
 
-| **Name**        | **Description**                                      | **Methods** |
-| :-------------- | :--------------------------------------------------- | :---------- |
-| self            | The URI of the Company settings.                     | GET         |
-| parent          | The URI of the Company that the settings belongs to. | GET         |
+| **Name**                   | **Description**                                      | **Methods** |
+| :------------------------- | :--------------------------------------------------- | :---------- |
+| self                       | The URI of the company settings                      | GET         |
+| parent                     | The URI of the company that the settings belong to  | GET         |
+| editable                   | The URI of the company settings that can be updated  | GET         |
 
 ### Other Responses
 
