@@ -429,7 +429,7 @@ for individual field error codes.
 
 ## Bulk delete Tasks
 
-Limited to deleting 500 Tasks at once. If any Tasks are failed to be deleted a status of `Completed with Errors` will be returned.
+Limited to deleting 500 Tasks at once. If any Tasks are failed to be deleted a status of `CompleteWithErrors` will be returned.
 
 The Tasks to be updated are supplied in the `links` collection.
 
