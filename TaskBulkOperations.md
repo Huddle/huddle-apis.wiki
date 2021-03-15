@@ -1,10 +1,10 @@
 # Summary
 
-# Status #
-| **Operation**                                                   | **Location** |
-|:----------------------------------------------------------------|--------------|
-| [Bulk create tasks](#bulk-create-tasks)                         | Advertised on [retrieving all tasks](FileRequest#link-relations-2) with rel `bulk-create`|
-| [Bulk edit tasks](#bulk-edit-tasks)                             | Advertised on [retrieving all tasks](FileRequest#link-relations-2) with rel `bulk-edit`||
+| **Operation**                           | **Location**                                                                             |
+|:----------------------------------------|------------------------------------------------------------------------------------------|
+| [Bulk create Tasks](#bulk-create-tasks) | Advertised on [retrieving all Tasks](FileRequest#link-relations-2) with rel `bulk-create`|
+| [Bulk edit Tasks](#bulk-edit-tasks)     | Advertised on [retrieving all Tasks](FileRequest#link-relations-2) with rel `bulk-edit`  |
+| [Bulk delete Tasks](#bulk-delete-tasks) | Advertised on [retrieving all Tasks](FileRequest#link-relations-2) with rel `bulk-delete`|  
 
 
 # Operations
@@ -417,7 +417,7 @@ Content-Type: application/json
 | Any permission errors                                 |   `403 Forbidden` |        `InsufficientPermissions` |
 | Any Tasks deleted or do not exist                     |   `404 Not Found` |                  `TasksNotFound` |
 | Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
-| Too many Assignees (users or users in teams)                                    | `400 Bad Request` |     `BulkOperationLimitExceeded` |
+| Too many Assignees (users or users in teams)          | `400 Bad Request` |     `BulkOperationLimitExceeded` |
 | Not all Tasks in the same Workspace                   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |    `WorkspaceMembershipRequired` |
 | Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceArchived` |
@@ -426,3 +426,99 @@ Content-Type: application/json
 
 Refer to the error code documentation on the [Edit file request endpoint](FileRequest#edit-a-file-request)
 for individual field error codes.
+
+## Bulk delete Tasks
+
+Limited to deleting 500 Tasks at once. If any Tasks are failed to be deleted a status of `Completed with Errors` will be returned.
+
+The Tasks to be updated are supplied in the `links` collection.
+
+### Example
+
+```http
+POST /tasks/workspace/123/bulk-delete HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+```json
+{
+  "links": [
+    {
+      "rel": "task",
+      "href": "..."
+    },
+    {
+      "rel": "task",
+      "href": "..."
+    }
+  ]
+}
+```
+
+### Success Response
+
+The server response with a 202 Accepted, and provides a `Location` header with the URI of the progress endpoint for that operation. Values
+for the `processingStatus` are `InProgress`, `Complete`, and `CompleteWithErrors`.
+
+```http
+HTTP/1.1 202 Accepted
+Location: /tasks/bulk-delete/1410ae96-858d-11eb-8dcd-0242ac130003
+```
+
+```json
+{
+  "processingStatus": "Complete"
+}
+```
+
+If there are errors during the process the response will list the errors:
+
+```json
+{
+  "processingStatus": "CompleteWithErrors",
+  "errors": [
+    {
+      "link": 
+      { 
+        "rel": "task", 
+        "href": "..." 
+      },
+      "errorCode": "InsufficientPermissions",
+      "errorMessage": "User does not have permission to delete Task."
+    }
+  ]
+}
+```
+
+### Possible errors
+
+| **Case**              | **Error Code**            |
+|:----------------------|:--------------------------|
+| Any permission errors | `InsufficientPermissions` |
+
+### Error Response
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+```
+
+```json
+{
+  "errorCode": "BulkOperationDeleteTaskInvalid",
+  "errorMessages": [
+    "One or more of the Task links was invalid."
+  ]
+}
+```
+
+### Error Responses
+| **Case**                              | **Response Code** | **Error Code**                   |
+|:--------------------------------------|:------------------|:---------------------------------|
+| Invalid Task link                     | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |
+| Too many Tasks                        | `400 Bad Request` | `BulkOperationLimitExceeded`     |
+| Not all Tasks in the same Workspace   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
+| User is not a Member of the Workspace | `403 Forbidden`   | `WorkspaceMembershipRequired`    |
+| Workspace is archived                 | `403 Forbidden`   | `WorkspaceArchived`              |
+| Workspace is locked                   | `403 Forbidden`   | `WorkspaceLocked`                |
+| Workspace is deleted                  | `404 Not Found`   | `WorkspaceDeleted`               |
