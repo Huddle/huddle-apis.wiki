@@ -1,10 +1,10 @@
 # Summary
 
-| **Operation**                           | **Location**                                                                             |
-|:----------------------------------------|------------------------------------------------------------------------------------------|
-| [Bulk create Tasks](#bulk-create-tasks) | Advertised on [retrieving all Tasks](FileRequest#link-relations-2) with rel `bulk-create`|
-| [Bulk edit Tasks](#bulk-edit-tasks)     | Advertised on [retrieving all Tasks](FileRequest#link-relations-2) with rel `bulk-edit`  |
-| [Bulk delete Tasks](#bulk-delete-tasks) | Advertised on [retrieving all Tasks](FileRequest#link-relations-2) with rel `bulk-delete`|  
+| **Operation**                           |
+|:----------------------------------------|
+| [Bulk create Tasks](#bulk-create-tasks) |
+| [Bulk edit Tasks](#bulk-edit-tasks)     |
+| [Bulk delete Tasks](#bulk-delete-tasks) |
 
 
 # Operations

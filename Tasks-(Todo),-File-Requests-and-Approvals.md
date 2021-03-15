@@ -165,18 +165,19 @@ Use these links to navigate between pages.
 
 ### Link relations
 
-| **Name**  | **Description**                                                                                | **Methods** |
-| :-------- | :--------------------------------------------------------------------------------------------- | :---------- |
-| `self`    | The URI of the Task collection.                                                                | `GET`       |
-| `parent`  | The URI of the [Workspace](Workspace).                                                         | `GET`       |
-| `stats`   | The URI of the [Workspace stats](#retrieve-workspace-task-stats), using the specified filters. | `GET`       |
-| `current` | The URI of the current page, using the specified sort order and filters.                       | `GET`       |
-| `first`   | The URI of the first page, using the specified sort order and filters.                         | `GET`       |
-| `next`    | The URI of the next page, using the specified sort order and filters.                          | `GET`       |
-| `prev`    | The URI of the previous page, using the specified sort order and filters.                      | `GET`       |
-| `create`  | The URI to create Tasks.                                                                       | `POST`      |
-| `custom-fields` | The URI to workspace custom fields.                                                      | `GET`       |
-| `audit-trail` | The URI to workspace audits.                                                               | `GET`       |
+| **Name**        | **Description**                                                                                | **Methods** |
+| :---------------| :----------------------------------------------------------------------------------------------| :---------- |
+| `self`          | The URI of the Task collection.                                                                | `GET`       |
+| `parent`        | The URI of the [Workspace](Workspace).                                                         | `GET`       |
+| `stats`         | The URI of the [Workspace stats](#retrieve-workspace-task-stats), using the specified filters. | `GET`       |
+| `current`       | The URI of the current page, using the specified sort order and filters.                       | `GET`       |
+| `first`         | The URI of the first page, using the specified sort order and filters.                         | `GET`       |
+| `next`          | The URI of the next page, using the specified sort order and filters.                          | `GET`       |
+| `prev`          | The URI of the previous page, using the specified sort order and filters.                      | `GET`       |
+| `create`        | The URI to create Tasks.                                                                       | `POST`      |
+| `custom-fields` | The URI to workspace custom fields.                                                            | `GET`       |
+| `audit-trail`   | The URI to workspace audits.                                                                   | `GET`       |
+| `bulk-delete`   | The URI to bulk delete Tasks                                                                   | `POST`      |
 
 
 ### Example
