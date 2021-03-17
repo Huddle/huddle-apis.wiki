@@ -493,9 +493,10 @@ If there are errors during the process the response will list the errors:
 
 ### Possible errors
 
-| **Case**              | **Error Code**            |
-|:----------------------|:--------------------------|
-| Any permission errors | `InsufficientPermissions` |
+| **Case**                            | **Error Code**                   |
+|:------------------------------------|:---------------------------------|
+| Any permission errors               | `InsufficientPermissions`        |
+| Not all Tasks in the same Workspace | `BulkOperationWorkspacesInvalid` |
 
 ### Error Response
 ```http
@@ -517,7 +518,6 @@ Content-Type: application/json
 |:--------------------------------------|:------------------|:---------------------------------|
 | Invalid Task link                     | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |
 | Too many Tasks                        | `400 Bad Request` | `BulkOperationLimitExceeded`     |
-| Not all Tasks in the same Workspace   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
 | User is not a Member of the Workspace | `403 Forbidden`   | `WorkspaceMembershipRequired`    |
 | Workspace is archived                 | `403 Forbidden`   | `WorkspaceArchived`              |
 | Workspace is locked                   | `403 Forbidden`   | `WorkspaceLocked`                |
