@@ -517,6 +517,8 @@ Content-Type: application/json
 | **Case**                              | **Response Code** | **Error Code**                   |
 |:--------------------------------------|:------------------|:---------------------------------|
 | Invalid Task link                     | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |
+| One ore more Tasks does not exist     | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |
+| No Tasks supplied                     | `400 Bad Request` | `NoTasksSupplied`                |
 | Too many Tasks                        | `400 Bad Request` | `BulkOperationLimitExceeded`     |
 | User is not a Member of the Workspace | `403 Forbidden`   | `WorkspaceMembershipRequired`    |
 | Workspace is archived                 | `403 Forbidden`   | `WorkspaceArchived`              |
