@@ -941,8 +941,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "title": "Updated Task Title",
     "description": "Updated Description",
     "status": "InProgress",
-    "plannedStartDate": "2020-06-18",
-    "dueDate": "2020-06-19",
+    "plannedStartDate": { newValue: "2020-06-18" },
+    "dueDate": { newValue: "2020-06-19" },
     "destinationFolderId": "823823",
     "assignmentsToAdd" : [
         { "rel": "assignee", "href": "..." },
@@ -986,6 +986,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | `destinationFolderId` | `FileRequest` |
 | `updateCustomFields`  | `Todo`        |
 
+#### Date Update Behaviour
+
+| **newValue**                 | **Result**            |
+|:-----------------------------|:----------------------|
+| `{ newValue: "2020-06-18" }` | `Date updated`        |
+| `{ newValue: "null" }`       | `Date updated to null`|
+| `null`                       | `no change to date`   |
+| `no property in payload`     | `no change to date`   |
 
 #### Response
 
@@ -1049,6 +1057,6 @@ Content-Type: application/json
 | Assignee with specified ID does not exist                                                                                  | `404 Not Found`   |
 | Attachment with specified ID does not exist                                                                                | `404 Not Found`   |
 | Task with specified ID does not exist                                                                                      | `404 Not Found`   |
-| Custom field with specfied ID either doesn't exist, is not enabled, has invalid workspace or specified value is not active | `400 Bad Request` |
+| Custom field with specified ID either doesn't exist, is not enabled, has invalid workspace or specified value is not active | `400 Bad Request` |
 | Task title, description, status or due date are missing or invalid                                                         | `400 Bad Request` |
 | A Task Type specific property was specified but the Task was not of that type                                              | `400 Bad Request` |
