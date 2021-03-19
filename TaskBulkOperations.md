@@ -496,7 +496,6 @@ If there are errors during the process the response will list the errors:
 | **Case**                            | **Error Code**                   |
 |:------------------------------------|:---------------------------------|
 | Any permission errors               | `InsufficientPermissions`        |
-| Not all Tasks in the same Workspace | `BulkOperationWorkspacesInvalid` |
 
 ### Error Response
 ```http
@@ -518,6 +517,8 @@ Content-Type: application/json
 |:--------------------------------------|:------------------|:---------------------------------|
 | Invalid Task link                     | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |
 | One ore more Tasks does not exist     | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |
+| Not all Tasks in the same Workspace   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
+| Not all Tasks are of the same type    | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |
 | No Tasks supplied                     | `400 Bad Request` | `NoTasksSupplied`                |
 | Too many Tasks                        | `400 Bad Request` | `BulkOperationLimitExceeded`     |
 | User is not a Member of the Workspace | `403 Forbidden`   | `WorkspaceMembershipRequired`    |
