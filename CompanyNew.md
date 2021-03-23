@@ -618,6 +618,7 @@ Example response:
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+Content-Location: /companies/123/settings
 ```
 ```json
 {
