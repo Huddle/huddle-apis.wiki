@@ -516,7 +516,7 @@ Content-Type: application/json
 | **Case**                              | **Response Code** | **Error Code**                   |
 |:--------------------------------------|:------------------|:---------------------------------|
 | Invalid Task link                     | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |
-| One ore more Tasks does not exist     | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |
+| One or more Tasks does not exist      | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |
 | Not all Tasks in the same Workspace   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
 | Not all Tasks are of the same type    | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |
 | No Tasks supplied                     | `400 Bad Request` | `NoTasksSupplied`                |
