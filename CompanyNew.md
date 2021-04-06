@@ -594,7 +594,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Update Company Settings
 
-You can update the company settings by first [getting the current settings](CompanyNew#Retrieve-Company-Settings) so that the current state can be known. Then use the following company settings URL to update them.
+To update company settings first [get the editable settings](CompanyNew#Retrieve-Editable-Company-Settings) to show which company settings can be updated . Then to update them, make a call to the update company settings endpoint.
 
 ### Example
 
@@ -607,9 +607,15 @@ Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
-  "loginLogoutReportIsEnabled": true,
-  "mobilePinIsEnabled ": true,
-  "workspaceInvitationInternalOnlyEnabled": true
+    "mobilePin": {
+        "enabled" : true
+    },
+    "loginLogoutReport": {
+        "enabled" : false
+    },
+    "workspaceInvitationInternalOnly" : {
+        "enabled" : true
+    }
 }
 ```
 
