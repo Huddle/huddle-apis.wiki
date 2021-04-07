@@ -570,11 +570,12 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-| **Name** | **Description**    | **Methods** | **Optional** | **Default** |
-|:---------|:-------------------|:------------|:-------------|:------------|
-| `page`   | Page that you are requesting | GET         | Yes          | 1           |
-| `q`      | Query with which to filter results. Space delimited query terms will return results that match all terms on name. Multiple terms constitute a phrase. Comma delimited phrases will match across any phrases. | GET         | Yes          |             |
-| `sort`   | Sorting. Can either be in the form of fieldname (case-insensitive), or `fieldname:asc`/`fieldname:desc`. If direction is omitted, direction will be asc. Can sort on `name` and `membercount`. | GET         | Yes          | `name:asc`    |
+| **Parameter** | **Description**    | **Default** |
+|:--------------|:-------------------|:------------|
+| `pagesize`    | The maximum number of elements to return, between 1 - 100. | 20           |
+| `q`           | Query with which to filter results. Space delimited query terms will return results that match all terms on name. Multiple terms constitute a phrase. Comma delimited phrases will match across any phrases. |             |
+| `sort`        | Sorting. Can either be in the form of fieldname (case-insensitive), or `fieldname:asc`/`fieldname:desc`. If direction is omitted, direction will be asc. Can sort on `name` and `membercount`. | `name:asc`    |
+| `skip`       | The number of elements to skip. | 0          |
 
 ### Response Properties
 
