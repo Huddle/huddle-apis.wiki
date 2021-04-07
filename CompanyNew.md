@@ -13,6 +13,7 @@ The Membership Companies API is a representation of companies within Huddle.
 | [Add company managers](CompanyNew#Add-Company-managers)                             |
 | [Remove company managers](CompanyNew#Remove-Company-managers)                       |
 | [Bulk remove members](CompanyNew#Bulk-Remove-Members)                               |
+| [Retrieve all workspaces in a Company](CompanyNew#Retrieve-company-workspaces)      |
 | [Retrieve Company Settings](CompanyNew#Retrieve-Company-Settings)                   |
 | [Retrieve Editable Company Settings](CompanyNew#Retrieve-Editable-Company-Settings) |
 | [Update Company Settings](CompanyNew#Update-Company-Settings)                       |
@@ -488,6 +489,122 @@ HTTP/1.1 204 No Content
 | Company does not exist          | 404 Not Found    |
 | Member does not exist           | 400 Bad Request  |
 | Member is not in that company   | 400 Bad Request  |
+
+## Retrieve Company Workspaces
+
+You can GET the Workspaces for a given Company and it will display the first page of Workspaces for that Company.
+
+### Example
+
+Example request for retrieving company workspaces for Company with ID 123:
+
+```http
+GET /companies/123/workspaces HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Example response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+    "links" : [{ "rel" : "self", "href" : "..." }],
+    "workspaces" : [
+    {
+      "links" : [
+        { "rel" : "self", "href" : "..." },
+        { "rel" : "company", "href" : "..." },
+        { "rel" : "teams", "href" : "..."}
+      ],
+      "name" : "My Important Workspace",
+      "archived" : false,
+      "locked" : false,
+      "managers": [
+        {
+          "links": [
+            { "rel": "self", "href": "..."},
+            { "rel": "avatar", "href": "..."}
+          ],
+          "displayName": "Andy McLoughlin"
+        }],
+      "createdDate" : "2014-07-04T14:13:57.447Z",
+      "memberCount" : 42
+    },
+    {
+      "links" : [
+        { "rel" : "self", "href" : "..." },
+        { "rel" : "company", "href" : "..." },
+        { "rel" : "teams", "href" : "..."}
+      ],
+      "name" : "My Secret Workspace",
+      "archived" : false,
+      "locked" : true,
+      "managers": [
+        {
+          "links": [
+            { "rel": "self", "href": "..." },
+            { "rel": "avatar", "href": "..."}
+          ],
+          "displayName": "Andy McLoughlin"
+        }],
+      "createdDate" : "2014-07-04T13:54:16.617Z",
+      "memberCount" : 17
+    }],
+    "filteredWorkspaces": 2,
+    "totalWorkspaces": 2
+  }
+```
+
+### Filters
+Query string parameters are used to filter the company workspaces. Returns empty list of workspaces if no workspaces were found that match your query.
+
+Request with parameters:
+```http
+GET /companies/123/workspaces?page=1&q=workspace 1, workspace 2&sort=name:desc HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+| **Name** | **Description**    | **Methods** | **Optional** | **Default** |
+|:---------|:-------------------|:------------|:-------------|:------------|
+| `page`   | Page that you are requesting | GET         | Yes          | 1           |
+| `q`      | Query with which to filter results. Space delimited query terms will return results that match all terms on name. Multiple terms constitute a phrase. Comma delimited phrases will match across any phrases. | GET         | Yes          |             |
+| `sort`   | Sorting. Can either be in the form of fieldname (case-insensitive), or `fieldname:asc`/`fieldname:desc`. If direction is omitted, direction will be asc. Can sort on `name` and `membercount`. | GET         | Yes          | `name:asc`    |
+
+### Response Properties
+
+| **Name**                               | **Description**                                                                                      |
+| :--------------------------------------| :--------------------------------------------------------------------------------------------------- |
+| `workspaces`                           | Set of workspaces that belongs to the supplied company.                                              |
+| `filteredWorkspaces`                   | Number of workspaces filtered out by the query                                                       |
+| `totalWorkspaces`                      | Number of workspaces under the given company                                                         |
+
+
+### Response Link relations
+
+| **Name**        | **Description**                                      | **Methods** |
+| :-------------- | :--------------------------------------------------- | :---------- |
+| self            | The URI of the Company Workspaces.                   | GET         |
+| first           | The URI to move to the first page.                   | GET         |
+| previous        | The URI to move to the previous page.                | GET         |
+| next            | The URI to move to the next page.                    | GET         |
+
+### Other Responses
+
+| Case                                                                        | Response         |
+| :-------------------------------------------------------------------------- | :--------------- |
+| Invalid authorization token                                                 | 401 Unauthorized |
+| Actor does not have company manager permissions                             | 403 Forbidden    |
+| Company does not exist                                                      | 404 Not Found    |
+| Requested page does not exists (greater than last page)                     | 404 Not Found    |
+| Requested page is invalid (less than 1)                                     | 400 Bad Request  |
+| Specified fieldName for sort does not exist or is not available for sorting | 400 Bad Request  |
+| Sort order is not `:asc` or `:desc`                                         | 400 Bad Request  |
 
 ## Retrieve Company Settings
 
