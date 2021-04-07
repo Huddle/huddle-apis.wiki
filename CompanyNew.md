@@ -565,7 +565,7 @@ Query string parameters are used to filter the company workspaces. Returns empty
 
 Request with parameters:
 ```http
-GET /companies/123/workspaces?page=1&q=workspace 1, workspace 2&sort=name:desc HTTP/1.1
+GET /companies/123/workspaces?pagesize=20&skip=0&q=workspace 1, workspace 2&sort=name:desc HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
