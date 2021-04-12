@@ -697,7 +697,13 @@ Content-Type: application/vnd.huddle.data+json
     },
     "workspaceInvitationInternalOnly" : {
         "enabled" : true
+    },
+     "links": [
+    {
+      "rel": "self",
+      "href": { "rel": "self", "href": "..." },
     }
+  ]
 }
 ```
 
