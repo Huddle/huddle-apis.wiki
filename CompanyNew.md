@@ -699,10 +699,7 @@ Content-Type: application/vnd.huddle.data+json
         "enabled" : true
     },
      "links": [
-    {
-      "rel": "self",
-      "href": { "rel": "self", "href": "..." },
-    }
+         { "rel": "self", "href": "..." }
   ]
 }
 ```
