@@ -941,8 +941,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     "title": "Updated Task Title",
     "description": "Updated Description",
     "status": "InProgress",
-    "plannedStartDate": { newValue: "2020-06-18" },
-    "dueDate": { newValue: "2020-06-19" },
+    "plannedStartDate": { "newValue": "2020-06-18" },
+    "dueDate": { "newValue": "2020-06-19" },
     "destinationFolderId": "823823",
     "assignmentsToAdd" : [
         { "rel": "assignee", "href": "..." },
@@ -990,8 +990,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 | **newValue**                 | **Result**            |
 |:-----------------------------|:----------------------|
-| `{ newValue: "2020-06-18" }` | `Date updated`        |
-| `{ newValue: "null" }`       | `Date updated to null`|
+| `{ "newValue": "2020-06-18" }` | `Date updated`        |
+| `{ newValue: null }`       | `Date updated to null`|
 | `null`                       | `no change to date`   |
 | `no property in payload`     | `no change to date`   |
 
