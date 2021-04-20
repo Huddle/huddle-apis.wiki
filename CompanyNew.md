@@ -46,6 +46,7 @@ Content-Type: application/vnd.huddle.data+json
 {
   "links": [
     { "rel": "self", "href": "..." },
+    { "rel": "alternate", "href": "..." },
     { "rel": "managers", "href": "..." },
     { "rel": "bulk-delete", "href": "..." },
     { "rel": "add-managers", "href": "..."},
@@ -113,6 +114,7 @@ Content-Type: application/vnd.huddle.data+json
     {
       "links": [
         { "rel": "self", "href": "..." },
+        { "rel": "alternate", "href": "..." },
         { "rel": "managers", "href": "..." },
         { "rel": "bulk-delete", "href": "..." },
         { "rel": "add-managers", "href": "..." },
