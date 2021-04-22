@@ -114,7 +114,7 @@ There is experimental support for SAML federation metadata available at https://
 | Issuer Name | https://login.huddle.net               |
 | Consumer URL | https://login.huddle.net/saml/browser-sso |
 | IDP-initiated URL | https://login.huddle.net/saml/idp-initiated-sso |
-| Public key  | https://login.huddle.net/keys/huddle-saml.v1.cer |
+| Public key  | https://login.huddle.net/keys/saml-sha1.huddle.uklive.cer |
 
 ### my.huddle.com website (FEDRamp approved instance) ###
 | MetadataURI | https://login.huddle.com/saml/metadata |
@@ -122,13 +122,13 @@ There is experimental support for SAML federation metadata available at https://
 | Issuer Name | https://login.huddle.com               |
 | Consumer URL | https://login.huddle.com/saml/browser-sso |
 | IDP-initiated URL | https://login.huddle.com/saml/idp-initiated-sso |
-| Public key  | https://login.huddle.com/keys/saml.huddle.uslive.cer |
+| Public key  | https://login.huddle.com/keys/saml-sha1.huddle.uslive.cer |
 
 Huddle require SAML partners to send a single signed assertion containing an email claim.
 
 Assertions **must** be sent in response to an AuthN request, and the _InResponseTo_ attribute must be unique.
 
-Our public key can be downloaded in binary-encoded CER format from https://login.huddle.net/keys/huddle-saml.v1.cer
+Public key material for encrypting SAML assertions can be downloaded in binary-encoded CER format using the links provided above.
 
 SP-Initiated assertions must be sent to the _consumer URL_ defined above.
 IDP-Initiated assertions must be sent to the _IDP-Initiated URL_ defined above.
