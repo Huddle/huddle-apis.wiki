@@ -212,6 +212,6 @@ SAMLResponse=<SAML_ASSERTION>&RelayState=<DESTINATION_URL>
 
 ## XML Encryption ##
 Huddle supports XML Encryption on top of SAML 2.0. We only support fully encrypted assertion. We don't support selective encryption on specific fields.
-The public key certificate that needs to be used is the one specified in the [SAML configuration reference section](SingleSignIn#SAML_configuration_reference).
+The public key certificate that needs to be used is the one specified in the [SAML configuration reference section](SingleSignIn#saml-configuration-reference).
 
 Please refer to your Identity Provider software documentation for specific instructions on how to setup XML Encryption.
