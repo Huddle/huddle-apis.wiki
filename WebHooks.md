@@ -31,7 +31,7 @@ Notifications are POST requests, with content that will vary according to the ta
 The system may take actions depending on the response received from a notification:
 
 - **Success code (200-299):** should be returned in the usual case, and will result in no specific action being taken.
-- **`429 Too Many Requests`** responses will be respected, but the system will also proactively attempt to stay within the value given to it via the `WebHook-Allowed-Rate` header. A `Retry-After` header included in the response will be respected. Also, if a `WebHook-Allowed-Rate` header is included in the 429 response, this rate will be respected going forwards.
+- **`429 Too Many Requests`** responses will be respected, but the system will also proactively attempt to respect a `WebHook-Allowed-Rate` header in the validation response. A `Retry-After` header included in the response will be respected. Also, if a `WebHook-Allowed-Rate` header is included in the 429 response, this rate will be respected going forwards.
 - **Other non-success codes, or no response**: The system will retry a certain number of times, before giving up and disabling the subscription so that no further notification attempts are made. Disabled subscriptions can be re-enabled by recreating them. NB: this scenario includes redirect codes (300-399) - webhook notifications will not redirect.
 
 ## Subscription Creation - File Added to Folder
@@ -44,8 +44,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ..other headers omitted for brevity..
 
 {
-  ìdeliveryTargetî: ìhttps://api.example.com/your/deliverytarget/î,
-  ìdeliveryTargetSecretî: ìBasic 4398hfubf54:dkcjbwekfjî
+  ‚ÄúdeliveryTarget‚Äù: ‚Äúhttps://api.example.com/your/deliverytarget/‚Äù,
+  ‚ÄúdeliveryTargetSecret‚Äù: ‚ÄúBasic 4398hfubf54:dkcjbwekfj‚Äù
 }
 ```
 
@@ -78,8 +78,8 @@ POST /your/deliverytarget/ HTTP/1.1
 
 {
     link: {
-        rel: ìFolder.FileAddedî,
-        href: ìhttps://api.huddle.net/files/folders/1234/files/documents/5678î
+        rel: ‚ÄúFolder.FileAdded‚Äù,
+        href: ‚Äúhttps://api.huddle.net/files/folders/1234/files/documents/5678‚Äù
     }
 }
 ```
