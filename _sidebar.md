@@ -109,6 +109,7 @@
   - [Logout](Logout)
   - [Impersonation](Impersonation)
   - [Administration](Administration)
+  - [WebHooks](WebHooks)
 - [Classic](Classic)
   - [Registration](Registration)
   - [Invitations](Invitations)
