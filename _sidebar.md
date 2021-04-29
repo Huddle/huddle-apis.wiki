@@ -110,7 +110,8 @@
   - [Impersonation](Impersonation)
   - [Administration](Administration)
   - [WebHooks](WebHooks)
-- [Classic](Classic)
+
+<details><summary><a href="Classic">Classic</a></summary>
   - [Registration](Registration)
   - [Invitations](Invitations)
   - [Membership](Membership)
@@ -121,3 +122,4 @@
   - [Workspaces](WorkspacesRetired)
   - [News](News)
   - [Quotas](Quotas)
+</details>
