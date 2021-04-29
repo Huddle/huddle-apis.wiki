@@ -112,6 +112,7 @@
   - [WebHooks](WebHooks)
 
 <details><summary><a href="Classic">Classic</a></summary>
+
   - [Registration](Registration)
   - [Invitations](Invitations)
   - [Membership](Membership)
