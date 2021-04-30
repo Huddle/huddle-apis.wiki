@@ -63,7 +63,7 @@ Location: https://webhooks.huddle.net/subscriptions/1234
 ```
 
 Other possible response codes include:
-- 200: an identical but disabled subscription was found and re-enabled. A `Location` header will be included.
+- 204: an identical but disabled subscription was found and re-enabled. A `Location` header will be included.
 - 400: The request content was invalid or delivery target validation failed (see above).
 - 401: No authentication information was provided.
 - 403: The authenticated user does not have read access to the requested folder.
