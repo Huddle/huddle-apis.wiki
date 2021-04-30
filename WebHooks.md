@@ -8,7 +8,7 @@ Huddle offers facility for HTTP callbacks via a WebHooks mechanism. The specific
 
 To make use of our webhooks functionality you will need to provide an HTTP endpoint to receive notifications - hereafter referred to as the delivery target. There follow some important notes regarding delivery target behaviour.
 
-#### Abuse Protection
+#### Delivery target validation
 
 As an abuse protection measure, during the subscription creation process (detailed below) an `OPTIONS` request will be sent to the delivery target, with `WebHook-Request-Origin` and `WebHook-Request-Rate` headers, like this:  
 
