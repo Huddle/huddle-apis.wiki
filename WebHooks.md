@@ -72,7 +72,7 @@ The response in the default success scenario will be `201 Created`:
 
 ```
 HTTP/1.1 201 Created
-Location: https://webhooks.huddle.net/subscriptions/1234
+Location: https://api.huddle.net/webhooks/subscriptions/1234
 ```
 
 Other possible response codes include:
