@@ -45,7 +45,7 @@ The system may take actions depending on the response received from a notificati
 
 - **Success code (200-299):** should be returned in the usual case, and will result in no specific action being taken.
 - **`429 Too Many Requests`** responses will be respected, but the system will also proactively attempt to respect a `WebHook-Allowed-Rate` header in the validation response. A `Retry-After` header included in the response will be respected. Also, if a `WebHook-Allowed-Rate` header is included in the 429 response, this rate will be respected going forwards.
-- **Other non-success codes**: The system will retry a certain number of times, before giving up and disabling the subscription so that no further notification attempts are made. Disabled subscriptions can be re-enabled by recreating them. NB: this scenario includes redirect codes (300-399) - webhook notifications will not redirect.
+- **Other non-success codes**: The system will retry a certain number of times, before giving up and disabling the subscription so that no further notification attempts are made. Disabled subscriptions can be re-enabled by recreating them. NB: this scenario includes redirect codes (300-399) - webhook notifications will not follow redirections.
 
 ## Subscription Creation - File Added to Folder
 
