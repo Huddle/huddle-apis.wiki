@@ -25,7 +25,7 @@ WebHook-Request-Rate: 100
 ..other headers omitted for brevity..
 ``` 
  
-For the subscription to be successfully created, the delivery target must respond with a success response (i.e. with status code 200-299) that contains a `WebHook-Allowed-Origin` header matching the requested origin (which will be `webhooks.huddle.net` or `webhooks.huddle.com`) or an asterisk (that indicates that webhook requests from any origin are permitted). Also, a `WebHook-Allowed-Rate` must be included, either confirming the requested rate (in notifications per minute) or specifying a different value. For example:
+For the subscription to be successfully created, the delivery target must respond with a success response (i.e. with status code 200-299) that contains a `WebHook-Allowed-Origin` header matching the requested origin (which will be `webhooks.huddle.net` or `webhooks.huddle.com`) or an asterisk (that indicates that webhook requests from any origin are permitted). Also, a `WebHook-Allowed-Rate` header must be included, either confirming the requested rate (in notifications per minute) or specifying a different value. For example:
 
 ```
 HTTP/1.1 200 OK
