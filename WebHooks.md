@@ -25,7 +25,7 @@ WebHook-Request-Rate: 100
 ..other headers omitted for brevity..
 ``` 
  
-For the subscription to be successfully created, the delivery target must respond with a success response (i.e. with status code 200-299) that contains a `WebHook-Allowed-Origin` header matching the requested origin (which will be `webhooks.huddle.net` or `webhooks.huddle.com`) or an asterisk (that indicates that webhook requests from any origin are permitted). Also, a `WebHook-Allowed-Rate` must be included, either confirming the requested rate (in notifications per minute) or sepecifying a different value. For example:
+For the subscription to be successfully created, the delivery target must respond with a success response (i.e. with status code 200-299) that contains a `WebHook-Allowed-Origin` header matching the requested origin (which will be `webhooks.huddle.net` or `webhooks.huddle.com`) or an asterisk (that indicates that webhook requests from any origin are permitted). Also, a `WebHook-Allowed-Rate` must be included, either confirming the requested rate (in notifications per minute) or specifying a different value. For example:
 
 ```
 HTTP/1.1 200 OK
@@ -76,12 +76,14 @@ Location: https://webhooks.huddle.net/subscriptions/1234
 ```
 
 Other possible response codes include:
-- 204: an identical but disabled subscription was found and re-enabled. A `Location` header will be included.
-- 400: The request content was invalid or delivery target validation failed (see above).
-- 401: No authentication information was provided.
-- 403: The authenticated user does not have read access to the requested folder.
-- 404: The requested folder does not exist.
-- 409: an identical active subscription already exists. A `Location` header will be included.
+| Response Code | Meaning |
+| ------------- | ------- |
+| 204 | an identical but disabled subscription was found and re-enabled. A `Location` header will be included. |
+| 400 | The request content was invalid or delivery target validation failed (see above). |
+| 401 | No authentication information was provided. |
+| 403 | The authenticated user does not have read access to the requested folder. |
+| 404 | The requested folder does not exist. |
+| 409 | an identical active subscription already exists. A `Location` header will be included. |
 
 Notifications for file added to folder events look like this:
 
@@ -113,6 +115,8 @@ The authenticated user must be the same as the user that created the subscriptio
 
 The response in the default success scenario will be `204 No Content`. Other possible response codes include:
 
-- 401: No authentication was provided.
-- 403: The subscription was not created by the authenticated user
-- 404: the subscription does not exist
+| Response Code | Meaning |
+| ------------- | ------- |
+| 401 | No authentication was provided |
+| 403 | The subscription was not created by the authenticated user |
+| 404 | The subscription does not exist |
