@@ -4,6 +4,12 @@
 
 Huddle offers facility for HTTP callbacks via a WebHooks mechanism. The specification that we adhere to can be found at [https://github.com/cloudevents/spec/blob/v1.0.1/http-webhook.md](https://github.com/cloudevents/spec/blob/v1.0.1/http-webhook.md).
 
+#### Contents
+
+* [Delivery Target Requirements](#Delivery-target-requirements)
+* [Subscription Creation - File Added to Folder](#Subscription-Creation---File-Added-to-Folder)
+* [Subscription Deletion](#Subscription-Deletion)
+
 ## Delivery Target Requirements
 
 To make use of our webhooks functionality you will need to provide an HTTP endpoint to receive notifications - hereafter referred to as the delivery target. There follow some important notes regarding delivery target behaviour.
@@ -13,14 +19,21 @@ To make use of our webhooks functionality you will need to provide an HTTP endpo
 As an abuse protection measure, during the subscription creation process (detailed below) an `OPTIONS` request will be sent to the delivery target, with `WebHook-Request-Origin` and `WebHook-Request-Rate` headers, like this:  
 
 ```
-OPTIONS /your/delivery-target/ HTTP/1.1
+OPTIONS /your-delivery-target/ HTTP/1.1
 WebHook-Request-Origin: webhooks.huddle.net
 WebHook-Request-Rate: 100
 ..other headers omitted for brevity..
 ``` 
  
-For the subscription to be successfully created, the delivery target must respond with a success response (i.e. with status code 200-299) that contains a `WebHook-Allowed-Origin` header matching the requested origin (which will be `webhooks.huddle.net` or `webhooks.huddle.com`) or an asterisk.
-Optionally, to specify a different maximum number of notifications to be received per minute, you can include the `WebHook-Allowed-Rate` header too.
+For the subscription to be successfully created, the delivery target must respond with a success response (i.e. with status code 200-299) that contains a `WebHook-Allowed-Origin` header matching the requested origin (which will be `webhooks.huddle.net` or `webhooks.huddle.com`) or an asterisk (that indicates that webhook requests from any origin are permitted). Also, a `WebHook-Allowed-Rate` must be included, either confirming the requested rate (in notifications per minute) or sepecifying a different value. For example:
+
+```
+HTTP/1.1 200 OK
+WebHook-Allowed-Origin: *
+WebHook-Allowed-Rate: 50
+Allow: POST
+..other headers omitted for brevity..
+```
 
 #### Notification request details
 
@@ -44,7 +57,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ..other headers omitted for brevity..
 
 {
-  “deliveryTarget”: “https://api.example.com/your/deliverytarget/”,
+  “deliveryTarget”: “https://api.example.com/your-delivery-target/”,
   “deliveryTargetSecret”: “Basic 4398hfubf54:dkcjbwekfj”
 }
 ```
@@ -73,7 +86,7 @@ Other possible response codes include:
 Notifications for file added to folder events look like this:
 
 ```
-POST /your/deliverytarget/ HTTP/1.1
+POST /your-delivery-target/ HTTP/1.1
 ..headers omitted for brevity..
 
 {
