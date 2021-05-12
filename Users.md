@@ -149,7 +149,7 @@ Other Responses:
 
 | **Name**                                     | **Response**     |
 |:-------------------------------------------- |:-----------------|
-| Email address can't be changed               | 400 Bad Request  |
+| Email address can't be changed               | 403 Forbidden    |
 | First name, last name, or Email not supplied | 400 Bad Request  |
 | Invalid authorization token                  | 401 Unauthorized |
 | Insufficient permissions to view User        | 403 Forbidden    |
