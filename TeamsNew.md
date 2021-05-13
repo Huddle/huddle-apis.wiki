@@ -403,7 +403,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses relat
 | **Case**                          | **Response**  |
 | :-------------------------------- | :------------ |
 | Actor has insufficient permission | 403 Forbidden |
-| Email address is not on allow list| 403 Forbidden |
+| Email address is not on allow list| 400 Bad Request |
 | Team does not exist               | 404 Not Found |
 | Users not provided or invalid     | 400 Bad Request |
 
