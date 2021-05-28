@@ -18,7 +18,8 @@ The Membership Workspaces API is a representation of a given Workspace within Hu
 | [Retrieve workspace user](WorkspaceNew#retrieve-workspace-user)                                        |
 | [Retrieving User Teams](#retrieving-user-teams)                                                        |
 | [Update Workspace User](#update-workspace-user)                                                        |
-| [Remove a user from a workspace](WorkspaceNew#Remove-a-user-from-a-workspace)                          |
+| [Remove a user from a workspace](WorkspaceNew#Remove-a-user-from-a-workspace)                 
+| [Bulk Invitations To Teams](Bulk-Invitations-To-Teams)                    |
 
 # Operations
 
