@@ -20,7 +20,7 @@ The request will invite each of the supplied email addresses into Huddle and all
 In the examples newuser@huddle.com has never used Huddle before and existinguser@huddle.com is a member of a company in Huddle.
 
 ```
-POST .../people/workspaces/123/invitations HTTP/1.1
+POST .../membership/workspaces/123/invitations HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml (or +json)
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -117,12 +117,12 @@ HTTP/1.1 202 Accepted
 }
 ```
 
-### Invalid/Non-Whitelisted Emails ###
+### Invalid/Non-Allowlisted Emails ###
 
 #### Request ####
 
 ```
-POST .../people/workspaces/123/invitations HTTP/1.1
+POST .../membership/workspaces/123/invitations HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml (or +json)
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -131,7 +131,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
   <link rel="parent" href="..."/>
   <emails>
     <email>invalid.email</email>
-    <email>nonwhitelisted@huddle.com</email>
+    <email>nonallowlisted@huddle.com</email>
     <email>inviter@huddle.com</email>
     <email>valid@huddle.com</email>
   </emails>
@@ -145,7 +145,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
     rel: "parent",
     href: "..."
   }],
-  "emails": [ "invalid.email", "nonwhitelisted@huddle.com", "inviter@huddle.com", "valid@huddle.com" ],
+  "emails": [ "invalid.email", "nonallowlisted@huddle.com", "inviter@huddle.com", "valid@huddle.com" ],
   "message": "Hello!",
   "isDefaultMessage": true,
 }
@@ -168,8 +168,8 @@ Content-Type: application/vnd.huddle.data+json
         <reason>Invalid</reason>
     </email>
     <email>
-        <value>nonwhitelisted@huddle.com</value>
-        <reason>NotInWhitelist</reason>
+        <value>nonallowlisted@huddle.com</value>
+        <reason>NotInAllowlist</reason>
     </email>
     <email>
         <value>inviter@huddle.com</value>
@@ -194,8 +194,8 @@ Content-Type: application/vnd.huddle.data+json
       "reason": "Invalid"
     },
     {
-      "value": "nonwhitelisted@huddle.com",
-      "reason": "NotInWhitelist"
+      "value": "nonallowlisted@huddle.com",
+      "reason": "NotInAllowlist"
     },
     {
       "value": "inviter@huddle.com",
@@ -212,7 +212,7 @@ Content-Type: application/vnd.huddle.data+json
 |Any of the Teams do not exist|400 Bad Request|
 |All of the teams are not within the workspace, which the invitations link was obtained from|400 Bad Request|
 |Any of the email addresses does not conform to RFC standards|400 Bad Request|
-|Any of the email addresses is not whitelisted|400 Bad Request|
+|Any of the email addresses is not allowlisted|400 Bad Request|
 |Actor invited themselves|400 Bad Request|
 |Message is over 2500 characters|400 Bad Request|
 |Invalid authorization token|401 Unauthorized|
