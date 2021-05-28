@@ -102,7 +102,6 @@
   - [Workspace](Workspace)
   - [Workspaces](Workspaces)
     - [Teams](Teams)
-    - [Bulk Invitations To Teams](BulkInvitationsToTeams)
   - [SamlPartners](SamlPartners)
     - [Emails](Emails)
     - [Hosts](Hosts)
@@ -115,6 +114,7 @@
 
   - [Registration](Registration)
   - [Invitations](Invitations)
+  - [Bulk Invitations To Teams](BulkInvitationsToTeams)
   - [Membership](Membership)
   - [Notifications (V1)](NotificationsV1)
   - [Task V2](Task)
