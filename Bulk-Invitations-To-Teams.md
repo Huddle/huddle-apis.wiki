@@ -21,7 +21,7 @@ In the examples newuser@huddle.com has never used Huddle before and existinguser
 
 ```
 POST .../membership/workspaces/123/invitations HTTP/1.1
-Content-Type: application/json)
+Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```
@@ -82,7 +82,7 @@ HTTP/1.1 202 Accepted
 
 ```
 POST .../membership/workspaces/123/invitations HTTP/1.1
-Content-Type: application/vnd.huddle.data+xml (or +json)
+Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```
