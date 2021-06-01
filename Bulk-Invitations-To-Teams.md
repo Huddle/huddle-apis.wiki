@@ -21,19 +21,8 @@ In the examples newuser@huddle.com has never used Huddle before and existinguser
 
 ```
 POST .../membership/workspaces/123/invitations HTTP/1.1
-Content-Type: application/vnd.huddle.data+xml (or +json)
+Content-Type: application/json)
 Authorization: Bearer frootymcnooty/vonbootycherooty
-```
-```
-<invitations>
-  <link rel="parent" href="..."/>
-  <emails>
-    <email>newuser@huddle.com</email>
-    <email>existinguser@huddle.com</email>
-  </emails>
-  <message>Hello!</message>
-  <isDefaultMessage>true</isDefaultMessage>
-</invitations>
 ```
 ```
 {
@@ -52,36 +41,6 @@ If successful the method returns a 202 Accepted. One invitation will be returned
 
 ```
 HTTP/1.1 202 Accepted
-```
-```
-<invitations>
-  <invitation>
-    <email>newuser@huddle.com</email>
-    <accepted>false</accepted>
-  </invitation>
-  <invitation>
-    <email>existinguser@huddle.com</email>
-    <accepted>true</accepted>
-    <member>
-      <links>
-        <link rel="self" href="..." />
-        <link rel="delete" href="..." />
-        <link rel="avatar" href="..." />
-        <link rel="profile" href="..." />
-        <link rel="summary" href="..." />
-        <link rel="companyManager" href="..." />
-      </links>
-      <firstName>Existing</firstName>
-      <lastName>User</lastName>
-      <displayName>Existing User</displayName>
-      <emailAddress>existinguser@huddle.com</emailAddress>
-      <role>Founder</role>
-      <internal>true</internal>
-      <companyManager>false</companyManager>
-      <lastLoginDate>2013-04-04T23:50:34</lastLoginDate>
-  </member>
-  </invitation>
-</invitations>
 ```
 ```
 {
@@ -127,19 +86,6 @@ Content-Type: application/vnd.huddle.data+xml (or +json)
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```
-<invitations>
-  <link rel="parent" href="..."/>
-  <emails>
-    <email>invalid.email</email>
-    <email>nonallowlisted@huddle.com</email>
-    <email>inviter@huddle.com</email>
-    <email>valid@huddle.com</email>
-  </emails>
-  <message>Hello!</message>
-  <isDefaultMessage>true</isDefaultMessage>
-</invitations>
-```
-```
 {
   links: [{
     rel: "parent",
@@ -156,27 +102,6 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 HTTP/1.1 400 Bad Request
 Content-Type: application/vnd.huddle.data+json
-```
-```
-<error>
-  <link
-    rel="companyManager"
-    href="..." />
-  <emails>
-    <email>
-        <value>invalid.email</value>
-        <reason>Invalid</reason>
-    </email>
-    <email>
-        <value>nonallowlisted@huddle.com</value>
-        <reason>NotInAllowlist</reason>
-    </email>
-    <email>
-        <value>inviter@huddle.com</value>
-        <reason>SelfInvited</reason>
-    </email>
-  </emails>
-</error>
 ```
 ```
 {
