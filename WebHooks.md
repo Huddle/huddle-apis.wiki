@@ -57,7 +57,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ..other headers omitted for brevity..
 
 {
-  “deliveryTarget”: “https://api.example.com/your-delivery-target/”,
+  “deliveryTargetUri”: “https://api.example.com/your-delivery-target/”,
   “deliveryTargetSecret”: “Basic 4398hfubf54:dkcjbwekfj”
 }
 ```
