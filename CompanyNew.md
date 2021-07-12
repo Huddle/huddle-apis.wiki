@@ -518,47 +518,27 @@ Content-Type: application/vnd.huddle.data+json
     "links" : [{ "rel" : "self", "href" : "..." }],
     "workspaces" : [
     {
-      "links" : [
-        { "rel" : "self", "href" : "..." },
-        { "rel" : "company", "href" : "..." },
-        { "rel" : "teams", "href" : "..."}
+      "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "parent", "href": "..." },
+        { "rel": "leave", "href": "..." },
+        { "rel": "teams", "href": "..." },
+        { "rel": "managers", "href": "..." }
       ],
-      "name" : "My Important Workspace",
-      "archived" : false,
-      "locked" : false,
-      "managers": [
-        {
-          "links": [
-            { "rel": "self", "href": "..."},
-            { "rel": "avatar", "href": "..."}
-          ],
-          "displayName": "Andy McLoughlin"
-        }],
-      "createdDate" : "2014-07-04T14:13:57.447Z",
-      "memberCount" : 42
+      "name": "My Important Workspace",
+      "createdDate": "2014-07-04T14:13:57.447Z"
     },
     {
-      "links" : [
-        { "rel" : "self", "href" : "..." },
-        { "rel" : "company", "href" : "..." },
-        { "rel" : "teams", "href" : "..."}
+      "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "parent", "href": "..." },
+        { "rel": "leave", "href": "..." },
+        { "rel": "teams", "href": "..." },
+        { "rel": "managers", "href": "..." }
       ],
-      "name" : "My Secret Workspace",
-      "archived" : false,
-      "locked" : true,
-      "managers": [
-        {
-          "links": [
-            { "rel": "self", "href": "..." },
-            { "rel": "avatar", "href": "..."}
-          ],
-          "displayName": "Andy McLoughlin"
-        }],
-      "createdDate" : "2014-07-04T13:54:16.617Z",
-      "memberCount" : 17
-    }],
-    "filteredWorkspaces": 2,
-    "totalWorkspaces": 2
+      "name": "My Important Workspace",
+      "createdDate": "2014-07-04T14:13:57.447Z"
+    }]
   }
 ```
 
@@ -567,7 +547,7 @@ Query string parameters are used to filter the company workspaces. Returns empty
 
 Request with parameters:
 ```http
-GET /companies/123/workspaces?pagesize=20&skip=0&q=workspace 1, workspace 2&sort=name:desc HTTP/1.1
+GET /companies/123/workspaces?q=technology&pagesize=20&skip=0 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -575,8 +555,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | **Parameter** | **Description**    | **Default** |
 |:--------------|:-------------------|:------------|
 | `pagesize`    | The maximum number of elements to return, between 1 - 100. | 20           |
+| `skip`        | The number of elements to skip. | 0      |
 | `q`           | Query with which to filter results. Space delimited query terms will return results that match all terms on name. Multiple terms constitute a phrase. Comma delimited phrases will match across any phrases. |             |
-| `sort`        | Sorting. Can either be in the form of fieldname (case-insensitive), or `fieldname:asc`/`fieldname:desc`. If direction is omitted, direction will be asc. Can sort on `name` and `membercount`. | `name:asc`    |
+| `sort`        | Sorting ascending or descending by workspace name.  | `asc`    |
 | `skip`       | The number of elements to skip. | 0          |
 
 ### Response Properties
@@ -584,8 +565,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | **Name**                               | **Description**                                                                                      |
 | :--------------------------------------| :--------------------------------------------------------------------------------------------------- |
 | `workspaces`                           | Set of workspaces that belongs to the supplied company.                                              |
-| `filteredWorkspaces`                   | Number of workspaces filtered out by the query                                                       |
-| `totalWorkspaces`                      | Number of workspaces under the given company                                                         |
 
 
 ### Response Link relations
