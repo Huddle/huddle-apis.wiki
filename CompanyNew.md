@@ -815,7 +815,7 @@ Content-Type: application/vnd.huddle.data+json
 {
     "links" : [{
       "rel" : "self",
-      "href" : "/companies/123/members"
+      "href" : "companies/123/members"
     },{
       "rel": "search",
       "href": "people/companies/123/members/search"
