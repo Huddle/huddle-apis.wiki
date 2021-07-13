@@ -18,6 +18,7 @@ The Membership Companies API is a representation of companies within Huddle.
 | [Retrieve Editable Company Settings](CompanyNew#Retrieve-Editable-Company-Settings) |
 | [Update Company Settings](CompanyNew#Update-Company-Settings)                       |
 | [Remove a member from a company](CompanyNew#Remove-a-member-from-a-company)         |
+| [GetCompanyMembers](CompanyNew#Get-Company-Members)                                 |
 
 # Operations
 
@@ -791,3 +792,144 @@ HTTP/1.1 204 No Content
 | Invalid authorization token             | 401 Unauthorized |
 | Actor is not an authorised user         | 403 Forbidden    |
 | Company does not exist                  | 404 Not Found    |
+
+## Get Company Members
+Gets members that belong to a company.
+
+### Example
+Example request for getting members that belong to company with ID 123:
+
+```http
+GET /companies/123/members HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+Example response:
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+    "links" : [{
+      "rel" : "self",
+      "href" : "/companies/123/members"
+    },{
+      "rel": "search",
+      "href": "people/companies/123/members/search"
+    }],
+    "members" : [{
+      "links" : [{
+        "rel" : "self",
+        "href" : "..."
+      }, {
+        "rel" : "edit",
+        "href" : "..."
+      }, {
+        "rel" : "delete",
+        "href" : "..."
+      }, {
+        "rel" : "company",
+        "href" : "..."
+      }, {
+        "rel" : "user",
+        "href" : "..."
+      }, {
+        "rel" : "avatar",
+        "href" : ...
+      }, {
+        "rel" : "profile",
+        "href" : ...
+      }],
+      "firstName" : "Andy",
+      "lastName" : "McLoughlin",
+      "displayName" : "Andy",
+      "emailAddress" : "andy@huddle.com",
+      "role" : "Founder",
+      "internal" : true,
+      "companyManager" : false,
+      "lastLoginDate" : "Tue, 14 Aug 2012 10:59:39 GMT"
+    },{
+      "links" : [{
+        "rel" : "self",
+        "href" : "..."
+      }, {
+        "rel" : "edit",
+        "href" : "..."
+      }, {
+        "rel" : "delete",
+        "href" : "..."
+      }, {
+        "rel" : "company",
+        "href" : "..."
+      }, {
+        "rel" : "user",
+        "href" : "..."
+      }, {
+        "rel" : "avatar",
+        "href" : ...
+      }, {
+        "rel" : "profile",
+        "href" : ...
+      }, {
+        "rel" : "companyManager",
+        "href" : ...
+      }],
+      "firstName" : "Ali",
+      "lastName" : "Mitchell",
+      "displayName" : "Ali",
+      "emailAddress" : "ali@huddle.com",
+      "role" : "Founder",
+      "internal" : true,
+      "companyManager" : true,
+      "lastLoginDate" : "Tue, 14 Aug 2012 10:59:39 GMT",
+    }],
+    "filteredMembers": 2,
+    "totalMembers": 2
+  }
+
+```
+
+## Parameters ##
+| **Name** | **Description** | **Methods** | **Optional** | **Default** |
+|:---------|:----------------|:------------|:-------------|:------------|
+| page     | Page that you are requesting | GET         | Yes          | 1           |
+| q        | Query with which to filter results. Space delimited query terms will return results that match all terms across first name, last name, display name, email address, email domain and role. Multiple terms constitute a phrase. Comma delimited phrases will match across any phrases. | GET         | Yes          |             |
+| sort     | Sorting. Can either be in the form of fieldName, or fieldName:asc/fieldName:desc. If direction is omitted, direction will be asc. Can sort on displayname or lastlogindate fields. | GET         | Yes          | displayname:asc |
+
+Request with parameter
+```
+GET /companies/123/members?page=1&q=ali mitchell,andy&sort=displayname:desc HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+## Link relations ##
+
+| **Name** | **Description** | **Methods** |
+|:---------|:----------------|:------------|
+| self     | The current URI of this member list. | GET         |
+| search   | Enpoint used to search members of the company | POST        |
+| next     | The URI of the next page of members, using sort order specified. | GET         |
+| prev     | The URI of the previous page of members, using sort order specified. | GET         |
+| first    | The URI of the first page of members, using sort order specified.  | GET         |
+| last     | The URI of the last page of members, using sort order specified. | GET         |
+
+The 'prev' link is not present on the first page of members.
+
+The 'next' link is not present on the last page of members.
+
+The 'last' and 'first' links are not present if there is only a single page.
+
+#### Other Responses ####
+
+|Case|Response|
+|:---|:-------|
+|Invalid authorization token|401 Unauthorized|
+|Actor does not have company manager permissions|403 Forbidden|
+|Requested page does not exist (greater than last page)|404 Not Found|
+|Requested page is invalid, less than 1|400 Bad Request|
+|Specified fieldName for sort does not exist or is not available for sorting|400 Bad Request|
+|Sort order is not :asc or :desc|400 Bad Request|
