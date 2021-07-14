@@ -17,8 +17,8 @@ The Membership Companies API is a representation of companies within Huddle.
 | [Retrieve Company Settings](CompanyNew#Retrieve-Company-Settings)                   |
 | [Retrieve Editable Company Settings](CompanyNew#Retrieve-Editable-Company-Settings) |
 | [Update Company Settings](CompanyNew#Update-Company-Settings)                       |
+| [Get Company Members](CompanyNew#Get-Company-Members)                               |
 | [Remove a member from a company](CompanyNew#Remove-a-member-from-a-company)         |
-| [Get Company Members](CompanyNew#Get-Company-Members)                                 |
 
 # Operations
 
@@ -768,31 +768,6 @@ Content-Location: /companies/123/settings
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
 
-## Remove a member from a company
-
-### Example
-
-Example request, asking to remove a member from a company:
-
-```http
-DELETE /companies/123/members/456 HTTP/1.1
-Authorization: Bearer frootymcnooty/vonbootycherooty
-```
-
-Example response:
-
-```http
-HTTP/1.1 204 No Content
-```
-
-### Other Responses
-
-| Case                                    | Response         |
-| :-------------------------------------- | :--------------- |
-| Invalid authorization token             | 401 Unauthorized |
-| Actor is not an authorised user         | 403 Forbidden    |
-| Company does not exist                  | 404 Not Found    |
-
 ## Get Company Members
 Gets members that belong to a company.
 
@@ -815,10 +790,10 @@ Content-Type: application/vnd.huddle.data+json
 {
     "links" : [{
       "rel" : "self",
-      "href" : "companies/123/members"
+      "href" : "..."
     },{
       "rel": "search",
-      "href": "people/companies/123/members/search"
+      "href": "..."
     }],
     "members" : [{
       "links" : [{
@@ -897,7 +872,7 @@ Content-Type: application/vnd.huddle.data+json
 |:---------|:----------------|:------------|:-------------|:------------|
 | page     | Page that you are requesting | GET         | Yes          | 1           |
 | q        | Query with which to filter results. Space delimited query terms will return results that match all terms across first name, last name, display name, email address, email domain and role. Multiple terms constitute a phrase. Comma delimited phrases will match across any phrases. | GET         | Yes          |             |
-| sort     | Sorting. Can either be in the form of fieldName, or fieldName:asc/fieldName:desc. If direction is omitted, direction will be asc. Can sort on displayname or lastlogindate fields. | GET         | Yes          | displayname:asc |
+| sort     | Sorting. Can either be in the form of ```fieldName```, or ```fieldName:asc/fieldName:desc```. If direction is omitted, direction will be ```asc```. Can sort on ```displayname``` or ```lastlogindate``` fields. | GET         | Yes          | ```displayname:asc``` |
 
 Request with parameter
 ```
@@ -933,3 +908,28 @@ The 'last' and 'first' links are not present if there is only a single page.
 |Requested page is invalid, less than 1|400 Bad Request|
 |Specified fieldName for sort does not exist or is not available for sorting|400 Bad Request|
 |Sort order is not :asc or :desc|400 Bad Request|
+
+## Remove a member from a company
+
+### Example
+
+Example request, asking to remove a member from a company:
+
+```http
+DELETE /companies/123/members/456 HTTP/1.1
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Example response:
+
+```http
+HTTP/1.1 204 No Content
+```
+
+### Other Responses
+
+| Case                                    | Response         |
+| :-------------------------------------- | :--------------- |
+| Invalid authorization token             | 401 Unauthorized |
+| Actor is not an authorised user         | 403 Forbidden    |
+| Company does not exist                  | 404 Not Found    |
