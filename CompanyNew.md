@@ -870,9 +870,12 @@ Content-Type: application/vnd.huddle.data+json
 ## Parameters ##
 | **Name** | **Description** | **Methods** | **Optional** | **Default** |
 |:---------|:----------------|:------------|:-------------|:------------|
-| page     | Page that you are requesting | GET         | Yes          | 1           |
-| q        | Query with which to filter results. Space delimited query terms will return results that match all terms across first name, last name, display name, email address, email domain and role. Multiple terms constitute a phrase. Comma delimited phrases will match across any phrases. | GET         | Yes          |             |
-| sort     | Sorting. Can either be in the form of ```fieldName```, or ```fieldName:asc/fieldName:desc```. If direction is omitted, direction will be ```asc```. Can sort on ```displayname``` or ```lastlogindate``` fields. | GET         | Yes          | ```displayname:asc``` |
+| page     | Page that you are requesting. | GET         | Yes          | 1           |
+| pagesize | Can be used in conjuction with ```page``` or with ```skip```. It can also be used on its own. | GET | Yes | If only ```page``` specified then default is 50. Otherwise it is 20. |
+| skip |Can be used in conjunction with ```pagesize``` or on its own. If used with ```page```, it will be ignored i.e. ```page``` will be used as the query parameter.| GET | Yes | 0 |
+| q        | Query with which to filter results. Space delimited query terms will return results that match all terms across the following field names: ```first name```, ```last name```, ```display name```, ```email address```, ```email domain``` and ```role```. | GET         | Yes          |             |
+| sort     | Sorting. Can either be in the form of ```fieldName```, or ```fieldName:asc/fieldName:desc```. If direction is omitted, direction will be ```asc```. Can sort on ```displayname``` or ```lastlogindate``` fields. <br><br>If the order field is included in the query parameters then sort should just specify the fieldname that is used when ordering.  | GET         | Yes          | ```displayname``` |
+|order | Can specify if want to order in ascending (```asc```) or descending (```desc```) order.  |GET |Yes | ```asc```|
 
 Request with parameter
 ```
@@ -890,13 +893,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | next     | The URI of the next page of members, using sort order specified. | GET         |
 | prev     | The URI of the previous page of members, using sort order specified. | GET         |
 | first    | The URI of the first page of members, using sort order specified.  | GET         |
-| last     | The URI of the last page of members, using sort order specified. | GET         |
 
-The 'prev' link is not present on the first page of members.
 
-The 'next' link is not present on the last page of members.
+The ```prev``` link is not present on the first page of members.
 
-The 'last' and 'first' links are not present if there is only a single page.
+The ```next``` link is not present on the last page of members.
 
 #### Other Responses ####
 
@@ -907,7 +908,8 @@ The 'last' and 'first' links are not present if there is only a single page.
 |Requested page does not exist (greater than last page)|404 Not Found|
 |Requested page is invalid, less than 1|400 Bad Request|
 |Specified fieldName for sort does not exist or is not available for sorting|400 Bad Request|
-|Sort order is not :asc or :desc|400 Bad Request|
+|Sort order is not ```asc``` or ```desc```|400 Bad Request|
+|page, pagesize and skip have all been specified | 400 Bad Request |
 
 ## Remove a member from a company
 
