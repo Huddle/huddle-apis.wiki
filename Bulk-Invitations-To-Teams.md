@@ -6,8 +6,6 @@ The Invitations API is a representation of Invitations to a Team within Huddle.
 
 ## Create Invitation(s) ##
 
-**Supports [What-If](WhatIfHeader)**
-
 To create Invitations, POST a collection of email addresses, a collection of Team links and a message.
 
 The response returns a collection of Invitations. If they are new members, then accepted will be false - indicating that an email has been sent to invite the person into Huddle. If they are an existing member of a company in Huddle, then accepted will be true - the person will be auto-added into the teams and a member summary for them is returned.
