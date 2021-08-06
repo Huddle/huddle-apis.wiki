@@ -871,7 +871,7 @@ Content-Type: application/vnd.huddle.data+json
 | **Name** | **Description** | **Methods** | **Optional** | **Default** |
 |:---------|:----------------|:------------|:-------------|:------------|
 | page     | Page that you are requesting. | GET         | Yes          | 1           |
-| pagesize | Can be used in conjuction with ```page``` or with ```skip```. It can also be used on its own. | GET | Yes | If ```page`` present as a query parameter then default is 50. Otherwise, when no ```pagesize``` specified, it is 20. |
+| pagesize | Can be used in conjuction with ```page``` or with ```skip```. It can also be used on its own. | GET | Yes | If ```page``` present as a query parameter then default is 50. Otherwise, when no ```pagesize``` specified, it is 20. |
 | skip |Can be used in conjunction with ```pagesize``` or on its own. If used with ```page```, it will be ignored i.e. ```page``` will be used as the query parameter.| GET | Yes | 0 |
 | q        | Query with which to filter results. Space delimited query terms will return results that match all terms across the following field names: ```first name```, ```last name```, ```display name```, ```email address```, ```email domain``` and ```role```. | GET         | Yes          |             |
 | sort     | Sorting. Can either be in the form of ```fieldName```, or ```fieldName:asc/fieldName:desc```. If direction is omitted, direction will be ```asc```. Can sort on ```displayname``` or ```lastlogindate``` fields. <br><br>If the order field is included in the query parameters then sort should just specify the fieldname that is used when ordering.  | GET         | Yes          | ```displayname``` |
