@@ -253,12 +253,15 @@ Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficie
 The Tasks to be updated are supplied in the `links` collection.
 
 This endpoint allows updating the details or assignments of all supplied tasks at once, by specifying the
-`updateDetails`, `addAssignees`, `removeAssignees` or `setAssignees` element. **Only one operation can be specified per request!**
+`updateDetails`, `addAssignees`, `removeAssignees`, `setAssignees`, `addAttachments`, `removeAttachments`, or `setAttachments` element. **Only one operation can be specified per request!**
 
-* `updateDetails`: Update all the specified tasks at once to have the same values supplied in the `updateDetails` element. Values that are not supplied will not be updated. The validation is the same as when [editing a file request](FileRequest#edit-a-file-request).
+* `updateDetails`: Update all the specified tasks at once to have the same values supplied in the `updateDetails` element. Values that are not supplied will not be updated. The validation is the same as when [editing a Todo](Tasks-(Todo),-File-Requests-and-Approvals#edit-a-file-request).
 * `addAssignees`: Add all assignments supplied in the `addAssignees` element to all specified tasks. If a user is already assigned to a task, the assignment remains unchanged. The validation is the same as when [adding assignees to a task](TaskAssignments#add-assignees-to-a-task).
 * `removeAssignees`: Remove the assignees supplied in the `removeAssignees` elemnt from all specified tasks, if they are assigned to the task.
 * `setAssignees`: Setting all specified tasks to have exactly the assignments supplied in the `setAssignees` element. This will add assignments if they don't already exist on the task and remove any assignments that are not contained in the `setAssignees` element. If the `setAssignees` collection is empty, all assignments will be removed. The validation is the same as when [adding assignees to a task](TaskAssignments#add-assignees-to-a-task).
+* `addAttachments`: Add all attachments supplied in the `addAttachments` element to all specified tasks. The validation is the same as when [attaching documents to a task](TaskAttachments#attach-documents-to-a-task).
+* `removeAttachments`: Remove the assignees supplied in the `removeAttachments` element from all specified tasks, if they are assigned to the task. The validation is the same as when [deleting attachments from a task](TaskAttachments#delete-an-attachment).
+* `setAttachments`: Setting all specified tasks to have exactly the attachments supplied in the `setAttachments` element. This will add attachments if they don't already exist on the task and remove any attachments that are not contained in the `setAttachments` element. If the `setAttachments` collection is empty, all attachments will be removed. The validation is the same as when [attaching documents to a task](TaskAttachments#attach-documents-to-a-task).
 
 ### Example
 #### JSON Request
@@ -288,6 +291,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     },
     "dueDate": {
       "value": "2011-05-10"
+    },
+    "plannedStartDate": {
+      "value": "2009-05-15"
     }
   },
   "addAssignees": [
@@ -351,6 +357,35 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
           }
         ]
       }
+  ],
+  "addAttachments": [
+    {
+      "links": [
+        {
+          "rel": "document",
+          "href": "..."
+        }
+      ]
+    },
+    ...
+  ],
+  "removeAttachments": [
+    {
+      "rel": "attachment",
+      "href": "..."
+    },
+    ...
+  ],
+  "setAttachment": [
+    {
+      "links": [
+        {
+          "rel": "document",
+          "href": "..."
+        }
+      ]
+    },
+    ...
   ]
 }
 ```
