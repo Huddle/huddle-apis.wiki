@@ -524,7 +524,8 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "parent", "href": "..." },
         { "rel": "leave", "href": "..." },
         { "rel": "teams", "href": "..." },
-        { "rel": "managers", "href": "..." }
+        { "rel": "managers", "href": "..." },
+        { "rel": "users", "href": "..."}
       ],
       "name": "My Important Workspace",
       "createdDate": "2014-07-04T14:13:57.447Z"
@@ -535,7 +536,8 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "parent", "href": "..." },
         { "rel": "leave", "href": "..." },
         { "rel": "teams", "href": "..." },
-        { "rel": "managers", "href": "..." }
+        { "rel": "managers", "href": "..." },
+        { "rel": "users", "href": "..."}
       ],
       "name": "My Important Workspace",
       "createdDate": "2014-07-04T14:13:57.447Z"
