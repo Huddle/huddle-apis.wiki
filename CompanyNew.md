@@ -550,7 +550,7 @@ Query string parameters are used to filter the company workspaces. Returns empty
 
 Request with parameters:
 ```http
-GET /companies/123/workspaces?q=technology&pagesize=20&skip=0 HTTP/1.1
+GET /companies/123/workspaces?q=technology&pagesize=20&skip=0&sort=name&order=desc HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -560,8 +560,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 | `pagesize`    | The maximum number of elements to return, between 1 - 100. | 20           |
 | `skip`        | The number of elements to skip. | 0      |
 | `q`           | Query with which to filter results. Space delimited query terms will return results that match all terms on name. Multiple terms constitute a phrase. Comma delimited phrases will match across any phrases. |             |
-| `sort`        | Sorting ascending or descending by workspace name.  | `asc`    |
-| `skip`       | The number of elements to skip. | 0          |
+| `sort`        | The property you want to sort by. Currently only "name" is available  | `name`    |
+| `order`       | The direction (ascendent/descendent) you want to order by, i.e. `asc` or `desc`. | `asc`       |
 
 ### Response Properties
 
