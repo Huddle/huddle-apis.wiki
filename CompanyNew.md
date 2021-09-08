@@ -707,7 +707,7 @@ To update company settings first [get the editable settings](CompanyNew#Retrieve
 Example request for updating Company settings for Company with ID 123
 
 ```http
-PUT /companies/123/settings
+PUT /companies/123/settings/editable
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
