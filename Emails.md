@@ -93,7 +93,7 @@ Content-Type: application/json
   },
   {
     "emailId": 2,
-    "email": "kate@huddle.test"
+    "email": "kate@bob.test"
   }
 ]
 ```
