@@ -52,7 +52,7 @@ Location: /samlpartners/123/emails/1234
 
 ---
 
-## Retrieve email address for partner
+## Retrieve email addresses for partner
 
 This resource supports getting a paged list of email addresses associated with the partner. With the option of filtering on the email addresses.
 
