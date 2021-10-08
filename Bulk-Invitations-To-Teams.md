@@ -45,8 +45,7 @@ HTTP/1.1 202 Accepted
   "invitations": [
     {
       "email": "newuser@huddle.com",
-      "accepted": false,
-      "member": null
+      "accepted": false
     },
     {
       "email": "existinguser@huddle.com",
