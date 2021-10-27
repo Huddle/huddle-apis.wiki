@@ -907,8 +907,8 @@ The ```next``` link is not present on the last page of members.
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
 |Actor does not have company manager permissions|403 Forbidden|
-|Requested page does not exist (greater than last page)|200 Not Found|
-|Requested page is invalid, less than 1|200 Bad Request|
+|Requested page does not exist (greater than last page)|200 Ok|
+|Requested page is invalid, less than 1|200 Ok|
 |Specified fieldName for sort does not exist or is not available for sorting|400 Bad Request|
 |Sort order is not ```asc``` or ```desc```|400 Bad Request|
 |page, pagesize and skip have all been specified | 400 Bad Request |
