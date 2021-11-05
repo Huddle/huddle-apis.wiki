@@ -5,7 +5,7 @@ The Membership Companies API is a representation of companies within Huddle.
 # Status
 
 | **Operation**                                                                       |
-| :----------------------------------------------------------------------------       |
+| :-----------------------------------------------------------------------------------|
 | [Retrieve a company](CompanyNew#Retrieve-a-Company)                                 |
 | [Retrieve all companies](CompanyNew#Retrieve-all-Companies)                         |
 | [Create a company](CompanyNew#Create-a-Company)                                     |
@@ -19,6 +19,7 @@ The Membership Companies API is a representation of companies within Huddle.
 | [Update Company Settings](CompanyNew#Update-Company-Settings)                       |
 | [Get Company Members](CompanyNew#Get-Company-Members)                               |
 | [Remove a member from a company](CompanyNew#Remove-a-member-from-a-company)         |
+| [Merge Companies](CompanyNew#Merge-Companies)                                       |
 
 # Operations
 
@@ -552,7 +553,7 @@ Request with parameters:
 ```http
 GET /companies/123/workspaces?q=technology&pagesize=20&skip=0&sort=name&order=desc HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 | **Parameter** | **Description**    | **Default** |
@@ -779,7 +780,7 @@ Example request for getting members that belong to company with ID 123:
 ```http
 GET /companies/123/members HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 Example response:
@@ -883,7 +884,7 @@ Request with parameter
 ```
 GET /companies/123/members?page=1&q=ali mitchell,andy&sort=displayname:desc HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ## Link relations ##
@@ -907,6 +908,8 @@ The ```next``` link is not present on the last page of members.
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
 |Actor does not have company manager permissions|403 Forbidden|
+|Requested page does not exist (greater than last page)|404 Not Found|
+|Requested page is invalid, less than 1|400 Bad Request|
 |Specified fieldName for sort does not exist or is not available for sorting|400 Bad Request|
 |Sort order is not ```asc``` or ```desc```|400 Bad Request|
 |page, pagesize and skip have all been specified | 400 Bad Request |
