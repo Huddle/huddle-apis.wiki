@@ -941,7 +941,7 @@ HTTP/1.1 204 No Content
 
 ## Merge Companies
 
-This endpoint is used for mergeing one or more source Companies, into a target Company. This will move all Accounts, Workspaces, Teams, and Members into the target Company.
+This endpoint is used for merging one or more source Companies, into a target Company. This will move all Accounts, Workspaces, Teams, and Members into the target Company.
 
 ### Request
 
