@@ -935,3 +935,41 @@ HTTP/1.1 204 No Content
 | Invalid authorization token             | 401 Unauthorized |
 | Actor is not an authorised user         | 403 Forbidden    |
 | Company does not exist                  | 404 Not Found    |
+
+## Merge Companies
+
+This endpoint is used for mergeing one or more source Companies, into a target Company. This will move all Accounts, Workspaces, Teams, and Members into the target Company.
+
+### Request
+
+The following request will merge Companies `456` and `789` into Company `123`.
+
+```http
+PUT /123/merge
+Content-Type: application/json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+  "companyIds": [
+    456,
+    789
+  ]
+}
+```
+
+### Response
+
+```http
+HTTP/1.1 200 OK
+```
+
+### Other Responses
+
+| Case                            | Response         |
+| :-------------------------------| :--------------- |
+| Invalid Company IDs supplied    | 400 Bad Request  |
+| Duplicate Company IDs supplied  | 400 Bad Request  |
+| Source Company does not exist   | 400 Bad Request  |
+| Invalid authorization token     | 401 Unauthorized |
+| User is not a Huddle Admin      | 403 Forbidden    |
+| Target Company does not exist   | 404 Not Found    |
