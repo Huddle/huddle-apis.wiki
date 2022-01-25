@@ -360,23 +360,25 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   ],
   "addAttachments": [
     {
-      "links": [
-        {
-          "rel": "document",
-          "href": "..."
-        }
-      ]
+      "rel": "document",
+      "href": "..."
     },
-    ...
+    {
+      "rel": "document",
+      "href": "..."
+    }
   ],
   "removeAttachments": [
     {
-      "rel": "attachment",
+      "rel": "document",
       "href": "..."
     },
-    ...
+    {
+      "rel": "document",
+      "href": "..."
+    }
   ],
-  "setAttachment": [
+  "setAttachments": [
     {
       "links": [
         {
@@ -385,7 +387,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
         }
       ]
     },
-    ...
+    {
+      "links": [
+        {
+          "rel": "document",
+          "href": "..."
+        }
+      ]
+    }
   ]
 }
 ```
