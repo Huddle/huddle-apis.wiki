@@ -28,7 +28,7 @@
     - [Companies](CompanyNew)
     - [Accounts](Accounts)
     - [Workspaces](WorkspaceNew)
-       - [Bulk Invitations To Workspace](Bulk-Invitations-To-Workspace)
+       - [Bulk Invitations To Workspace](Bulk-Invitations-To-Workspaces)
     - [Teams](TeamsNew)
     - [Users](Users)
     - [Entry](Entry)
