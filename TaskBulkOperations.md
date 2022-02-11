@@ -9,7 +9,7 @@
 
 # Operations
 ## Bulk create tasks
-Limited to 500 Tasks and 100 Assignees at once. If any of the Tasks or Assignees are invalid/have insufficient permission then no Tasks will be created.
+Limited to 200 Tasks and 50 Assignees at once. If any of the Tasks or Assignees are invalid/have insufficient permission then no Tasks will be created.
 
 This endpoint allows the creation of multiple Tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`) and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server.
 
@@ -248,7 +248,7 @@ Refer to the error code documentation on the [Create file request endpoint](File
 for individual field error codes.
 
 ## Bulk edit tasks
-Limited to 500 tasks at once and if any of the Tasks are invalid/have insufficient permissions then no Tasks will be updated. All Tasks to be updated must be in the specified Workspace.
+Limited to 200 tasks at once and if any of the Tasks are invalid/have insufficient permissions then no Tasks will be updated. All Tasks to be updated must be in the specified Workspace.
 
 The Tasks to be updated are supplied in the `links` collection.
 
