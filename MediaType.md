@@ -1,10 +1,8 @@
 # Summary #
 
-MIME media types are a standard way of describing the format of content on the internet. The full MIME specification is available in [rfc 4288](http://www.faqs.org/rfcs/rfc4288.html).
+MIME media types are a standard way of describing the format of content on the internet. The full MIME specification is available in [RFC 4288](http://www.faqs.org/rfcs/rfc4288.html).
 
-The Huddle API makes extensive use of media types to advertise and control the format of requests and responses. Every Http response that includes a body will contain a [content type header](HttpHeaders) that specifies the media-type of the response. [Link](Link) elements may include a @type attribute to specify the media-type of the linked resource.
-
-
+The Huddle API makes extensive use of media types to advertise and control the format of requests and responses. Every HTTP response that includes a body will contain a [content type header](HttpHeaders) that specifies the media-type of the response. [Link](Link) elements may include a @type attribute to specify the media-type of the linked resource.
 
 # Media type structure #
 
@@ -14,13 +12,13 @@ Huddle-specific media types are all prefixed `application/vnd.huddle`. [Link](Li
 
 Responses from the Huddle API use the suffix to indicate the encoding of the resource. For example a media-type of `application/vnd.huddle.error+xml` indicates that the resource is an [error](ErrorHandling) and the resource is encoded in XML.
 
-Media types may be parametised by adding additional data separated by a semi-colon.
+Media types may be parameterised by adding additional data separated by a semi-colon.
 
 In this example, we have a media type of "application/vnd.huddle" which additionally specifies a "version" parameter of "1" and a "describedby" attribute with a URI for schema information.
 
 `application/vnd.huddle.data; version=1; describedby="https://schema.huddle.net/rng/folder.rnc"`
 
-Sending generic media types, such as `application/xml`, may result in unexpected behaviour.  Avoid using these media wherever possible.
+Sending generic media types, such as `application/xml`, may result in unexpected behaviour. Avoid using these media wherever possible.
 
 ## Media Types in the Files Api ##
 
@@ -31,7 +29,7 @@ The media-type `application/vnd.huddle.data` is documented on the [resources ove
 ## Example media types ##
 
 | **Document type** | Media-Type |
-|:------------------|
+|:------------------|------------|
 | Jpeg image        | image/jpeg |
 | Word document     | application/msword |
 | Plain text        | text/plain |
@@ -47,21 +45,20 @@ The media-type `application/vnd.huddle.data` is documented on the [resources ove
 
 ## JSONP support ##
 
-In order to use [JSONP](http://en.wikipedia.org/wiki/JSONP) (where supported) you have to specify a "callback"  querystring parameter.
+In order to use [JSONP](http://en.wikipedia.org/wiki/JSONP) (where supported) you have to specify a "callback" querystring parameter.
 
-#### Example Request ####
+For example:
+
 ```
 GET /localisation/categories/filesappdetails?callback=myfunction HTTP/1.1
 ```
 
-myfunction is the name of the javascript function that will be invoked when the response is sent to the client
+.. where `myfunction` is the name of the javascript function that will be invoked when the response is sent to the client. The response might look something like this:
 
-#### Example Response ####
 ```
 HTTP/1.1 200 OK
 Content-Type: application/javascript
-```
-```
+
 myfunction({bar :{ baz: "qux"}})
 ```
 
@@ -69,59 +66,54 @@ myfunction({bar :{ baz: "qux"}})
 
 When making an HTTP request, you should include an [accept header](HttpHeaders) to indicate the resource type and encoding you are expecting.
 
-## Example ##
+For example, in this we request, we request XML data from the API.
 
-In this example we request xml data from the API.
-
-#### Request ####
 ```
 GET /someresource HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
-#### Response ####
+The response might looks something like this:
+
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
-```
-```
+
 <foo>
   <bar baz="qux" />
 </foo>
 ```
 
-In this example we request json data from the API.
+In this example we request JSON data from the API:
 
-#### Request ####
 ```
 GET /someresource HTTP/1.1
 Accept: application/vnd.huddle.data+json
 ```
 
-#### Response ####
+..and the response might look something like this:
+
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-```
-```
+
 {
   bar :{ baz: "qux"}
 }
 ```
 
-In this example we request jsonp data from the API.
+In this example we request JSONP data from the API:
 
-#### Request ####
 ```
 GET /someresource?callback=myfunction HTTP/1.1
 ```
 
-#### Response ####
+..and the reponse might look something like this:
+
 ```
 HTTP/1.1 200 OK
 Content-Type: application/javascript
-```
-```
+
 myfunction({bar :{ baz: "qux"}})
 ```
 
@@ -131,16 +123,15 @@ Each API operation includes at least one request and response example, including
 
 # Data Encodings #
 
-Huddle currently supports XML and JSON data encodings.
+Huddle currently supports JSON (and in some cases XML) data encodings.
 
 # Data Compression #
 
 Huddle currently supports gzip data compression for a number of data encodings.
-
 To enable data compression when calling the Huddle API's add the following header to your API request:
 
 ```
-   Accept-Encoding : gzip, deflate
+Accept-Encoding : gzip, deflate
 ```
 
 The data encodings that are supported for data compression are displayed in the following table.
