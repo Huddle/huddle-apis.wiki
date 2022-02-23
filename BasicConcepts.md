@@ -2,7 +2,7 @@
 
 ## Getting started
 
-If you are not already familiar with the [basic concepts](BasicConcepts) of Huddle, start with the following pages:
+If you are not already familiar with the basic concepts of Huddle, start with the following pages:
 
   * [How do I authenticate with the Huddle API?](Authentication)
   * [How do Huddle control access to resources?](AccessControl)
