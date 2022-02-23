@@ -31,7 +31,7 @@ Once you are comfortable with the mechanics of HTTP, make a GET request to the [
 
 The Huddle API is built using HTTP standards. Developers should familiarise themselves with these standards and concepts before developing against the Huddle APIs.
 
-Our reference point for the HTTP interactions is the [httpbis working group](http://tools.ietf.org/wg/httpbis/) with particular reference to the sections on [messages](http://tools.ietf.org/html/draft-ietf-httpbis-p1-messaging-12) and [semantics](http://tools.ietf.org/html/draft-ietf-httpbis-p2-semantics-12)
+Our reference point for the HTTP interactions is the [IETF HTTP Working Group](https://httpwg.org/) with particular reference to the sections on [messages](https://datatracker.ietf.org/doc/draft-ietf-httpbis-messaging/) and [semantics](https://datatracker.ietf.org/doc/draft-ietf-httpbis-semantics/)
 
 ### HTTP Method overriding
 
