@@ -47,18 +47,12 @@ DELETE /some-resource HTTP/1.1
 POST /some-resource!DELETE HTTP/1.1
 ```
 
-## Response examples
-
-Unless explicitly stated in the documentation for a resource, we will return the [status codes](http). Each operation includes at least one successful response example, which includes the expected status code.
-
 ## Debugging
 
-When working with an HTTP service, it is frequently useful to view the HTTP messages that are being sent and received. In particular, if you have a bug report, or a request for help, we would prefer you to include an HTTP request and response pair.
+When working with an HTTP service, it is frequently useful to view the HTTP messages that are being sent and received. In particular, if you have a bug report, or a request for help, we would prefer you to include an HTTP request and response pair:
 
-Windows developers can use [Fiddler](http://www.telerik.com/fiddler) which is the preferred tool at Huddle, and the source of all the HTTP examples given in this documentation.
-
-Mac users may wish to use [WireShark](http://blogs.msdn.com/b/ddietric/archive/2009/06/08/http-debugging-for-silverlight-developers-mac-os-x-edition.aspx) or [Charles](http://www.charlesproxy.com/).
-
-There are a few free Java tools listed at [StackOverflow](http://stackoverflow.com/questions/2040642/linux-alternative-to-fiddler2#2040877) and, of course, you can always use [FireBug](http://getfirebug.com) through Firefox.
+* Windows developers can use [Fiddler](http://www.telerik.com/fiddler) which is the preferred tool at Huddle, and the source of all the HTTP examples given in this documentation.
+* Mac users may wish to use [WireShark](http://blogs.msdn.com/b/ddietric/archive/2009/06/08/http-debugging-for-silverlight-developers-mac-os-x-edition.aspx) or [Charles](http://www.charlesproxy.com/).
+* There are a few free Java tools listed at [StackOverflow](http://stackoverflow.com/questions/2040642/linux-alternative-to-fiddler2#2040877) and, of course, you can always use [FireBug](http://getfirebug.com) through Firefox.
 
 Using an HTTP debugger will make it much, much easier to diagnose and troubleshoot issues when you are working against Huddle's APIs.
