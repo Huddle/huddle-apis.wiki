@@ -82,6 +82,7 @@
   - [Offline item](OfflineItem)
   - [PeopleBulkProcess](PeopleBulkProcess)
   - [Permissions](Permissions)
+  - [Presence](Presence)
   - [PublishedDocuments](PublishedDocuments)
   - [Recents](Recents)
   - [Recommendations](Recommendations)
