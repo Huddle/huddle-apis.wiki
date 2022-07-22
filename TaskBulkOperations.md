@@ -470,9 +470,6 @@ Content-Type: application/json
 | Workspace is locked                                   |   `403 Forbidden` |                `WorkspaceLocked` |
 | Workspace is deleted                                  |   `404 Not Found` |               `WorkspaceDeleted` |
 
-Refer to the error code documentation on the [Edit file request endpoint](FileRequest#edit-a-file-request)
-for individual field error codes.
-
 ## Bulk delete Tasks
 
 Limited to deleting 500 Tasks at once. If any Tasks are failed to be deleted a status of `CompleteWithErrors` will be returned.
