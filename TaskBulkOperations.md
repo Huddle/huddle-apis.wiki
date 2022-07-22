@@ -248,7 +248,7 @@ Refer to the error code documentation on the [Create file request endpoint](File
 for individual field error codes.
 
 ## Bulk edit tasks
-Limited to 200 tasks at once and if any of the Tasks are invalid/have insufficient permissions then no Tasks will be updated. All Tasks to be updated must be in the specified Workspace.
+Limited to 200 tasks at once. If any Tasks are failed to be updated, a status of `CompleteWithErrors` will be returned.
 
 The Tasks to be updated are supplied in the `links` collection.
 
@@ -401,8 +401,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Success Response
 The server responds with a 202 Accepted, and provides a `Location` header with the URI
-of the progress endpoint for that operation. Values for the `processingStatus` are
-`InProgress` and `Complete`.
+of the progress endpoint for that operation. Values
+for the `processingStatus` are `InProgress`, `Complete`, and `CompleteWithErrors`.
 
 ```http
 HTTP/1.1 202 Accepted
@@ -413,6 +413,34 @@ Location: /tasks/bulk-edit/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
     "processingStatus": "Complete"
 }
 ```
+
+If there are errors during the process the response will list the errors:
+
+```json
+{
+  "processingStatus": "CompleteWithErrors",
+  "errors": [
+    {
+      "link": 
+      { 
+        "rel": "task", 
+        "href": "..." 
+      },
+      "errorCode": "TasksNotFound",
+      "errorMessage": ""
+    }
+  ]
+}
+```
+
+### Possible partial errors
+
+| **Case**                                   | **Error Code**                   |
+|:-------------------------------------------|:---------------------------------|
+| Any permission errors                      | `InsufficientPermissions`        |
+| One of the Tasks not in the same Workspace | `InsufficientPermissions`        |
+| One of the Tasks was deleted               | `TasksNotFound`                  |
+| One of the Tasks does not exist            | `TasksNotFound`                  |
 
 ### Error Response (invalid operation element)
 ```http
@@ -429,40 +457,14 @@ Content-Type: application/json
 }
 ```
 
-### Error Response (permission errors)
-```http
-HTTP/1.1 403 Forbidden
-Content-Type: application/json
-```
-
-```json
-{
-  "errorCode": "TasksNotFound",
-  "errorMessages": [
-    "One or more Tasks do not exist or have been deleted."
-  ],
-  "errors": [
-    {
-      "link": { "rel": "task", "href": "..." },
-      "errorCode": "TaskDeleted",
-      "errorMessages": [
-        "The Task has been deleted."
-      ]
-    }
-  ]
-}
-```
-
 ### Error Responses ###
 
 | **Case**                                              | **Response Code** |                   **Error Code** |
 |-------------------------------------------------------|-------------------|----------------------------------|
 | Any error with operation values                       | `400 Bad Request` |   `BulkOperationEditTaskInvalid` |
 | Any permission errors                                 |   `403 Forbidden` |        `InsufficientPermissions` |
-| Any Tasks deleted or do not exist                     |   `404 Not Found` |                  `TasksNotFound` |
 | Too many Tasks                                        | `400 Bad Request` |     `BulkOperationLimitExceeded` |
 | Too many Assignees (users or users in teams)          | `400 Bad Request` |     `BulkOperationLimitExceeded` |
-| Not all Tasks in the same Workspace                   | `400 Bad Request` | `BulkOperationWorkspacesInvalid` |
 | User is not a member of the Workspace                 |   `403 Forbidden` |    `WorkspaceMembershipRequired` |
 | Workspace is archived                                 |   `403 Forbidden` |              `WorkspaceArchived` |
 | Workspace is locked                                   |   `403 Forbidden` |                `WorkspaceLocked` |
