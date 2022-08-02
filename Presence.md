@@ -105,12 +105,6 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 ```json
 { 
-  "links": [ 
-    { 
-      "rel": "user", 
-      "href": "..." 
-    } 
-  ],
   "isActive": true, 	
   "startDate": "2022-04-19T16:30:29+00:00", 	
   "endDate": "2022-04-20T16:30:29+00:00", 
@@ -156,12 +150,10 @@ Content-Location: .../presence/456
 
 | Case                           | Response Code    | Error Code                 |
 | :----------------------------- | :--------------- | :------------------------- |
-| No User provided               | 400 Bad Request  | UserNotProvided            |
 | Date values invalid            | 400 Bad Request  | DateInvalid                |
 | Date range invalid             | 400 Bad Request  | DateRangeInvalid           |
 | Message exceeds 280 characters | 400 Bad Request  | MessageLengthLimitExceeded |
 | Invalid authorization token    | 401 Unauthorized | AccessTokenInvalid         |
-| User does not exist            | 404 Not Found    | UserNotFound               |
 
 
 ## Retrieve Presence by User
