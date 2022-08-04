@@ -54,13 +54,13 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name** | **Description**         |
 | :------- | :---------------------- |
 | Account Settings Overview     | The account settings overview resource |
 
-### Response Link relations
+#### Response Link relations
 
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
@@ -68,7 +68,7 @@ Content-Type: application/vnd.huddle.data+json
 | parent           | The URI of the [account](https://github.com/Huddle/huddle-apis/wiki/Accounts#Retrieve-an-account) that account settings overview belongs to.     | GET         |
 | update           | The URI to get the editable account settings overview.                | GET         |
 
-### Other Responses
+#### Other Responses
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
@@ -112,13 +112,13 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name** | **Description**         |
 | :------- | :---------------------- |
 | Account Settings Overview     | The editable fields of account settings overview, and their current values |
 
-### Response Link relations
+#### Response Link relations
 
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
@@ -126,7 +126,7 @@ Content-Type: application/vnd.huddle.data+json
 | parent           | The URI of the account settings overview.                                    | GET         |
 | update           | The URI to update account settings overview.                                 | PUT         |
 
-### Other Responses
+#### Other Responses
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
@@ -157,7 +157,8 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-Example response:
+Response:
+If successful, this method will return with a 200 OK status code. The response body will be the updated account settings overview.
 
 ```http
 HTTP/1.1 200 OK
@@ -183,13 +184,13 @@ Content-Location: /accounts/123/settings
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name** | **Description**                              |
 | :------- | :------------------------------------------- |
 | Account Settings Overview | The account settings overview resource   |
 
-### Response Link relations
+#### Response Link relations
 
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
@@ -197,7 +198,7 @@ Content-Location: /accounts/123/settings
 | parent           | The URI of the account that account settings overview belongs to.          | GET         |
 | update           | The URI to get the editable account settings.                              | GET         |
 
-### Other Responses
+#### Other Responses
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
