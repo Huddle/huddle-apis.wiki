@@ -6,19 +6,19 @@ The Membership Account Settings API is a representation of a given Account Setti
 
 | **Operation**                                                           |
 | :---------------------------------------------------------------------- |
-| [Retrieve an Account Settings](Account-Settings#retrieve-an-account-settings)                     |
-| [Retrieve an Editable Account Settings](Account-Settings#retrieve-editable-account-settings) |
-| [Update an Account Settings](Account-Settings#update-account-settings)       |
+| [Retrieve an Account Settings - Overview](Account-Settings#retrieve-an-account-settings)                     |
+| [Retrieve an Editable Account Settings - Overview](Account-Settings#retrieve-editable-account-settings) |
+| [Update an Account Settings - Overview](Account-Settings#update-account-settings)       |
 
 # Operations
 
-## Retrieve an Account Settings
+## Retrieve an Account Settings - Overview
 
 You can GET a given Account Settings overview of an Account by its ID.
 
 ### Example
 
-The following example requests account settings overview of an account with ID 123
+The following example requests account settings overview of an Account with ID 123
 
 Request:
 
@@ -65,8 +65,8 @@ Content-Type: application/vnd.huddle.data+json
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this account settings overview.                            | GET         |
-| parent           | The URI of the account that account settings overview belongs to.     | GET         |
-| update           | The URI to get the [editable account settings](https://github.com/Huddle/huddle-apis/wiki/Account-Settings#retrieve-editable-account-settings)      | GET         |
+| parent           | The URI of the [account](https://github.com/Huddle/huddle-apis/wiki/Account-Settings#retrieve-an-account) that account settings overview belongs to.     | GET         |
+| update           | The URI to get the [editable account settings overview](https://github.com/Huddle/huddle-apis/wiki/Account-Settings#retrieve-editable-account-settings)      | GET         |
 
 ### Other Responses
 
@@ -76,13 +76,13 @@ Content-Type: application/vnd.huddle.data+json
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 
-## Retrieve Editable Account Settings
+## Retrieve Editable Account Settings - Overview
 
 You can GET editable Account Settings overview of an Account by its ID.
 
 ### Example
 
-The following example requests editable account settings overview of an account with ID 123
+The following example requests editable account settings overview of an Account with ID 123
 
 Request:
 
@@ -122,9 +122,9 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
-| self             | The URI of editable account settings overview.                          | GET         |
+| self             | The URI of this editable account settings overview.                          | GET         |
 | parent           | The URI of the [account settings overview](https://github.com/Huddle/huddle-apis/wiki/Account-Settings#retrieve-an-account-settings)    | GET         |
-| update           | The URI to update account settings                                    | PUT        |
+| update           | The URI to update account settings overview                                  | PUT        |
 
 ### Other Responses
 
@@ -135,13 +135,13 @@ Content-Type: application/vnd.huddle.data+json
 | Account does not exist          | 404 Not Found    |
 
 
-## Update Account Settings
+## Update Account Settings - Overview
 
-To update account settings first retrieve editable account settings to show which account settings overview can be updated. Then, to update them, make a call to the update account settings endpoint. 
+To update account settings first [retrieve editable account settings overview](Account-Settings#retrieve-editable-account-settings) to show which account settings overview can be updated. Then, to update them, make a call to the update account settings endpoint. 
 
 ### Example
 
-The following example requests for update account settings overview of an account with ID 123
+The following example requests for update account settings overview of an Account with ID 123
 
 Request:
 
@@ -164,7 +164,6 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 Content-Location: /accounts/123/settings
 ```
-
 ```json
 {
     "status": "0",
