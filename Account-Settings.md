@@ -8,7 +8,7 @@ The Membership Account Settings API is a representation of a given Account Setti
 | :---------------------------------------------------------------------- |
 | [Retrieve an Account Settings](Account-Settings#retrieve-an-account-settings)                     |
 | [Retrieve an Editable Account Settings](AccountSettings#retrieve-editable-account-settings) |
-| [Update an Account Settings](AccountSettings#update-an-account-settings)       |
+| [Update an Account Settings](Account-Settings#update-account-settings)       |
 
 # Operations
 
