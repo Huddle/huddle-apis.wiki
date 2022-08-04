@@ -66,7 +66,7 @@ Content-Type: application/vnd.huddle.data+json
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this account settings overview.                            | GET         |
 | parent           | The URI of the account that account settings overview belongs to.     | GET         |
-| update           | The URI to get the account settings                                   | GET         |
+| update           | The URI to get the [editable account settings](https://github.com/Huddle/huddle-apis/wiki/Account-Settings#retrieve-editable-account-settings)      | GET         |
 
 ### Other Responses
 
@@ -196,7 +196,7 @@ Content-Location: /accounts/123/settings
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this account settings overview.                            | GET         |
 | parent           | The URI of the account that account settings overview belongs to.     | GET         |
-| update           | The URI to get the editable account settings                          | GET         |
+| update           | The URI to get the [editable account settings](https://github.com/Huddle/huddle-apis/wiki/Account-Settings#retrieve-editable-account-settings)       | GET         |
 
 ### Other Responses
 
