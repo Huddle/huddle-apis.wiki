@@ -65,8 +65,8 @@ Content-Type: application/vnd.huddle.data+json
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this account settings overview.                            | GET         |
-| parent           | The URI of the [account](https://github.com/Huddle/huddle-apis/wiki/Account-Settings#retrieve-an-account) that account settings overview belongs to.     | GET         |
-| update           | The URI to get the [editable account settings overview](https://github.com/Huddle/huddle-apis/wiki/Account-Settings#retrieve-editable-account-settings)      | GET         |
+| parent           | The URI of the [account](https://github.com/Huddle/huddle-apis/wiki/Accounts#Retrieve-an-account) that account settings overview belongs to.     | GET         |
+| update           | The URI to get the editable account settings overview                 | GET         |
 
 ### Other Responses
 
@@ -123,8 +123,8 @@ Content-Type: application/vnd.huddle.data+json
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this editable account settings overview.                          | GET         |
-| parent           | The URI of the [account settings overview](https://github.com/Huddle/huddle-apis/wiki/Account-Settings#retrieve-an-account-settings)    | GET         |
-| update           | The URI to update account settings overview                                  | PUT        |
+| parent           | The URI of the account settings overview                                     | GET         |
+| update           | The URI to update account settings overview                                  | PUT         |
 
 ### Other Responses
 
@@ -195,7 +195,7 @@ Content-Location: /accounts/123/settings
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this account settings overview.                                 | GET         |
 | parent           | The URI of the account that account settings overview belongs to.          | GET         |
-| update           | The URI to get the [editable account settings](https://github.com/Huddle/huddle-apis/wiki/Account-Settings#retrieve-editable-account-settings)                   | GET         |
+| update           | The URI to get the editable account settings                               | GET         |
 
 ### Other Responses
 
