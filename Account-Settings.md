@@ -22,7 +22,7 @@ You can GET a given Account Settings overview of an Account by its ID.
 
 ### Example
 
-The following example requests account settings overview of an Account with ID 123
+The following example requests account settings overview of an Account with ID 123.
 
 Request:
 
@@ -52,7 +52,7 @@ Content-Type: application/vnd.huddle.data+json
     "loginExpiryTimeInMinute": "0",
     "links": [
         { "rel" : "self", "href": "..." },
-        { "rel" : "parent", "href": "..." }
+        { "rel" : "parent", "href": "..." },
         { "rel" : "update ", "href": "..." } 
     ]
 }
@@ -86,7 +86,7 @@ You can GET editable Account Settings overview of an Account by its ID.
 
 ### Example
 
-The following example requests editable account settings overview of an Account with ID 123
+The following example requests editable account settings overview of an Account with ID 123.
 
 Request:
 
@@ -110,7 +110,7 @@ Content-Type: application/vnd.huddle.data+json
     "logInExpiryTimeInEnabled": "false",
     "links": [
         { "rel" : "self", "href": "..." },
-        { "rel" : "parent", "href": "..." }
+        { "rel" : "parent", "href": "..." },
         { "rel" : "update ", "href": "..." } 
     ]
 }
@@ -145,7 +145,7 @@ To update account settings first [retrieve editable account settings overview](A
 
 ### Example
 
-The following example requests for update account settings overview of an Account with ID 123
+The following example requests for update account settings overview of an Account with ID 123.
 
 Request:
 
@@ -162,6 +162,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 Response:
+
 If successful, this method will return with a 200 OK status code. The response body will be the updated account settings overview.
 
 ```http
@@ -182,7 +183,7 @@ Content-Location: /accounts/123/settings
     "loginExpiryTimeInMinute": "10",
     "links": [
         { "rel" : "self", "href": "..." },
-        { "rel" : "parent", "href": "..." }
+        { "rel" : "parent", "href": "..." },
         { "rel" : "update ", "href": "..." } 
     ]
 }
@@ -200,7 +201,7 @@ Content-Location: /accounts/123/settings
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this account settings overview.                                 | GET         |
 | parent           | The URI of the account that account settings overview belongs to.          | GET         |
-| update           | The URI to get the editable account settings.                              | GET         |
+| update           | The URI to get the editable account settings overview.                     | GET         |
 
 #### Other Responses
 
