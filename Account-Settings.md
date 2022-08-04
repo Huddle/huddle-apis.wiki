@@ -6,9 +6,9 @@ The Membership Account Settings API is a representation of a given Account Setti
 
 | **Operation**                                                           |
 | :---------------------------------------------------------------------- |
-| [Retrieve an Account Settings - Overview](Account-Settings#retrieve-an-account-settings)                     |
-| [Retrieve an Editable Account Settings - Overview](Account-Settings#retrieve-editable-account-settings) |
-| [Update an Account Settings - Overview](Account-Settings#update-account-settings)       |
+| [Retrieve an Account Settings - Overview](Account-Settings#retrieve-an-account-settings---overview)                     |
+| [Retrieve an Editable Account Settings - Overview](Account-Settings#retrieve-editable-account-settings---overview) |
+| [Update an Account Settings - Overview](Account-Settings#update-account-settings---overview)       |
 
 # Operations
 
@@ -137,7 +137,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Update Account Settings - Overview
 
-To update account settings first [retrieve editable account settings overview](Account-Settings#Retrieve-Editable-Account-Settings) to show which account settings overview can be updated. Then, to update them, make a call to the update account settings endpoint. 
+To update account settings first [retrieve editable account settings overview](Account-Settings#Retrieve-Editable-Account-Settings---overview) to show which account settings overview can be updated. Then, to update them, make a call to the update account settings endpoint. 
 
 ### Example
 
