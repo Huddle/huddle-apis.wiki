@@ -2,7 +2,7 @@
 
 The Membership Account Settings API is a representation of a given Account Settings within Huddle.
 
-# Account Settings - Overview Summary
+## Account Settings - Overview Summary
 
 The Account Settings - Overview API can be called by Account Manager only. Unauthorised users to call this endpoint are Admin, Company Manager, Workspace Manager, Workspace Member and Non-Workspace Member. Refer [here](https://ideagenplc-my.sharepoint.com/:x:/p/prescilla_pengiran/EWrQR82EkxtNj6HyqgZDi4IB0MxbVwwOftxc8aJs0FCC5Q?e=CmRXS5) for permission matrix.
 
