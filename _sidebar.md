@@ -27,6 +27,7 @@
   - [Membership](MembershipNew)
     - [Companies](CompanyNew)
     - [Accounts](Accounts)
+       - [Account Settings](Account-Settings)
     - [Workspaces](WorkspaceNew)
        - [Bulk Invitations To Workspace](Bulk-Invitations-To-Workspaces)
     - [Teams](TeamsNew)
