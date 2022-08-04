@@ -1,0 +1,208 @@
+# Summary
+
+The Membership Account Settings API is a representation of a given Account Settings within Huddle.
+
+# Table of contents
+
+| **Operation**                                                           |
+| :---------------------------------------------------------------------- |
+| [Retrieve an Account Settings](AccountSettings#Retrieve-an-account-settings)                     |
+| [Retrieve an Editable Account Settings](AccountSettings#Retrieve-an-editable-account-settings) |
+| [Update an Account Settings](AccountSettings#Update-an-account-settings)       |
+
+# Operations
+
+## Retrieve an Account Settings
+
+You can GET a given Account Settings overview of an Account by its ID.
+
+### Example
+
+The following example requests account settings overview of an account with ID 123
+
+Request:
+
+```http
+GET /accounts/123/settings HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+    "status": "0",
+    "package": "Package_FreeTrial",
+    "createdDate": "2022-07-28T07:39:40.177",
+    "domain": "my.huddle.net",
+    "noOfActiveWorkspaces": "1",
+    "noOfUsersInWorkspaces": "1",
+    "anyOneCanCreateWorkspaces": "true",
+    "noOfUserLimit": "1000000",
+    "loginExpiryTimeInMinute": "0",
+    "links": [
+        { "rel" : "self", "href": "..." },
+        { "rel" : "parent", "href": "..." }
+        { "rel" : " update ", "href": "..." } 
+    ]
+}
+```
+
+## Response Properties
+
+| **Name** | **Description**         |
+| :------- | :---------------------- |
+| Account Settings Overview     | The account settings overview resource |
+
+### Response Link relations
+
+| **Name**         | **Description**                                                  | **Methods** |
+| :--------------- | :--------------------------------------------------------------- | :---------- |
+| self             | The URI of this account settings overview.                            | GET         |
+| parent           | The URI of the account that account settings overview belongs to.     | GET         |
+| update           | The URI to get the account settings                                   | GET         |
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Account does not exist          | 404 Not Found    |
+
+## Retrieve Editable Account Settings
+
+You can GET editable Account Settings overview of an Account by its ID.
+
+### Example
+
+The following example requests editable account settings overview of an account with ID 123
+
+Request:
+
+```http
+GET /accounts/123/settings/editable HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+    "anyOneCanCreateWorkspaces": "true",
+    "loginExpiryTimeInMinute ": "0",
+    "logInExpiryTimeInEnabled": "false",
+    "links": [
+        { "rel" : "self", "href": "..." },
+        { "rel" : "parent", "href": "..." }
+        { "rel" : " update ", "href": "..." } 
+    ]
+}
+```
+
+## Response Properties
+
+| **Name** | **Description**         |
+| :------- | :---------------------- |
+| Account Settings Overview     | The editable fields of account settings overview, and their current values |
+
+### Response Link relations
+
+| **Name**         | **Description**                                                  | **Methods** |
+| :--------------- | :--------------------------------------------------------------- | :---------- |
+| self             | The URI of editable account settings overview.                          | GET         |
+| parent           | The URI of the [account settings overview](https://github.com/Huddle/huddle-apis/wiki/Account-Settings#retrieve-an-account-settings)    | GET         |
+| update           | The URI to update account settings                                    | PUT        |
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Account does not exist          | 404 Not Found    |
+
+
+## Update Account Settings
+
+To update account settings first retrieve editable account settings to show which account settings overview can be updated. Then, to update them, make a call to the update account settings endpoint. 
+
+### Example
+
+The following example requests for update account settings overview of an account with ID 123
+
+Request:
+
+```http
+PUT /accounts/123/settings/editable HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+    "anyOneCanCreateWorkspaces ": "false"
+    "loginExpiryTimeInMinute ": "10"
+}
+```
+
+Example response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+Content-Location: /accounts/123/settings
+```
+
+```json
+{
+    "status": "0",
+    "package": "Package_FreeTrial",
+    "createdDate": "2022-07-28T07:39:40.177",
+    "domain": "my.huddle.net",
+    "noOfActiveWorkspaces": "1",
+    "noOfUsersInWorkspaces": "1",
+    "anyOneCanCreateWorkspaces": "false",
+    "noOfUserLimit": "1000000",
+    "loginExpiryTimeInMinute": "10",
+    "links": [
+        { "rel" : "self", "href": "..." },
+        { "rel" : "parent", "href": "..." }
+        { "rel" : " update ", "href": "..." } 
+    ]
+}
+```
+
+## Response Properties
+
+| **Name** | **Description**                              |
+| :------- | :------------------------------------------- |
+| Account Settings Overview | The account settings overview resource   |
+
+### Response Link relations
+
+| **Name**         | **Description**                                                  | **Methods** |
+| :--------------- | :--------------------------------------------------------------- | :---------- |
+| self             | The URI of this account settings overview.                            | GET         |
+| parent           | The URI of the account that account settings overview belongs to.     | GET         |
+| update           | The URI to get the editable account settings                          | GET         |
+
+### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid login expiry time       | 400 Bad Request  |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Account does not exist          | 404 Not Found    |
