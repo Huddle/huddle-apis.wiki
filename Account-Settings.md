@@ -49,7 +49,7 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         { "rel" : "self", "href": "..." },
         { "rel" : "parent", "href": "..." }
-        { "rel" : " update ", "href": "..." } 
+        { "rel" : "update ", "href": "..." } 
     ]
 }
 ```
@@ -107,7 +107,7 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         { "rel" : "self", "href": "..." },
         { "rel" : "parent", "href": "..." }
-        { "rel" : " update ", "href": "..." } 
+        { "rel" : "update ", "href": "..." } 
     ]
 }
 ```
@@ -179,7 +179,7 @@ Content-Location: /accounts/123/settings
     "links": [
         { "rel" : "self", "href": "..." },
         { "rel" : "parent", "href": "..." }
-        { "rel" : " update ", "href": "..." } 
+        { "rel" : "update ", "href": "..." } 
     ]
 }
 ```
