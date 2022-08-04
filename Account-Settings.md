@@ -197,9 +197,9 @@ Content-Location: /accounts/123/settings
 
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
-| self             | The URI of this account settings overview.                                 | GET         |
-| parent           | The URI of the account that account settings overview belongs to.          | GET         |
-| update           | The URI to get the editable account settings overview.                     | GET         |
+| self             | The URI of this account settings overview.                            | GET         |
+| parent           | The URI of the [account](https://github.com/Huddle/huddle-apis/wiki/Accounts#retrieve-an-account) that account settings overview belongs to.     | GET         |
+| update           | The URI to get the editable account settings overview.                | GET         |
 
 #### Other Responses
 
