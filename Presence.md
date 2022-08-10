@@ -112,6 +112,15 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
+### Request Payload Description
+
+| Field        | Data Type       | Required     | Example                      |
+| :----------- | :-------------- | :----------- | :--------------------------- |
+| isActive     | Boolean         | Required     | true                         |
+| startDate    | DateTimeOffset  | Optional     | "2022-08-19T16:30:29+00:00"  |
+| endDate      | DateTimeOffset  | Optional     | "2022-08-19T16:30:29+00:00"  |
+| message      | String          | Optional     | "John Doe is OOO."           |
+
 Example response, Presence with ID 456 is created:
 
 ```http
