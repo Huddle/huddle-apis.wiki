@@ -147,7 +147,7 @@ The following example requests for update account settings overview of an Accoun
 
 ### Request Properties
 
-| **Name** | **Data Type** | **Example**                              |
+| **Field** | **Data Type** | **Example**                              |
 | :------- | :------- | :------------------------------------------- |
 | anyOneCanCreateWorkspaces | Boolean | True or False   |
 | loginExpiryTimeInMinute | Integer | Only integer without decimals   |
