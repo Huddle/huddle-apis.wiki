@@ -145,7 +145,7 @@ To update account settings first [retrieve editable account settings overview](A
 
 The following example requests for update account settings overview of an Account with ID 123.
 
-### Request Properties
+### Request Payload Description
 
 | **Field** | **Data Type** | **Example**                              |
 | :------- | :------- | :------------------------------------------- |
