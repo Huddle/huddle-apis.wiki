@@ -2,13 +2,13 @@
 
 The On Demand Reporting (ODR) API is to create ODR report for Account Activity and Workspace Membership Activity.
 
-- The Account Settings - ODR API can be called by Account Manager only.
+- Permission access inherited Account Settings.
 
 # Table of contents
 
 | **Operation**                                                           |
 | :---------------------------------------------------------------------- |
-| [Create an ODR report](Account-Settings#retrieve-an-account-settings---overview)                     |  |
+| [Create an ODR report]()                    |  |
 
 # Operations
 
