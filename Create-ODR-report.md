@@ -27,7 +27,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```
 {
-    "OnDemandReportType": 1
+    "OnDemandReportType": 1,
     "StartDate": "2022-04-23T18:25:43.511Z",
     "EndDate": "2022-04-28T18:25:43.511Z"
 }
