@@ -11,6 +11,7 @@ The Membership Account Settings API is a representation of a given Account Setti
 | [Retrieve an Account Settings - Overview](Account-Settings#retrieve-an-account-settings---overview)                     |
 | [Retrieve an Editable Account Settings - Overview](Account-Settings#retrieve-editable-account-settings---overview) |
 | [Update an Account Settings - Overview](Account-Settings#update-account-settings---overview)       |
+| [Update an Account Settings - Workspace Status](Account-Settings#update-account-settings---workspace-status)       |
 
 # Operations
 
