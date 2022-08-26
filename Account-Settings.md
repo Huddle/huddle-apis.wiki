@@ -216,3 +216,93 @@ Content-Location: /accounts/123/settings
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
+
+
+## Update Account Settings - Workspace Status 
+
+To update workspace status to Locked or Active status from Account Settings within Huddle.
+
+### Example
+
+The following example requests for update workspace status of a Workspace with ID 456 and under an Account with ID 123 by User is Account Manager.
+
+### Request Payload Description
+
+| **Field** | **Data Type** | **Example**                            | **Remark**     |
+| :-------  | :-------      | :--------------------------------------| :----------    |
+| status    | String        | Active or Locked                       | case sensitive |
+
+Request:
+
+```http
+PUT /accounts/123/settings/workspaces/456/status HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+    "status ": "Active"
+}
+```
+
+Response:
+
+If successful, this method will return with a 200 OK status code. The response body will be the account settings workspaces.
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+Content-Location: /accounts/123/settings/workspaces/456/status
+```
+```json
+{
+	"links": [ { "rel": "self", "href": "..." } ],
+	"workspaces": [
+		{
+			"title": "workspaceA",
+			"createdDate": "2022-08-26T09:53:24.19",
+			"status": 1,
+			"workspaceUsersCount": 1,
+			"workspaceManagersCount": 1,
+			"links": [
+				{ "rel": "update-status","href": "..." },
+				{ "rel": "finalise","href": "..." },
+				{ "rel": "edit","href": "..." },
+				{ "rel": "delete","href": "..." },
+				{ "rel": "add-managers","href": "..." }
+			]
+		}
+	],
+	"totalUsersInWorkspaces": 1,
+	"totalActiveAndLockedWorkspaces": 1
+}
+```
+
+### Response Properties
+
+| **Name** | **Description**                              |
+| :------- | :------------------------------------------- |
+| Workspaces Settings of the Account | The workspaces settings of the account settings overview resource   |
+
+#### Response Link relations
+
+| **Name**         | **Description**                                                  | **Methods** |
+| :--------------- | :--------------------------------------------------------------- | :---------- |
+| self             | The URI of the workspace of account settings.                    | GET         |
+| update-status    | The URI to update workspace status                               | PUT         |
+| finalise         | The URI to finalise the workspace               				  | PUT         |
+| delete           | The URI to delete the workspace               					  | POST        |
+| add-managers     | The URI to finalise the workspace                                | POST        |
+
+#### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid login expiry time       | 400 Bad Request  |
+| Invalid workspace status        | 400 Bad Request  |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Account does not exist          | 404 Not Found    |
+| Workspace does not exist        | 404 Not Found    |
+
+## 
