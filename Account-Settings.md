@@ -12,6 +12,8 @@ The Membership Account Settings API is a representation of a given Account Setti
 | [Retrieve an Editable Account Settings - Overview](Account-Settings#retrieve-editable-account-settings---overview) |
 | [Update an Account Settings - Overview](Account-Settings#update-account-settings---overview)       |
 | [Update an Account Settings - Workspace Status](Account-Settings#update-account-settings---workspace-status)       |
+| [Finalise Workspace in Account Settings](Account-Settings#account-settings---finalise-workspace)       |
+| [Delete Workspace in Account Settings](Account-Settings#account-settings---delete-workspace)       |
 
 # Operations
 
@@ -411,6 +413,7 @@ If successful, this method will return with a 204 No Content status code.
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+json
 Content-Location: /accounts/123/settings/workspaces/456
+```
 
 #### Other Responses
 
