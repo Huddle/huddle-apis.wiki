@@ -490,7 +490,7 @@ Content-Location: /accounts/123/settings/workspaces
 
 | **Name** | **Description**                              |
 | :------- | :------------------------------------------- |
-| Account Settings Workspaces | The account settings workspaces resource   |
+| [Workspaces Settings of the Account](Account-Settings#retrieve-an-account-settings---workspaces#response-properties)  | The account settings workspaces resource   |
 
 #### Response Link relations
 
@@ -580,7 +580,7 @@ Content-Location: /accounts/123/settings/workspaces/456/status
 
 | **Name** | **Description**                              |
 | :------- | :------------------------------------------- |
-| Workspaces Settings of the Account | The workspaces settings of the account settings overview resource   |
+| [Workspaces Settings of the Account](Account-Settings#retrieve-an-account-settings---workspaces#response-properties) | The workspaces settings of the account settings overview resource   |
 
 #### Response Link relations
 
@@ -659,7 +659,7 @@ Content-Location: /accounts/123/settings/workspaces/456/finalise
 
 | **Name** | **Description**                              |
 | :------- | :------------------------------------------- |
-| Workspaces Settings of the Account | The workspaces settings of the account settings overview resource   |
+| [Workspaces Settings of the Account](Account-Settings#retrieve-an-account-settings---workspaces#response-properties)  | The workspaces settings of the account settings overview resource   |
 
 #### Response Link relations
 
@@ -785,7 +785,7 @@ Content-Location: /accounts/123/settings/workspaces/456/managers/add
 
 | **Name** | **Description**                              |
 | :------- | :------------------------------------------- |
-| Workspaces Settings of the Account | The workspaces settings of the account settings overview resource   |
+| [Workspaces Settings of the Account](Account-Settings#retrieve-an-account-settings---workspaces#response-properties) | The workspaces settings of the account settings overview resource   |
 
 #### Response Link relations
 
