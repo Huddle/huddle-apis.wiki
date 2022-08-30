@@ -12,7 +12,7 @@ The Membership Account Settings API is a representation of a given Account Setti
 | [Retrieve an Editable Account Settings - Overview](Account-Settings#retrieve-editable-account-settings---overview) |
 | [Update an Account Settings - Overview](Account-Settings#update-account-settings---overview)       |
 | [Retrieve an Account Settings - Workspaces](Account-Settings#retrieve-an-account-settings---workspaces)       |
-| [Retrieve an Editable Account Settings - Workspace](Account-Settings#retrieve-editable-account-settings---workspace)       |
+| [Retrieve an Editable Account Settings - Workspace](Account-Settings#retrieve-editable-workspace-settings-of-a-workspace-from-account-settings)       |
 | [Update an Account Settings - Workspace Settings](Account-Settings#update-account-settings---workspace-settings)       |
 | [Update an Account Settings - Workspace Status](Account-Settings#update-account-settings---workspace-status)       |
 | [Finalise Workspace in Account Settings](Account-Settings#account-settings---finalise-workspace)       |
@@ -313,7 +313,7 @@ Content-Type: application/vnd.huddle.data+json
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this account settings workspaces.                            | GET         |
-| edit          | The URI to get the editable account settings workspace.    | GET         |
+| edit          | The URI to get the editable workspace settings of a workspace from account settings.    | GET         |
 | update-status           | The URI to update the workspace status from account settings   | PUT         |
 | finalise           | The URI to finalise the workspace from account settings  | PUT         |
 | add-managers          | The URI to add user as workspace manager from account settings    | POST         |
@@ -328,9 +328,9 @@ Content-Type: application/vnd.huddle.data+json
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 
-## Retrieve Editable Account Settings - Workspace
+## Retrieve Editable Workspace Settings Of A Workspace From Account Settings
 
-You can GET editable Account Settings workspace of an Account by its ID.
+You can GET editable workspace settings of a workspace from an Account by its Workspace ID and Account ID.
 
 ### Example
 
@@ -368,7 +368,7 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Name** | **Description**         |
 | :------- | :---------------------- |
-| Account Settings Workspace     | The editable fields of workspace that belongs to an account, and their current values |
+| Workspace Settings of a Workspace From Account Settings    | The editable fields of workspace that belongs to an account, and their current values |
 
 #### Response Link relations
 
@@ -376,7 +376,7 @@ Content-Type: application/vnd.huddle.data+json
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this editable workspace settings that belongs to the account.                          | GET         |
 | parent           | The URI of the account settings workspaces.                                    | GET         |
-| update           | The URI to update workspace settings of the account.                                 | PUT         |
+| update           | The URI to update workspace settings of the workspace that belongs to the account.                                 | PUT         |
 
 #### Other Responses
 
@@ -392,7 +392,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Update Account Settings - Workspace Settings
 
-To update workspace settings first [retrieve editable workspace settings](Account-Settings#Retrieve-editable-account-settings---workspace) to show which workspace settings can be updated. Then, to update them, make a call to the update workspace settings endpoint. 
+To update workspace settings first [retrieve editable workspace settings](Account-Settings#Retrieve-editable-workspace-settings-of-a-workspace-from-account-settings) to show which workspace settings can be updated. Then, to update them, make a call to the update workspace settings endpoint. 
 
 ### Example
 
