@@ -2,7 +2,7 @@
 
 The Membership Account Settings API is a representation of a given Account Settings within Huddle.
 
-- The Account Settings - Overview API can be called by Account Manager only. Unauthorised users to call this endpoint are Admin, Company Manager, Workspace Manager, Workspace Member and Non-Workspace Member. Refer [here](https://ideagenplc-my.sharepoint.com/:x:/p/prescilla_pengiran/EWrQR82EkxtNj6HyqgZDi4IB0MxbVwwOftxc8aJs0FCC5Q?e=CmRXS5) for permission matrix.
+- The Account Settings API can be called by Account Manager only. Unauthorised users to call this endpoint are Admin, Company Manager, Workspace Manager, Workspace Member and Non-Workspace Member. Refer [here](https://ideagenplc-my.sharepoint.com/:x:/p/prescilla_pengiran/EWrQR82EkxtNj6HyqgZDi4IB0MxbVwwOftxc8aJs0FCC5Q?e=CmRXS5) for permission matrix.
 
 # Table of contents
 
@@ -11,6 +11,9 @@ The Membership Account Settings API is a representation of a given Account Setti
 | [Retrieve an Account Settings - Overview](Account-Settings#retrieve-an-account-settings---overview)                     |
 | [Retrieve an Editable Account Settings - Overview](Account-Settings#retrieve-editable-account-settings---overview) |
 | [Update an Account Settings - Overview](Account-Settings#update-account-settings---overview)       |
+| [Retrieve an Account Settings - Workspaces](Account-Settings#retrieve-an-account-settings---workspaces)       |
+| [Retrieve an Editable Account Settings - Workspace](Account-Settings#retrieve-editable-account-settings---workspace)       |
+| [Update an Account Settings - Workspace Settings](Account-Settings#update-account-settings---workspace-settings)       |
 | [Update an Account Settings - Workspace Status](Account-Settings#update-account-settings---workspace-status)       |
 | [Finalise Workspace in Account Settings](Account-Settings#account-settings---finalise-workspace)       |
 | [Delete Workspace in Account Settings](Account-Settings#account-settings---delete-workspace)       |
@@ -221,6 +224,107 @@ Content-Location: /accounts/123/settings
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 
+## Retrieve an Account Settings - Workspaces
+
+You can GET a given Account Settings workspaces of an Account by its ID.
+
+### Example
+
+The following example requests account settings workspaces of an Account with ID 123.
+
+Request:
+
+```http
+GET /accounts/123/settings/workspaces HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+    "links" : [{
+      "rel" : "self",
+      "href" : "..."
+    }],
+    "workspaces" : [{
+      "title" : "Workspace 1",
+      "createdDate" : "2022-08-25T06:44:32.417",
+      "status": 0,
+      "workspaceUsersCount": 1,
+      "workspaceManagersCount": 1,
+      "links" : [{
+        "rel" : "update-status",
+        "href" : "..."
+      }, {
+        "rel" : "finalise",
+        "href" : "..."
+      }, {
+        "rel" : "add-managers",
+        "href" : "..."
+      }, {
+        "rel" : "edit",
+        "href" : "..."
+      }, {
+        "rel" : "delete",
+        "href" : "..."
+      }]
+    },{
+      "title" : "Workspace 2",
+      "createdDate" : "2022-08-18T02:08:13.773",
+      "status": 1,
+      "workspaceUsersCount": 1,
+      "workspaceManagersCount": 1,
+      "links" : [{
+        "rel" : "update-status",
+        "href" : "..."
+      }, {
+        "rel" : "finalise",
+        "href" : "..."
+      }, 
+        "rel" : "edit",
+        "href" : "..."
+      }, {
+        "rel" : "delete",
+        "href" : "..."
+      }]
+    }],
+    "totalUsersInWorkspaces": 4,
+    "totalActiveAndLockedWorkspaces": 2
+  }
+```
+
+### Response Properties
+
+| **Name** | **Description**         |
+| :------- | :---------------------- |
+| Account Settings Workspaces    | The account settings workspaces resource |
+
+#### Response Link relations
+
+| **Name**         | **Description**                                                  | **Methods** |
+| :--------------- | :--------------------------------------------------------------- | :---------- |
+| self             | The URI of this account settings workspaces.                            | GET         |
+| edit          | The URI to get the editable account settings workspace.    | GET         |
+| update-status           | The URI to update the workspace status from account settings   | PUT         |
+| finalise           | The URI to finalise the workspace from account settings  | PUT         |
+| add-managers          | The URI to add user as workspace manager from account settings    | POST         |
+| delete         | The URI to delete the workspace from account settings              | DELETE         |
+
+#### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid account id provided     | 400 Bad Request  |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Account does not exist          | 404 Not Found    |
 
 ## Update Account Settings - Workspace Status 
 
