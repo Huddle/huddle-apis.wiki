@@ -401,7 +401,7 @@ The following example requests for update workspace settings for workspace ID 12
 ### Request Payload Description
 
 | **Field** | **Data Type** | **Required** | **Example**                              |
-| :------- | :------- | :------------------------------------------- |
+| :------- | :------- | :------- | :------------------------------------------- |
 | invitationPriviledgeForAnybody | Boolean | Optional | True or False   |
 | title | String | Required | "Workspace 1"   |
 | description | String | Optional | "This is a workspace" |
