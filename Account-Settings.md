@@ -143,7 +143,6 @@ Content-Type: application/vnd.huddle.data+json
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 
-
 ## Update Account Settings - Overview
 
 To update account settings first [retrieve editable account settings overview](Account-Settings#Retrieve-Editable-Account-Settings---overview) to show which account settings overview can be updated. Then, to update them, make a call to the update account settings endpoint. 
@@ -287,7 +286,10 @@ Content-Type: application/vnd.huddle.data+json
       }, {
         "rel" : "finalise",
         "href" : "..."
-      }, 
+      }, {
+        "rel" : "add-managers",
+        "href" : "..."
+      }, {
         "rel" : "edit",
         "href" : "..."
       }, {
@@ -297,7 +299,7 @@ Content-Type: application/vnd.huddle.data+json
     }],
     "totalUsersInWorkspaces": 4,
     "totalActiveAndLockedWorkspaces": 2
-  }
+}
 ```
 
 ### Response Properties
@@ -321,10 +323,198 @@ Content-Type: application/vnd.huddle.data+json
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
-| Invalid account id provided     | 400 Bad Request  |
+| Invalid account ID provided     | 400 Bad Request  |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
+
+## Retrieve Editable Account Settings - Workspace
+
+You can GET editable Account Settings workspace of an Account by its ID.
+
+### Example
+
+The following example requests for editable workspace settings of a Workspace with ID 124 and under an Account with ID 123.
+
+Request:
+
+```http
+GET /accounts/123/settings/workspaces/124/editable HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Response:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+    "invitationPriviledgeForAnybody": true,
+    "title": "Workspace 1",
+    "description": "This is a workspace",
+    "links": [
+        { "rel" : "self", "href": "..." },
+        { "rel" : "parent", "href": "..." },
+        { "rel" : "update ", "href": "..." } 
+    ]
+}
+```
+
+### Response Properties
+
+| **Name** | **Description**         |
+| :------- | :---------------------- |
+| Account Settings Workspace     | The editable fields of workspace that belongs to an account, and their current values |
+
+#### Response Link relations
+
+| **Name**         | **Description**                                                  | **Methods** |
+| :--------------- | :--------------------------------------------------------------- | :---------- |
+| self             | The URI of this editable workspace settings that belongs to the account.                          | GET         |
+| parent           | The URI of the account settings workspaces.                                    | GET         |
+| update           | The URI to update workspace settings of the account.                                 | PUT         |
+
+#### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid account ID provided     | 400 Bad Request  |
+| Invalid workspace ID provided     | 400 Bad Request  |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Account does not exist          | 404 Not Found    |
+| Workspace does not exist          | 404 Not Found    |
+| Workspace does not belongs to Account          | 404 Not Found    |
+
+## Update Account Settings - Workspace Settings
+
+To update workspace settings first [retrieve editable workspace settings](Account-Settings#Retrieve-editable-account-settings---workspace) to show which workspace settings can be updated. Then, to update them, make a call to the update workspace settings endpoint. 
+
+### Example
+
+The following example requests for update workspace settings for workspace ID 124 of an Account with ID 123.
+
+### Request Payload Description
+
+| **Field** | **Data Type** | **Required** | **Example**                              |
+| :------- | :------- | :------------------------------------------- |
+| invitationPriviledgeForAnybody | Boolean | Optional | True or False   |
+| title | String | Required | "Workspace 1"   |
+| description | String | Optional | "This is a workspace" |
+
+Request:
+
+```http
+PUT /accounts/123/settings/workspaces/124/editable HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+    "invitationPriviledgeForAnybody": true,
+    "title": "Workspace 1",
+    "description": "This is a workspace"
+}
+```
+
+Response:
+
+If successful, this method will return with a 200 OK status code. The response body will be the updated account settings workspaces.
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+Content-Location: /accounts/123/settings/workspaces
+```
+```json
+{
+    "links" : [{
+      "rel" : "self",
+      "href" : "..."
+    }],
+    "workspaces" : [{
+      "title" : "Workspace 1",
+      "createdDate" : "2022-08-25T06:44:32.417",
+      "status": 0,
+      "workspaceUsersCount": 1,
+      "workspaceManagersCount": 1,
+      "links" : [{
+        "rel" : "update-status",
+        "href" : "..."
+      }, {
+        "rel" : "finalise",
+        "href" : "..."
+      }, {
+        "rel" : "add-managers",
+        "href" : "..."
+      }, {
+        "rel" : "edit",
+        "href" : "..."
+      }, {
+        "rel" : "delete",
+        "href" : "..."
+      }]
+    },{
+      "title" : "Workspace 2",
+      "createdDate" : "2022-08-18T02:08:13.773",
+      "status": 1,
+      "workspaceUsersCount": 1,
+      "workspaceManagersCount": 1,
+      "links" : [{
+        "rel" : "update-status",
+        "href" : "..."
+      }, {
+        "rel" : "finalise",
+        "href" : "..."
+      }, {
+        "rel" : "add-managers",
+        "href" : "..."
+      }, {
+        "rel" : "edit",
+        "href" : "..."
+      }, {
+        "rel" : "delete",
+        "href" : "..."
+      }]
+    }],
+    "totalUsersInWorkspaces": 4,
+    "totalActiveAndLockedWorkspaces": 2
+}
+```
+
+### Response Properties
+
+| **Name** | **Description**                              |
+| :------- | :------------------------------------------- |
+| Account Settings Workspaces | The account settings workspaces resource   |
+
+#### Response Link relations
+
+| **Name**         | **Description**                                                  | **Methods** |
+| :--------------- | :--------------------------------------------------------------- | :---------- |
+| self             | The URI of this account settings workspaces.                            | GET         |
+| edit          | The URI to get the editable account settings workspace.    | GET         |
+| update-status           | The URI to update the workspace status from account settings   | PUT         |
+| finalise           | The URI to finalise the workspace from account settings  | PUT         |
+| add-managers          | The URI to add user as workspace manager from account settings    | POST         |
+| delete         | The URI to delete the workspace from account settings              | DELETE         |
+
+#### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid account ID provided      | 400 Bad Request  |
+| Invalid workspace ID provided     | 400 Bad Request  |
+| Invalid workspace title       | 400 Bad Request  |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Account does not exist          | 404 Not Found    |
+| Workspace does not exist          | 404 Not Found    |
+| Workspace does not belongs to Account          | 404 Not Found    |
 
 ## Update Account Settings - Workspace Status 
 
