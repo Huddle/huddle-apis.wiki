@@ -12,7 +12,7 @@ The Membership Account Settings API is a representation of a given Account Setti
 | [Retrieve an Editable Account Settings - Overview](Account-Settings#retrieve-editable-account-settings---overview) |
 | [Update an Account Settings - Overview](Account-Settings#update-account-settings---overview)       |
 | [Retrieve an Account Settings - Workspaces](Account-Settings#retrieve-an-account-settings---workspaces)       |
-| [Retrieve an Editable Account Settings - Workspace](Account-Settings#retrieve-editable-workspace-settings-of-a-workspace-from-account-settings)       |
+| [Retrieve an Editable Account Settings - Workspace](Account-Settings#retrieve-editable-account-settings--workspace)       |
 | [Update an Account Settings - Workspace Settings](Account-Settings#update-account-settings---workspace-settings)       |
 | [Update an Account Settings - Workspace Status](Account-Settings#update-account-settings---workspace-status)       |
 | [Finalise Workspace in Account Settings](Account-Settings#account-settings---finalise-workspace)       |
@@ -328,7 +328,7 @@ Content-Type: application/vnd.huddle.data+json
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 
-## Retrieve Editable Workspace Settings Of A Workspace From Account Settings
+## Retrieve Editable Account Settings - Workspace
 
 You can GET editable workspace settings of a workspace from an Account by its Workspace ID and Account ID.
 
@@ -392,7 +392,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Update Account Settings - Workspace Settings
 
-To update workspace settings first [retrieve editable workspace settings](Account-Settings#Retrieve-editable-workspace-settings-of-a-workspace-from-account-settings) to show which workspace settings can be updated. Then, to update them, make a call to the update workspace settings endpoint. 
+To update workspace settings first [retrieve editable workspace settings](Account-Settings#Retrieve-editable-account-settings--workspace) to show which workspace settings can be updated. Then, to update them, make a call to the update workspace settings endpoint. 
 
 ### Example
 
