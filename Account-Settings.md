@@ -314,10 +314,10 @@ Content-Type: application/vnd.huddle.data+json
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this account settings workspaces.                            | GET         |
 | edit          | The URI to get the editable workspace settings of a workspace from account settings.    | GET         |
-| update-status           | The URI to update the workspace status from account settings   | PUT         |
-| finalise           | The URI to finalise the workspace from account settings  | PUT         |
-| add-managers          | The URI to add user as workspace manager from account settings    | POST         |
-| delete         | The URI to delete the workspace from account settings              | DELETE         |
+| update-status           | The URI to update the workspace status from account settings.   | PUT         |
+| finalise           | The URI to finalise the workspace from account settings.  | PUT         |
+| add-managers          | The URI to add user as workspace manager from account settings.    | POST         |
+| delete         | The URI to delete the workspace from account settings.             | DELETE         |
 
 #### Other Responses
 
@@ -330,7 +330,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Retrieve Editable Account Settings - Workspace
 
-You can GET editable workspace settings of a workspace from an Account by its Workspace ID and Account ID.
+You can GET an editable workspace settings of a workspace from an Account by its Workspace ID and Account ID.
 
 ### Example
 
@@ -368,7 +368,7 @@ Content-Type: application/vnd.huddle.data+json
 
 | **Name** | **Description**         |
 | :------- | :---------------------- |
-| Workspace Settings of a Workspace From Account Settings    | The editable fields of workspace that belongs to an account, and their current values |
+| Workspace Settings of a Workspace From Account Settings    | The editable fields of a workspace that belongs to an account, and their current values |
 
 #### Response Link relations
 
@@ -376,7 +376,7 @@ Content-Type: application/vnd.huddle.data+json
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this editable workspace settings that belongs to the account.                          | GET         |
 | parent           | The URI of the account settings workspaces.                                    | GET         |
-| update           | The URI to update workspace settings of the workspace that belongs to the account.                                 | PUT         |
+| update           | The URI to update workspace settings of a workspace that belongs to the account.                                 | PUT         |
 
 #### Other Responses
 
@@ -388,7 +388,7 @@ Content-Type: application/vnd.huddle.data+json
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 | Workspace does not exist          | 404 Not Found    |
-| Workspace does not belongs to Account          | 404 Not Found    |
+| Workspace does not belongs to the Account          | 404 Not Found    |
 
 ## Update Account Settings - Workspace Settings
 
@@ -396,7 +396,7 @@ To update workspace settings first [retrieve editable workspace settings](Accoun
 
 ### Example
 
-The following example requests for update workspace settings for workspace ID 124 of an Account with ID 123.
+The following example requests to update workspace settings for workspace ID 124 of an Account with ID 123.
 
 ### Request Payload Description
 
@@ -497,11 +497,11 @@ Content-Location: /accounts/123/settings/workspaces
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
 | self             | The URI of this account settings workspaces.                            | GET         |
-| edit          | The URI to get the editable account settings workspace.    | GET         |
-| update-status           | The URI to update the workspace status from account settings   | PUT         |
-| finalise           | The URI to finalise the workspace from account settings  | PUT         |
-| add-managers          | The URI to add user as workspace manager from account settings    | POST         |
-| delete         | The URI to delete the workspace from account settings              | DELETE         |
+| edit          | The URI to get the editable workspace settings of a workspace from account settings.    | GET         |
+| update-status           | The URI to update the workspace status from account settings.   | PUT         |
+| finalise           | The URI to finalise the workspace from account settings.  | PUT         |
+| add-managers          | The URI to add user as workspace manager from account settings.    | POST         |
+| delete         | The URI to delete the workspace from account settings.             | DELETE         |
 
 #### Other Responses
 
@@ -514,7 +514,7 @@ Content-Location: /accounts/123/settings/workspaces
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 | Workspace does not exist          | 404 Not Found    |
-| Workspace does not belongs to Account          | 404 Not Found    |
+| Workspace does not belongs to the Account          | 404 Not Found    |
 
 ## Update Account Settings - Workspace Status 
 
