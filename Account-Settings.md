@@ -580,17 +580,18 @@ Content-Location: /accounts/123/settings/workspaces/456/status
 
 | **Name** | **Description**                              |
 | :------- | :------------------------------------------- |
-| [Workspaces Settings of the Account](Account-Settings#response-properties-3) | The workspaces settings of the account settings overview resource   |
+| [Account Settings Workspaces](Account-Settings#response-properties-3) | The account settings workspaces resource   |
 
 #### Response Link relations
 
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
-| self             | The URI of the workspace of account settings.                    | GET         |
-| update-status    | The URI to update workspace status                               | PUT         |
-| finalise         | The URI to finalise the workspace               				  | PUT         |
-| delete           | The URI to delete the workspace               					  | POST        |
-| add-managers     | The URI to finalise the workspace                                | POST        |
+| self             | The URI of this account settings workspaces.                            | GET         |
+| edit          | The URI to get the editable workspace settings of a workspace from account settings.    | GET         |
+| update-status           | The URI to update the workspace status from account settings.   | PUT         |
+| finalise           | The URI to finalise the workspace from account settings.  | PUT         |
+| add-managers          | The URI to add user as workspace manager from account settings.    | POST         |
+| delete         | The URI to delete the workspace from account settings.             | DELETE         |
 
 #### Other Responses
 
@@ -659,17 +660,18 @@ Content-Location: /accounts/123/settings/workspaces/456/finalise
 
 | **Name** | **Description**                              |
 | :------- | :------------------------------------------- |
-| [Workspaces Settings of the Account](Account-Settings#response-properties-3)  | The workspaces settings of the account settings overview resource   |
+| [Account Settings Workspaces](Account-Settings#response-properties-3) | The account settings workspaces resource   |
 
 #### Response Link relations
 
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
-| self             | The URI of the workspace of account settings.                    | GET         |
-| update-status    | The URI to update workspace status                               | PUT         |
-| finalise         | The URI to finalise the workspace               		      | PUT         |
-| delete           | The URI to delete the workspace               		      | POST        |
-| add-managers     | The URI to finalise the workspace                                | POST        |
+| self             | The URI of this account settings workspaces.                            | GET         |
+| edit          | The URI to get the editable workspace settings of a workspace from account settings.    | GET         |
+| update-status           | The URI to update the workspace status from account settings.   | PUT         |
+| finalise           | The URI to finalise the workspace from account settings.  | PUT         |
+| add-managers          | The URI to add user as workspace manager from account settings.    | POST         |
+| delete         | The URI to delete the workspace from account settings.             | DELETE         |
 
 #### Other Responses
 
@@ -785,17 +787,18 @@ Content-Location: /accounts/123/settings/workspaces/456/managers/add
 
 | **Name** | **Description**                              |
 | :------- | :------------------------------------------- |
-| [Workspaces Settings of the Account](Account-Settings#response-properties-3) | The workspaces settings of the account settings overview resource   |
+| [Account Settings Workspaces](Account-Settings#response-properties-3) | The account settings workspaces resource   |
 
 #### Response Link relations
 
 | **Name**         | **Description**                                                  | **Methods** |
 | :--------------- | :--------------------------------------------------------------- | :---------- |
-| self             | The URI of the workspace of account settings.                    | GET         |
-| update-status    | The URI to update workspace status                               | PUT         |
-| finalise         | The URI to finalise the workspace               		      | PUT         |
-| delete           | The URI to delete the workspace               		      | POST        |
-| add-managers     | The URI to finalise the workspace                                | POST        |
+| self             | The URI of this account settings workspaces.                            | GET         |
+| edit          | The URI to get the editable workspace settings of a workspace from account settings.    | GET         |
+| update-status           | The URI to update the workspace status from account settings.   | PUT         |
+| finalise           | The URI to finalise the workspace from account settings.  | PUT         |
+| add-managers          | The URI to add user as workspace manager from account settings.    | POST         |
+| delete         | The URI to delete the workspace from account settings.             | DELETE         |
 
 #### Other Responses
 
