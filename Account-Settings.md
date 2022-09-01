@@ -522,7 +522,7 @@ To update workspace status to Locked or Active status from Account Settings with
 
 ### Example
 
-The following example requests for update workspace status of a Workspace with ID 456 and under an Account with ID 123 by User is Account Manager.
+The following example requests for update workspace status of a Workspace with ID 456 and under an Account with ID 123 by User which is Account Manager.
 
 ### Request Payload Description
 
@@ -597,8 +597,9 @@ Content-Location: /accounts/123/settings/workspaces/456/status
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
-| Invalid login expiry time       | 400 Bad Request  |
 | Invalid workspace status        | 400 Bad Request  |
+| Invalid account id              | 400 Bad Request  |
+| Invalid workspace id            | 400 Bad Request  |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
@@ -611,7 +612,7 @@ To finalise workspace ( update the workspace status to Archived ) from Account S
 
 ### Example
 
-The following example requests for finalise workspace of a Workspace with ID 456 and under an Account with ID 123 by User is Account Manager.
+The following example requests for finalise workspace of a Workspace with ID 456 and under an Account with ID 123 by User which is Account Manager.
 
 Request:
 
@@ -677,8 +678,9 @@ Content-Location: /accounts/123/settings/workspaces/456/finalise
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
-| Invalid login expiry time       | 400 Bad Request  |
 | Invalid workspace status        | 400 Bad Request  |
+| Invalid account id              | 400 Bad Request  |
+| Invalid workspace id            | 400 Bad Request  |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
@@ -690,7 +692,7 @@ To delete workspace ( update the workspace status to Deleted ) from Account Sett
 
 ### Example
 
-The following example requests for delete workspace of a Workspace with ID 456 and under an Account with ID 123 by User is Account Manager.
+The following example requests to delete workspace of a Workspace with ID 456 and under an Account with ID 123 by User which is Account Manager.
 
 Request:
 
@@ -716,8 +718,9 @@ Content-Location: /accounts/123/settings/workspaces/456
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
-| Invalid login expiry time       | 400 Bad Request  |
 | Invalid workspace status        | 400 Bad Request  |
+| Invalid account id              | 400 Bad Request  |
+| Invalid workspace id            | 400 Bad Request  |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
@@ -729,7 +732,7 @@ To add account managers as workspace managers from Account Settings within Huddl
 
 ### Example
 
-The following example requests for add two workspace managers into workspace with ID 456 and under an Account with ID 123 by User is Account Manager.
+The following example requests for add two workspace managers into workspace with ID 456 and under an Account with ID 123 by User which is Account Manager.
 
 ### Request Payload Description
 
@@ -804,8 +807,10 @@ Content-Location: /accounts/123/settings/workspaces/456/managers/add
 
 | Case                            | Response         |
 | :------------------------------ | :--------------- |
-| Invalid login expiry time       | 400 Bad Request  |
 | Invalid workspace status        | 400 Bad Request  |
+| Invalid account id              | 400 Bad Request  |
+| Invalid workspace id            | 400 Bad Request  |
+| Empty User Ids                  | 400 Bad Request  |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
