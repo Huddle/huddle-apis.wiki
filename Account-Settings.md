@@ -490,7 +490,7 @@ Content-Location: /accounts/123/settings/workspaces
 
 | **Name** | **Description**                              |
 | :------- | :------------------------------------------- |
-| [Workspaces Settings of the Account](Account-Settings#response-properties-3)  | The account settings workspaces resource   |
+| [Account Settings Workspaces](Account-Settings#response-properties-3)  | The account settings workspaces resource   |
 
 #### Response Link relations
 
