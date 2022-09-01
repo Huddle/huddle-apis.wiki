@@ -258,44 +258,26 @@ Content-Type: application/vnd.huddle.data+json
       "status": 0,
       "workspaceUsersCount": 1,
       "workspaceManagersCount": 1,
-      "links" : [{
-        "rel" : "update-status",
-        "href" : "..."
-      }, {
-        "rel" : "finalise",
-        "href" : "..."
-      }, {
-        "rel" : "add-managers",
-        "href" : "..."
-      }, {
-        "rel" : "edit",
-        "href" : "..."
-      }, {
-        "rel" : "delete",
-        "href" : "..."
-      }]
-    },{
+      "links" : [
+                      { "rel": "update-status","href": "..." },
+		      { "rel": "finalise","href": "..." },
+		      { "rel": "edit","href": "..." },
+		      { "rel": "delete","href": "..." },
+		      { "rel": "add-managers","href": "..." }
+                ]
+      },{
       "title" : "Workspace 2",
       "createdDate" : "2022-08-18T02:08:13.773",
       "status": 1,
       "workspaceUsersCount": 1,
       "workspaceManagersCount": 1,
-      "links" : [{
-        "rel" : "update-status",
-        "href" : "..."
-      }, {
-        "rel" : "finalise",
-        "href" : "..."
-      }, {
-        "rel" : "add-managers",
-        "href" : "..."
-      }, {
-        "rel" : "edit",
-        "href" : "..."
-      }, {
-        "rel" : "delete",
-        "href" : "..."
-      }]
+      "links" : [
+                      { "rel": "update-status","href": "..." },
+		      { "rel": "finalise","href": "..." },
+		      { "rel": "edit","href": "..." },
+		      { "rel": "delete","href": "..." },
+		      { "rel": "add-managers","href": "..." }
+                ]
     }],
     "totalUsersInWorkspaces": 4,
     "totalActiveAndLockedWorkspaces": 2
@@ -442,44 +424,26 @@ Content-Location: /accounts/123/settings/workspaces
       "status": 0,
       "workspaceUsersCount": 1,
       "workspaceManagersCount": 1,
-      "links" : [{
-        "rel" : "update-status",
-        "href" : "..."
-      }, {
-        "rel" : "finalise",
-        "href" : "..."
-      }, {
-        "rel" : "add-managers",
-        "href" : "..."
-      }, {
-        "rel" : "edit",
-        "href" : "..."
-      }, {
-        "rel" : "delete",
-        "href" : "..."
-      }]
-    },{
+      "links" : [
+                      { "rel": "update-status","href": "..." },
+		      { "rel": "finalise","href": "..." },
+		      { "rel": "edit","href": "..." },
+		      { "rel": "delete","href": "..." },
+		      { "rel": "add-managers","href": "..." }
+                ]
+      },{
       "title" : "Workspace 2",
       "createdDate" : "2022-08-18T02:08:13.773",
       "status": 1,
       "workspaceUsersCount": 1,
       "workspaceManagersCount": 1,
-      "links" : [{
-        "rel" : "update-status",
-        "href" : "..."
-      }, {
-        "rel" : "finalise",
-        "href" : "..."
-      }, {
-        "rel" : "add-managers",
-        "href" : "..."
-      }, {
-        "rel" : "edit",
-        "href" : "..."
-      }, {
-        "rel" : "delete",
-        "href" : "..."
-      }]
+      "links" : [
+                      { "rel": "update-status","href": "..." },
+		      { "rel": "finalise","href": "..." },
+		      { "rel": "edit","href": "..." },
+		      { "rel": "delete","href": "..." },
+		      { "rel": "add-managers","href": "..." }
+                ]
     }],
     "totalUsersInWorkspaces": 4,
     "totalActiveAndLockedWorkspaces": 2
