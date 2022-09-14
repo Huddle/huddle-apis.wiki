@@ -33,6 +33,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="self" href="..." />
     <link rel="company" href="..." />
     <link rel="teams" href="..." />
+    <link rel="bulkinvitation" href="..." />
 
     <name>My Important Workspace</name>
     <archived>false</archived>
@@ -53,6 +54,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="self" href="..." />
     <link rel="company" href="..." />
     <link rel="teams" href="..." />
+    <link rel="bulkinvitation" href="..." />
 
     <name>My Secret Workspace</name>
     <archived>false</archived>
@@ -100,7 +102,8 @@ Content-Type: application/vnd.huddle.data+json
       "links" : [
         { "rel" : "self", "href" : "..." },
         { "rel" : "company", "href" : "..." },
-        { "rel" : "teams", "href" : "..."}
+        { "rel" : "teams", "href" : "..."},
+        { "rel" : "bulkinvitation", "href" : "..."}
       ],
       "name" : "My Important Workspace",
       "archived" : false,
@@ -118,7 +121,8 @@ Content-Type: application/vnd.huddle.data+json
       "links" : [
         { "rel" : "self", "href" : "..." },
         { "rel" : "company", "href" : "..." },
-        { "rel" : "teams", "href" : "..."}
+        { "rel" : "teams", "href" : "..."},
+        { "rel" : "bulkinvitation", "href" : "..."}
       ],
       "name" : "My Secret Workspace",
       "archived" : false,
