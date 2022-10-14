@@ -17,7 +17,8 @@ The Membership Account Settings API is a representation of a given Account Setti
 | [Update an Account Settings - Workspace Status](Account-Settings#update-account-settings---workspace-status)       |
 | [Finalise Workspace in Account Settings](Account-Settings#account-settings---finalise-workspace)       |
 | [Delete Workspace in Account Settings](Account-Settings#account-settings---delete-workspace)       |
-| [Add Account Managers as Workspace Managers in Account Settings](Account-Settings#account-settings---add-account-managers-as-workspace-managers)       |
+| [Add Account Managers as Workspace Managers in Account Settings](Account-Settings#account-settings---add-account-managers-as-workspace-managers)      |
+| [Modify the branding logo](Account-Settings#account-settings-customization---modify-the-branding-logo)                     |
 
 # Operations
 
@@ -779,3 +780,99 @@ Content-Location: /accounts/123/settings/workspaces/456/managers/add
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 | Workspace does not exist        | 404 Not Found    |
+
+## Account Settings Customization - Modify the branding logo
+
+To modify the branding logo for login-logo, dashboard-logo and default-workspace-logo.
+The APIs is only containing modify the database, for upload the logo need to proceed on File BC.
+
+### Example
+
+The following example requests for modify the login-logo.
+
+Request:
+
+```http
+PUT /accounts/123/settings/customization/login-logo.jpg HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+Response:
+
+If successful, this method will return with a 200 OK status code. The response body will be the account settings customization.
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+Content-Location: /accounts/123/settings/workspaces/456/managers/add
+```
+```json
+{
+    "links": [
+        {
+            "rel": "self",
+            "href": ".../membership/accounts/123/settings/customization"
+        },
+        {
+            "rel": "membership-login-logo",
+            "href": ".../membership/accounts/123/settings/customization/login-logo.jpg"
+        },
+        {
+            "rel": "membership-dashboard-logo",
+            "href": ".../membership/accounts/123/settings/customization/dashboard-logo.jpg"
+        },
+        {
+            "rel": "membership-default-ws-logo",
+            "href": ".../membership/accounts/123/settings/customization/default-ws-logo.jpg"
+        },
+        {
+            "rel": "files-login-logo",
+            "href": ".../files/accountsettings/123/customization/login-logo.jpg"
+        },
+        {
+            "rel": "files-dashboard-logo",
+            "href": ".../files/accountsettings/123/customization/dashboard-logo.jpg"
+        },
+        {
+            "rel": "files-default-ws-logo",
+            "href": ".../files/accountsettings/123/customization/default-ws-logo.jpg"
+        }
+    ]
+}
+```
+
+### Response Properties
+
+| **Name** | **Description**                              |
+| :------- | :------------------------------------------- |
+| [Account Settings Customization](Account-Settings#response-properties-3) | The account settings resource   |
+
+#### Response Link relations
+
+| **Name**                   | **Description**                                                  | **Methods** |
+| :------------------------- | :--------------------------------------------------------------- | :---------- |
+| self                       | The URI of this account settings customization                   | GET         |
+| membership-login-logo      | The URI to update the version key on database                    | PUT         |
+| membership-dashboard-logo  | The URI to update the version key on database                    | PUT         |
+| membership-default-ws-logo | The URI to update the version key on database                    | PUT         |
+| file-login-logo            | The URI to receive the login-logo                                | GET         |
+| file-dashboard-logo        | The URI to receive the dashboard-logo                            | GET         |
+| file-default-ws-logo       | The URI to receive the default-workspace-logo                    | GET         |
+| file-login-logo            | The URI to upload the login-logo                                 | PUT         |
+| file-dashboard-logo        | The URI to upload the dashboard-logo                             | PUT         |
+| file-default-ws-logo       | The URI to upload the default-workspace-logo                     | PUT         |
+| file-login-logo            | The URI to reset the login-logo                                  | DELETE      |
+| file-dashboard-logo        | The URI to reset the dashboard-logo                              | DELETE      |
+| file-default-ws-logo       | The URI to reset the default-workspace-logo                      | DELETE      |
+
+#### Other Responses
+
+| Case                            | Response         |
+| :------------------------------ | :--------------- |
+| Invalid logo branding type      | 400 Bad Request  |
+| Invalid authorization token     | 401 Unauthorized |
+| Branding reserved               | 403 Forbidden    |
+| Actor is not an authorised user | 403 Forbidden    |
+| Account does not exist          | 404 Not Found    |
