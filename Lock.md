@@ -18,8 +18,14 @@ A locked [document](document) can only be edited by the participants of the lock
 
 
 When [retrieving a document](Document#Retrieve_a_document), the response will advertise a link with a @rel value of _lock_, which you can use to lock the document.
-When locking a document, the caller may optionally include a 'lockType' in the request body. This field enables the user to specify what type of lock they want to acquire on the document when locking a document. The options are `Exclusive` or `CoAuthoring`. We default to `Exclusive` if no request body is present.
+When locking a document, the caller may optionally include a 'lockType' in the request body. This field enables the user to specify what type of lock they want to acquire on the document when locking a document. The options are `Exclusive` , `CoAuthoring` or `eSign`. We default to `Exclusive` if no request body is present.
 
+#### Lock Type ####
+|**Lock type**|**Description**|
+|:------------|---------------|
+|Exclusive| Only the lock owner able to edit the document|
+|coAuthoring| Allow member to join the edit session via Microsoft Online|
+|eSign| Start eSign process |
 
 #### Request ####
 ```http
@@ -116,6 +122,14 @@ Content-Type: application/vnd.huddle.data+xml
 ---
 ## Locking a document (When a lock exist on the document)
 If a CoAuthoring lock already exists on a document, a user can join the lock by requesting a CoAuthoring lock.
+
+#### Lock Type ####
+|**Lock type**|**Description**|
+|:------------|---------------|
+|Exclusive| Only the lock owner able to edit the document|
+|coAuthoring| Allow member to join the edit session via Microsoft Online|
+|eSign| Start eSign process |
+
 #### Request ####
 ```http
 POST /files/documents/123/lock HTTP/1.1
