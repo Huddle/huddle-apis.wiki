@@ -25,7 +25,7 @@ When locking a document, the caller may optionally include a 'lockType' in the r
 |:------------|---------------|
 |Exclusive| Only the lock owner able to edit the document|
 |coAuthoring| Allow member to join the edit session via Microsoft Online|
-|eSign| Start eSign process |
+|eSign ✏️ | Start eSign process |
 
 #### Request ####
 ```http
@@ -128,7 +128,7 @@ If a CoAuthoring lock already exists on a document, a user can join the lock by 
 |:------------|---------------|
 |Exclusive| Only the lock owner able to edit the document|
 |coAuthoring| Allow member to join the edit session via Microsoft Online|
-|eSign| Start eSign process |
+|eSign ✏️ | Start eSign process |
 
 #### Request ####
 ```http
