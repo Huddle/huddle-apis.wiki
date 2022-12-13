@@ -477,7 +477,7 @@ In this example, we request locks owned by user 789.
 #### Request ####
 
 ```http
-GET /files/lockowner/789/locks HTTP/1.1
+GET /files/lockowners/789/locks HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -490,7 +490,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 ```xml
 <locks>
-   <link rel="self" href="/files/lockowner/789/locks" />
+   <link rel="self" href="/files/lockowners/789/locks" />
    <lock>
      <link rel="self" href="/files/documents/123/lock" />
      <link rel="delete" href="/files/documents/123/lock" />
