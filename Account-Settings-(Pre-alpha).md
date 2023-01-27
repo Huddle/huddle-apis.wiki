@@ -1,3 +1,6 @@
+# Note
+The APIs for Account Settings haven't been released to live environment and not ready to be used.
+
 # Summary
 
 The Membership Account Settings API is a representation of a given Account Settings within Huddle.
