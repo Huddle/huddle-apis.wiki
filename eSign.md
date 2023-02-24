@@ -34,3 +34,20 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 |documentId| _null_| Document's Id | Integer | 123 |
 |signees |_null_| Array of signee | Array of object | |
 |signeeId|signees| Integer | Signee's Id | 1001 | 
+
+### Response
+If successful create sign request will return `200` status code
+```
+HTTP/1.1 200 Ok
+```
+
+### Error Response 
+|Case | Response |
+|:----|:---------|
+|Document Id is `zero` or `negative value`| 400 Bad Request|
+|Empty Signee| 400 Bad Request|
+|Document type is not PDF | 400 Bad Request |
+|Signee has no permission access the document| 403 Forbidden |
+|Invalid Signee Id| 404 Not Found |
+|Invalid Document Id| 404 Not Found |
+|Duplicate eSign request on same document | 409 Conflict |
