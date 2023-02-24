@@ -20,13 +20,17 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
   "documentId": 123,
   "signees": [
     {
-      "signeeId":1001,
-      "signingOrder": 0
+      "signeeId":1001
     },
 		{
-      "signeeId":1002,
-      "signingOrder": 0
+      "signeeId":1002
     }
   ]
 }
 ```
+### Request Properties
+|*Name*|*Parent Node*|*Description*|*Type*|*Sample Value*|
+|:-----|:------------|:-----|:------------|:-------------|
+|documentId| _null_| Document's Id | Integer | 123 |
+|signees |_null_| Array of signee | Array of object | |
+|signeeId|signees| Integer | Signee's Id | 1001 | 
