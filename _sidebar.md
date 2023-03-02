@@ -65,7 +65,6 @@
     - [Publishing](PublishDocument)
     - [Uploads](UploadingDocuments)
   - [Document library settings](DocumentLibrarySettings)
-  - [eSign](eSign) ✏️
   - [Folder](Folder)
   - [Paged Folder](PagedFolder)
   - [Pins](Pins)
