@@ -703,7 +703,7 @@ To add you yourself (account manager) as workspace manager from Account Settings
 Request:
 
 ```http
-POST /accounts/123/settings/workspaces/456/managers/add HTTP/1.1
+POST /accounts/123/settings/workspaces/456/manager/add HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
