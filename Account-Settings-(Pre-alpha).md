@@ -694,19 +694,11 @@ Content-Location: /accounts/123/settings/workspaces/456
 | Account does not exist          | 404 Not Found    |
 | Workspace does not exist        | 404 Not Found    |
 
-## Account Settings - Add account managers as workspace managers
+## Account Settings - Add you yourself (account manager) as workspace manager
 
-To add account managers as workspace managers from Account Settings within Huddle.
+To add you yourself (account manager) as workspace manager from Account Settings within Huddle.
 
 ### Example
-
-The following example requests for add two workspace managers into workspace with ID 456 and under an Account with ID 123 by User which is Account Manager.
-
-### Request Payload Description
-
-| **Field** | **Data Type** | **Example**                            | **Description**      |
-| :-------  | :-------      | :--------------------------------------| :----------          |
-| userIds   | int           |  [ 789, 790 ]                          | An array of userId   |
 
 Request:
 
@@ -715,10 +707,6 @@ POST /accounts/123/settings/workspaces/456/managers/add HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
-
-{
-	"userIds" : [ 789 ,790 ]
-}
 ```
 
 Response:
@@ -728,7 +716,7 @@ If successful, this method will return with a 200 OK status code. The response b
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /accounts/123/settings/workspaces/456/managers/add
+Content-Location: /accounts/123/settings/workspaces/456/manager/add
 ```
 ```json
 {
