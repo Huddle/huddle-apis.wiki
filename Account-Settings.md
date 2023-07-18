@@ -17,7 +17,7 @@ The Membership Account Settings API is a representation of a given Account Setti
 | [Update an Account Settings - Workspace Status](Account-Settings#update-account-settings---workspace-status)       |
 | [Finalise Workspace in Account Settings](Account-Settings#account-settings---finalise-workspace)       |
 | [Delete Workspace in Account Settings](Account-Settings#account-settings---delete-workspace)       |
-| [Add Account Manager as Workspace Manager in Account Settings](Account-Settings#account-settings---add-account-managers-as-workspace-managers)      |
+| [Add Account Manager as Workspace Manager in Account Settings](Account-Settings#account-settings---add-account-manager-as-workspace-manager)      |
 
 # Operations
 
