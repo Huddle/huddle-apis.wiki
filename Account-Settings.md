@@ -56,9 +56,9 @@ Content-Type: application/vnd.huddle.data+json
     "noOfUserLimit": "1000000",
     "loginExpiryTimeInMinute": "0",
     "links": [
-        { "rel" : "self", "href": "..." },
-        { "rel" : "parent", "href": "..." },
-        { "rel" : "update ", "href": "..." } 
+        { "rel": "self", "href": "..." },
+        { "rel": "parent", "href": "..." },
+        { "rel": "update", "href": "..." } 
     ]
 }
 ```
@@ -116,7 +116,7 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
-        { "rel": "update ", "href": "..." } 
+        { "rel": "update", "href": "..." } 
     ]
 }
 ```
@@ -195,7 +195,7 @@ Content-Location: /accounts/123/settings
     "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
-        { "rel": "update ", "href": "..." } 
+        { "rel": "update", "href": "..." } 
     ]
 }
 ```
@@ -252,19 +252,19 @@ Content-Type: application/vnd.huddle.data+json
       "rel": "self",
       "href": "..."
     }],
-    "workspaces" : [{
-      "title" : "Workspace 1",
-      "createdDate" : "2022-08-25T06:44:32.417",
+    "workspaces": [{
+      "title": "Workspace 1",
+      "createdDate": "2022-08-25T06:44:32.417",
       "status": 0,
       "workspaceUsersCount": 1,
       "workspaceManagersCount": 1,
-      "links" : [
+      "links": [
                       { "rel": "update-status","href": "..." },
 		      { "rel": "finalise","href": "..." },
 		      { "rel": "edit","href": "..." },
 		      { "rel": "delete","href": "..." },
 		      { "rel": "add-managers","href": "..." }
-                ]
+               ]
       },{
       "title": "Workspace 2",
       "createdDate": "2022-08-18T02:08:13.773",
@@ -341,7 +341,7 @@ Content-Type: application/vnd.huddle.data+json
     "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
-        { "rel": "update ", "href": "..." } 
+        { "rel": "update", "href": "..." } 
     ]
 }
 ```
@@ -418,7 +418,7 @@ Content-Location: /accounts/123/settings/workspaces
       "rel": "self",
       "href": "..."
     }],
-    "workspaces" : [{
+    "workspaces": [{
       "title": "Workspace 1",
       "createdDate": "2022-08-25T06:44:32.417",
       "status": 0,
