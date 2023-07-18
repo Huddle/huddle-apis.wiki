@@ -692,22 +692,17 @@ Content-Location: /accounts/123/settings/workspaces/456
 
 ## Account Settings - Add account managers as workspace managers
 
-To add account managers as workspace managers from Account Settings within Huddle.
+To add account manager as workspace manager from Account Settings within Huddle.
 
 ### Example
 
-The following example requests for add two workspace managers into workspace with ID 456 and under an Account with ID 123 by User which is Account Manager.
+The following example requests for add a workspace manager into workspace with ID 456 and under an Account with ID 123 by User which is Account Manager.
 
-### Request Payload Description
-
-| **Field** | **Data Type** | **Example**                            | **Description**      |
-| :-------  | :-------      | :--------------------------------------| :----------          |
-| userIds   | int           |  [ 789, 790 ]                          | An array of userId   |
 
 Request:
 
 ```http
-POST /accounts/123/settings/workspaces/456/managers/add HTTP/1.1
+POST /accounts/123/settings/workspaces/456/manager/add HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -721,7 +716,7 @@ If successful, this method will return with a 200 OK status code. The response b
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /accounts/123/settings/workspaces/456/managers/add
+Content-Location: /accounts/123/settings/workspaces/456/manager/add
 ```
 ```json
 {
