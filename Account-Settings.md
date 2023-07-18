@@ -2,7 +2,7 @@
 
 The Membership Account Settings API is a representation of a given Account Settings within Huddle.
 
-- The Account Settings API can be called by Account Manager only. Unauthorised users to call this endpoint are Admin, Company Manager, Workspace Manager, Workspace Member and Non-Workspace Member. Refer [here](https://ideagenplc-my.sharepoint.com/:x:/p/prescilla_pengiran/EWrQR82EkxtNj6HyqgZDi4IB0MxbVwwOftxc8aJs0FCC5Q?e=CmRXS5) for permission matrix.
+- The Account Settings API can be called by Account Manager only. Unauthorised users to call this endpoint are Admin, Company Manager, Workspace Manager, Workspace Member and Non-Workspace Member. 
 
 # Table of contents
 
@@ -18,7 +18,6 @@ The Membership Account Settings API is a representation of a given Account Setti
 | [Finalise Workspace in Account Settings](Account-Settings#account-settings---finalise-workspace)       |
 | [Delete Workspace in Account Settings](Account-Settings#account-settings---delete-workspace)       |
 | [Add Account Managers as Workspace Managers in Account Settings](Account-Settings#account-settings---add-account-managers-as-workspace-managers)      |
-| [Modify the branding logo](Account-Settings#account-settings-customization---modify-the-branding-logo)                     |
 
 # Operations
 
