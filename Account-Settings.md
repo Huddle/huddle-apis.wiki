@@ -17,7 +17,7 @@ The Membership Account Settings API is a representation of a given Account Setti
 | [Update an Account Settings - Workspace Status](Account-Settings#update-account-settings---workspace-status)       |
 | [Finalise Workspace in Account Settings](Account-Settings#account-settings---finalise-workspace)       |
 | [Delete Workspace in Account Settings](Account-Settings#account-settings---delete-workspace)       |
-| [Add Account Managers as Workspace Managers in Account Settings](Account-Settings#account-settings---add-account-managers-as-workspace-managers)      |
+| [Add Account Manager as Workspace Manager in Account Settings](Account-Settings#account-settings---add-account-managers-as-workspace-managers)      |
 
 # Operations
 
@@ -690,7 +690,7 @@ Content-Location: /accounts/123/settings/workspaces/456
 | Account does not exist          | 404 Not Found    |
 | Workspace does not exist        | 404 Not Found    |
 
-## Account Settings - Add account managers as workspace managers
+## Account Settings - Add account manager as workspace manager
 
 To add account manager as workspace manager from Account Settings within Huddle.
 
@@ -766,9 +766,9 @@ Content-Location: /accounts/123/settings/workspaces/456/manager/add
 | Invalid workspace status        | 400 Bad Request  |
 | Invalid account id              | 400 Bad Request  |
 | Invalid workspace id            | 400 Bad Request  |
-| Empty User Ids                  | 400 Bad Request  |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 | Workspace does not exist        | 404 Not Found    |
+| Invalid user Id                 | 404 Not Found    |
 
