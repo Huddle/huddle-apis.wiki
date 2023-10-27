@@ -5,6 +5,7 @@ It is possible for a user to share a resource with a set of specified recipients
 The user can optionally share a resource directly with a list of email users, those email users will be invited to join Huddle if they are not already in Huddle. To use this feature you must also specify which team(s) the new email users should be invited to.
 
 # Status #
+
 | **Operation** |
 |:--------------|
 |Sharing a resource|Live        |
