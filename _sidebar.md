@@ -81,7 +81,7 @@
     - [Member Search](Member-Search)
   - [Notifications](Notifications)
     - [Shares](ShareNotificationInformation)
-    - [Activities](/ActivitiesNotification.md)
+    - [Activities](ActivitiesNotification)
   - [Offline item](OfflineItem)
   - [PeopleBulkProcess](PeopleBulkProcess)
   - [Permissions](Permissions)
