@@ -6,6 +6,7 @@
 | [Retrieve a comment](#retrieve-a-comment)                       |
 | [Retrieve all comments on a task](#retrieve-all-comments-on-a-task) |
 | [Add a comment to a task](#add-a-comment-to-a-task)             |
+| [Add a approval comment to a task](#add-a-approval-comment-to-a-task)|
 | [Delete a comment](#delete-a-comment)                           |
 
 # Operations
@@ -228,6 +229,45 @@ Location: /tasks/12345/comments/456
 | Workspace is locked                                   |   `403 Forbidden` |               `WorkspaceLocked` |
 | Workspace is archived                                 |   `403 Forbidden` |             `WorkspaceArchived` |
 | Workspace is deleted                                  |   `404 Not Found` |              `WorkspaceDeleted` |
+
+---
+
+## Add a approval comment to a task
+
+#### Request
+| **Parameter** | **Value** |
+| :------------ | :---------------- | 
+| approval?      | "Complete" / "Rejected" / null|
+
+### Example
+
+#### JSON Request
+```http
+POST /tasks/12345/comments HTTP/1.1
+Content-Type: application/json
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+```json
+{
+    "content": "This is a comment for the task.",
+    "approval": "Rejected"
+}
+```
+```xml
+<comment>
+    <content>This is a comment for the task.</content>
+    <approval>Rejected</approval>
+</comment>
+```
+#### Response
+If successful, this method will return an empty response with a Created status code
+and a `Location` header containing the URI of the created comment.
+This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+
+```http
+HTTP/1.1 201 Created
+Location: /tasks/12345/comments/456
+```
 
 ---
 
