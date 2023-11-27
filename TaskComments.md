@@ -232,7 +232,7 @@ Location: /tasks/12345/comments/456
 
 ---
 
-## Add a approval comment to a task
+## Add an approval comment to a task
 
 #### Request
 | **Parameter** | **Value** |
