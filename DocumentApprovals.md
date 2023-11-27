@@ -1,3 +1,6 @@
+# (Note): #
+This page's API has become obsolete and has been moved to tasksBFF [https://git.niniansolutions.com/Huddle/TasksBFF/wiki/API-Wiki](https://git.niniansolutions.com/Huddle/TasksBFF/wiki/API-Wiki)
+
 # Summary #
 
 It is possible for a user to request approval of a [Document](Document) resource from a set of specified assignees. The DocumentApprovals resource represents this collection of approval assignments for a given document.
