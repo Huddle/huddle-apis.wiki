@@ -6,7 +6,7 @@
 | [Retrieve a comment](#retrieve-a-comment)                       |
 | [Retrieve all comments on a task](#retrieve-all-comments-on-a-task) |
 | [Add a comment to a task](#add-a-comment-to-a-task)             |
-| [Add an approval comment to a task](#add-a-approval-comment-to-a-task)|
+| [Add an approval comment to a task](#add-an-approval-comment-to-a-task)|
 | [Delete a comment](#delete-a-comment)                           |
 
 # Operations
