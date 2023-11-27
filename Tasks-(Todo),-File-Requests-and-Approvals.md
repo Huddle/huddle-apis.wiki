@@ -757,8 +757,10 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | Update status to being not started | NotStarted               |
 | Update status to being in progress | InProgress               |
 | Update status to being complete    | Complete                 |
+| ** Update status to being rejected | Rejected                 |
 
-\*Case insensitive
+\*Case insensitive  
+\*\*Only task type `[task].[approval]` supported `Rejected` at the moment. This will update `[tasks].[task].[status]` to `complete` and `[tasks].[approval].[rejected]` to `true`
 
 #### Response
 
