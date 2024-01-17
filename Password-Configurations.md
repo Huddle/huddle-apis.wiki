@@ -24,7 +24,7 @@ In this example, we request password configurations for company 123.
 
 #### Request
 ```http
-GET /people/companies/123/passwordConfigurations
+GET /identity/companies/123/passwordConfigurations
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -83,7 +83,7 @@ In this example, we create/update password configuration for company 123.
 #### JSON Request
 If successful, this method will return a response with an OK status code.
 ```http
-POST /people/companies/123/passwordConfigurations
+POST /identity/companies/123/passwordConfigurations
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
