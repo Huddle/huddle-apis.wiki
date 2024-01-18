@@ -49,8 +49,6 @@
       - [Authentication Editable Company Settings](Authentication-Editable-Company-Settings)
     - [Membership Company Settings](Membership-Company-Settings)
       - [Editable Company Settings](Editable-Company-Settings)
-    - [Password Security](Password-Security)
-      - [Password Configurations](Password-Configurations)
     - [Scim](Integrating-with-SCIM)
     - [Security Audits](Security-Audits)
     - [Whitelist](Whitelist)
