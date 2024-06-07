@@ -54,7 +54,7 @@ Response properties:
 
 | Response Property | Data Type | Comment | Optional |
 | ----------------- | --------- | ------- | -------- |
-| lastUpdateDate | DateTime | Password last updated date |  |
+| lastUpdateDate | DateTime OR null | Password last updated date |  |
 | expiryDate | DateTime OR null | Password expiry date |  |
 | serverDate | DateTime | Current server date |  |
 | expirationDay | Number | Password Configuration password expiration day |  |
