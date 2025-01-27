@@ -31,7 +31,7 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "document-library", "href": "..." }
     ],
     "membersMayCreateFolders": true,
-    "documentPublicationEnabled": true,
+    "documentDifferenceEnabled": true,
     "officeOnlineEnabled": true,
     "downloadEnabled": true,
     "printEnabled": true
@@ -61,7 +61,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="documentLibrary" href="..." />
     </links>
     <membersMayCreateFolders>true</membersMayCreateFolders>
-    <documentPublicationEnabled>true</documentPublicationEnabled>
+    <documentDifferenceEnabled>true</documentDifferenceEnabled>
     <officeOnlineEnabled>true</officeOnlineEnabled>
     <downloadEnabled>true</downloadEnabled>
     <printEnabled>true</printEnabled>
@@ -81,7 +81,7 @@ If you send an invalid setting in your PUT request, the server will respond with
 | Setting name | Valid values |
 |:-------------|:-------------|
 | `membersMayCreateFolders` | true or false |
-| `documentPublicationEnabled` | true or false |
+| `documentDifferenceEnabled` | true or false |
 | `officeOnlineEnabled` | true or false |
 | `downloadEnabled` | true or false |
 | `printEnabled` | true or false |
@@ -103,7 +103,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 {
     "membersMayCreateFolders": true,
-    "documentPublicationEnabled": true,
+    "documentDifferenceEnabled": true,
     "officeOnlineEnabled": true,
     "downloadEnabled": true,
     "printEnabled": true
@@ -121,7 +121,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 {
     "membersMayCreateFolders": false,
-    "documentPublicationEnabled": false,
+    "documentDifferenceEnabled": false,
     "officeOnlineEnabled": false,
     "downloadEnabled": false,
     "printEnabled": false
@@ -160,7 +160,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="documentLibrary" href="..." />
     </links>
     <membersMayCreateFolders>true</membersMayCreateFolders>
-    <documentPublicationEnabled>true</documentPublicationEnabled>
+    <documentDifferenceEnabled>true</documentPublicationEnabled>
     <officeOnlineEnabled>true</officeOnlineEnabled>
     <downloadEnabled>true</downloadEnabled>
     <printEnabled>true</printEnabled>
@@ -177,7 +177,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 <documentLibrarySettings>
     <membersMayCreateFolders>false</membersMayCreateFolders>
-    <documentPublicationEnabled>false</documentPublicationEnabled>
+    <documentDifferenceEnabled>false</documentPublicationEnabled>
     <officeOnlineEnabled>false</officeOnlineEnabled>
     <downloadEnabled>false</downloadEnabled>
     <printEnabled>false</printEnabled>
@@ -207,7 +207,7 @@ documentLibrarySettings = element h:documentLibrarySettings {
         link *
     },
     element h:membersMayCreateFolders { text },
-    element h:documentPublicationEnabled { text },
+    element h:documentDifferenceEnabled{ text },
     element h:officeOnlineEnabled { text },
     element h:downloadEnabled { text },
     element h:printEnabled { text }
