@@ -31,7 +31,12 @@ Content-Type: application/vnd.huddle.data+json
         { "rel": "document-library", "href": "..." }
     ],
     "membersMayCreateFolders": true,
-    "documentPublicationEnabled": true
+    "documentPublicationEnabled": true,
+    "officeOnlineEnabled": true,
+    "downloadEnabled": true,
+    "printEnabled": true
+
+
 }
 ```
 
@@ -59,6 +64,9 @@ Content-Type: application/vnd.huddle.data+xml
     </links>
     <membersMayCreateFolders>true</membersMayCreateFolders>
     <documentPublicationEnabled>true</documentPublicationEnabled>
+    <officeOnlineEnabled>true</officeOnlineEnabled>
+    <downloadEnabled>true</downloadEnabled>
+    <printEnabled>true</printEnabled>
 </documentLibrarySettings>
 ```
 
@@ -76,6 +84,9 @@ If you send an invalid setting in your PUT request, the server will respond with
 |:-------------|:-------------|
 | `membersMayCreateFolders` | true or false |
 | `documentPublicationEnabled` | true or false |
+| `officeOnlineEnabled` | true or false |
+| `downloadEnabled` | true or false |
+| `printEnabled` | true or false |
 
 ### Example (JSON) ###
 
@@ -94,8 +105,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 {
-    "membersMayCreateFolders": false,
-    "documentPublicationEnabled": false
+    "membersMayCreateFolders": true,
+    "documentPublicationEnabled": true,
+    "officeOnlineEnabled": true,
+    "downloadEnabled": true,
+    "printEnabled": true
 }
 ```
 
@@ -110,7 +124,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 {
     "membersMayCreateFolders": false,
-    "documentPublicationEnabled": false
+    "documentPublicationEnabled": false,
+    "officeOnlineEnabled": false,
+    "downloadEnabled": false,
+    "printEnabled": false
 }
 ```
 
@@ -132,12 +149,7 @@ Content-Type: application/vnd.huddle.data+xml
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
-<documentLibrarySettings>
-    <membersMayCreateFolders>false</membersMayCreateFolders>
-    <documentPublicationEnabled>false</documentPublicationEnabled>
-</documentLibrarySettings>
-```
+
 
 #### Response ####
 ```
@@ -150,8 +162,11 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="self" href="..." />
         <link rel="documentLibrary" href="..." />
     </links>
-    <membersMayCreateFolders>false</membersMayCreateFolders>
-    <documentPublicationEnabled>false</documentPublicationEnabled>
+    <membersMayCreateFolders>true</membersMayCreateFolders>
+    <documentPublicationEnabled>true</documentPublicationEnabled>
+    <officeOnlineEnabled>true</officeOnlineEnabled>
+    <downloadEnabled>true</downloadEnabled>
+    <printEnabled>true</printEnabled>
 </documentLibrarySettings>
 ```
 
@@ -166,6 +181,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 <documentLibrarySettings>
     <membersMayCreateFolders>false</membersMayCreateFolders>
     <documentPublicationEnabled>false</documentPublicationEnabled>
+
 </documentLibrarySettings>
 ```
 
