@@ -35,8 +35,6 @@ Content-Type: application/vnd.huddle.data+json
     "officeOnlineEnabled": true,
     "downloadEnabled": true,
     "printEnabled": true
-
-
 }
 ```
 
@@ -97,7 +95,6 @@ GET /files/workspaces/31395/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
-
 ```
 
 #### Response ####
@@ -181,7 +178,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 <documentLibrarySettings>
     <membersMayCreateFolders>false</membersMayCreateFolders>
     <documentPublicationEnabled>false</documentPublicationEnabled>
-
+    <officeOnlineEnabled>false</officeOnlineEnabled>
+    <downloadEnabled>false</downloadEnabled>
+    <printEnabled>false</printEnabled>
 </documentLibrarySettings>
 ```
 
@@ -197,7 +196,7 @@ Link: </files/workspaces/31395/folders/root/settings/>;rel="parent"
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | `self`   | The current URI of the document library settings | GET, POST   |
-|`document-library` | The URI of the [document library](Folder) to which these settings pertain | GET         |
+|`document-library` | The URI of the [document library](Folder) to which these settings pertain | GET, PUT|
 
 ## Schema ##
 ```
@@ -208,6 +207,9 @@ documentLibrarySettings = element h:documentLibrarySettings {
         link *
     },
     element h:membersMayCreateFolders { text },
-    element h:documentPublicationEnabled { text }
+    element h:documentPublicationEnabled { text },
+    element h:officeOnlineEnabled { text },
+    element h:downloadEnabled { text },
+    element h:printEnabled { text }
 }
 ```
