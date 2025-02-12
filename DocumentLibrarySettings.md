@@ -2,13 +2,20 @@
 
 This API allows workspace managers to view and edit settings which will affect all the files and folders privileges in a workspace.
 
-# Operations #
+| **Operation**                                                            |
+|:-------------------------------------------------------------------------|
+|[Retrieve document library settings](#retrieve-document-library-settings) |
+|[Edit document library settings](#edit-document-library-settings)         |
 
-## Retrieving document library settings ##
+# Operations
 
-Issue a GET request to the `document-library-settings` URI.
+## Retrieving document library settings 
+
+This API request returns a self, document-library, and edit (only if the authenticated user is authorized to edit the document library settings) link.
 
 ### Example (JSON) ###
+
+In this example, we request the `document-library-settings` for workspace 12345.
 
 #### Request ####
 
