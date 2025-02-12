@@ -54,7 +54,7 @@ Content-Type: application/vnd.huddle.data+json
 #### Request ####
 
 ```
-GET ... HTTP/1.1
+GET /files/workspaces/12345/folders/root/settings HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -68,8 +68,9 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 <documentLibrarySettings>
     <links>
-        <link rel="self" href="..." />
-        <link rel="documentLibrary" href="..." />
+        <link rel="self" href="files/workspaces/12345/folders/root/settings" />
+        <link rel="documentLibrary" href="files/workspaces/12345/folders/root" />
+        <link rel="edit" href="files/workspaces/12345/folders/root/settings/edit" />
     </links>
     <membersMayCreateFolders>true</membersMayCreateFolders>
     <documentDifferenceEnabled>true</documentDifferenceEnabled>
@@ -99,7 +100,6 @@ If you send an invalid setting in your PUT request, the server will respond with
 
 ### Example (JSON) ###
 
-
 #### Request ####
 ```
 GET /files/workspaces/31395/folders/root/settings/edit HTTP/1.1
@@ -121,10 +121,9 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-
 #### Request ####
 ```
-PUT /files/workspaces/31395/folders/root/settings/edit HTTP/1.1
+PUT /files/workspaces/12345/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -143,21 +142,18 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+json
-Link: </files/workspaces/31395/folders/root/settings/>;rel="parent"
+Link: </files/workspaces/12345/folders/root/settings/>;rel="parent"
 ```
-
-
 
 ### Example (XML) ###
 
 #### Request ####
 ```
-GET  /files/workspaces/31395/folders/root/settings/edit HTTP/1.1
+GET /files/workspaces/12345/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-
 
 #### Response ####
 ```
@@ -167,8 +163,9 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 <documentLibrarySettings>
     <links>
-        <link rel="self" href="..." />
-        <link rel="documentLibrary" href="..." />
+        <link rel="self" href="files/workspaces/12345/folders/root/settings" />
+        <link rel="documentLibrary" href="files/workspaces/12345/folders/root" />
+        <link rel="edit" href="files/workspaces/12345/folders/root/settings/edit" />
     </links>
     <membersMayCreateFolders>true</membersMayCreateFolders>
     <documentDifferenceEnabled>true</documentPublicationEnabled>
@@ -180,7 +177,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 #### Request ####
 ```
-PUT /files/workspaces/31395/folders/root/settings/edit HTTP/1.1
+PUT /files/workspaces/12345/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -199,15 +196,16 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+xml
-Link: </files/workspaces/31395/folders/root/settings/>;rel="parent"
+Link: </files/workspaces/12345/folders/root/settings/>;rel="parent"
 ```
 
 
 ## Link relations ##
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| `self`   | The current URI of the document library settings | GET, POST   |
-|`document-library` | The URI of the [document library](Folder) to which these settings pertain | GET, PUT|
+| `self`   | The current URI of the document library settings | GET, POST |
+|`document-library` | The URI of the [document library](Folder) to which these settings pertain | GET, PUT |
+|`edit` | The URI of the editable document library settings | GET, PUT |
 
 ## Schema ##
 ```
