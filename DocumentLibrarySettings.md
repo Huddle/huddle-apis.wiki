@@ -11,21 +11,21 @@ This API allows workspace managers to view and edit settings which will affect a
 This API request returns links for self, document-library, and edit (the edit link is provided only if the authenticated user has authorization to edit the document library settings).
 
 ### Example (JSON) ###
-In this example, we request the `document-library-settings` for workspace 12345.
+In this example, we request the document-library-settings for workspace 12345.
 
 #### Request ####
-```
+```http
 GET /files/workspaces/12345/folders/root/settings HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+```json
 {
   "links": [
     {
@@ -42,7 +42,6 @@ Content-Type: application/vnd.huddle.data+json
     }
   ],
   "membersMayCreateFolders": true,
-  "documentPublicationEnabled": true,
   "documentDifferenceEnabled": true,
   "officeOnlineEnabled": true,
   "downloadEnabled": true,
@@ -53,18 +52,18 @@ Content-Type: application/vnd.huddle.data+json
 ### Example (XML) ###
 
 #### Request ####
-```
+```http
 GET /files/workspaces/12345/folders/root/settings HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```html
 <documentLibrarySettings>
     <links>
         <link rel="self" href="files/workspaces/12345/folders/root/settings" />
@@ -80,11 +79,11 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 ## Editable document library settings ## 
-If the authenticated user is authorized to edit the document library settings, it will advertise a link with a @rel value of _edit_. To update it submit a PUT request to this URI with the settings you want to update. For an overview of editing resource in Huddle see [editing resources](Resources#Editing_Resources).
+If the authenticated user is authorized to edit the document library settings, it will advertise a link with a @rel value of _edit_. To update it submit a `PUT` request to this URI with the settings you want to update. For an overview of editing resource in Huddle see [editing resources](Resources#Editing_Resources).
 
 If you omit a setting in your request, the current value for that setting will not be changed.
 
-If you send an invalid setting in your PUT request, the server will respond with a 400 Bad Request status code.
+If you send an invalid setting in your `PUT` request, the server will respond with a `400 Bad Request` status code.
 
 | Setting name | Valid values |
 |:-------------|:-------------|
@@ -98,7 +97,7 @@ If you send an invalid setting in your PUT request, the server will respond with
 In this example, we modify the value of document library settings for workspace 12345
 
 #### Request ####
-```
+```http
 GET /files/workspaces/31395/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
@@ -106,9 +105,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+```
+```json
 {
     "membersMayCreateFolders": true,
     "documentDifferenceEnabled": true,
@@ -119,13 +120,13 @@ Content-Type: application/vnd.huddle.data+json
 ```
 
 #### Request ####
-```
+```http
 PUT /files/workspaces/12345/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+```json
 {
     "membersMayCreateFolders": false,
     "documentDifferenceEnabled": false,
@@ -136,7 +137,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-```
+```http
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+json
 Link: </files/workspaces/12345/folders/root/settings/>;rel="parent"
@@ -145,7 +146,7 @@ Link: </files/workspaces/12345/folders/root/settings/>;rel="parent"
 ### Example (XML) ###
 
 #### Request ####
-```
+```http
 GET /files/workspaces/12345/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Accept: application/vnd.huddle.data+xml
@@ -153,11 +154,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+```html
 <documentLibrarySettings>
     <links>
         <link rel="self" href="files/workspaces/12345/folders/root/settings" />
@@ -165,7 +166,7 @@ Content-Type: application/vnd.huddle.data+xml
         <link rel="edit" href="files/workspaces/12345/folders/root/settings/edit" />
     </links>
     <membersMayCreateFolders>true</membersMayCreateFolders>
-    <documentDifferenceEnabled>true</documentPublicationEnabled>
+    <documentDifferenceEnabled>true</documentDifferenceEnabled>
     <officeOnlineEnabled>true</officeOnlineEnabled>
     <downloadEnabled>true</downloadEnabled>
     <printEnabled>true</printEnabled>
@@ -173,16 +174,16 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 #### Request ####
-```
+```http
 PUT /files/workspaces/12345/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+```html
 <documentLibrarySettings>
     <membersMayCreateFolders>false</membersMayCreateFolders>
-    <documentDifferenceEnabled>false</documentPublicationEnabled>
+    <documentDifferenceEnabled>false</documentDifferenceEnabled>
     <officeOnlineEnabled>false</officeOnlineEnabled>
     <downloadEnabled>false</downloadEnabled>
     <printEnabled>false</printEnabled>
@@ -190,7 +191,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-```
+```http
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+xml
 Link: </files/workspaces/12345/folders/root/settings/>;rel="parent"
@@ -199,9 +200,9 @@ Link: </files/workspaces/12345/folders/root/settings/>;rel="parent"
 ## Link relations ##
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| `self`   | The current URI of the document library settings | GET, POST |
-|`document-library` | The URI of the [document library](Folder) to which these settings pertain | GET, PUT |
-|`edit` | The URI of the editable document library settings | GET, PUT |
+| `self`   | The current URI of the document library settings | `GET`, `POST`|
+|`document-library` | The URI of the [document library](Folder) to which these settings pertain | `GET`, `PUT`|
+|`edit` | The URI of the editable document library settings | `GET`, `PUT`|
 
 ## Schema ##
 ```
