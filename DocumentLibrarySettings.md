@@ -2,14 +2,14 @@
 
 This API allows workspace managers to view and edit settings which will affect all the files and folders privileges in a workspace.
 
+# Operations
+
 | **Operation**                                                            |
 |:-------------------------------------------------------------------------|
 |[Retrieve document library settings](#retrieve-document-library-settings) |
 |[Edit document library settings](#edit-document-library-settings)         |
 
-# Operations
 
-## Retrieving document library settings 
 
 This API request returns a self, document-library, and edit (only if the authenticated user is authorized to edit the document library settings) link.
 
@@ -88,7 +88,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 
-## Editing document library settings ##
+
 
 If the authenticated user is authorized to edit the document library settings, it will advertise a link with a @rel value of _edit_. To update it submit a PUT request to this URI with the settings you want to update. For an overview of editing resource in Huddle see [editing resources](Resources#Editing_Resources).
 
