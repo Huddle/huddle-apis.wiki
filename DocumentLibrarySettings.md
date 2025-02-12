@@ -1,24 +1,19 @@
 # Summary #
-
 This API allows workspace managers to view and edit settings which will affect all the files and folders privileges in a workspace.
 
-# Operations
-
+# Operations #
 | **Operation**                                                            |
 |:-------------------------------------------------------------------------|
 |[Retrieve document library settings](#retrieve-document-library-settings) |
-|[Edit document library settings](#edit-document-library-settings)         |
+|[Editable document library settings](#editable-document-library-settings)         |
 
-
-
-This API request returns a self, document-library, and edit (only if the authenticated user is authorized to edit the document library settings) link.
+## Retrieve document library settings ##
+This API request returns links for self, document-library, and edit (the edit link is provided only if the authenticated user has authorization to edit the document library settings).
 
 ### Example (JSON) ###
-
 In this example, we request the `document-library-settings` for workspace 12345.
 
 #### Request ####
-
 ```
 GET /files/workspaces/12345/folders/root/settings HTTP/1.1
 Accept: application/vnd.huddle.data+json
@@ -26,7 +21,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
@@ -59,7 +53,6 @@ Content-Type: application/vnd.huddle.data+json
 ### Example (XML) ###
 
 #### Request ####
-
 ```
 GET /files/workspaces/12345/folders/root/settings HTTP/1.1
 Accept: application/vnd.huddle.data+xml
@@ -67,7 +60,6 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response ####
-
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -87,15 +79,12 @@ Content-Type: application/vnd.huddle.data+xml
 </documentLibrarySettings>
 ```
 
-
-
-
+## Editable document library settings ## 
 If the authenticated user is authorized to edit the document library settings, it will advertise a link with a @rel value of _edit_. To update it submit a PUT request to this URI with the settings you want to update. For an overview of editing resource in Huddle see [editing resources](Resources#Editing_Resources).
 
 If you omit a setting in your request, the current value for that setting will not be changed.
 
 If you send an invalid setting in your PUT request, the server will respond with a 400 Bad Request status code.
-
 
 | Setting name | Valid values |
 |:-------------|:-------------|
@@ -106,6 +95,7 @@ If you send an invalid setting in your PUT request, the server will respond with
 | `printEnabled` | true or false |
 
 ### Example (JSON) ###
+In this example, we modify the value of document library settings for workspace 12345
 
 #### Request ####
 ```
@@ -205,7 +195,6 @@ HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+xml
 Link: </files/workspaces/12345/folders/root/settings/>;rel="parent"
 ```
-
 
 ## Link relations ##
 | **Name** | **Description** | **Methods** |
