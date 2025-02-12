@@ -1,19 +1,19 @@
 # Summary #
 
-This API allows workspace managers to view and edit settings which affect all the files and folders in a workspace. You can obtain the link for this resource from [a folder in the workspace](Folder).
+This API allows workspace managers to view and edit settings which will affect all the files and folders privileges in a workspace.
 
 # Operations #
 
 ## Retrieving document library settings ##
 
-Issue a GET request to the `document-library-settings` URI from a [Folder](Folder) resource.
+Issue a GET request to the `document-library-settings` URI.
 
 ### Example (JSON) ###
 
 #### Request ####
 
 ```
-GET ... HTTP/1.1
+GET /files/workspaces/12345/folders/root/settings HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -26,15 +26,26 @@ Content-Type: application/vnd.huddle.data+json
 ```
 ```
 {
-    "links": [
-        { "rel": "self", "href": "..." },
-        { "rel": "document-library", "href": "..." }
-    ],
-    "membersMayCreateFolders": true,
-    "documentDifferenceEnabled": true,
-    "officeOnlineEnabled": true,
-    "downloadEnabled": true,
-    "printEnabled": true
+  "links": [
+    {
+      "rel": "self",
+      "href": "files/workspaces/12345/folders/root/settings"
+    },
+    {
+      "rel": "document-library",
+      "href": "/files/workspaces/12345/folders/root"
+    },
+    {
+      "rel": "edit",
+      "href": "files/workspaces/12345/folders/root/settings/edit"
+    }
+  ],
+  "membersMayCreateFolders": true,
+  "documentPublicationEnabled": true,
+  "documentDifferenceEnabled": true,
+  "officeOnlineEnabled": true,
+  "downloadEnabled": true,
+  "printEnabled": true
 }
 ```
 
