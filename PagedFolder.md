@@ -2,19 +2,20 @@
 
 Folders are used to organise, group, and protect [documents](Document) that are stored in Huddle.
 
-Folders in Huddle are conceptually similar to folders on a hard drive in that folders can contain other folders as well as documents.
+Folders in Huddle are conceptually similar to folders on a hard drive; they can contain other folders and documents.
 
-[Access controls](BasicConcepts#AccessControlEntries) can be set on a folder to allow different groups of people to read, write, and delete those documents.
+[Access control](https://github.com/Huddle/huddle-apis/wiki/AccessControl) can be set on a folder to allow different groups of people to read, write, and delete documents.
 
-A paged folder allows consumers of the API to request a subset of the child items of the folder (other folders and documents) be delivered with each call. This is useful both to reduce the response time from the server, and decrease the size of the entity body in the response. Huddle recommends that clients do not make unbounded requests.
+A paged folder is designed to handle a large set of items by breaking them into a manageable page. It allows API users to request a subset of its contents (folders and documents) with each call. This helps to reduces the server response time and the size of the of the entity body in the response. Huddle advises against making unbounded requests.
 
-The link for a paged folder is advertised in the [Folder](Folder) response, with a `rel` value of `collection`. The collection for a parent folder is also advertised in the [Folder](Folder) and [Document](Document) responses, with a `rel` of `parent-collection`.
+The link for a paged folder is included in the [Folder](Folder) response with a rel value of `collection`. The parent folder's collection is also included in the [Folder](Folder) and [Document](Document) responses with a rel value of `parent-collection`.
 
 # Operations #
-| **Operation** |
-|:--------------|
-| [General operations on a paged folder](#general-operations-on-a-paged-folder) |
-| [Retrieving a paged folder](#retrieving-a-paged-folder) |
+| **Operation**                                                                 |
+|:------------------------------------------------------------------------------|
+| [General Operations on a Paged Folder](#general-operations-on-a-paged-folder) |
+| [Retrieving a Paged Folder](#retrieving-a-paged-folder)                       |
+| [Customizing Paging in a Paged Folder](#customizing-paging-in-a-paged-folder)  |
 
 ## General operations on a paged folder ##
 A Paged Folder resource supports most of the operations available for a [Folder](Folder) resource, such as Creating a Document. For detailed information on these operations, please refer to the documentation for the [Folder](Folder) resource. This description focuses specifically on the retrieval of a Paged Folder resource.
