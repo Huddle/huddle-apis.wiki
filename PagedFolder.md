@@ -15,13 +15,13 @@ The link for a paged folder is included in the [Folder](Folder) response with a 
 |:------------------------------------------------------------------------------|
 | [General Operations on a Paged Folder](#general-operations-on-a-paged-folder) |
 | [Retrieving a Paged Folder](#retrieving-a-paged-folder)                       |
-| [Customizing Paging in a Paged Folder](#customizing-paging-in-a-paged-folder)  |
+| [Controlling Paging in a Paged Folder](#controlling-paging-in-a-paged-folder) |
 
 ## General operations on a paged folder ##
-A Paged Folder resource supports most of the operations available for a [Folder](Folder) resource, such as Creating a Document. For detailed information on these operations, please refer to the documentation for the [Folder](Folder) resource. This description focuses specifically on the retrieval of a Paged Folder resource.
+A Paged Folder resource supports most of the operations available for a [Folder](Folder) resource, such as Creating a Document. For detailed information on these operations, please refer to the documentation for the [Folder](Folder) resource. 
 
 ## Retrieving a paged folder ##
-The top-level folder in any workspace is returned as part of a [Workspace](Workspace). You can navigate the folder hierarchy by following the [links](Link) returned in the folder structure.
+The top-level folder in any workspace is returned as part of a [Workspace](Workspace). If a workspace manager has restricted download permissions, the response with a rel value of `bulk-download` will not be returned.
 
 The root folder element contains a displayName attribute, as well as a title. In most cases, these will be the same; however, if the folder being retrieved is the document library (i.e. root) folder in the workspace, the displayName attribute's value will match the name of the workspace, which is generally more appropriate than "documentlibrary" for display purposes. Please note that this is a read-only property, and including a displayName attribute in any `PUT` or `POST` requests will have no effect.
 
@@ -138,7 +138,16 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
     "description": "Folder description",
     "created": "Wed, 15 Jan 2011 02:44:25 GMT",
     "updated": "Wed, 12 Feb 2010 08:14:48 GMT",
-    "workspace": { "...see below..." },
+    "workspace": {
+        "title": "Your first workspace",
+        "links": [
+            { "rel": "self", "href": "/workspaces/5678" },
+            { "rel": "alternate", "href": "..." },
+            { "rel": "pinneditems", "href": "..." },
+        ],
+        "downloadEnabled": true,
+        "printEnabled": true
+    },
     "actors": [
         {
             "name": "Ian Cooper",
@@ -293,8 +302,8 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
                     "value": "title"
                 },
                 {
-                    "name": "paging",
-                    "value": "keyset"
+                  "name": "paging",
+                  "value": "keyset"
                 },
                 {
                     "name": "grouping",
@@ -307,7 +316,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
 
 ### Checking For Modifications ###
-With a paged folder we recommend using a HEAD request with an `If-Modified-Since` header to the resource without a query string to determine if the underlying resource has changed.
+With a paged folder we recommend using a `HEAD` request with an `If-Modified-Since` header to the resource without a query string to determine if the underlying resource has changed.
 
 An `If-Modified-Since` header can be specified in the Request header to indicate that only if there are changes to the Folder resource since the specified time should they be sent.
 
@@ -399,7 +408,7 @@ Each folder includes the title (as an attribute) and a link to itself and its pa
 
 Finally, the root `<ancestry>` element includes a UNIX-style path from the root folder to the current folder.
 
-## Controlling Paging ##
+## Controlling Paging in a Paged Folder ##
 The default paging for a Paged Folder is to return the first 50 items, sorted by title. You can adjust this by varying the query string used to provide the previous and next links. The queries element describes the syntax used when composing a query. Well-designed clients should use the queries element when building query strings as it is possible we will add new parameters, or retire them.
 
 We pre-generate links for a default and expose them on the resource. If you create your own query string to replace the default, then links generated from that request will respect the choices made in that request.
@@ -450,11 +459,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 
 ### Link relations ###
-| **Name** | **Description** | **Methods** |
-|:---------|:----------------|:------------|
-| next     | The URI of the next page of folder items, using sort order specified. | GET         |
+| **Name** | **Description**                                                           | **Methods** |
+|:---------|:----------------                                                          |:------------|
+| next     | The URI of the next page of folder items, using sort order specified.     | GET         |
 | prev     | The URI of the previous page of folder items, using sort order specified. | GET         |
-| first    | The URI of the first page of folder items, using sort order specified.  | GET         |
+| first    | The URI of the first page of folder items, using sort order specified.    | GET         |
 
 
 The 'prev' link is not present on the first page of published documents.
@@ -464,11 +473,11 @@ The 'next' link is not present on the last page of published documents.
 The 'last' and 'first' links are not present if there is only a single page.
 
 ### Error Responses ###
-|Case|Response|
-|:---|:-------|
-|Folder does not exist|404 Not Found|
-|Folder is deleted|410 Gone|
-|User does not have permission to folder|403 Forbidden|
+|Case                                    |Response       |
+|:---------------------------------------|:--------------|
+|Folder does not exist                   | 404 Not Found |
+|Folder is deleted                       | 410 Gone      |
+|User does not have permission to folder | 403 Forbidden |
 
 
 ## Viewing as a particular team ##
