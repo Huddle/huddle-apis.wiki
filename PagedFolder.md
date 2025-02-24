@@ -21,9 +21,9 @@ The link for a paged folder is included in the [Folder](Folder) response with a 
 A Paged Folder resource supports most of the operations available for a [Folder](Folder) resource, such as Creating a Document. For detailed information on these operations, please refer to the documentation for the [Folder](Folder) resource. 
 
 ## Retrieving a paged folder ##
-The top-level folder in any workspace is returned as part of a [Workspace](Workspace). If a workspace manager has restricted download permissions, the response with a rel value of `bulk-download` will not be returned.
+The top-level folder in any workspace is returned as part of a [Workspace](Workspace). If a workspace manager has restricted download and print permissions, the response with a rel value of `bulk-download` will not be returned.
 
-The root folder element contains a displayName attribute, as well as a title. In most cases, these will be the same; however, if the folder being retrieved is the document library (i.e. root) folder in the workspace, the displayName attribute's value will match the name of the workspace, which is generally more appropriate than "documentlibrary" for display purposes. Please note that this is a read-only property, and including a displayName attribute in any `PUT` or `POST` requests will have no effect.
+The root folder element contains a displayName attribute, as well as a title. In most cases, these will be the same; however, if the folder being retrieved is the document library (i.e. root) folder in the workspace, the displayName attribute's value will match the name of the workspace, which is generally more appropriate than `DocumentLibrary` for display purposes. Please note that this is a read-only property, and including a displayName attribute in any `PUT` or `POST` requests will have no effect.
 
 ### Example (XML) ###
 
@@ -43,75 +43,101 @@ Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
 ```xml
-<folder xmlns="https://schema.huddle.net/2011/02/" title="My folder" displayName="My folder" description="Folder description">
-  <created>2007-10-10T09:02:17Z</created>
-  <updated>2007-01-01T00:02:03Z</updated>
-  <link rel="self" href="files/pagedfolders/12345" />
-  <link rel="folder" href="files/folders/12345" />
-  <link rel="paged-folder" href="files/pagedfolders/12345" />
-  <link rel="parent" href="..." />
-  <link rel="parent-folder" href="..." />
-  <link rel="paged-parent-folder" href="..." />
-  <link rel="delete" href="..." />
-  <link rel="bulk-delete" href="..." />
-  <link rel="bulk-move" href="..." />
-  <link rel="bulk-download" href="..." />
-  <link rel="edit" href="..." />
-  <link rel="move" href="..." />
-  <link rel="create-folder" href="..." />
-  <link rel="create-document" href="..." />
-  <link rel="permissions" href="..." />
-  <link rel="editPermissions" href="..." />
-  <link rel="workspace-summary" href="..." />
-  <link rel="share" href="..." />
-  <link rel="copy" href="..." />
-  <link rel="document-library-settings" href="..." />
-  <actors>
-    <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
-      <link rel="self" href="..." />
-      ... other actor elements...
-    </actor>
-  </actors>
-  <permissionsSummary>... see below ...</permissionsSummary>
-  <ancestry>... see below ...</ancestry>
-  <collection>
-    <links>
-      <link rel="current" href="..." />
-      <link rel="prev" href="..." />
-      <link rel="next" href="..." />
-      <link rel="first" href="" />
-    <links/>
-    <items>
-      <folder type="folder" title="sub folder" description="my subfolder">
-        <link rel="self" href="..." />
-        <link rel="paged-parent-folder" href="..." />
-          ... other folder elements...
-      </folder>
-      <document type="document" title="document title" description="document description">
-        <link rel="self" href="..." />
-        <link rel="parentCollection" href="..." />
-          ... other document elements ...
-      </document>
-    </items>
-  </collection>
-  <queries>
-    <query>
-      <link href="/files/pagedfolders/12345" rel="paging"/>
-      <prompt>Enter paging choices</prompt>
-      <data>
-        <parameter name="sortByFolderIndex" value="" />
-        <parameter name="groupByFolderIndex" value="0" />
-        <parameter name="sortByDocumentIndex" value="" />
-        <parameter name="groupByDocumentIndex" value="0" />
-        <parameter name="size" value="50" />
-        <parameter name="direction" value="forwards" />
-        <parameter name="orderBy" value="title" />
-        <parameter name="q" value="" />
-        <parameter name="paging" value="keyset" />
-        <parameter name="grouping" value="folders;documents" />
-      </data>
-    </query>
-  </queries>
+<folder xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    title="DocumentLibrary"
+    displayName="Your first workspace"
+    description="Your first workspace automatically created for you by Huddle">
+        <created>2025-01-15T02:44:25.68Z</created>
+        <updated>2025-02-12T08:14:48.517Z</updated>
+        <workspace title="Your first workspace">
+            <link rel="self" href="... />
+            <link rel="alternate" href="... />
+            <link rel="pinneditems" href="..." />
+            <downloadEnabled>true</downloadEnabled>
+            <printEnabled>true</printEnabled>
+        </workspace>
+        <actors>
+            <actor name="Ian Cooper" email="ian.cooper@example.com" rel="owner">
+                <link rel="self" href="..." />
+                <link rel="avatar" href="..." />
+                <link rel="alternate" href="..." />
+            </actor>
+        </actors>
+        <collection>
+            <links>
+                <link rel="self" href="/files/pagedfolders/1234" />
+                <link rel="first" href="..." />
+                <link rel="next" href="..." />
+                <link rel="prev" href="..." />
+            </links>
+            <items>
+                <folder title="My folder" displayName="My folder" description="My folder descriptions" type="folder">
+                    <link rel="self" href="..." />
+                    <link rel="parentCollection" href="..." />
+                    ... other sub-folder's link elements ...
+                    <updated>2025-02-10T08:21:41.62Z</updated>
+                    <created>2025-01-15T02:44:27.467Z</created>
+                    ...other folder elements ...
+                </folder>
+                <document title="My document" mimetype="application/pdf" description="My document descriptions" extension="pdf" type="document">>
+                    <link rel="self" href="..." />
+                    <link rel="parentCollection" href="..." />
+                    ... other document's link elements ...
+                    <version>1</version>
+                    <updated>2025-01-15T02:44:31.243Z</updated>
+                    <lock>...documents lock's element...</lock>
+                    ...other document elements...
+                </document>
+            </items>
+        </collection>
+        <link rel="self" href="files/pagedfolders/12345" />
+        <link rel="alternate" href="..." />
+        <link rel="paged-folder" href="..." />
+        <link rel="parent" href="..." />
+        <link rel="paged-parent-folderr" href="..." />
+        <link rel="create-documents" href="..."/>
+        <link rel="create-folder" href="..." />
+        <link rel="edit" href="..." />
+        <link rel="folder" href="..." /> 
+        <link rel="permissions" href="..." />
+        <link rel="editPermissions" href="..." />
+        <link rel="workspace-summary" href="..." />
+        <link rel="document-library-settings" href="..." />
+        <link rel="workspace-tags" href="..." /> 
+        <link rel="account-settings" href="..." />
+        <link rel="share" href="..." />
+        <link rel="bulk-delete" href="..." />
+        <link rel="bulk-move" href="..." />
+        <link rel="bulk-download" href="..."/>
+        <link rel="move" href="..." />
+        <link rel="copy" href="..." />
+        <link rel="publications" href="..." />
+        <link rel="recycleBin" href="..." />
+        <link rel="upload-archive" href="..." />
+        <link rel="lock" href="..." />
+        <link rel="integrations" href="..."/>
+        <link rel="export" href="..." />
+        <link rel="pin" href="..." />
+        <ancestry>... see below ...</ancestry>
+        <permissionsSummary>... see below ...</permissionsSummary>
+        <queries>
+            <query>
+                <link rel="paging" href="/files/pagedfolders/12345" />
+                <prompt>Enter paging choices</prompt>
+                <data>
+                    <parameter name="sortByFolderIndex" value="" />
+                    <parameter name="groupByFolderIndex" value="0" />
+                    <parameter name="sortByDocumentIndex" value="" />
+                    <parameter name="groupByDocumentIndex" value="0" />
+                    <parameter name="size" value="50" />
+                    <parameter name="direction" value="forwards" />
+                    <parameter name="orderBy" value="title" />
+                    <parameter name="q" value="" /> 
+                    <parameter name="paging" value="keyset" />
+                    <parameter name="grouping" value="folders;documents" />
+                </data>
+            </query>
+        </queries>
 </folder>
 ```
 
@@ -133,17 +159,17 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
 ```json
 {
-    "title": "My folder",
-    "displayName": "My folder",
-    "description": "Folder description",
+    "title": "DocumentLibrary",
+    "displayName": "Your first workspace",
+    "description": "Your first workspace automatically created for you by Huddle",
     "created": "Wed, 15 Jan 2011 02:44:25 GMT",
     "updated": "Wed, 12 Feb 2010 08:14:48 GMT",
     "workspace": {
         "title": "Your first workspace",
         "links": [
-            { "rel": "self", "href": "/workspaces/5678" },
-            { "rel": "alternate", "href": "..." },
-            { "rel": "pinneditems", "href": "..." },
+            {"rel": "self", "href": "..."},
+            {"rel": "alternate", "href": "..."},
+            {"rel": "pinneditems", "href": "..."},
         ],
         "downloadEnabled": true,
         "printEnabled": true
@@ -153,162 +179,91 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
             "name": "Ian Cooper",
             "email": "ian.cooper@example.com",
             "rel": "owner",
-            "links": ["..."]
+            "links": [
+                {"rel": "self", "href": "..."},
+                {"rel": "avatar", "href": "..."},
+                {"rel": "alternate", "href": "..."},
+            ]
         }
     ],
     "collection": {
         "links": [
-            { "rel": "self", "href":"..." },
-            { "rel": "prev", "href":"..." },
-            { "rel": "next", "href":"..." },
-            { "rel": "first", "href":"..." }
+            {"rel": "self", "href": "/files/pagedfolders/1234"},
+            {"rel": "first", "href": "..."},
+            {"rel": "next", "href": "..."},
+            {"rel": "prev", "href": "..."}
         ],
         "items": [
             {
+                "title": "My folder",
+                "displayName": "My folder",
+                "description": "My folder descriptions"
                 "type": "folder",
-                "title": "sub folder",
-                "description": "my subfolder"
-                "links": ["..."]
-                "... other folder elements ..."
+                "updated": "Mon, 10 Feb 2025 08:21:41 GMT",
+                "created": "Wed, 15 Jan 2025 02:44:27 GMT",
+                "workspace": ["..."],
+                "permissions": ["..."],
+                "links": ["...other folder's link elements..."] 
             },
             {
+                "title": "My document",
+                "mimeType": "application/pdf",
+                "description": "My document description",
+                "extension": "pdf",
                 "type": "document",
-                "title": "document title",
-                "description": "document description"
-                "links": ["..."]
+                "links": ["... other document's link elements ..."],
+                "lock": {["...documents lock's element..."]}
                 "... other document elements ..."
             }
         ]
     },
     "links": [
-        {
-            "rel": "bulk-download",
-            "href": "/files/bulkprocess/download"
-        },
-        {
-            "rel": "integrations",
-            "href": "/files/integrations/folder/1234"
-        },
-        {
-            "rel": "create-document",
-            "href": "/files/folders/1234/documents"
-        },
-        {
-            "rel": "create-folder",
-            "href": "/files/folders/1234"
-        },
-        {
-            "rel": "self",
-            "href": "/files/pagedfolders/1234"
-        },
-        {
-            "rel": "alternate",
-            "href": "/workspace/5678/files/#/folder/1234",
-            "type": "text/html"
-        },
-        {
-            "rel": "paged-folder",
-            "href": "/files/pagedfolders/1234"
-        },
-        {
-            "rel": "folder",
-            "href": "/files/folders/1234"
-        },
-        {
-            "rel": "permissions",
-            "href": "/files/folders/1234/permissions"
-        },
-        {
-            "rel": "workspace-summary",
-            "href": "/workspaces/5678"
-        },
-        {
-            "rel": "share",
-            "href": "/files/folders/1234/share"
-        },
-        {
-            "rel": "lock",
-            "href": "/files/folders/1234/lock"
-        },
-        {
-            "rel": "account-settings",
-            "href": "/files/accountsettings/1234"
-        },
-        {
-            "rel": "document-library-settings",
-            "href": "/files/workspaces/5678/folders/root/settings"
-        },
-        {
-            "rel": "bulk-delete",
-            "href": "/files/bulkprocess/delete"
-        },
-        {
-            "rel": "bulk-move",
-            "href": "/files/bulkprocess/move"
-        },
-        {
-            "rel": "editPermissions",
-            "href": "/files/folders/1234/permissions"
-        },
-        {
-            "rel": "pin",
-            "href": "/files/folders/1234/pin"
-        },
-        {
-            "rel": "upload-archive",
-            "href": "/files/folders/1234/archives"
-        },
-        {
-            "rel": "recycleBin",
-            "href": "/files/workspaces/5678/deletedItems"
-        }
+        {"rel": "self", "href": "/files/pagedfolders/1234"},
+        {"rel": "alternate", "href": "..."},
+        {"rel": "paged-folder", "href": "..."},
+        {"rel": "parent", "href": "..."},
+        {"rel": "paged-parent-folder", "href": "..."},
+        {"rel": "create-documents", "href": "..."},
+        {"rel": "create-folder", "href": "..."},
+        {"rel": "edit", "href": "..."},
+        {"rel": "folder", "href": "..."},
+        {"rel": "permission", "href": "..."},
+        {"rel": "editPermissions", "href": "..."},
+        {"rel": "workspace-summary", "href": "..."},
+        {"rel": "document-library-settings", "href": "..."},
+        {"rel": "workspace-tags", "href": "..."},
+        {"rel": "account-setitns", "href": "..."},
+        {"rel": "share", "href": "..."},
+        {"rel": "bulk-delete", "href": "..."},
+        {"rel": "bulk-move", "href": "..."},
+        {"rel": "bulk-download", "href": "..."},
+        {"rel": "move", "href": "..."},
+        {"rel": "copy", "href": "..."},
+        {"rel": "publications", "href": "..."},
+        {"rel": "recycleBin", "href": "..."},
+        {"rel": "upload-archive", "href": "..."},
+        {"rel": "lock", "href": "..."},
+        {"rel": "integrations", "href": "..."},
+        {"rel": "export", "href": "..."},
+        {"rel": "pin", "href": "..."},
     ],
-    "permissionsSummary": { "...see below..." },
     "ancestry": ["... see below ..."],
+    "permissionsSummary": {"...see below..."},
     "queries": [
         {
-            "link": {
-                "rel": "paging",
-                "href": "/files/pagedfolders/1234"
-            },
+            "link": {"rel": "paging", "href": "/files/pagedfolders/1234"},
             "prompt": "Enter paging choices",
             "data": [
-                {
-                    "name": "sortByFolderIndex",
-                    "value": ""
-                },
-                {
-                    "name": "groupByFolderIndex",
-                    "value": ""
-                },
-                {
-                    "name": "sortByDocumentIndex",
-                    "value": ""
-                },
-                {
-                    "name": "groupByDocumentIndex",
-                    "value": ""
-                },
-                {
-                    "name": "size",
-                    "value": "50"
-                },
-                {
-                    "name": "direction",
-                    "value": "forwards"
-                },
-                {
-                    "name": "orderby",
-                    "value": "title"
-                },
-                {
-                  "name": "paging",
-                  "value": "keyset"
-                },
-                {
-                    "name": "grouping",
-                    "value": "folders;documents"
-                }
+                {"name": "sortByFolderIndex", "value": ""},
+                {"name": "groupByFolderIndex", "value": ""},
+                {"name": "sortByDocumentIndex", "value": ""},
+                {"name": "sgroupByDocumentIndex", "value": ""},
+                {"name": "size", "value": "50"},
+                {"name": "direction", "forwards": ""},
+                {"name": "orderBy", "value": "title"},
+                {"name": "q", "value": "title"},
+                {"name": "paging", "value": "keyset"},
+                {"name": "grouping", "value": "folders;documents"},
             ]
         }
     ]
@@ -318,85 +273,102 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ### Checking For Modifications ###
 With a paged folder we recommend using a `HEAD` request with an `If-Modified-Since` header to the resource without a query string to determine if the underlying resource has changed.
 
-An `If-Modified-Since` header can be specified in the Request header to indicate that only if there are changes to the Folder resource since the specified time should they be sent.
-
-Additionally, `Last-Modified` is included in the response to indicate the last time the Folder resource was generated.
+An `If-Modified-Since` header can be specified in the Request header to indicate that only if there are changes to the Folder resource since the specified time should they be sent. Additionally, `Last-Modified` is included in the response to indicate the last time the Folder resource was generated.
 
 ### Included projections ###
 When retrieving a Folder, a `projection` query string can be added to the request URL in order to retrieve additional information about the Folder. Currently supported are `permissions` and `ancestry`.
 
 With a Paged Folder resource, we fold the projections into the resource; it is not possible at the time to request a representation of the resource that omits them.
 
-This means:
-The `<folder>` element will contain a `<permissionsSummary>` element
+This means, the `<folder>` element will contain a `<permissionsSummary>` element
 
 ```xml
-<folder xmlns="https://schema.huddle.net/2011/02/" title="My folder" displayName="My folder" description="Folder description">
-  ... other folder elements ...
-  <permissionsSummary restricted=true>
-    <link rel="self" href="files/folders/12345/permissions" />
-    <actor name="Bob Loblaw" email="bob.loblaw@bobloblawlawblog.com" rel="owner">
-      <link rel="self" href="..." />
-      ... other actor elements ...
-    </actor>
-    <teams>
-      <team title="Team A" type="members">
-        <links>
-          <link rel="self" href="tag:huddle.net,Team:23456" />
-          <link rel="view-as-team" href="href=https://my.huddle.local/apigateway/files/team/23456/folder/12345" />
-        </links>
-        <permissions>
-           <permission type="Read" />
-           <permission type="Edit" />
-         </permissions>
-       </team>
-       <team title="Workspace Managers" type="managers">
-          <links>
-            <link rel="self" href="tag:huddle.net,Managers:54321" />
-          </links>
-          <permissions>
-            <permission type="Read" />
-            <permission type="Edit" />
-            <permission type="Delete" />
-          </permissions>
-          <members>
-            <actor name="Barry Zuckercorn" email="barry@zuckercorn.com" rel="manager">
-              <link rel="self" href="..." />
-              ... other actor elements ...
+<folder xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    title="My folder"
+    displayName="My folder"
+    description="My folder descriptions">
+    ... other folder elements ...
+    <permissionsSummary restricted=true>
+        <link rel="self" href="files/folders/12345/permissions" />
+        <actor name="Bob Loblaw" email="bob.loblaw@bobloblawlawblog.com" rel="owner">
+            <link rel="self" href="..." />
+            ... other actor elements ...
+        </actor>
+        <actorPermission>
+            <actor name="Bob Loblaw" email="bob.loblaw@bobloblawlawblog.com" rel="owner">
+                <link rel="self" href="..." />
+                ... other actor elements ...
             </actor>
-          </members>
-        </team>
-     </teams>
-  </permissionsSummary>
+            <permissions>
+                <permission type="Read" />
+                <permission type="Edit" />
+            </permissions>
+        </actorPermission>
+        <teams>
+            <team title="Team 1" type="members">
+                <link rel="self" href="teams/23456" />
+                <link rel="view-as-team" href="/files/team/23456/folder/12345" />
+                <members>
+                    <actor name="Mark Addams" email="mark.addams@bobloblawlawblog.com" rel="members">
+                        <link rel="self" href="..." />
+                        ... other actor elements ...
+                    </actor>
+                    ...one actor element for each member...
+                </members>
+                <permissions>
+                    <permission type="Read" />
+                    <permission type="Edit" />
+                </permissions>
+            </team>
+            <team title="Workspace Managers" type="managers">
+                <link rel="self" href="workspaces/1234/managers" />
+                <members>
+                    <actor name="Bob Loblaw" email="bob.loblaw@bobloblawlawblog.com" rel="owner">
+                        <link rel="self" href="..." />
+                        ... other actor elements ...
+                    </actor>
+                    ...one actor element for each manager...
+                </members>
+                <permissions>
+                    <permission type="Read" />
+                    <permission type="Edit" />
+                    <permission type="Delete" />
+                </permissions>
+            </team>
+        </teams>
+    </permissionsSummary>    
 </folder>
 ```
 
-The information returned includes a list of the teams which have permissions of some kind on the folder and what permissions these are. They do not include a list of members, with the exception of the **Workspace Managers** team.
-The permissionsSummary attribute "restricted" is deprecated and should be ignored.
+The information returned includes a list of the teams that consist of its team members (actors) and the type of permissions granted on a folder. 
+The `permissionsSummary` attribute `restricted` is deprecated and should be ignored.
 
 A `self` link is also included as a link to the full [Permissions](Permissions) entity for the folder, which _does_ include the member list for each team.
 
 In addition to the information above, the `<folder>` element will also contain a `<ancestry>` element like so:
 
 ```xml
-<folder xmlns="https://schema.huddle.net/2011/02/" title="My folder" displayName="My folder" description="Folder description">
- ... other folder elements ...
- <ancestry>
-    <folder title="Parent Folder">
-      <link rel="self" href="..." />
-      <link rel="folder" href="..." />
-      <link rel="paged-folder" href="..." />
-      <link rel="paged-parent-folder" href="..." />
-      <link rel="parent-folder" href="..." />
-    </folder>
-    <folder title="Grandparent Folder">
-      <link rel="self" href="..." />
-      <link rel="folder" href="..." />
-      <link rel="paged-folder" href="..." />
-      <link rel="paged-parent-folder" href="..." />
-      <link rel="parent-folder" href="..." />
-    </folder>
-  </ancestry>
+<folder xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    title="My folder"
+    displayName="My folder"
+    description="My folder descriptions">
+    ... other folder elements ...
+    <ancestry>
+        <folder title="Parent Folder">
+            <link rel="self" href="..." />
+            <link rel="folder" href="..." />
+            <link rel="paged-folder" href="..." />
+            <link rel="paged-parent-folder" href="..." />
+            <link rel="parent-folder" href="..." />
+        </folder>
+        <folder title="Grandparent Folder">
+            <link rel="self" href="..." />
+            <link rel="folder" href="..." />
+            <link rel="paged-folder" href="..." />
+            <link rel="paged-parent-folder" href="..." />
+            <link rel="parent-folder" href="..." />
+        </folder>
+    </ancestry>
 </folder>
 ```
 
@@ -415,40 +387,40 @@ We pre-generate links for a default and expose them on the resource. If you crea
 
 Normally you would only want to change the orderBy and size parameters on a request, without index values, to refresh the view of a folder, paging items from the beginning. You should not need to set the index values manually from the client.
 
-```
+```xml
 <queries>
-   <query>
-     <link href="/files/pagedfolders/12345" rel="paging"/>
-     <prompt>Enter paging choices</prompt>
-     <data>
-       <parameter name="sortByFolderIndex" value="" />
-       <parameter name="groupByFolderIndex" value="0" />
-       <parameter name="sortByDocumentIndex" value="" />
-       <parameter name="groupByDocumentIndex" value="0" />
-       <parameter name="size" value="50" />
-       <parameter name="direction" value="forwards" />
-       <parameter name="orderBy" value="title" />
-       <parameter name="q" value="" />
-       <parameter name="paging" value="keyset" />
-       <parameter name="grouping" value="folders;documents" />
-     </data>
-   </query>
+    <query>
+        <link rel="paging" href="/files/pagedfolders/12345" />
+        <prompt>Enter paging choices</prompt>
+        <data>
+            <parameter name="sortByFolderIndex" value="" />
+            <parameter name="groupByFolderIndex" value="0" />
+            <parameter name="sortByDocumentIndex" value="" />
+            <parameter name="groupByDocumentIndex" value="0" />
+            <parameter name="size" value="50" />
+            <parameter name="direction" value="forwards" />
+            <parameter name="orderBy" value="title" />
+            <parameter name="q" value="" /> 
+            <parameter name="paging" value="keyset" />
+            <parameter name="grouping" value="folders;documents" />
+        </data>
+    </query>
 </queries>
 ```
 
 ### Parameters ###
-| **Name** | **Description** | **Methods** | **Optional** | **Default** | **Notes** |
-|:---------|:----------------|:------------|:-------------|:------------|:----------|
-| `sortByFolderIndex` | The index of the sort-by expression of the folder we want to page from in this set | GET         | Yes          | Return the first page | Must be used with `groupByFolderIndex` |
-| `groupByFolderIndex` | The id of the folder we want to page from (to handle the case where sort-by values are the same) | GET         | Yes          | 0           | Must be used with `sortByFolderIndex` |
-| `sortByDocumentIndex` | The index of the sort-by expression of the document we want to page from in this set | GET         | Yes          | Return the first page | Must be used with `groupByDocumentIndex` |
-| `groupByDocumentIndex` | The id of the document we want to page from (to handle the case where sort-by values are the same) | GET         | Yes          | 0           | Must be used with `sortByDocumentIndex` |
-| `direction` | The paging direction: `forwards` or `backwards`. If `forwards`, items with a sort-by expression _greater than_ the provided index will be returned. If `backwards`, items with a sort-by expression _less than_ the provided index will be returned. | GET         | Yes          | `forwards`  |           |
-| `size`   | Number of items to retrieve on a page | GET         | Yes          | 50          | Maximum is 250 |
-| `orderBy` | The order by which to sort items within a group | GET         | Yes          | title;extension;updateddate | Must be available to both folder and document |
-| `q`      | A list of space separated words by which you want to filter on document or folder title | GET         | Yes          | ""          | Uses 'starts with' |
-| `paging` | Style of paging documents to use | GET         | Yes          | keyset      | Only keyset is currently supported |
-| `grouping` | Group by item type | GET         | Yes          | folders;documents | Only folders;documents is currently supported |
+| **Name**               | **Description**                                                                                    | **Methods** | **Optional** | **Default**                 | **Notes**                                     |
+|:-----------------------|:---------------------------------------------------------------------------------------------------|:------------|:-------------|:----------------------------|:----------------------------------------------| 
+| `sortByFolderIndex`    | The index of the sort-by expression of the folder we want to page from in this set                 | GET         | Yes          | Return the first page       | Must be used with `groupByFolderIndex`        |
+| `groupByFolderIndex`   | The id of the folder we want to page from (to handle the case where sort-by values are the same)   | GET         | Yes          | 0                           | Must be used with `sortByFolderIndex`         |
+| `sortByDocumentIndex`  | The index of the sort-by expression of the document we want to page from in this set               | GET         | Yes          | Return the first page       | Must be used with `groupByDocumentIndex`      |
+| `groupByDocumentIndex` | The id of the document we want to page from (to handle the case where sort-by values are the same) | GET         | Yes          | 0                           | Must be used with `sortByDocumentIndex`       |
+| `direction`            | The paging direction: `forwards` or `backwards`. If `forwards`, items with a sort-by expression _greater than_ the provided index will be returned. If `backwards`, items with a sort-by expression _less than_ the provided index will be returned.                                                                                            | GET         | Yes          | `forwards`                  |                                               |
+| `size`                 | Number of items to retrieve on a page                                                              | GET         | Yes          | 50                          | Maximum is 250                                |
+| `orderBy`              | The order by which to sort items within a group                                                    | GET         | Yes          | title;extension;updateddate | Must be available to both folder and document |
+| `q`                    | A list of space separated words by which you want to filter on document or folder title            | GET         | Yes          | ""                          | Uses 'starts with'                            |
+| `paging`               | Style of paging documents to use                                                                   | GET         | Yes          | keyset                      | Only keyset is currently supported            |
+| `grouping`             | Group by item type                                                                                 | GET         | Yes          | folders;documents           | Only folders;documents is currently supported |
 
 Request with parameter
 ```http
@@ -488,7 +460,7 @@ This returns a lightweight response, similar to the page folder get, but in a 'r
 The endpoint also follows the same paging mechanisms as the regular paged folder request.
 
 #### Request ####
-```
+```http
 GET /files/team/2345/folder/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -496,67 +468,65 @@ If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
 #### Response ####
-```
-{
-  "title": "My folder",
-  "displayName": "My folder",
-  "description": "Folder description",
-  "title": "DocumentLibrary",
-  "displayName": "3",
-  "description": "",
-  "created": "Thu, 03 Aug 2017 10:42:17 GMT",
-  "updated": "Tue, 06 Feb 2018 08:50:34 GMT",
-  "collection": {
-    "links": [
-      {"rel": "next", "href": "..."},
-      {"rel": "first", "href": "..."},
-      {"rel": "self", "href": "..."}
-    ],
-    "items": [
-      {
+```json
+{   
+    "title": "DocumentLibrary",
+    "displayName": "My folder",
+    "description": "My folder descriptions",
+    "created": "Wed, 15 Jan 2025 02:44:25 GMT",
+    "updated": "Mon, 24 Feb 2025 01:22:28 GMT",
+    "collection": {
         "links": [
-          {"rel": "self", "href": "..." },
-          {"rel": "folder-as-team", "href": "..." },
-          {"rel": "permissions", "href": "..."},
-          {"rel": "parent-as-team", "href": "..."},
-          {"rel": "editPermissions", "href": "..."}
+            {"rel": "next", "href": "files/team/1/folder/1234"},
+            {"rel": "first", "href": "..."},
+            {"rel": "self", "href": "..."}
         ],
-        "title": "Sub Folder 1",
-        "displayName": "Sub Folder 1",
-        "description": "The first sub folder",
-        "updated": "Thu, 30 Nov 2017 10:26:23 GMT",
-        "created": "Thu, 30 Nov 2017 10:25:54 GMT",
-        "type": "folder",
-        "permissions": [
-          {"type": "Read"},
-          {"type": "Edit"}
+        "items": [
+            {
+                "links": [
+                    {"rel": "self", "href": "/files/pagedfolders/1234"},
+                    {"rel": "folder-as-team", "href": "/files/team/F1/folder/1234"},
+                    {"rel": "permissions", "href": "/files/folders/1234/permissions"},
+                    {"rel": "parent-as-team", "href": "/files/team/1/folder/1234"},
+                    {"rel": "edit-permissions", "href": "/files/folders/1234/permissions"}
+                ],
+                "title": "Sub Folder 1",
+                "displayName": "Sub Folder 1",
+                "description": "The first sub folder",
+                "updated": "Mon, 10 Feb 2025 08:21:41 GMT",
+                "created": "Wed, 15 Jan 2025 02:44:27 GMT",
+                "type": "folder",
+                "permissions": [
+                    {"type": "Read"},
+                    {"type": "Edit"}
+                ]
+            }
         ]
-      }
+    },
+    "links": [
+        {"rel": "self", "href": "/files/pagedfolders/1234"},
+        {"rel": "folder-as-team", "href": "/files/team/F1/folder/1234"},
+        {"rel": "permissions", "href": "/files/folders/1234/permissions"},
+        {"rel": "parent-as-team", "href": "/files/team/1/folder/1234"},
+        {"rel": "edit-permissions", "href": "/files/folders/1234/permissions"}
+    ],
+    "permissions": [
+        {"type": "Read"},
+        {"type": "Write"},
+        {"type": "CreateChild"}
+    ],
+    "queries": [
+        {
+            "link": {"rel": "paging", "href": "https://api.huddle.q3/apigateway/files/pagedfolders/7456"},
+            "prompt": "Enter paging choices",
+            "data": [
+                {"name": "sortByFolderIndex", "value": ""},
+                {"name": "groupByFolderIndex", "value": ""},
+                {"name": "size", "value": "50"},
+                {"name": "direction", "value": "forwards"},
+                {"name": "orderby", "value": "title"}
+            ]
+        }
     ]
-  },
-  "links": [
-    {"rel": "self", "href": "..."},
-    {"rel": "permissions", "href": "..."},
-    {"rel": "parent-as-team", "href": "..."}
-    {"rel": "editPermissions", "href": "..."}
-  ],
-  "permissions": [
-    {"type": "Read"},
-    {"type": "Write"},
-    {"type": "CreateChild"}
-  ],
-  "queries": [
-    {
-      "link": { "rel": "paging", "href": "..."},
-      "prompt": "Enter paging choices",
-      "data": [
-        {"name": "sortByFolderIndex", "value": ""},
-        {"name": "groupByFolderIndex", "value": ""},
-        {"name": "size", "value": "50"},
-        {"name": "direction", "value": "forwards"},
-        {"name": "orderby", "value": "title"}
-      ]
-    }
-  ]
 }
 ```
