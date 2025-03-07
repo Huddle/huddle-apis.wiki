@@ -425,8 +425,6 @@ Link: <.../files/documents/1>;rel="parent"
 </document>
 ```
 
-***
-
 If successful, the server will respond with a `201 Created`, and the newly created document resource will advertise a link with a @rel value of `upload` for uploading the content of the document. For information on uploading a document operation, please visit [Uploading Documents](UploadingDocuments). Until new binary content is uploaded, the document resource will not advertise a @rel value of `content`. Earlier versions of document content will still be accessible through the [VersionHistory](VersionHistory) resource.
 
 If `extension` is **provided** on the `POST` request, the conflict check only applies to documents with the same title and same extension. A document with the **same title but a different extension** will **not cause** a [409 Conflict](HttpStatusCodes).
@@ -487,7 +485,6 @@ If no promotion occurred (i.e. there wasn't a version created during the lifetim
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
 
-
 ## Deleting a document 
 The document resource supports deleting a document. If the authenticated user has a permission to delete a document, the document resource will advertise a link with a @rel value of `delete`. To delete the document, issue a `DELETE` request to the `delete` URI.
 
@@ -537,10 +534,25 @@ HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+xml
 Location: /files/documents/789
 ```
+### Error Response
 
----
+| Case                                                                  | Response       |
+|:----------------------------------------------------------------------|:---------------|
+| Document does not exist                                               | 404 Not Found  |
+| Document is deleted                                                   | 410 Gone       |
+| Document is in a moving state                                         | 409 Conflict   |
+| Document is in a processing state                                     | 409 Conflict   |
+| Document is in an error state                                         | 409 Conflict   |
+| Target folder not provided                                            | 400 Bad Request|
+| Target folder does not exist                                          | 400 Bad Request|
+| Target folder is deleted                                              | 410 Gone       |
+| User does not have permission to copy documents from the source folder| 403 Forbidden  |
+| User does not have permission to create documents in the target folder| 403 Forbidden  |
+| User does not have permission to publish a document                   | 403 Forbidden  |
+| User does not have permission to unpublish a document                 | 403 Forbidden  |
 
-## Retreiving a document thumbnail 
+
+## Retrieving a document thumbnail 
 For certain file types, a thumbnail is automatically and asynchronously created when the file is uploaded. This includes the most common image and video MIME types.
 
 If the document version’s MIME type is supported, the document resource will return a `thumbnails` element containing a `thumbnail` child elements that contains a link with a @rel value of `content`. A `GET` request to the thumbnail's content URI will return the thumbnail content. If thumbnails do not exist, the server will response with a [404 not Found](HttpStatusCodes).
@@ -661,6 +673,46 @@ If previews are supported for the document's file type, the document resource wi
 ## Last viewed version of document 
 When a user views a document, the action is recorded in the document's activity trail. Sending a `GET` request to the link with a @rel value of `last-viewed` will return the details of the last document version viewed by the user. For more information, see [Document Last Viewed](DocumentLastViewed).
 
+# Syntax #
+ 
+## Examples ##
+
+#### A locked document retrieved by the owner of the lock ####
+```xml
+<document itemType="Document" title="My Document">
+  <link rel="self" href="..." />
+  ... other document elements ...
+  <lock>
+    <link rel="self" href="..." />
+    <link rel="delete" href="..." />
+    <link rel="parent" href="..." />
+    <actor name="Peter Gibson" rel="owner">
+      <link rel="self" href="..." />
+      <link rel="avatar" href="..." type="image/jpg" />
+      <link rel="alternate" href="..." type="text/html" />
+    </actor>
+    <lockDate>2007-10-10T09:02:17Z</lockDate>
+  </lock>
+</document>
+```
+
+#### A locked document retrieved by a user that doesn't own the lock ####
+```xml
+<document itemType="Document" title="My Document">
+  <link rel="self" href="..." />
+  ... other document elements ...
+  <lock>
+    <link rel="self" href="..." />
+    <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
+      <link rel="self" href="..." />
+      <link rel="avatar" href="..." type="image/jpg" />
+      <link rel="alternate" href="..." type="text/html" />
+    </actor>
+    <lockDate>2007-10-10T09:02:17Z</lockDate>
+  </lock>
+</document>
+```
+
 
 ## Properties ##
 | **Name**           | **Description**                                                                                 |
@@ -678,7 +730,6 @@ When a user views a document, the action is recorded in the document's activity 
 | publications scope | none = not published | public = published on the internet                                       |
 | approval           | The approval for the document if applicable.  This currently only contains the approval status. |
 | pin                | Present if the document is [pinned](Pins).                                                      |
-
 
 
 ## Link relations 
