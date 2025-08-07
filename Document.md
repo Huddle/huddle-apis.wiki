@@ -17,6 +17,7 @@ Documents represent files stored within Huddle, including spreadsheets, PDFs, im
 | [Version Promotion](#Version-promotion)                                               |
 | [Deleting a Document](#deleting-a-document)                                           |
 | [Copying a Document](#copying-a-document)                                             |
+| [Converting a Document](#converting-a-document)                                       |
 | [Retreiving a Document Thumbnail](#retreiving-a-document-thumbnail)                   |
 | [Tags](#tags)                                                                         |
 | [Pins](#pins)                                                                         |
@@ -552,7 +553,90 @@ Location: /files/documents/789
 | User does not have permission to unpublish a document                 | 403 Forbidden  |
 
 
-## Retrieving a document thumbnail 
+## Converting a document
+The document resource supports converting a document to PDF format. If the authenticated user has permission to convert a document, the document resource will advertise a link with a @rel value of `convert`. This operation initiates an asynchronous process that converts the original document to PDF format and creates a new document in the target folder.
+
+Only certain document types can be converted (doc, docx, docm, dot, dotm, dotx, odt). The conversion process is asynchronous, and the progress can be monitored using the progress URI provided in the response.
+
+When making a `POST` request to the Convert Document endpoint, the user should include a link to the target folder and an optional version number in the request body (see Example below).
+
+### Example
+
+#### Request 
+To convert a document, send a `POST` request to the `convert` URI with a link to the target folder.
+```http
+POST /documents/123/convert HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+```json
+{
+  "targetFolder": {
+    "link": {
+      "rel": "self",
+      "href": "/folders/456"
+    }
+  },
+  "version": null
+}
+```
+
+#### Response 
+If successful, the server will respond with a `202 Accepted` and provide a link with a @rel value of `progress` in the `Link` header.
+```http
+HTTP/1.1 202 Accepted
+Link: </documents/convert/11111111-2222-3333-4444-555555555555>; rel="progress"
+```
+
+The client can then poll the progress URI to check the status of the conversion. When the conversion is complete, the new document will be available in the target folder.
+
+### Error Response
+
+| Case                                                                      | Response       |
+|:--------------------------------------------------------------------------|:---------------|
+| Document does not exist                                                   | 404 Not Found  |
+| Document is deleted                                                       | 410 Gone       |
+| Target folder not provided                                                | 400 Bad Request|
+| Target folder does not exist                                              | 400 Bad Request|
+| Document doesn't have convertible versions                                | 409 Conflict   |
+| Document extension is not supported for conversion                        | 409 Conflict   |
+| User does not have permission to read the source document                 | 403 Forbidden  |
+| User does not have permission to create documents in the target folder    | 403 Forbidden  |
+
+### Checking conversion progress
+To check the progress of a document conversion, send a `GET` request to the progress URI provided in the response of the conversion request.
+
+#### Request 
+```http
+GET /documents/convert/11111111-2222-3333-4444-555555555555 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+#### Response 
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+```json
+{
+    "progress": "Complete",
+    "documentPreviewUrl": "https://huddle.com/workspaces/12345/files/67890"
+}
+```
+
+The response includes:
+- `progress`: The current status of the conversion process. Possible values are defined in the `DocumentConversionProcessingType` enum:
+  - `CopyingFileMetadata` (0): Preparing the document metadata
+  - `ConvertingFile` (1): The file is currently being converted
+  - `CopyingFileObject` (2): Copying the converted file
+  - `Complete` (3): The conversion has finished successfully
+  - `Error` (4): The conversion failed
+- `documentPreviewUrl`: When conversion is complete, this field contains a URL to preview the converted document. The URL follows the pattern `https://huddle.com/workspaces/{workspaceId}/files/{documentId}`
+
+
+## Retrieving a document thumbnail
 For certain file types, a thumbnail is automatically and asynchronously created when the file is uploaded. This includes the most common image and video MIME types.
 
 If the document version’s MIME type is supported, the document resource will return a `thumbnails` element containing a `thumbnail` child elements that contains a link with a @rel value of `content`. A `GET` request to the thumbnail's content URI will return the thumbnail content. If thumbnails do not exist, the server will response with a [404 not Found](HttpStatusCodes).
