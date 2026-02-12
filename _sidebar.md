@@ -90,7 +90,7 @@
   - [Recents](Recents)
   - [Recommendations](Recommendations)
   - [Recycle Bin](RecycleBin)
-  - [Search](Search)
+  - [Search](Search-files-or-folders)
   - [Share](Share)
   - [Tasks (Todos), File Requests, Approvals](<Tasks-(Todo),-File-Requests-and-Approvals>)
     - [Comments](TaskComments)
