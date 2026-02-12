@@ -1,6 +1,4 @@
-# File Search API Documentation
-
-## Overview
+# Summary
 
 The File Search API provides powerful search capabilities across documents and folders within your Huddle workspaces. Search through document content, metadata, and folder structures with advanced filtering options including date ranges and workspace-specific queries.
 
