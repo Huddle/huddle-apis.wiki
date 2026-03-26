@@ -1,4 +1,4 @@
-# Summary #
+# Summary
 
 Password security ensures user login validation, by allowing company managers the ability to customize and define the password configurations for company users.
 
@@ -7,9 +7,9 @@ Password security ensures user login validation, by allowing company managers th
 |User Login Validation |
 |User Reset Password  |
 
-# Operations #
+# Operations
 
-## User Login Validation ##
+## User Login Validation
 
 ## User Reset Password
 

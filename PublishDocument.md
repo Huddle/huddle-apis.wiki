@@ -1,26 +1,26 @@
-# Summary #
+# Summary
 
 Documents can be published publicly or privately. A published document has a unique URL that can be shared with people who do not have access to the document in Huddle.
 
 
 
-# Operations #
+# Operations
 
-## Publishing a document ##
+## Publishing a document
 
 If a document can be published, it will advertise a link with the @rel value _publish_. Submitting an empty POST to this endpoint will publish the latest version of the document.
 
 If the Publish request is successful, the response will be a 202 accepted. A successful response will include a Link header with a rel value of _progress_. This _progress_ link will point to a monitoring resource. A deprecated _monitor_ link will also be advertised.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 ```
 POST .../files/documents/123/publications HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 ```
 HTTP/1.1 202 Accepted
 Link: <https://.../publishing/progress/660107d3-b06d-4972-9cfc-8c5ac1e381e5>;rel="progress"
@@ -31,7 +31,7 @@ Link: <https://.../files/documents/123/publications>;rel="monitor"
 ---
 
 
-## Retrieving the progress of a publishing action ##
+## Retrieving the progress of a publishing action
 
 The `PublishingProgress` resource will contain information about the State of an ongoing Publishing request.
 
@@ -39,16 +39,16 @@ The endpoint will advertise a _bookmark_ link as soon as available.
 It will also advertise a link to _publications_ when the _status_ is `Done`. The client should then follow this link to refresh its view of the document publications.
 
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 ```
 GET /publishing/progress/660107d3-b06d-4972-9cfc-8c5ac1e381e5 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -63,7 +63,7 @@ Content-Type: application/vnd.huddle.data+xml
 </publishingProgress>
 ```
 
-### Properties ###
+### Properties
 | **Name** | **Description** |
 |:---------|:----------------|
 | Status   | The publication progress status: `NotStarted`, `InProgress`, `Done`, `Failed`|
@@ -71,21 +71,21 @@ Content-Type: application/vnd.huddle.data+xml
 
 ---
 
-## Unpublishing a document ##
+## Unpublishing a document
 
 Unpublish an already published document. The document will no longer be available publicly or privately.
 
 Response contains a link to re-publish the document should that be desired immediately after unpublishing.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 ```
 DELETE .../files/documents/123/publications HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 ```
 HTTP/1.1 202 Accepted
 Link: <https://.../files/documents/123/publications>;rel="self"
@@ -96,20 +96,20 @@ Link: <https://.../files/documents/123/publications>;rel="publish"
 ---
 
 
-## Retrieving a list of document version that we requested publication of ##
+## Retrieving a list of document version that we requested publication of
 
 The [document](Document) resource will advertise a link with @rel value of _publications_ if the document has been published. To retrieve the history of the publications for the document as well as its public link, GET the _publication_ URI. "publish" and "unpublish" links will also be available if user has permission to publish/unpublish where appropriate.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 ```
 GET /documents/123/publications HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -164,7 +164,7 @@ Content-Type: application/vnd.huddle.data+xml
 </documentPublication>
 ```
 
-### Properties ###
+### Properties
 | **Name** | **Description** |
 |:---------|:----------------|
 | PublishingState| The publishing status of the published version: `NotPublished`, `PublishInProgress`, `Published`, `UnpublishInProgress`|
@@ -174,15 +174,15 @@ Content-Type: application/vnd.huddle.data+xml
 
 
 
-## Get Published Document ##
+## Get Published Document
 
 This information is retrieved from the [PublishedDocuments](PublishedDocuments) endpoint
 
 
-## Retrieving a list of published documents by Company ##
+## Retrieving a list of published documents by Company
 
 This list is retrieved from the [PublishedDocuments](PublishedDocuments) endpoint
 
-## Retrieving a list of published documents by Workspace ##
+## Retrieving a list of published documents by Workspace
 
 This list is retrieved from the [PublishedDocuments](PublishedDocuments) endpoint

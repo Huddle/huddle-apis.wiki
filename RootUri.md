@@ -1,4 +1,4 @@
-# Summary #
+# Summary
 
 The root URI is the published URI of the Huddle API. This URI currently redirects to the [user resource](User) of the authenticated user.
 
@@ -10,9 +10,9 @@ The entry point is
 https://api.huddle.net/entry
 ```
 
-## Example ##
+## Example
 
-### Request ###
+### Request
 
 ```
 GET /entry HTTP/1.1
@@ -20,7 +20,7 @@ Host: api.huddle.net
 Authorization: OAuth2 dingdongmerrily
 ```
 
-### Response ###
+### Response
 
 ```
 HTTP/1.1 303 See Other

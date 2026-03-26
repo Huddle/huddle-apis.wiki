@@ -1,4 +1,4 @@
-# OAuth #
+# OAuth
 
 Huddle use OAuth 2 for authentication on their APIs. Full documentation on the OAuth flow and details on getting an API token are available at [Integrating Using OAuth](OAuth-Integration). All API examples assume that you have already been issued an API token from the OAuth server. Once you have received a token, you can use it by placing it in the header as follows:
 

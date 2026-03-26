@@ -1,4 +1,4 @@
-# Summary #
+# Summary
 
 Documents that have been made public can be aggregated under the company that published them, or the workspace they were published from.
 
@@ -10,15 +10,15 @@ To publish or unpublish a document, please refer to the [PublishDocument](Publis
 ---
 
 
-## Get Published Document ##
+## Get Published Document
 
 This resource supports retrieving previously published document.
 
 User must have access permissions to the workspace to request the published document details.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 
 ```
 GET .../publishing/documents/123 HTTP/1.1
@@ -26,7 +26,7 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -57,7 +57,7 @@ Content-Type: application/vnd.huddle.data+xml
 </publication>
 ```
 
-#### Link relations ####
+#### Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -70,15 +70,15 @@ Content-Type: application/vnd.huddle.data+xml
 ---
 
 
-## Retrieving a list of published documents by Company ##
+## Retrieving a list of published documents by Company
 
 The list of all documents that have been published by an organisation will be advertised by the [Company](Company) resource with a @rel value of _publications_ .
 
 This endpoint gives information on who published which documents, and whether they are published internally or to the web.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 
 ```
 GET /publishing/companies/123/HTTP/1.1
@@ -86,7 +86,7 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 <publications>
@@ -149,7 +149,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 </publications>
 ```
 
-### Parameters ###
+### Parameters
 | **Name** | **Description** | **Methods** | **Optional** | **Default** |
 |:---------|:----------------|:------------|:-------------|:------------|
 | page     | Page that you are requesting | GET         | Yes          | 1           |
@@ -163,7 +163,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 
-### Link relations ###
+### Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -187,15 +187,15 @@ The 'last' and 'first' links are not present if there is only a single page.
 ---
 
 
-## Retrieving a list of published documents by Workspace ##
+## Retrieving a list of published documents by Workspace
 
 The list of all documents that have been published from a workspace will be advertised by the [Root folder](Folder#Retrieving_a_root_folder) resource with a @rel value of _publications_ .
 
 This endpoint gives information on who published which documents, and whether they are published internally or to the web.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 
 ```
 GET /publishing/workspaces/123/ HTTP/1.1
@@ -203,7 +203,7 @@ Accept: application/vnd.huddle.data+xml
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 <publications>
@@ -264,7 +264,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 </publications>
 ```
 
-### Parameters ###
+### Parameters
 | **Name** | **Description** | **Methods** | **Optional** | **Default** |
 |:---------|:----------------|:------------|:-------------|:------------|
 | page     | Page that you are requesting | GET         | Yes          | 1           |
@@ -278,7 +278,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 
-### Link relations ###
+### Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -303,11 +303,11 @@ The 'last' and 'first' links are not present if there is only a single page.
 
 
 
-## Register a hit on a Published Document ##
+## Register a hit on a Published Document
 
 Register a hit on the published content so that the publisher can track / monitor the usage
 
-### Parameters ###
+### Parameters
 
 | **Name** | **Description** |
 |:---------|:----------------|
@@ -316,14 +316,14 @@ Register a hit on the published content so that the publisher can track / monito
 | Uri Format | ../publishing/tracking/{documentId}/{versionId} |
 
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 ```
 POST ../publishing/tracking/1/2 HTTP/1.1
 ```
 
-#### Response ####
+#### Response
 ```
 HTTP/1.1 200 Ok
 ```
@@ -332,23 +332,23 @@ HTTP/1.1 200 Ok
 ---
 
 
-## Use server Caching ##
+## Use server Caching
 
 Allows the use of server caching when requesting the same content multiple times. The first time a client requests a document, or a list of documents, the server will return the “Last-Modified” date value in the response header.
 
 On any subsequent requests made by the client, where the content has not changed, if the client reuses the “Last-Modified” date header, then, the date will be used in the “If-Modified-Since” HTTP header and the server will respond with a 304, “NotModified” HTTP status code.
 
-### Example: First time request ###
+### Example: First time request
 
-#### Request ####
+#### Request
 ```
 GET /publishing/workspaces/123/ HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-#### Request ####
+#### Response
+#### Request
 
 ```
 GET .../publishing/documents/123 HTTP/1.1
@@ -356,7 +356,7 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -370,9 +370,9 @@ Last-Modified: Tue, 09 Dec 2014 15:43:12 GMT
 </publication>
 ```
 
-### Example: Second time request same content ###
+### Example: Second time request same content
 
-#### Request ####
+#### Request
 ```
 GET /publishing/workspaces/123/ HTTP/1.1
 Accept: application/vnd.huddle.data+xml
@@ -380,7 +380,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Tue, 09 Dec 2014 15:44:00 GMT
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 304 Not Modified

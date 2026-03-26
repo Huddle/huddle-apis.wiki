@@ -1,6 +1,6 @@
 
 
-# Using Password Profile #
+# Using Password Profile
 All of Huddle's APIs require that you authenticate as a Huddle user to use them. We use OAuth2 as our authentication mechanism. If you're interested in the OAuth2 profiles we support please review the documentation at [Integrating Using OAuth](OAuth Integration)
 
 The steps for password profile are as follows:
@@ -10,7 +10,7 @@ The steps for password profile are as follows:
   * Retrieve a refresh token when the access token expires after 20 minutes.
 The following is a more detailed description of this approach
 
-# Step 1: Obtain an access token #
+# Step 1: Obtain an access token
 
 Requests to this endpoint can be [secured](OauthIntegration#Securing_requests).
 
@@ -39,8 +39,8 @@ The response is in JSON format and is of the following form
 |expiresin| how long the token is valid for, before it must be refreshed|
 |refreshtoken| the token to use to request a new access token when the old one expires|
 
-## Example ##
-### Request ###
+## Example
+### Request
 ```
 POST https://login.huddle.net/token HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
@@ -48,7 +48,7 @@ Host: login.huddle.net
 client_id=CloudHack&client_secret=!CloudHackp455w0rd88!&grant_type=password &username=aValidUsername&password=aValidPassword 
 ```
 
-### Response ###
+### Response
 ```
 HTTP/1.1 200 OK
 Cache-Control: private
@@ -65,18 +65,18 @@ Date: Wed, 03 Aug 2011 11:02:51 GMT
 }
 ```
 
-# Step 2: Calling the Huddle APIs #
+# Step 2: Calling the Huddle APIs
 Huddle requires you to add the Authorization header to any request to use its APIs (this will work for our Classic APIs which also support basic authentication as well). Using the access token obtained step 1, add an Authorization header to your API call HTTP request
 
-## Example ##
-### Request ###
+## Example
+### Request
 ```
 GET /v2/entry HTTP/1.1 
 Authorization: OAuth2 eyJhbGciOiJFUzI1NiIsIjprdSI6Imh0dHBzOi8vbG9naW4uaHVkZGxl
 Host: api.huddle.net 
 ```
 
-# Step 3: Refreshing an expired token #
+# Step 3: Refreshing an expired token
 
 Requests to this endpoint can be [secured](OauthIntegration#Securing_requests).
 
@@ -93,8 +93,8 @@ Where the values are:
 |clientid|The client Id supplied to you by Huddle|
 |refreshtoken|The token to use to request a new access token when the old one expires|
 
-## Example ##
-### Request ###
+## Example
+### Request
 ```
 POST https://login.huddle.net/refresh HTTP/1.1
 User-Agent: Fiddler
@@ -105,7 +105,7 @@ Content-Length: 95
 grant_type=Refresh_Token&client_id=CloudHack&refresh_token= d831520f-4929-40b1-8fd9-8ac408815170
 ```
 
-### Response ###
+### Response
 ```
 HTTP/1.1 200 OK
 Cache-Control: private

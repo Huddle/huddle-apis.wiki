@@ -1,40 +1,39 @@
-# Summary #
+# Summary
 
 The Members Autocomplete API provides a list of Members filtered by a query. It is intended for fast-feedback as-you-type scenarios.
 
+# Status
 
-
-
-
-# Status #
 | **Operation** |
 |:--------------|
-|Autocomplete Members|200         |
+|[Autocomplete Members](#autocomplete-members)|
 
-# Operations #
+# Operations
 
-## Autocomplete Members ##
+## Autocomplete Members
 
 When autocompleting Members, the response will contain an array of Members that match the query across the start of firstname, lastname or email. Members are filtered by the Companies of which the authenticated Identity is a Member. Actor is an abbreviated Member resource.
 
 The API is hosted on its own website 'member'
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 
-```
+```http
 GET /members/companies/{companyId}/autocomplete?q=isi&hits=10
 Accept: application/vnd.huddle.data+xml (or+json)
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <membersAutocomplete>
     <link rel="self" href="..." />
     <members>
@@ -46,11 +45,13 @@ Content-Type: application/vnd.huddle.data+xml
     </members>
 </membersAutocomplete>
 ```
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+
+```json
 {
   "links": [
     { "rel": "self", "href": "..." }
@@ -72,18 +73,20 @@ Content-Type: application/vnd.huddle.data+json
 
 Note: Unlike elsewhere in the API, the Actor links do not currently include self or alternate links.
 
-## Parameters ##
+## Parameters
+
 | **Name** | **Description** | **Methods** | **Optional** |
 |:---------|:----------------|:------------|:-------------|
 | q        | The query to complete on | GET         | No           |
 | hits     | The number of results to return. Defaults to 10. Max 20. | GET         | Yes          |
 
-## Link relations ##
+## Link relations
+
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The URI of the resource | GET         |
 
-#### Other Responses ####
+#### Other Responses
 
 |Case|Response|
 |:---|:-------|

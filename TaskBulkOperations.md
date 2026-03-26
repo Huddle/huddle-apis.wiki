@@ -231,7 +231,7 @@ Content-Type: application/xml
 </errorResult>
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                   **Error Code** |
 |-------------------------------------------------------|-------------------|----------------------------------|
@@ -457,7 +457,7 @@ Content-Type: application/json
 }
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                   **Error Code** |
 |-------------------------------------------------------|-------------------|----------------------------------|

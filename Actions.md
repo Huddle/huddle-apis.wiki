@@ -2,7 +2,7 @@
 
 Actions API is for retrieving the status, details and assignment status of actions (File Requests, To Do's, and Approvals). e.g. An approval with multiple assignees will return one record with the file name, mime-type, and other details along with status of each assignee.
 
-# Status #
+# Status
 
 | **Operation**                                                         |
 |:----------------------------------------------------------------------|
@@ -203,7 +203,7 @@ Content-Type: application/vnd.huddle.data+json
 
 The dueDate field is only returned in the response if it has been set.
 
-### Link relations ###
+### Link relations
 
 |**Type**  | **Name** | **Description**                                                             | **Methods** |
 |:---------|:------------|:-------------------------------------------------------------------------|:------------|
@@ -218,7 +218,7 @@ The dueDate field is only returned in the response if it has been set.
 | assignees| `avatar`    | The URI for the [User's](User) avatar.                                   |        `GET`|
 | assignees| `alternate` | The URI for the web profile of the [User](User)                          |        `GET`|
 
-### Filters ###
+### Filters
 
 Filters are query string parameters that are used to filter the actions that are returned in the summary, e.g.
 
@@ -319,14 +319,14 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-### Link relations ###
+### Link relations
 
 | **Name** | **Description**                       | **Methods** |
 |:---------|:--------------------------------------|:------------|
 | `self`   | The current URI of this summary.      |        `GET`|
 | `parent` | The URI of the [Workspace](Workspace).|        `GET`|
 
-### Filters ###
+### Filters
 
 Filters are query string parameters that are used to filter the Tasks that are returned in the summary, e.g.
 

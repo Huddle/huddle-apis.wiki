@@ -1,16 +1,22 @@
 To provision users into Huddle, there's a number of APIs that support the [SCIM](http://www.simplecloud.info/) specification.
 
-# Authentication #
+# Authentication
 
 To authenticate to the SCIM APIs, use the [client credentials flow](https://github.com/Huddle/huddle-apis/wiki/OAuth%20Integration#client-credentials-flow) to obtain an access token
 
-# Operations #
-## Users ##
-### Create a new user ###
+## Operations
+
+## Users
+
+### Create a new user
+
 To create a new user, you can issue a POST request
-#### JSON example ####
-##### Request #####
-```
+
+#### JSON example
+
+##### Request
+
+```http
 POST /people/companies/123/users HTTP/1.1
 Content-Type: application/scim+json
 Accept: application/scim+json
@@ -33,9 +39,12 @@ Host: api.huddle.net
   "timezone":"America/Los_Angeles"
 }
 ```
-##### Response #####
+
+##### Response
+
 If successful the method returns a 201 Created response with the created resource. The response includes _id_ and _meta_ data as well as a location header
-```
+
+```http
 HTTP/1.1 201 Created
 Content-Type: application/scim+json
 Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645
@@ -60,9 +69,12 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
   },
 }
 ```
-#### XML example ####
-##### Request #####
-```
+
+#### XML example
+
+##### Request
+
+```http
 POST /people/companies/123/users HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
@@ -88,8 +100,10 @@ Host: api.huddle.net
   <timezone>America/Los_Angeles</timezone>
 </User>
 ```
-##### Response #####
-```
+
+##### Response
+
+```http
 HTTP/1.1 201 Created
 Content-Type: application/xml
 Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645
@@ -118,7 +132,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 </User>
 ```
 
-##### Other Responses #####
+##### Other Responses
 
 |Case|Response|
 |:---|:-------|
@@ -131,17 +145,23 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 
 ---
 
-### Retrieve a user ###
+### Retrieve a user
+
 To retrieve a user by their unique id, you can issue a GET request
-#### JSON example ####
-##### Request #####
+
+#### JSON example
+
+##### Request
+
 ```
 GET /people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce
 Accept: application/scim+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-##### Response #####
-```
+
+##### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/scim+json
 Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce
@@ -163,15 +183,19 @@ Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-9
 }
 ```
 
-#### XML example ####
-##### Request #####
-```
+#### XML example
+
+##### Request
+
+```http
 GET /people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce
 Accept: application/xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-##### Response #####
-```
+
+##### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce
@@ -199,7 +223,8 @@ Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-9
   </meta>
 </User>
 ```
-##### Other Responses #####
+
+##### Other Responses
 
 |Case|Response|
 |:---|:-------|
@@ -208,12 +233,18 @@ Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-9
 |403 Forbidden|Actor does not have provisioning permissions|
 |403 Forbidden|Actor is not in company|
 |404 Not found|SCIM user not found|
+
 ---
-### Update a user ###
+
+### Update a user
+
 To update a user, you can issue a PUT request
-#### JSON example ####
-##### Request #####
-```
+
+#### JSON example
+
+##### Request
+
+```http
 PUT /people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645 HTTP/1.1
 Content-Type: application/scim+json
 Accept: application/scim+json
@@ -237,9 +268,12 @@ Host: api.huddle.net
   "timezone":"America/Los_Angeles"
 }
 ```
-##### Response #####
+
+##### Response
+
 If successful the method returns a 200 OK response with the updated resource. The response includes _id_ and _meta_ data as well as a location header
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/scim+json
 Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645
@@ -264,9 +298,12 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
   },
 }
 ```
-#### XML example ####
-##### Request #####
-```
+
+#### XML example
+
+##### Request
+
+```http
 PUT /people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
@@ -293,8 +330,10 @@ Host: api.huddle.net
   <timezone>America/Los_Angeles</timezone>
 </User>
 ```
-##### Response #####
-```
+
+##### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645
@@ -323,7 +362,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 </User>
 ```
 
-##### Other Responses #####
+##### Other Responses
 
 |Case|Response|
 |:---|:-------|
@@ -339,19 +378,26 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 
 ---
 
-### Query for SCIM User ###
+### Query for SCIM User
+
 To query for a SCIM user you can issue a GET request. Only the username attribute and the eq operator are supported.
-#### JSON example ####
-##### Request #####
-```
+
+#### JSON example
+
+##### Request
+
+```http
 GET /people/companies/123/users?filter=username eq "bjensen@huddle.net" HTTP/1.1
 Accept: application/scim+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 ```
-##### Response #####
+
+##### Response
+
 If successful the method returns a 200 with the matching SCIM user.
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/scim+json
 {
@@ -378,16 +424,21 @@ Content-Type: application/scim+json
   }]
 }
 ```
-#### XML example ####
-##### Request #####
-```
+
+#### XML example
+
+##### Request
+
+```http
 GET /people/companies/123/users?filter=username eq "bjensen@huddle.net" HTTP/1.1
 Accept: application/xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 ```
-##### Response #####
-```
+
+##### Response
+
+```xml
 HTTP/1.1 200 OK
 Content-Type: application/xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -423,7 +474,7 @@ Content-Type: application/xml
 </ListResponse>
 ```
 
-##### Other Responses #####
+##### Other Responses
 
 |Case|Response|
 |:---|:-------|
@@ -435,21 +486,29 @@ Content-Type: application/xml
 
 ---
 
-### Delete SCIM User ###
-To delete a SCIM user you can issue a DELETE request. 
-#### Example ####
-##### Request #####
-```
+### Delete SCIM User
+
+To delete a SCIM user you can issue a DELETE request.
+
+#### Example
+
+##### Request
+
+```http
 DELETE /people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645 HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 ```
-##### Response #####
+
+##### Response
+
 If successful the method returns a 204.
-```
+
+```http
 HTTP/1.1 204 No Content
 ```
-##### Other Responses #####
+
+##### Other Responses
 
 |Case|Response|
 |:---|:-------|

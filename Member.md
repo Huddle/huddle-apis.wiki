@@ -1,31 +1,33 @@
-# Summary #
+# Summary
 
 Members represent a member of a Company within Huddle.
 
-# Operations #
+# Operations
 
 ---
 
-## Retrieving a Member ##
+## Retrieving a Member
 
 When [retrieving Members of a Company](Members#Retrieve_members_of_a_given_company), the response will contain the list of Members within the Company. Each Member will advertise a self link, which you can use to GET the full Member.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/companies/123/members/456
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 To retrieve a full list of Timezones, use see [Timezones](Timezones). For language codes, see [Language Codes](LanguageCodes)
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <member>
   <link rel="self" href="..." />
   <link rel="edit" href="..." />
@@ -55,7 +57,7 @@ Content-Type: application/vnd.huddle.data+xml
 </member>
 ```
 
-#### Other Responses ####
+#### Other Responses
 
 |Case|Response|
 |:---|:-------|
@@ -63,33 +65,32 @@ Content-Type: application/vnd.huddle.data+xml
 |Member does not exist|404 Not Found|
 |Invalid fields|400 Bad Request|
 
-
 ---
 
-
-## Editing a member ##
+## Editing a member
 
 If the authenticated user is authorized to edit a Member, it will advertise a link with a @rel value of _edit_. To update the Member submit a PUT request to this URI with the editable fields of the Member. For an overview of editing resource in Huddle see [editing resources](Resources#Editing_Resources).
 
-### Example ###
+### Example
 
 A GET request on the _edit_ link of a Member will return a resource with the editable fields of the Member.
 
-#### Request ####
+#### Request
 
-```
+```http
 GET /people/companies/123/members/456/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <member>
   <link rel="self" href="..." />
   <link rel="parent" href="..."/>
@@ -111,14 +112,15 @@ Content-Type: application/vnd.huddle.data+xml
 
 The fields can then be updated in the editable Member, which can then be PUT back to the server:
 
-#### Request ####
+#### Request
 
-```
+```http
 PUT /people/companies/123/members/456/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <member>
   <firstName>Alastair</firstName>
   <lastName>Mitchell</lastName>
@@ -135,47 +137,46 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 </member>
 ```
 
-#### Response ####
+#### Response
 
 If successful, this operation will return a 204 No content, with a [link header](Link#Header) giving the location of the updated document.
 
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
-```
+```http
 HTTP/1.1 204 No Content
 Link <...>;rel="parent"
 ```
 
-
 ---
 
-## Deleting a member ##
+## Deleting a member
 
 If the authenticated user is authorized to delete, there will be a link with a @rel value of _delete_. To delete the Member, send a DELETE request to the _delete_ URI.
 
-### Example ###
-#### Request ####
-```
+### Example
+
+#### Request
+
+```http
 DELETE /people/companies/123/members/456 HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 If the delete is successful, this method will return an empty response with an 204 No Content status code
 
-```
+```http
 HTTP/1.1 204 No Content
 ```
 
-
 ---
 
-## Make member a company manager ##
+## Make member a company manager
 
-To make a member a manager of a company see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#Assign_Company_Manager_permissions
+To make a member a manager of a company see <https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#Assign_Company_Manager_permissions>
 
+## Remove company manager permission
 
-## Remove company manager permission ##
-
-For removing manager permissions for a member see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#Revoke_Company_Manager_permissions
+For removing manager permissions for a member see <https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#Revoke_Company_Manager_permissions>

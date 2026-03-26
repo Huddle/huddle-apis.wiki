@@ -1,32 +1,32 @@
-# Summary #
+# Summary
 
 The AuditTrail resource represents a collection of changes made to a specific [document](Document) resource.
 
-# Status #
+# Status
 | **Operation** |
 |:--------------|
 |Retrieving a document's audit trail|
 |Adding a change to a document's audit trail|
 
-# Operations #
+# Operations
 
-## Retrieving a document's audit trail ##
+## Retrieving a document's audit trail
 
 If the authenticated user is authorized to view a document, the document resource will advertise a link with @rel value of _audittrail_. To retrieve the document's audit trail, GET the _audittrail_ URI which will return an AuditTrail resource.
 
 You can specify the maximum number of audit entries you want from the API by specifying a `limit` query-string parameter, up to a maximum of 5000. (If you exceed the maximum, the API will respond with 400 Bad Request.) The most recent audit entries will be returned. Omitting the query string will result in a default limit of 2000 being applied.
 
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 
 ```
 GET .../files/documents/123/audittrail?limit=1000  HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -86,13 +86,13 @@ Content-Type: application/vnd.huddle.data+xml
 
 Note: Changes of type "Document Shared" include a  ["share-information"](ShareNotificationInformation) link that allows the caller to determine who the document was shared with. The "description" element of indicates the number of people the document was shared with.
 
-## Adding a change to a document's audit trail ##
+## Adding a change to a document's audit trail
 
 Most change types are automatically added to a document's audit trail, and cannot be manually added. For instance, when a document is created, an ObjectCreated audit entry is automatically added to the document's audit trail as part of the back-end document creation process.
 
 However, there are certain change types that can be explicitly added by the caller. These change types are documented below. If a change type is not listed below, then it cannot be manually added.
 
-### Printed ###
+### Printed
 
 Document printing is a purely client-side activity, therefore document printed changes must be manually added to a document's [audit trail](AuditTrail) by the caller.
 
@@ -100,17 +100,17 @@ If the authenticated user is authorized to view a document, the [Document](Docum
 
 If the POST operation is successful, the endpoint will return a 201 Created response, along with the URI of the new change in the Location header.
 
-### Example ###
+### Example
 
-#### Step 1. Retrieve the document to get its _printed_ link ####
+#### Step 1. Retrieve the document to get its _printed_ link
 
-##### Request #####
+##### Request
 ```
 GET .../files/documents/123  HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
-##### Response #####
+##### Response
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -123,22 +123,22 @@ Content-Type: application/vnd.huddle.data+xml
 </document>
 ```
 
-#### Step 2. Post to the document's printed URI ####
+#### Step 2. Post to the document's printed URI
 
-##### Request #####
+##### Request
 ```
 POST .../files/documents/123/versions/456/audittrail/printed  HTTP/1.1
 Content-Length: 0
 ```
 
-##### Response #####
+##### Response
 ```
 HTTP/1.1 201 Created
 Content-Length: 0
 Location: .../files/change-sets/document/123/3
 ```
 
-### Viewed ###
+### Viewed
 
 Similarly to Printing, a Document may be viewed on a disconnected client at a time other than download. For example, a disconnected client could download a lot of content ahead of time (implicit / automatic download) and thereafter a user could View the Content.
 
@@ -148,17 +148,17 @@ If the authenticated user is authorized to view a document, the [Document](Docum
 
 If the POST operation is successful, the endpoint will return a 201 Created response, along with the URI of the new change in the Location header.
 
-### Example ###
+### Example
 
-#### Step 1. Retrieve the document to get its _"viewed"_ link ####
+#### Step 1. Retrieve the document to get its _"viewed"_ link
 
-##### Request #####
+##### Request
 ```
 GET .../files/documents/123  HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
-##### Response #####
+##### Response
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -171,15 +171,15 @@ Content-Type: application/vnd.huddle.data+xml
 </document>
 ```
 
-#### Step 2. Post to the document's viewed URI ####
+#### Step 2. Post to the document's viewed URI
 
-##### Request #####
+##### Request
 ```
 POST .../files/documents/123/versions/456/audittrail/viewed HTTP/1.1
 Content-Length: 0
 ```
 
-##### Response #####
+##### Response
 ```
 HTTP/1.1 201 Created
 Content-Length: 0
@@ -188,9 +188,9 @@ Location: .../files/change-sets/document/123/3
 
 
 
-# Syntax #
+# Syntax
 
-## Example ##
+## Example
 ```xml
 <changes xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <link rel="self" href=".../files/documents/123/audittrail" />
@@ -243,19 +243,19 @@ Location: .../files/change-sets/document/123/3
 </changes>
 ```
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The URI of this AuditTrail resource. | GET         |
 
-## Query string parameters ##
+## Query string parameters
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | limit    | The maximum number of audit entries to return. |
 
-## Schema ##
+## Schema
 ```
 start = changes
 

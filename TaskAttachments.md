@@ -1,7 +1,7 @@
 # Summary
 Attachments are a way of associating a [Document](Document) with a [Task](FileRequest) and can be used to fufill a File Request.
 
-# Status #
+# Status
 | **Operation**                                                   |
 |:----------------------------------------------------------------|
 | [Retrieve an attachment](#retrieve-an-attachment) |
@@ -72,7 +72,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="document" href="..." />
 </attachment>
 ```
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
@@ -196,7 +196,7 @@ HTTP/1.1 201 Created
 Location: /tasks/12345/attachments
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
@@ -224,7 +224,7 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 HTTP/1.1 204 No Content
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|

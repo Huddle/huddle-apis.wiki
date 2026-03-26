@@ -1,17 +1,17 @@
-# Summary #
+# Summary
 
 The Recycle Bin resource allows workspace managers to view the recently-deleted items in a workspace
 
 
 
-# Status #
+# Status
 | **Operation** |
 |:--------------|
 | GET deleted items |
 
-# Operations #
+# Operations
 
-## GET workspace recycle bin ##
+## GET workspace recycle bin
 
 This resource lists the deleted items in a workspace. A maximum of 50 items are returned.
 
@@ -19,16 +19,16 @@ If successful, this method will return a 200 OK status code, and a list of the d
 
 The location of this resource is advertised as a link on the [Folder](Folder) resource, with a rel value of _recycle-bin_.
 
-### Example ###
+### Example
 
-#### Request (XML) ####
+#### Request (XML)
 ```
 GET ... HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response (XML) ####
+#### Response (XML)
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -70,14 +70,14 @@ Content-Type: application/vnd.huddle.data+xml
 </recycleBin>
 ```
 
-#### Request (JSON) ####
+#### Request (JSON)
 ```
 GET ... HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response (JSON) ####
+#### Response (JSON)
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
@@ -132,7 +132,7 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-### Status codes ###
+### Status codes
 
 | **Status code** | **Meaning** |
 |:----------------|:------------|

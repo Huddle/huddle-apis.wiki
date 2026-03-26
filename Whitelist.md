@@ -1,21 +1,21 @@
-# Summary #
+# Summary
 
 A Whitelist represents the allowed emails and email domains that members of a Company can have. A Company can only have one Whitelist and it can either apply to all Workspace in the Company or a sub-set of them. When [retrieving a Company](Company#Retrieve_a_given_company), the Company will advertise a "whitelist" link, which can be used by a Company Manager to retrive  the Whitelist.
 
-# Operations #
+# Operations
 
-## Retrieving the Whitelist ##
+## Retrieving the Whitelist
 If a Whitelist has not been created for a Company then a default Whitelist, which is disabled and has no workspaces or entries, will be returned.
 
-### XML Example ###
-#### Request ####
+### XML Example
+#### Request
 ```
 GET /people/companies/123/whitelist
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -45,15 +45,15 @@ Content-Type: application/vnd.huddle.data+xml
 </whitelist>
 ```
 
-### JSON Example ###
-#### Request ####
+### JSON Example
+#### Request
 ```
 GET /people/companies/123/whitelist
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
@@ -89,14 +89,14 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-### Link relations ###
+### Link relations
 |Name|Description|Methods|
 |:---|:-------|:------|
 |self|The current URI of this company whitelist|GET|
 |parent|The URI of the company|GET|
 |edit|The URI to update the whitelist|PUT|
 
-### Other Responses ###
+### Other Responses
 |Case|Response|
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|

@@ -1,15 +1,16 @@
-# Summary #
+# Summary
 
-This classic API provides functionality for retrieving news feed (activity) for users. 
+This classic API provides functionality for retrieving news feed (activity) for users.
 The Workspaces API also provides functionality for retrieving news feeds for an individual workspace.
 
 News is a [Classic API](Classic)
 
-## Get News for User ##
+## Get News for User
 
 What's new feed items are generated when an item is created or modified in Huddle.
 
 The values returned are as follows:
+
 * `DateAdded` - The date
 * `Description` - Varies by activity type. Can be e.g. Comment text
 * `DisplayName` - Usually the display name of the person who did the activity
@@ -25,14 +26,16 @@ The values returned are as follows:
 * `WorkspaceId` - The id of the workspace where the resource was modified. This will be `null` for the news feed items: User Profile Updated, Comments Updated.
 * `WorkspaceTitle` - The title of the workspace where the resource was modified. This will be `null` for the news feed items: User Profile Updated, Comments Updated.
 
-By default, the last 10 news items are returned. To control the number of items returned, use the optional "count" parameter in the querystring as follows: https://api.huddle.net/v1/json/workspaces/{workspace-id}/whats-new?count=5 The maximum number of items returned is 50.
+By default, the last 10 news items are returned. To control the number of items returned, use the optional "count" parameter in the querystring as follows: <https://api.huddle.net/v1/json/workspaces/{workspace-id}/whats-new?count=5> The maximum number of items returned is 50.
 
 No validation is performed on the count parameter, and we will default to 10 items if the parameter is missing or otherwise invalid. If the count parameter exceeds 50, we will return 50 items.
 
-## Example 
+## Example
+
 In this example we request the whats new feed for the current authenticated user across all their workspaces
 
 ### Request
+
 ```http
 GET https://{host}/v1/json/whats-new HTTP/1.1
 Accept: application/json
@@ -40,10 +43,12 @@ Authorization: Bearer theresamooseloose/abootthishoose
 ```
 
 ### Response
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
+
 ```json
 {
     "Data": [
@@ -73,16 +78,19 @@ Content-Type: application/json
     "Success": true
 }
 ```
+
 ### Error Codes
 
 401: Authentication Error
 
 ### Operation Types
+
 * `Create`
 * `Update`
 * `Null`
 
 ### Target types
+
 * Comment (on Document)
 * Document (create or update)
 * Task (create or update)

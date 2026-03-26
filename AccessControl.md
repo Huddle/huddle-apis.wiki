@@ -1,4 +1,4 @@
-# Summary #
+# Summary
 
 Huddle use a simple permissions model based on file system permissions. The Huddle API uses [links](Link) to signal permitted actions on a resource. If the authenticated user & API client ID has permission to perform an action, then the resource will contain a [link](Link) with the appropriate [rel value](Link#rel).
 
@@ -8,12 +8,12 @@ Resources exist within [workspaces](Workspace). A workspace has [teams](Team) of
 
 A workspace also has a set of [managers](#Managers). Managers will generally have full permissions on a resource.
 
-# Resource Owners #
+# Resource Owners
 
 
 
-# Managers #
+# Managers
 
 
 
-# Resource Parents #
+# Resource Parents

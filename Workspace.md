@@ -1,23 +1,23 @@
-# Summary #
+# Summary
 
 Workspaces always contains a DocumentLibrary [folder](Folder) that is the root folder from which you can create new [documents](Document) or [folders](Folder).
 
-# Operations #
+# Operations
 
-## Retrieving a Workspace ##
+## Retrieving a Workspace
 
 When accessing the [User resource](User), the response will contain the list of workspaces of which the user is member of. Each workspace will advertise a _self_ link, which you can use to GET the workspace. The workspace resource also contains links to the document library, workspace changes and workspace members (see [membership](Membership)).
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 ```
 GET /workspaces/27 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -55,16 +55,16 @@ Content-Type: application/vnd.huddle.data+xml
 </workspace>
 ```
 
-## Retrieving a workspace calendar ##
+## Retrieving a workspace calendar
 
 IN PROGRESS
 
 
 ---
 
-# Syntax #
+# Syntax
 
-## Example ##
+## Example
 
 ```
 <workspace xmlns="http://schema.huddle.net/2011/02/" 
@@ -84,7 +84,7 @@ IN PROGRESS
 </workspace>
 ```
 
-## Properties ##
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
@@ -93,7 +93,7 @@ IN PROGRESS
 | type     | 'Shared' is the only valid value |
 | settings | A list settings that indicate how the workspace has been configured. |
 
-## Workspace settings ##
+## Workspace settings
 
 | **Name** | **Type** | **Description** |
 |:---------|:---------|:----------------|
@@ -101,7 +101,7 @@ IN PROGRESS
 | IsManager | boolean  | Indicates whether the user is a manager of the given workspace |
 | Status   | string   | Indicates the current status of the workspace. Possible values are 'Active', 'Locked', 'Deleted' and 'Archived' |
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -109,7 +109,7 @@ IN PROGRESS
 | documentLibrary | The URI of the root document [folder](Folder) for this workspace. | GET         |
 | permissions | Returns a list of workspace teams | GET         |
 | assignee-approvals | Returns a list of an assignee's approvals in the workspace. See [Approvals by Workspace](Approvals#Retrieving_approvals_by_workspace) | GET         |
-## Schema ##
+## Schema
 
 ```
 start = workspace

@@ -1,17 +1,16 @@
-# Summary #
+# Summary
 
 Recommendations represent the list of recommended documents for a given user.
 
+# Status
 
-
-# Status #
 | **Operation** |
 |:--------------|
 |Retrieving a list of recommended documents|
 
-# Operations #
+# Operations
 
-## Retrieving a recommendations list ##
+## Retrieving a recommendations list
 
 You can GET the recommended documents for a user and this will display a relevance ordered list of recommended documents based on the actions of the given user.
 
@@ -19,22 +18,25 @@ Recommendations will only return the top 50 recommended documents.
 
 Please see [Document](Document) for more details of this resource.
 
-### Example ###
+### Example
 
 In this example we are asking for the list of recommendations for user with id 123.
 
-#### Request ####
+#### Request
+
 ```
-GET /documents/recommendations/123 HTTP/1.1
+GET /files/documents/recommendations/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
+
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
+
 ```
 <recommendations xmlns="http://schema.huddle.net/2011/02/">
    <link rel="self" href="..." />
@@ -66,13 +68,12 @@ Content-Type: application/vnd.huddle.data+xml
 </recommendations>
 ```
 
-
 ---
 
+# Syntax
 
-# Syntax #
+## Examples
 
-## Examples ##
 ```
 <recommendations xmlns="http://schema.huddle.net/2011/02/">
    <link rel="self" href="..." />
@@ -105,32 +106,33 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 Request with parameter
+
 ```
-GET /documents/recommendations/123 HTTP/1.1
+GET /files/documents/recommendations/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-## Properties ##
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | recommendation | A recommendation element is a representation of the single recommended [Document](Document) for the user. |
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The current URI of this recommendation list. | GET         |
 
-## Schema ##
+## Schema
 
 ```
 
 start = recommendations
 
 recommendations = element h:recommendations {
-	  link+,
+   link+,
           recommendation+
 }
 

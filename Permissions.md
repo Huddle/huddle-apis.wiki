@@ -1,34 +1,34 @@
-# Summary #
+# Summary
 
 Permissions represents the list of actions you can perform over a workspace, folder or document.
 
 
 
-# Status #
+# Status
 | **Operation** |
 |:--------------|
 |Retrieve permissions|
 |Update permissions|
 
-# Operations #
+# Operations
 
-## Retrieving permissions ##
+## Retrieving permissions
 
 When [retrieving a workspace](Workspace#Retrieve_a_workspace), [retrieving a folder](Folder#Retrieve_a_folder) or [retrieving a document](Document#Retrieve_a_document), the response will contain a link to retrieve its permissions - a list of teams which have permissions for that resource, and what the permissions are.
 
 Two faux-teams are included in the response: Workspace Managers, and the Default Permissions. The former is a collection of all the Workspace Managers in the Workspace, and the latter are the permissions that will be granted to new teams added to the workspace as starting defaults.
 
-### Supported HTTP Headers ###
+### Supported HTTP Headers
 
 | **Header** | **More Information** |
 |:---------------------|
 | If-Modified-Since | http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.25 |
 
-### Example ###
+### Example
 
 Get the permissions for the folder 123.
 
-#### Request ####
+#### Request
 ```http
 GET /folders/123/permissions
 Accept: application/vnd.huddle.data+xml
@@ -36,7 +36,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
-#### Response ####
+#### Response
 
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
@@ -93,7 +93,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 </permissionsSet>
 ```
 
-#### Properties ####
+#### Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
@@ -102,13 +102,13 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 | permissions | The type of permission (optional depending on resource which Permissions refer to - exists for [Folder](Folder), not for [Workspace](Workspace)). An empty element indicates no permissions for that team on the folder. |
 | parentPermissions | This element indicates the team's permissions on the parent folder of the folder whose permissions are being requested. It is returned only when getting folder permissions for a non-top level folder, and when the team has some permissions on the parent folder: it is absent when getting workspace permissions, or permissions on the root folder in the workspace, or in cases where a team has no permissions on the parent folder. |
 
-#### Link relations ####
+#### Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The current URI of this permissions. | GET, POST   |
 
-#### Schema ####
+#### Schema
 
 ```
 
@@ -127,7 +127,7 @@ permissionsSet= element permissionsSet{
 ---
 
 
-## Updating permissions ##
+## Updating permissions
 
 To update permissions for a folder, POST details of changes to teams' permissions to the folder permissions resource. In addition to `read` and `edit` permissions, if an account has restricted view enabled then a permission of type `restricted` can be set.
 
@@ -139,11 +139,11 @@ For any permission types (e.g. **read** or **edit** or **restricted**) that you 
 
 Do not attempt to send a workspace managers team in this request. Although it is returned in the GET request above, workspace manager teams cannot be granted or revoked access to a folder in their workspace. The Default Permissions team, however, can be modified here in the same way as other teams.
 
-### Example ###
+### Example
 
 Update the permissions on folder 123
 
-#### Request ####
+#### Request
 ```http
 POST /folders/123/permissions
 Accept: application/vnd.huddle.data+xml
@@ -181,21 +181,21 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 </permissionChanges>
 ```
 
-### Syntax ###
+### Syntax
 
-#### Properties ####
+#### Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | permissionChange | Represents a change to a team's permissions on a folder. |
 
-#### Link relations ####
+#### Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The current URI of the permissions resource being updated | GET         |
 
-#### Response ####
+#### Response
 
 If successful, this method will return a 202 Accepted status code and a link that can be used in subsequent polling GET requests to check the status of the operation.
 
@@ -210,31 +210,31 @@ Content-Type: application/vnd.huddle.data+xml
 </permissionseUpdate>
 ```
 
-### Syntax ###
+### Syntax
 
-#### Link relations ####
+#### Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The current URI of the permissions resource being updated | GET         |
 | progress | Can be used in subsequent polling GET requests to check the progress of the operation.| GET         |
 
-### Getting the progress of a permissions update operation ###
+### Getting the progress of a permissions update operation
 
 Authorised API clients can use the link returned by the POST to GET the progress of the permissions update operation. If processing is complete, the response will additionally include a link to the permission update results resource.
 
-#### Example ####
+#### Example
 
 Get progress information for the previously initiated permissions update operation with id 7b512a88-89a6-45f6-b81b-324e8bcfa4c3.
 
-#### Request ####
+#### Request
 ```http
 GET /bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response (update in progress) ####
+#### Response (update in progress)
 
 ```http
 HTTP/1.1 200 OK
@@ -247,19 +247,19 @@ Content-Type: application/vnd.huddle.data+xml
 </permissionseUpdateProgress>
 ```
 
-#### Properties ####
+#### Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | percentageProcessed | The percentage of folders that have been processed |
 
-#### Link relations ####
+#### Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     |  Link to check the progress of the operation.| GET         |
 
-#### Schema ####
+#### Schema
 ```
 start |= permissionseUpdateProgress
 
@@ -271,7 +271,7 @@ permissionseUpdateProgress = element permissionseUpdateProgress {
 }
 ```
 
-#### Response (update is completed) ####
+#### Response (update is completed)
 
 Once the update operation has completed, the response will additionally include a link to GET the results of the operation.
 ```http
@@ -286,24 +286,24 @@ Content-Type: application/vnd.huddle.data+xml
 </permissionsUpdateProgress>
 ```
 
-#### Errors ####
+#### Errors
 
 Possible error responses returned by this endpoint can be found on the [Error Handling page](ErrorHandling#Retrieving_progress_for_a_cascade_folder_permissions_operation).
 
-### Getting the results of an update permissions operation ###
+### Getting the results of an update permissions operation
 
-#### Example ####
+#### Example
 
 Get the results of a completed permissions update operation with id 7b512a88-89a6-45f6-b81b-324e8bcfa4c3.
 
-#### Request ####
+#### Request
 ```http
 GET /bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3/results
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -333,7 +333,7 @@ Content-Type: application/vnd.huddle.data+xml
 </permissionsUpdateResults>
 ```
 
-#### Properties ####
+#### Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|

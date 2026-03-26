@@ -1,27 +1,27 @@
-# Summary #
+# Summary
 
 The Teams API is a representation of Teams in a Workspace within Huddle.
 
-# Operations #
+# Operations
 
-## Retrieve the Teams of a given Workspace ##
+## Retrieve the Teams of a given Workspace
 
 A GET will retrieve all of the Teams of which the Actor is a member in the given Workspace.
 
 A Company Manager (of the Company in which the Workspace was created) or a Workspace Manager (of the Workspace) will GET all of the Teams in the Workspace.
 
-### XML Example ###
+### XML Example
 
 In this example we are requesting the Teams of a Workspace with id 123, with xml in the accept header.
 
-#### Request ####
+#### Request
 ```
 GET /people/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -43,18 +43,18 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 
-### JSON Example ###
+### JSON Example
 
 In this example we are requesting the Teams of a Workspace with id 123, with json in the accept header.
 
-#### Request ####
+#### Request
 ```
 GET /people/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -75,13 +75,13 @@ Content-Type: application/vnd.huddle.data+json
 
 ```
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The current URI of this team list. | GET         |
 
-#### Other Responses ####
+#### Other Responses
 
 |Case|Response|
 |:---|:-------|

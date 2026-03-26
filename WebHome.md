@@ -1,19 +1,19 @@
-# Provisional #
+# Provisional
 
-# Introduction #
+# Introduction
 
 This document proposes a Web Home Document format for Huddle WEBSITE links, described using the [proposed json-home specification](http://tools.ietf.org/html/draft-nottingham-json-home-03)
 
-# Details #
+# Details
 Please Note:
   * resources are named with the common base uri 'my.huddle.net'
   * the base uri of the json-home document should be the same as all resources (according to spec). We will be contra-specification as this document will be hosted on api.huddle.{TLD}, where {TLD} represents a Huddle environment (e.g. net)
   * base uris of both the GET request and returned assets are tld specific
 
-## Authorisation ##
+## Authorisation
 The Huddle Web Home document requires no authentication.
 
-## Resource Identifiers ##
+## Resource Identifiers
 Following the above spec, the Web Home document contains a number of resources with identifiers that detail resource links/templates.
 
 Each identifier is universal (regardless of {TLD} instance) within the Huddle Enterprise, the relative links also do not change but the Host (and therefore full link) will.
@@ -28,7 +28,7 @@ Moreover, whilst the Identifiers are identified relative to the "api.huddle.net"
 
 More Identifiers are defined on the [API "Home Document"](Home)
 
-## Resource Template Parameters ##
+## Resource Template Parameters
 
 Any Resource Identifier that identifies a "href-template" will also define variables for that template. Each Resource Template Parameter is again defined universally within the Huddle Enterprise and will not change across Huddle instances.
 

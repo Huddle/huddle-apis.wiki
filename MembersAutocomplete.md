@@ -1,23 +1,24 @@
-# Summary #
+# Summary
 
 The Members Autocomplete API provides a list of Members (from a specific company) filtered by a query. It is intended for fast-feedback as-you-type scenarios.
 
-# Status #
+# Status
+
 | **Operation** |
 |:--------------|
-|Autocomplete Members|200         |
+|Autocomplete Members|
 
-# Operations #
+# Operations
 
-## Autocomplete Members ##
+## Autocomplete Members
 
 When autocompleting Members, the response will contain an array of Members that match the query across the start of firstname, lastname or email. Members are filtered by their CompanyIds of which must contain the CompanyId of the request. Actor is an abbreviated Member resource.
 
 Autocomplete results are also dependent on whether the requestor is an internal or external member of the company. If the requestor is an external member then they will receive no autocomplete results. If the requestor was internal, then the autocomplete results should contain all the members (internal or external) of the company.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 
 ```
 GET /members/companies/{companyId}/autocomplete?q=isi&hits=10
@@ -25,12 +26,14 @@ Accept: application/vnd.huddle.data+xml (or+json)
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <memberAutocomplete>
     <link rel="self" href="..." />
     <members>
@@ -41,11 +44,13 @@ Content-Type: application/vnd.huddle.data+xml
     </members>
 </memberAutocomplete>
 ```
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+
+```json
 {
   "links": [
     { "rel": "self", "href": "..." }
@@ -66,18 +71,20 @@ Content-Type: application/vnd.huddle.data+json
 
 Note: Unlike elsewhere in the API, the Actor links do not currently include self or alternate links.
 
-## Parameters ##
+## Parameters
+
 | **Name** | **Description** | **Methods** | **Optional** |
 |:---------|:----------------|:------------|:-------------|
 | q        | The query to complete on | GET         | No           |
 | hits     | The number of results to return. Defaults to 10. Max 20. | GET         | Yes          |
 
-## Link relations ##
+## Link relations
+
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The URI of the resource | GET         |
 
-#### Other Responses ####
+#### Other Responses
 
 |Case|Response|
 |:---|:-------|

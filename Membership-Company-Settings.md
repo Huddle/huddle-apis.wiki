@@ -1,22 +1,22 @@
-# Summary #
+# Summary
 The Company Settings API allows company managers to enable or disable company settings for the company 
 
-# Operations #
-## Retrieve the settings ##
+# Operations
+## Retrieve the settings
 
 As a company manager, I can get the settings of my company.
 
-### XML Example ###
+### XML Example
 
 In this example we are asking for the settings from the company with id 123
-#### Request ####
+#### Request
 ```
 GET /people/companies/123/settings HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -36,18 +36,18 @@ Content-Type: application/xml
 </companysettings>
 ```
 
-### JSON Example ###
+### JSON Example
 
 In this example we are asking for a company's mobile pin setting whilst specifying json in the accept header.
 
-#### Request ####
+#### Request
 ```
 GET /people/companies/123/settings HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 {
@@ -65,14 +65,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 ```
 
-### Link relations ###
+### Link relations
 |Name|Description|Methods|
 |:---|:-------|:------|
 |self|The current URI of this company's settings|GET|
 |parent|The URI of the company|GET|
 |edit|The URI to update the settings for the company|PUT|
 
-### Other Responses ###
+### Other Responses
 |Case|Response|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|

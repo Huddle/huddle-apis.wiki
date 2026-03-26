@@ -1,7 +1,7 @@
 # Summary
 Assignment of [Users](User) to [Tasks](FileRequest), can be used to indicate who should fulfill a File Request.
 
-# Status #
+# Status
 | **Operation**                                                   |
 |:----------------------------------------------------------------|
 | [Retrieve an assignment](#retrieve-an-assignment)                     |
@@ -86,7 +86,7 @@ Content-Type: application/vnd.huddle.data+xml
     </actor>
 </assignment>
 ```
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
@@ -236,7 +236,7 @@ HTTP/1.1 201 Created
 Location: /tasks/12345/assignments
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
@@ -319,7 +319,7 @@ HTTP/1.1 204 No Content
 Location: /tasks/12345/assignments
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
@@ -353,7 +353,7 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 HTTP/1.1 204 No Content
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|

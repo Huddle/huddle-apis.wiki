@@ -1,10 +1,10 @@
-# Summary #
+# Summary
 
 Recent Items APIs provide the ability for a user to easily track Recent Items they have Viewed / worked on using any device. Any file, and can be listed, added to and removed and any device can add to the list.
 
-# Operations #
+# Operations
 
-## Retrieve a user's Recent Items ##
+## Retrieve a user's Recent Items
 
 The maximum number of recent items is 50 with subsequent entries resulting in the earliest entries moving off the list.
 
@@ -24,18 +24,18 @@ Additionally, Last-Modified is included in the response to indicate the last tim
 
 - To obtain the true latest state of a document a GET should be performed on the Self URI of that document.
 
-### Example ###
+### Example
 
 In this example we are asking for the recent items list for user with id 313.
 
-#### Request ####
+#### Request
 ```
 GET .../files/users/313/recentitems HTTP/1.1
 Accept: application/xml
 Authorization: Bearer theresamooseloose/abootthishoose
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -69,18 +69,18 @@ Last-Modified: Thu, 14 Oct 2014 11:11:11 GMT
 </recentitems>
 ```
 
-### Example ###
+### Example
 
 In this example we are asking for the recent items list for User with id 313, with json in the accept header.
 
-#### Request ####
+#### Request
 ```
 GET .../files/users/313/recentitems HTTP/1.1
 Accept: application/json
 Authorization: Bearer theresamooseloose/abootthishoose
 ```
 
-#### Response ####
+#### Response
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -145,7 +145,7 @@ Last-Modified: Thu, 14 Oct 2014 11:11:11 GMT
 
 ```
 
-## Add a File to a user's Recent Items List ##
+## Add a File to a user's Recent Items List
 
 A file is added to a user's recent list by POSTing to the recent files endpoint. A limited amount of state must be POSTed by clients to populate the list with pertinent information.
 
@@ -153,11 +153,11 @@ As such any retrieved data may be **out of date**. Resources may exist on the li
 
 The list will is sorted on date added UTC (added server-side on POST). An item that already exists on the list will result in a 201 result, with the file sorted in the list according to the date posted and the existing entries on the list.
 
-### Example: XML ###
+### Example: XML
 
 In this example we successfully add a Document (id=131) to the recent items list of a User (id=313), using XML.
 
-#### Request ####
+#### Request
 ```
 POST .../files/users/313/recentitems HTTP/1.1
 Accept: application/xml
@@ -175,7 +175,7 @@ Authorization: Bearer theresamooseloose/abootthishoose
 </recentitem>
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 201 CREATED
@@ -183,11 +183,11 @@ Content-Type: application/xml
 Location: ...
 ```
 
-### Example: JSON ###
+### Example: JSON
 
 In this example we successfully add a Document (id=131) to the recent items list of a User (id=313), using JSON.
 
-#### Request ####
+#### Request
 ```
 POST /files/users/313/recentitems HTTP/1.1
 Accept: application/json
@@ -210,7 +210,7 @@ Authorization: Bearer theresamooseloose/abootthishoose
 
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 201 CREATED
@@ -218,22 +218,22 @@ Content-Type: application/json
 Location: ...
 ```
 
-### Example ###
+### Example
 
-## Remove a File from a user's Recent Item List ##
+## Remove a File from a user's Recent Item List
 
 A Document can be removed from a User's recent file list by issuing a DELETE against the User's Recent Items API
 
-### Example: XML ###
+### Example: XML
 
-#### Request ####
+#### Request
 ```
 DELETE ... HTTP/1.1
 Accept: application/xml
 Authorization: Bearer theresamooseloose/abootthishoose
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 204 No Content

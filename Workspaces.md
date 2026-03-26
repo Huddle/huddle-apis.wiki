@@ -1,31 +1,33 @@
-# Summary #
+# Summary
 
 The Workspaces API is a representation of a given Workspace within Huddle.
 
-# Operations #
+# Operations
 
-## Retrieve a given Workspace ##
+## Retrieve a given Workspace
 
 You can GET a given Workspace and it will display the information for that Workspace.
 
-### XML Example ###
+### XML Example
 
 In this example we are asking for a Workspace with id 123
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/workspaces/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <workspace>
   <links>
     <link rel="self" href="..." />
@@ -50,26 +52,26 @@ Content-Type: application/vnd.huddle.data+xml
 </workspace>
 ```
 
-
-### JSON Example ###
+### JSON Example
 
 In this example we are asking for a company specifying json in the accept header.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/workspaces/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
 
+```json
 {
   "links" : [
     { "rel" : "self", "href" : "..." },
@@ -90,10 +92,9 @@ Content-Type: application/vnd.huddle.data+json
   "createdDate" : "2014-07-04T14:13:57.447Z",
   "memberCount" : 42
 }
-
 ```
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -102,7 +103,7 @@ Content-Type: application/vnd.huddle.data+json
 | teams    | The URI of the Teams list for this Workspace. | GET         |
 | bulkInvitation | The URI used to invite members into the Teams of a Workspace. | POST        |
 
-#### Other Responses ####
+#### Other Responses
 
 |Case|Response|
 |:---|:-------|

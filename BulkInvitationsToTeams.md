@@ -1,10 +1,10 @@
-# Summary #
+# Summary
 
 The Invitations API is a representation of Invitations to a Team within Huddle.
 
-# Operations #
+# Operations
 
-## Create Invitation(s) ##
+## Create Invitation(s)
 
 **Supports [What-If](WhatIfHeader)**
 
@@ -14,7 +14,7 @@ The response returns a collection of Invitations. If they are new members, then 
 
 The Invitations link is obtained from a particular Workspace and all Team links must be Teams within that Workspace.
 
-#### Request ####
+#### Request
 The request will invite each of the supplied email addresses into Huddle and all of the supplied teams. Teams are supplied as links with a _rel_ of _parent_. All invitations will include the same supplied message. Existing Huddle users will only receive the message if the 'isDefaultMessage' flag is set to false.
 
 In the examples newuser@huddle.com has never used Huddle before and existinguser@huddle.com is a member of a company in Huddle.
@@ -47,7 +47,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-#### Response ####
+#### Response
 If successful the method returns a 202 Accepted. One invitation will be returned per email address that was supplied in the request, even if the email addresses are being invited into multiple teams.
 
 ```
@@ -117,9 +117,9 @@ HTTP/1.1 202 Accepted
 }
 ```
 
-### Invalid/Non-Whitelisted Emails ###
+### Invalid/Non-Whitelisted Emails
 
-#### Request ####
+#### Request
 
 ```
 POST .../people/workspaces/123/invitations HTTP/1.1
@@ -151,7 +151,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 400 Bad Request
@@ -205,7 +205,7 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-#### Other Responses ####
+#### Other Responses
 
 |Case|Response|
 |:---|:-------|

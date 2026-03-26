@@ -1,30 +1,30 @@
-# Summary #
+# Summary
 
 It is possible for a user to request approval of a [Document](Document) resource from a set of specified assignees. The UserApprovals resource represents all the documents where the current authenticated user has an outstanding approval assignment.
 
 
 
-# Status #
+# Status
 | **Operation** |
 |:--------------|
 |Retrieving user approvals|
 
-# Operations #
+# Operations
 
-## Retrieving user approvals ##
+## Retrieving user approvals
 
 The [User](User) resource will advertise a link with @rel value of _approvals_. To retrieve the user approvals, GET the _approvals_ URI which will return a UserApprovals resource.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 ```
 GET /files/users/123/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -81,11 +81,11 @@ Content-Type: application/vnd.huddle.data+xml
 ---
 
 
-# Syntax #
+# Syntax
 
-## Example ##
+## Example
 
-### User with outstanding approvals ###
+### User with outstanding approvals
 
 ```
 <userApprovals xmlns="http://schema.huddle.net/2011/02/" count="2">
@@ -134,7 +134,7 @@ Content-Type: application/vnd.huddle.data+xml
 </userApprovals>
 ```
 
-### User with no outstanding approvals ###
+### User with no outstanding approvals
 
 ```
 <userApprovals xmlns="http://schema.huddle.net/2011/02/" count="0">
@@ -147,21 +147,21 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 
-## Properties ##
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | documents | A list of [Document](Document) resources that have outstanding approval assignments for the current authenticated user. |
 | count    | How many documents are in the documents element |
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The current URI of this UserApprovals resource. | GET         |
 | parent   | Retrieves the [User](User) resource that this resource belongs to. | GET         |
 
-## Schema ##
+## Schema
 
 ```
 

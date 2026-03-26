@@ -1,28 +1,28 @@
-# Summary #
+# Summary
 
 User resources describe registered users of the Huddle applications. A user resource contains profile and contact information, and details of the user's relationship to [workspaces](Workspace), [accounts](Account), and [providers](Provider). From the User resource, you can navigate to active or archived [workspaces](Workspace) of which the user is a member, and perform operations against resources they contain.
 
-# Status #
+# Status
 | **Operation** |
 |:--------------|
 |Retrieving a user|
 
-# Operations #
+# Operations
 
-## Retrieving a user ##
+## Retrieving a user
 
 Every [Actor](Actor) will advertise a _self_ link, which you can use to GET the user.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 ```
 GET /users/17654 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 ```
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
@@ -97,9 +97,9 @@ Content-Type: application/vnd.huddle.data+xml
 ---
 
 
-# Syntax #
+# Syntax
 
-## Example ##
+## Example
 
 ```
 <user xmlns="http://schema.huddle.net/2011/02/">
@@ -185,7 +185,7 @@ Content-Type: application/vnd.huddle.data+xml
 </user>
 ```
 
-## Schema ##
+## Schema
 
 ```
 start = user
@@ -236,17 +236,17 @@ client = element h:client {
 
 ```
 
-### Properties ###
+### Properties
 
 User is a complex resource.
 
-#### Membership ####
+#### Membership
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | workspaces | A set of [workspaces](Workspace) of which the user is a member and that workspace is active or archived. Only displayed to requests authenticated as the user |
 
-#### Personal ####
+#### Personal
 
 | **Name** | **Description** |
 |:---------|:----------------|
@@ -254,14 +254,14 @@ User is a complex resource.
 | lastname | The last name of the user. |
 | displayname | The name of the user as it appears in the application. This is the @name value used by the [actor](Actor) element. |
 
-#### Company ####
+#### Company
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | @name    | The name of the company |
 | @role    | The user's position within the company |
 
-#### Internationalisation ####
+#### Internationalisation
 
 | **Name** | **Description** |
 |:---------|:----------------|
@@ -269,14 +269,14 @@ User is a complex resource.
 | @utcOffset| The offset in minutes |
 | @languageCode | The user's language preference, in ISO 639-1 standard format |
 
-#### Client ####
+#### Client
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | @isMobilePinEnabled | True if the user is in a company that uses Mobile Pin, this will be consumed by mobile clients. |
 
 
-#### Contacts ####
+#### Contacts
 
 The contacts section comprises many contact whose @rel values are described below
 
@@ -288,7 +288,7 @@ The contacts section comprises many contact whose @rel values are described belo
 | www  | An external website related to the containing resource. |
 
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** |
 |:---------|:----------------|

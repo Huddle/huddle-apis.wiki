@@ -2,7 +2,7 @@ You can perform single sign-in with the Huddle website once you have [obtained a
 
 
 
-# Signing in with an access token #
+# Signing in with an access token
 
 To sign into the Huddle website using an access token, make a GET or POST request to the token acceptance endpoint at https://my.huddle.net/sign-in/oauth2
 
@@ -12,7 +12,7 @@ If the token is valid, and has not expired, we will redirect the user's browser 
 
 If the token is invalid, missing, or expired we will display an HTML error page.
 
-## Specifying a redirect URI ##
+## Specifying a redirect URI
 
 You may wish to return the user to a specific resource once they have authenticated. This can be useful if you are opening a browser to display a particular page.
 
@@ -22,7 +22,7 @@ https://my.huddle.net/sign-in/oauth2?returnUri=/documents/123
 
 You can provide the redirectUri parameter in querystring, form post, and authorization header requests.
 
-### Example ###
+### Example
 
 ```
 GET /sign-in/oauth2?oauth_token={token}&returnUri=/documents/123
@@ -40,7 +40,7 @@ Content-Length: 120
 </body></html>
 ```
 
-## Authenticating with a querystring ##
+## Authenticating with a querystring
 
 To authenticate with a querystring, open a browser with the URI https://my.huddle.net/sign-in/oauth2?oauth_token={token-value}
 
@@ -48,7 +48,7 @@ If the request succeeds, we will respond with a 302 Redirect and a session cooki
 
 If the request fails, we will return an HTML error page and a 403.
 
-### Example ###
+### Example
 ```
 GET /sign-in/oauth2?oauth_token={token}
 Host: my.huddle.net
@@ -65,7 +65,7 @@ Content-Length: 120
 </body></html>
 ```
 
-## Authenticating with a form post ##
+## Authenticating with a form post
 
 To authenticate with a form post, construct an HTML form that contains your access token in a field named "oauth\_token".
 
@@ -75,7 +75,7 @@ If the request succeeds we will respond with a 302 redirect and a session cookie
 
 If the request fails, we will return an HTML error page and a 403.
 
-### Example ###
+### Example
 
 ```
 POST https://sso.huddle.dev/sign-in/oauth2?returnUri=/foo HTTP/1.1
@@ -96,7 +96,7 @@ Content-Length: 123
 </body></html>
 ```
 
-# Single Sign-In with SAML #
+# Single Sign-In with SAML
 
 If you have an existing SAML provider such as Ping Identity or ADFS, you can perform single sign-in against Huddle.
 
@@ -104,11 +104,11 @@ Huddle supports the browser sso profile of SAML 2.0. We currently only support H
 
 If you are interested in setting up SAML with Huddle, you should contact you Huddle account representative or email sales@huddle.com
 
-## SAML configuration reference ##
+## SAML configuration reference
 
 There is experimental support for SAML federation metadata available at https://login.huddle.net/saml/metadata
 
-### my.huddle.net website ###
+### my.huddle.net website
 | MetadataURI | https://login.huddle.net/saml/metadata |
 |:------------|:---------------------------------------|
 | Issuer Name | https://login.huddle.net               |
@@ -116,7 +116,7 @@ There is experimental support for SAML federation metadata available at https://
 | IDP-initiated URL | https://login.huddle.net/saml/idp-initiated-sso |
 | Public key  | https://login.huddle.net/keys/saml-sha1.huddle.uklive.cer |
 
-### my.huddle.com website (FEDRamp approved instance) ###
+### my.huddle.com website (FEDRamp approved instance)
 | MetadataURI | https://login.huddle.com/saml/metadata |
 |:------------|:---------------------------------------|
 | Issuer Name | https://login.huddle.com               |
@@ -133,7 +133,7 @@ Public key material for encrypting SAML assertions can be downloaded in binary-e
 SP-Initiated assertions must be sent to the _consumer URL_ defined above.
 IDP-Initiated assertions must be sent to the _IDP-Initiated URL_ defined above.
 
-### Example assertion ###
+### Example assertion
 ```
 <Assertion ID="_e51dac95-cbd4-45bf-84db-8663d2490a1e" IssueInstant="2011-11-16T14:18:26.700Z" Version="2.0" xmlns="urn:oasis:names:tc:SAML:2.0:assertion">
   <Issuer>https://bigcorp.com/federation/</Issuer>;
@@ -194,7 +194,7 @@ Name="Name" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:basic" >
 Huddle will accept this additional attribute info, but will take the email from the previously mentioned field, http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress.
 
 
-### IDP-initiated SAML ###
+### IDP-initiated SAML
 Huddle supports the [IDP-initiated Single Sign-On POST Binding](http://saml.xml.org/wiki/idp-initiated-single-sign-on-post-binding).
 
 The IDP provider will contain a page with a browser form that, when submitted, will POST an assertion (as previously specified but without the _InResponseTo_ attribute) to the endpoint at https://login.huddle.net/saml/idp-initiated-sso. The form request will have to contain a mandatory _SAMLResponse_ parameter with the base64-encoded saml assertion and an optional _RelayState_ parameter that will contain the user's final destination URI. If the _RelayState_ parameter is not specified the user will be redirected to the Huddle dashboard page.
@@ -210,7 +210,7 @@ SAMLResponse=<SAML_ASSERTION>&RelayState=<DESTINATION_URL>
 ```
 
 
-## XML Encryption ##
+## XML Encryption
 Huddle supports XML Encryption on top of SAML 2.0. We only support fully encrypted assertion. We don't support selective encryption on specific fields.
 The public key certificate that needs to be used is the one specified in the [SAML configuration reference section](SingleSignIn#saml-configuration-reference).
 

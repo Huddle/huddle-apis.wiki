@@ -1,11 +1,11 @@
-# Provisional #
-## The following link is a proposed API specification and is not currently implemented. ##
+# Provisional
+## The following link is a proposed API specification and is not currently implemented.
 
-# Update notifications #
+# Update notifications
 
 As an alternative to polling, Huddle offers clients the ability to subscribe to receive 'push notifications'.
 
-## Clients ##
+## Clients
 
 Huddle's push infrastructure is hosted within the cloud using signalR - a real-time technology from Microsoft. As such, whilst the protocol is an abstraction comprising a number of REST-ful APIs,
 
@@ -15,7 +15,7 @@ Supported client technologies currently include .Net, Mono, JavaScript, and obje
 
 **Note: Currently, javascript clients are only supported in huddle domain (i.e. my.huddle.net).**
 
-## Huddle Push Protocol (HuPP) - signalR initiated calls ##
+## Huddle Push Protocol (HuPP) - signalR initiated calls
 
 HuPP takes the form of a series of REST calls to a known signalR endpoint.
 
@@ -25,7 +25,7 @@ Any available HTTP header can also be used, but will only be valid using SSE or 
 
 All connections with the Huddle Push Protocol follow a negotiate/subscribe/publish pattern:
 
-### Negotiate ###
+### Negotiate
 ```
 GET https://push.huddle.env/objectUpdated/negotiate?clientProtocol=1.3 HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -43,7 +43,7 @@ A valid Connection Token (string) will be returned within the message body. This
 
 At this point the client is able to make subscribe calls. No updates will be received by the client but a persistent connection is established.
 
-### Subscribe ###
+### Subscribe
 
 After a client has successfully negotiated with a HuPP endpoint, calls can be made to subscribe for notifications.
 
@@ -53,7 +53,7 @@ The following calls can be sent along a signalR persistentConnection and will re
 POST https://push.huddle.env/send?transport=serverSentEvents&connectionToken=<URLEncoded_ConnectionToken>&oauth_token=frootymcnooty/vonbootycherooty HTTP/1.1 data={messageBody}
 ```
 
-#### Subscribe Messages ####
+#### Subscribe Messages
 The POST will include a JSON representation of an array of 'subscriptionType-subscriptionId' values:
 
 ```
@@ -81,8 +81,8 @@ The POST will include a JSON representation of an array of 'subscriptionType-sub
 
 Connection Token must also be specified, as well as a valid Huddle OAUTH token using header or QueryString.
 
-### Publish ###
-#### Published Messages ####
+### Publish
+#### Published Messages
 
 Upon successfully subscribing to receive a topic of change, any resource that is amended through the Huddle API will result in messages being broadcasted to HuPP subscribed clients.
 
@@ -95,7 +95,7 @@ The currently supported Topics are 'document' and 'user' these map to a range of
 
 An event on the HuPP signalR connection will fire OnReceived with a string representation of the message body.
 
-##### message-body format for documentContentUploaded #####
+##### message-body format for documentContentUploaded
 ```
 {
     "SubscriptionType": "Document",
@@ -112,7 +112,7 @@ An event on the HuPP signalR connection will fire OnReceived with a string repre
 |objectId        |id (or selfUri) of the object that has changed (e.g. my.huddle.net/apigateway/files/documents/29861855)|
 
 
-##### message-body format for documentMetaDataChanged #####
+##### message-body format for documentMetaDataChanged
 ```
 {
     "MessageType" : "documentMetaDataChanged",
@@ -141,7 +141,7 @@ And currently DocumentMetaDataChangeTypes are:
   * **documentUnpublished**: Pushed when document is unpublished.
 
 
-##### message-body format for offlineItemCreated #####
+##### message-body format for offlineItemCreated
 ```
 {
     "MessageType" : "offlineItemCreated",
@@ -152,7 +152,7 @@ And currently DocumentMetaDataChangeTypes are:
 ```
 
 
-##### message-body format for offlineItemDeleted #####
+##### message-body format for offlineItemDeleted
 ```
 {
     "MessageType" : "offlineItemDeleted",
@@ -163,8 +163,8 @@ And currently DocumentMetaDataChangeTypes are:
 ```
 
 
-### Examples ###
-#### user example ####
+### Examples
+#### user example
 **Subscribe**
 ```
 {
@@ -195,7 +195,7 @@ And currently DocumentMetaDataChangeTypes are:
     }
 }
 ```
-#### document example ####
+#### document example
 **Subscribe**
 ```
 {
@@ -234,10 +234,10 @@ And currently DocumentMetaDataChangeTypes are:
 }
 ```
 
-### Connection lifetime ###
+### Connection lifetime
 signalR clients provide a number of abstractions - from multi-protocol support and fallback support, to a comprehensive set of events that describe connectivity state
 
-#### signalR Events ####
+#### signalR Events
 |connected|event fired in signalR client on successful connection (and negotiate)|
 |:--------|:---------------------------------------------------------------------|
 |reconnected|fired after a short-term disconnection  (e.g. network blip). All existing subscriptions **should** be maintained.|
@@ -245,6 +245,6 @@ signalR clients provide a number of abstractions - from multi-protocol support a
 |connectionslow|The heartbeat from client to server was not received in the expected time|
 |error    |an error occurred on the connection                                   |
 
-### Notification History and Lifetime ###
+### Notification History and Lifetime
 No history or store of notifications - HuPP is **not** reliable messaging.
 Therefore any client that experiences a break in connectivity should 'GET' the relevant resource first before subscribing for notifications - otherwise a historic change may not be accounted for.

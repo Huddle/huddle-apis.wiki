@@ -1,22 +1,22 @@
-# Summary #
+# Summary
 The Company API is a representation of Companies within Huddle.
 
-# Operations #
-## Retrieve a given company ##
+# Operations
+## Retrieve a given company
 
 You can GET the company for a given ID and it will display the representation for a single Company.
 
-### XML Example ###
+### XML Example
 
 In this example we are asking for the company with id 123
-#### Request ####
+#### Request
 ```
 GET /people/companies/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -43,18 +43,18 @@ Content-Type: application/xml
 </company>
 ```
 
-### JSON Example ###
+### JSON Example
 
 In this example we are asking for a company specifying json in the accept header.
 
-#### Request ####
+#### Request
 ```
 GET /people/companies/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 {
@@ -78,7 +78,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 }
 ```
 
-### Other Responses ###
+### Other Responses
 |Case|Response|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|
@@ -86,22 +86,22 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 ---
 
-## Retrieve all companies ##
+## Retrieve all companies
 
 You can GET all companies you manage by making a call to the company endpoint and not supplying an ID.
 
-### XML Example ###
+### XML Example
 
 In this example we are asking for all companies.
 
-#### Request ####
+#### Request
 ```
 GET /people/companies HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -144,18 +144,18 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 
-### JSON Example ###
+### JSON Example
 
 In this example we are asking for all companies specifying json in the accept header.
 
-#### Request ####
+#### Request
 ```
 GET /people/companies HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 
 ```
@@ -250,11 +250,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ---
 
 
-## Add company manager ##
+## Add company manager
 
 To make a member a manager of a company see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers
 
 
-## Remove company manager ##
+## Remove company manager
 
 For removing manager permissions for a member see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers

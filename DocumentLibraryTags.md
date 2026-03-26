@@ -1,16 +1,16 @@
-# Summary #
+# Summary
 
 This API allows users to see all the tags on the documents in that workspace. There is also an option to see all the tags in a workspace starting with the specific letters. You can obtain a link for this resource from [the folder get](Folder).
 
-# Operations #
+# Operations
 
-## Retrieving document library tags ##
+## Retrieving document library tags
 
 Issue a GET request to the `workspace-tags` URI from the workspace element of a [Folder](Folder) resource or a [Document](Document) resource.
 
-### Example (JSON) ###
+### Example (JSON)
 
-#### Request ####
+#### Request
 
 ```
 GET /files/workspaces/1234/folders/root/tags HTTP/1.1
@@ -18,7 +18,7 @@ Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -34,9 +34,9 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-### Example (XML) ###
+### Example (XML)
 
-#### Request ####
+#### Request
 
 ```
 GET /files/workspaces/1234/folders/root/tags HTTP/1.1
@@ -44,7 +44,7 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -63,19 +63,19 @@ Content-Type: application/vnd.huddle.data+xml
 </documentLibraryTags>
 ```
 
-## Link relations ##
+## Link relations
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | `self`   | The current URI of the document library tags | GET   |
 |`parent` | The URI of the [document library](Folder) to which these settings pertain | GET         |
 
-## Retrieving document library tags with a prefix ##
+## Retrieving document library tags with a prefix
 
 Issue a GET request to the `workspace-tags` URI from the workspace element of a [Folder](Folder) resource or a [Document](Document) resource with a prefix of my.
 
-### Example (JSON) ###
+### Example (JSON)
 
-#### Request ####
+#### Request
 
 ```
 GET /files/workspaces/1234/folders/root/tags?q=my HTTP/1.1
@@ -83,7 +83,7 @@ Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -102,9 +102,9 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-### Example (XML) ###
+### Example (XML)
 
-#### Request ####
+#### Request
 
 ```
 GET /files/workspaces/1234/folders/root/tags?q=my HTTP/1.1
@@ -112,7 +112,7 @@ Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -131,7 +131,7 @@ Content-Type: application/vnd.huddle.data+xml
 </workspaceTags>
 ```
 
-## Schema ##
+## Schema
 ```
 start |= documentLibrarySettings
 

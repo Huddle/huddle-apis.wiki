@@ -1,47 +1,46 @@
-# Summary #
+# Summary
 
 Members of a workspace are able to obtain the list of all the members of that workspace
 
 The API to invite people to a workspace is a Classic API See [Classic](Classic)
 
+# Status
 
-
-# Status #
 | **Operation** |
 |:--------------|
-|Get the list of workspace members|Released    |
+|Get the list of workspace members|
 
-# Operations #
+# Operations
 
-## Get the list of workspace members ##
+## Get the list of workspace members
 
 After the request is sent we will respond with the list of workspace members
 
-## Method ##
+## Method
 
 GET
 
-## URL format ##
+## URL format
 
-http://api.huddle.net/v2/workspaces/{workspaceid}/members
+<http://api.huddle.net/v2/workspaces/{workspaceid}/members>
 
 |{workspaceid}| The Id of the workspace to get the file for|
 |:------------|:--------------------------------------------------|
 
-### Example Request Body ###
+### Example Request Body
 
-```
+```http
 Authorization: Basic aW91bGlhOnBhc3N3b3Jk3edg
 Accept: application/xml
 Host: api.huddle.net
 Connection: Keep-Alive
 ```
 
-### Response ###
+### Response
 
 If the request works you will receive a 200 OK and a list of the members.
 
-```
+```http
 HTTP/1.1 200 OK
 Cache-Control: private
 Content-Length: 1417
@@ -52,7 +51,7 @@ X-Powered-By: ASP.NET
 Date: Tue, 11 Oct 2011 11:38:34 GMT
 ```
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <WorkspaceMembers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <User
@@ -95,11 +94,11 @@ Date: Tue, 11 Oct 2011 11:38:34 GMT
 </WorkspaceMembers>
 ```
 
-## Error Codes ##
+## Error Codes
 
 If the user is not able to get the list of members you will receive the following 403 response
 
-```
+```http
 HTTP/1.1 403 Forbidden
 Cache-Control: private
 Content-Length: 351
@@ -110,7 +109,7 @@ X-Powered-By: ASP.NET
 Date: Tue, 11 Oct 2011 11:44:10 GMT
 ```
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <ErrorResult xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <StatusCode>403</StatusCode>

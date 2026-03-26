@@ -1,8 +1,8 @@
-# Summary #
+# Summary
 
 The responses you receive from Huddle's API will have one of two media types. Successful responses will have the media-type `application/vnd.huddle.data`, and failed responses will have the media type `application/vnd.huddle.error`.
 
-## Successful responses ##
+## Successful responses
 
 All response with the media-type `application/vnd.huddle.data` follow a set of conventions and rules that can make parsing them simpler.
 
@@ -11,7 +11,7 @@ All response with the media-type `application/vnd.huddle.data` follow a set of c
   1. We may introduce new links at any time. Clients should ignore links for which they do not understand the @rel value.
   1. Following the link set is an optional set of [actors](Actor) describing the users who have modified and collaborated on the resource.
 
-## Editing Resources ##
+## Editing Resources
 
 Editable resources will advertise a [link](Link) with a @rel value of _edit_. A GET request to this URI should return a subset of the resource data which you can modify locally.
 
@@ -19,18 +19,18 @@ To persist your changes, make a PUT request back to the _edit_ URI with the modi
 
 Clients must include all portions of an editable resource in order to avoid unintended consequences. Clients should expect the schema of an editable resource to be extended.
 
-### Example ###
+### Example
 
 In this example, the user wishes to change the description of a folder. First they retrieve the _edit_ uri of the folder.
 
-#### Request ####
+#### Request
 
 ```
 GET /folder/123/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -44,7 +44,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 The user must then PUT the whole resource back to the server, including their changes. The server will return a 204 No Content with [link header](Link#Header) referencing the edited resource.
 
-#### Request ####
+#### Request
 
 ```
 PUT /folder/123/edit HTTP/1.1
@@ -57,7 +57,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 204 No Content

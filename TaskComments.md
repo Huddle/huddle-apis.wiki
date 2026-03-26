@@ -1,6 +1,6 @@
 # Summary
 
-# Status #
+# Status
 | **Operation**                                                   |
 |:----------------------------------------------------------------|
 | [Retrieve a comment](#retrieve-a-comment)                       |
@@ -13,7 +13,7 @@
 
 ## Retrieve a comment
 
-### Link relations ###
+### Link relations
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
 | `self`   | The URI of the Comment.                             |       `GET` |
@@ -79,7 +79,7 @@ Content-Type: application/vnd.huddle.data+xml
 </comment>
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
@@ -102,7 +102,7 @@ This is limited to your 500 most recent comments.
 | pagesize      | 500               | Minimum: 1, Maximum: 500 |
 | skipitems     | 0                 |                          |
 
-### Link relations ###
+### Link relations
 
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
@@ -168,7 +168,7 @@ Content-Type: application/vnd.huddle.data+xml
 </comments>
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
@@ -218,7 +218,7 @@ HTTP/1.1 201 Created
 Location: /tasks/12345/comments/456
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
@@ -289,7 +289,7 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 HTTP/1.1 204 No Content
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|

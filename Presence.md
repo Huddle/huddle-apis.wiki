@@ -1,4 +1,4 @@
-# Summary #
+# Summary
 
 The Presence API is a representation of user presentities within Huddle.
 

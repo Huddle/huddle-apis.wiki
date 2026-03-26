@@ -1,31 +1,33 @@
-# Summary #
+# Summary
 
 The Members API is a representation of members of a company within Huddle.
 
-# Operations #
+# Operations
 
-## Retrieve members of a given company ##
+## Retrieve members of a given company
 
 You can GET the members for a given company and it will display the first page of members for that company.
 
-### XML Example ###
+### XML Example
 
 In this example we are asking for the members of a company with id 123
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/companies/123/members HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <members>
   <link rel="self" href="people/companies/123/members" />
   <link rel="search" href="people/companies/123/members/search"/>
@@ -72,26 +74,26 @@ Content-Type: application/vnd.huddle.data+xml
 </members>
 ```
 
-
-### JSON Example ###
+### JSON Example
 
 In this example we are asking for a company specifying json in the accept header.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/companies/123/members HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
 
+```json
   {
     "links" : [{
       "rel" : "self",
@@ -169,10 +171,10 @@ Content-Type: application/vnd.huddle.data+json
     "filteredMembers": 2,
     "totalMembers": 2
   }
-
 ```
 
-## Parameters ##
+## Parameters
+
 | **Name** | **Description** | **Methods** | **Optional** | **Default** |
 |:---------|:----------------|:------------|:-------------|:------------|
 | page     | Page that you are requesting | GET         | Yes          | 1           |
@@ -180,13 +182,14 @@ Content-Type: application/vnd.huddle.data+json
 | sort     | Sorting. Can either be in the form of fieldName, or fieldName:asc/fieldName:desc. If direction is omitted, direction will be asc. Can sort on displayname or lastlogindate fields. | GET         | Yes          | displayname:asc |
 
 Request with parameter
-```
+
+```http
 GET /people/companies/123/members?page=1&q=ali mitchell,andy&sort=displayname:desc HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -203,7 +206,7 @@ The 'next' link is not present on the last page of members.
 
 The 'last' and 'first' links are not present if there is only a single page.
 
-#### Other Responses ####
+#### Other Responses
 
 |Case|Response|
 |:---|:-------|
@@ -214,54 +217,62 @@ The 'last' and 'first' links are not present if there is only a single page.
 |Specified fieldName for sort does not exist or is not available for sorting|400 Bad Request|
 |Sort order is not :asc or :desc|400 Bad Request|
 
-
 ---
 
-## Searching members ##
+## Searching members
+
 The members resource can be search by sending a POST to the search endpoint. This will create a cached search resource on the server which can subsequently be used to GET the search results.
 
-### Example ###
-#### Request ####
+### Example
+
+#### Request
+
 ```
 POST /people/companies/123/members/search HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
+
 ```
 q=Andy
 ```
 
-#### Response ####
+#### Response
 
 If POST is successful, this method will return a 201 Created with the Location header pointing to the created search.
 
-```
+```http
 HTTP/1.1 201 Created
 Location: /people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <memberSearch>
   <link rel="self" href="/people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
   <query>Andy</query>
 </memberSearch>
 ```
-#### Request ####
+
+#### Request
 
 Following the response from the POST we have the location of the search that we can issue a GET against to retrieve the results.
-```
+
+```http
 GET /people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 Expires: Thu, 04 Dec 2014 10:59:39 GMT
 ```
-```
+
+```xml
 <members>
   <link rel="self" href="/people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
   <link rel="search" href="people/companies/123/members/search"/>
@@ -288,65 +299,62 @@ Expires: Thu, 04 Dec 2014 10:59:39 GMT
 </members>
 ```
 
-### Paging and Sorting a Search Query ###
+### Paging and Sorting a Search Query
 
 As with the standard Members response we can sort and page the responses if this is available on the result set it will be exposed on the response in the links section.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx?page=2 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx?sort=lastlogindate:desc HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-
 ---
 
-
-## Deleting a member ##
+## Deleting a member
 
 This resource supports deleting individual members. If the authenticated user can delete a member, each member resource will advertise a link with a @rel value of _delete_. To delete a member, send a DELETE request to the _delete_ URI.
 
+### Example
 
-### Example ###
-#### Request ####
-```
+#### Request
+
+```http
 DELETE /people/companies/123/members/256 HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 If the delete is successful, this method will return an empty response with an 204 No Content status code
 
-```
+```http
 HTTP/1.1 204 No Content
 ```
 
-
-
 ---
 
-## Make member a company manager ##
+## Make member a company manager
 
 To make a member a manager of a company see [Assign-company-manager-permissions](https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#assign-company-manager-permissions)
 
-
-## Remove company manager permission ##
+## Remove company manager permission
 
 For removing manager permissions for a member see [Revoke-company-manager-permissions](https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#revoke-company-manager-permissions)
 
-
 ---
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|

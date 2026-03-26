@@ -1,25 +1,25 @@
-# Summary #
+# Summary
 
 The Business Unit API is a representation of Business Units that belong to a Company within Huddle.
 
-# Operations #
+# Operations
 
-## Retrieve Business Units of a given Company ##
+## Retrieve Business Units of a given Company
 
 You can GET the Business Units for a given Company and it will display all Business Units for that Company.
 
-### XML Example ###
+### XML Example
 
 In this example we are asking for the Business Units of a Company with id 123
 
-#### Request ####
+#### Request
 ```
 GET /people/companies/123/businessunits HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -49,18 +49,18 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 
-### JSON Example ###
+### JSON Example
 
 In this example we are asking for a company specifying json in the accept header.
 
-#### Request ####
+#### Request
 ```
 GET /people/companies/123/businessunits HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```
 HTTP/1.1 200 OK
@@ -91,7 +91,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ```
 
-#### Other Responses ####
+#### Other Responses
 
 |Case|Response|
 |:---|:-------|
@@ -99,19 +99,19 @@ Content-Type: application/vnd.huddle.data+json
 |Actor does not have company manager permissions|403 Forbidden|
 |Company does not exist|404 Not Found|
 
-## Edit a Business Unit ##
+## Edit a Business Unit
 In order to edit a Business Unit, you first need to obtain the edit URI (@rel=edit) from a representation of that Business Unit. By issuing a GET request against the edit URI you can get the subset of the resource data that can be modified locally. You can then issue a PUT request against that URI including the new representation of the Business Unit in the body.
-### XML Example ###
+### XML Example
 In this example we are updating the name of the Business Unit, specifying XML in the accept header.
 
 Issuing a GET request will return a representation of the resource data that we can edit.
-#### Request ####
+#### Request
 ```
 GET /people/companies/123/businessunits/456/edit
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-#### Response ####
+#### Response
 ```
 <businessunit>
    <name>Marketing</name>
@@ -119,7 +119,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 To update the resource, we can issue a PUT request using the representation we received in the previous GET request.
-#### Request ####
+#### Request
 ```
 PUT /people/companies/123/businessunits/456/edit
 Content-Type: application/vnd.huddle.data+xml
@@ -130,22 +130,22 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
    <name>Sales</name>
 </businessunit>
 ```
-#### Response ####
+#### Response
 ```
 HTTP/1.1 204 No Content
 Location: /people/companies/123/businessunits/456
 ```
-### JSON Example ###
+### JSON Example
 In this example we are updating the name of the Business Unit, specifying JSON in the accept header.
 
 Issuing a GET request will return a representation of the resource data that we can edit.
-#### Request ####
+#### Request
 ```
 GET /people/companies/123/businessunits/456/edit
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-#### Response ####
+#### Response
 ```
 {
    "name":"Marketing"
@@ -153,7 +153,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 To update the resource, we can issue a PUT request using the representation we received in the previous GET request.
-#### Request ####
+#### Request
 ```
 PUT /people/companies/123/businessunits/456/edit
 Content-Type: application/vnd.huddle.data+json
@@ -164,12 +164,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
    "name": "Sales"
 }
 ```
-#### Response ####
+#### Response
 ```
 HTTP/1.1 204 No Content
 Location: /people/companies/123/businessunits/456
 ```
-#### Other responses ####
+#### Other responses
 |Case|Response|
 |:---|:-------|
 |Name exceeds maximum length|400 Bad Request|
