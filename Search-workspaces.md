@@ -3,13 +3,11 @@
 
 The APIs for Workspace Search with search term and creation date range.
 
-# Table of contents
+## Operations
 
 | **Operation**                                                           |
 | :---------------------------------------------------------------------- |
 | [Search for Workspaces](#search-for-workspaces)                         |
-
-# Operations
 
 ## Search for Workspaces
 

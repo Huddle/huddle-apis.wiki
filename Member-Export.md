@@ -1,44 +1,60 @@
 # Summary
 
-Exports all Members of a Company to a CSV file.
+Asynchronously exports **all members** of a company to **CSV**. The **People** API implements this under **`/people/companies/{companyId}/members/export`**. A **`POST`** starts the job (**`202 Accepted`** with a **`progress`** link); clients poll progress until **`Finished`**, then follow **`content`** to download the file.
+
+Membership advertises the entry point on the [Company](Company) resource as link relation **`members-export`** (absolute URI points at the People export URL for that company).
+
+**Limit:** companies with **10,000 or more** members receive **`403`** with **`MemberLimitExceeded`** (see below).
+
+# Status
+
+| **Operation** | **Status** |
+|:--------------|:-----------|
+| [Start member export](#start-member-export) | Live |
+| [Get export progress](#get-export-progress) | Live |
+| [Download CSV](#download-csv) | Live |
 
 # Operations
 
-## Create Member Export
+| Operation | Method | Path (typical public URL) |
+|:----------|:-------|:----------------|
+| Start export | `POST` | `/people/companies/{companyId}/members/export` |
+| Poll progress | `GET` | `/people/companies/{companyId}/members/export/{membersExportId}` |
+| Download CSV | `GET` | `/people/companies/{companyId}/members/export/{membersExportId}/content` |
 
-This resource supports the creation of a CSV file containing all Members of a Company. As this can take some time, it is treated as an asynchronous process.
+`membersExportId` is a server-generated **GUID**.
 
-A successful POST will initiate this process and return a 202 Accepted response containing a link header with a URI to GET the progress of the action.
+---
 
-The link to this API can be found on the [Company](Company) resource with the rel "members-export".
+## Start member export
 
-#### Request
+**`POST`** checks **company manager or administrator**, enforces the configured maximum member count for export, then starts the job asynchronously.
 
-**JSON**
+#### Request (JSON)
 
-```
+```http
 POST /people/companies/123/members/export HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-**XML**
+#### Request (XML)
 
-```
+```http
 POST /people/companies/123/members/export HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response - Accepted
+#### Response — accepted
 
-**JSON**
-
-```
+```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+json
-Link: <...>;rel="progress"
+Link: <...>; rel="progress"
+```
 
+```json
 {
   "links": [
     { "rel": "self", "href": "..." }
@@ -47,80 +63,80 @@ Link: <...>;rel="progress"
 }
 ```
 
-**XML**
-
-```
+```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
-Link: <...>;rel="progress"
+Link: <...>; rel="progress"
+```
 
-<memberExport>
+```xml
+<membersExport>
   <link rel="self" href="..." />
   <status>InProgress</status>
-<memberExport>
+</membersExport>
 ```
 
-#### Response - Member Limit Exceeded
+#### Response — member limit exceeded
 
-Due to the processing cost, this API is limited to Companies that have under 10,000 Members
+Companies with **≥ 10,000** members cannot use this export.
 
-**JSON**
-
-```
+```http
 HTTP/1.1 403 Forbidden
 Content-Type: application/vnd.huddle.data+json
+```
 
+```json
 { "errors": [ "MemberLimitExceeded" ] }
 ```
 
-**XML**
-
-```
+```http
 HTTP/1.1 403 Forbidden
 Content-Type: application/vnd.huddle.data+xml
+```
 
+```xml
 <errorResult>
   <error>MemberLimitExceeded</error>
-<errorResult>
+</errorResult>
 ```
 
-#### Response - Other (no body)
+#### Other responses (start)
 
-|Status Code|Reason|
-|:----------|:-----|
-|403|Not a Manager of Company|
-|404|Company Not Found|
+| Status | Reason |
+|:-------|:-------|
+| `403` | Not manager/admin |
+| `404` | Company does not exist or user not in company |
 
-## Get Progress
+---
 
-This resource returns the progress of the action. Clients are expected to poll the progress endpoint to retrieve the current status of the operation. On completion, it will return a link header with a URI to download the CSV file.
+## Get export progress
 
-#### Request
+Poll until **`status`** is **`Finished`** (then use **`content`**) or **`Error`**.
 
-**JSON**
+#### Request (JSON)
 
-```
+```http
 GET /people/companies/123/members/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-**XML**
+#### Request (XML)
 
-```
+```http
 GET /people/companies/123/members/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response - In Progress
+#### Response — in progress
 
-**JSON**
-
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+```
 
+```json
 {
   "links": [
     { "rel": "self", "href": "..." }
@@ -129,27 +145,27 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-**XML**
-
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
+```
 
+```xml
 <membersExport>
   <link rel="self" href="..." />
   <status>InProgress</status>
-<membersExport>
+</membersExport>
 ```
 
-#### Response - Finished
+#### Response — finished
 
-**JSON**
-
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Link: <...>;rel="content"
+Link: <...>; rel="content"
+```
 
+```json
 {
   "links": [
     { "rel": "self", "href": "..." },
@@ -159,28 +175,30 @@ Link: <...>;rel="content"
 }
 ```
 
-**XML**
-
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
-Link: <...>;rel="content"
+Link: <...>; rel="content"
+```
 
+```xml
 <membersExport>
   <link rel="self" href="..." />
   <link rel="content" href="..." />
   <status>Finished</status>
-<membersExport>
+</membersExport>
 ```
 
-#### Response - Error
+#### Response — error (job failed)
 
-**JSON**
+Still **`200 OK`** with **`status: Error`** (no CSV).
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+```
 
+```json
 {
   "links": [
     { "rel": "self", "href": "..." }
@@ -189,57 +207,65 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-**XML**
-
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
+```
 
+```xml
 <membersExport>
   <link rel="self" href="..." />
   <status>Error</status>
-<membersExport>
+</membersExport>
 ```
 
-#### Response - Other (no body)
+#### Other responses (progress)
 
-|Status Code|Reason|
-|:----------|:-----|
-|403|Not a Manager of Company|
-|404|Progress Not Found|
+| Status | Reason |
+|:-------|:-------|
+| `403` | Not manager/admin |
+| `404` | Unknown `membersExportId` / no export progress available |
+
+---
 
 ## Download CSV
 
-The endpoint to download the CSV file once it has been created.
+Use the **`content`** link (or equivalent URI) from a **`Finished`** export.
 
 #### Request
 
-**CSV**
-
-```
+```http
 GET /people/companies/123/members/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a/content HTTP/1.1
 Accept: text/csv
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
 
-**CSV**
+First row: column headers.
 
-The first row of the CSV contains the field names
-
-```
+```http
 HTTP/1.1 200 OK
-Content-Type: text/csv
+Content-Type: text/csv; charset=utf-8
+Content-Disposition: attachment; filename="members.csv"
+```
 
+```text
 FirstName,LastName,Email,Role,LastLoginDate,IsCompanyManager,Status
 Isidore,McHohenheim,isidore.mchohenheim@example.com,Manager,2015-12-31T23:59:59,Yes,Active
 John,Doe,john.doe@example.com,CEO,2015-12-31T23:59:59,No,Inactive
 ```
 
-#### Response - Other (no body)
+#### Other responses (download)
 
-|Status Code|Reason|
-|:----------|:-----|
-|403|Not a Manager of Company|
-|404|Company or Progress Not Found|
+| Status | Reason |
+|:-------|:-------|
+| `403` | Not manager/admin, or export status **`Error`** |
+| `404` | Export still **`InProgress`**, unknown id, or progress not found |
+
+---
+
+## Related
+
+- [Members](Members) — list and add members.
+- [Member](Member) — single member operations.

@@ -1,29 +1,31 @@
 # Summary
 
-The Members Autocomplete API provides a list of Members filtered by a query. It is intended for fast-feedback as-you-type scenarios.
+The Members Autocomplete API provides fast, as-you-type member suggestions for a company.
 
-# Status
+This endpoint is linked from Membership company resources via `rel="memberautocomplete"`, but the endpoint URL is on the members API path.
+
+## Operations
 
 | **Operation** |
 |:--------------|
 |[Autocomplete Members](#autocomplete-members)|
 
-# Operations
-
 ## Autocomplete Members
 
-When autocompleting Members, the response will contain an array of Members that match the query across the start of firstname, lastname or email. Members are filtered by the Companies of which the authenticated Identity is a Member. Actor is an abbreviated Member resource.
+Returns members that match the beginning of first name, last name, or email.
 
-The API is hosted on its own website 'member'
+Results are constrained to the requested `companyId`, and the caller must be a member of that company.
+
+When the caller is an **external** member, the endpoint returns `200 OK` with an empty `members` array.
 
 ### Example
 
 #### Request
 
 ```http
-GET /members/companies/{companyId}/autocomplete?q=isi&hits=10
+GET /members/companies/123/autocomplete?q=isi&hits=10 HTTP/1.1
 Accept: application/vnd.huddle.data+xml (or+json)
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -35,11 +37,11 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```xml
 <membersAutocomplete>
-    <link rel="self" href="..." />
+    <link rel="self" href="/members/companies/123/autocomplete?q=isi&hits=10" />
     <members>
         <actor rel="member" name="Isidore McHohenheim" email="isidore.mchohenheim@example.com">
-            <link rel="avatar" href="..." type="image/jpg" />
-            <link rel ="profile" href="..." type="..." />
+            <link rel="avatar" href="/members/users/456/avatar?h=..." type="image/jpg" />
+            <link rel="profile" href="https://my.huddle.example/user/456" />
             <identity email="isidore.mchohenheim@example.com" />
         </actor>
     </members>
@@ -54,12 +56,12 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
   "links": [
-    { "rel": "self", "href": "..." }
+    { "rel": "self", "href": "/members/companies/123/autocomplete?q=isi&hits=10" }
   ],
   "members": [{
     "links": [
-        { "rel": "avatar", "href" : "...", "type" : "..." },
-        { "rel": "profile", "href": "...", "type":"..."}
+        { "rel": "avatar", "href" : "/members/users/456/avatar?h=...", "type" : "image/jpg" },
+        { "rel": "profile", "href": "https://my.huddle.example/user/456" }
     ],
     "name": "Isidore McHohenheim",
     "email": "isidore.mchohenheim@example.com",
@@ -71,7 +73,7 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-Note: Unlike elsewhere in the API, the Actor links do not currently include self or alternate links.
+Note: member entries include `avatar` and `profile` links, and do not include `self` or `alternate` links.
 
 ## Parameters
 
@@ -88,10 +90,12 @@ Note: Unlike elsewhere in the API, the Actor links do not currently include self
 
 #### Other Responses
 
-|Case|Response|
-|:---|:-------|
-|q is empty or whitespaces|400 Bad request|
-|Hits less than 1 |400 Bad request|
-|Hits more than 20|400 Bad request|
-|POST, DELETE, PUT used|405 Method not allowed|
-|Elastic Search is unavailable|503 Service unavailable|
+| Case | Response |
+|:-----|:---------|
+| `q` is empty, whitespace, or fewer than 2 characters | `400 Bad Request` |
+| `hits` is less than 1 | `400 Bad Request` |
+| `hits` is more than 20 | `400 Bad Request` |
+| Company autocomplete is disabled for the target company | `403 Forbidden` |
+| Caller is not a member of the target company | `404 Not Found` |
+| `POST`, `DELETE`, or `PUT` used | `405 Method Not Allowed` |
+| Search backend is unavailable | `503 Service Unavailable` |

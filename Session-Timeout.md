@@ -2,12 +2,11 @@
 
 The Session Timeout API which logs the user out of its current session.
 
-# Status
+## Operations
+
 | **Operation** |
 |:--------------|
-|SessionTimeout |200         |
-
-# Operations
+|SessionTimeout |
 
 ## Logout
 
@@ -19,26 +18,30 @@ The API will return a 200 if it successfully retrieves the AccessToken or if no 
 
 #### Request
 
-```
+```http
 POST /sessiontimeout
 Accept: application/vnd.huddle.data+xml (or+json)
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
 
 ## Parameters
+
 NA
 
-#### Other Responses
+### Other Responses
+
 |Case|Response|
 |:---|:-------|
 |Invalid Token sent|401|

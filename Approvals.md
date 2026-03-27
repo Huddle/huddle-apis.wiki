@@ -1,14 +1,14 @@
 
-
 # Summary
+
 It is possible to assign a document to one or more users ("assignees") for approval. The Approvals resource represents a read-only collection of approval information.
+
+## Operations
 
 | **Operation** |
 |:--------------|
 |Retrieving approvals by assignee |
 |Retrieving approvals by document owner|
-
-# Operations
 
 ## Retrieving approvals by assignee
 
@@ -20,7 +20,7 @@ In this example, we request approvals for assignee 999.
 
 #### Request
 
-```
+```http
 GET /files/assignees/999/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -28,11 +28,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <approvals>
    <link rel="self" href="/files/assignees/999/approvals" />
    <approval>
@@ -56,7 +57,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/peteg" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/444" />
+     <link rel="self" href="/workspace/444" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/444" />
          </workspace>
       </document>
@@ -82,7 +83,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/theprincemeister" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/555" />
+     <link rel="self" href="/workspace/555" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
          </workspace>
       </document>
@@ -100,7 +101,7 @@ In this example, we request approvals for documents owned by user 888.
 
 #### Request
 
-```
+```http
 GET /files/documentowner/888/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -108,11 +109,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <approvals>
    <link rel="self" href="/files/documentowner/888/approvals" />
    <approval>
@@ -143,7 +145,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/peteg" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/444" />
+     <link rel="self" href="/workspace/444" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/444" />
          </workspace>
       </document>
@@ -169,7 +171,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/theprincemeister" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/555" />
+     <link rel="self" href="/workspace/555" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
          </workspace>
       </document>
@@ -187,7 +189,7 @@ In this example, we request approvals for documents in workspace 123.
 
 #### Request
 
-```
+```http
 GET /files/workspaces/123/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -195,11 +197,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <approvals>
    <link rel="self" href="/files/workspaces/123/approvals" />
    <approval>
@@ -230,7 +233,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/peteg" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/123" />
+     <link rel="self" href="/workspace/123" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/123" />
          </workspace>
       </document>
@@ -256,7 +259,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/theprincemeister" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/123" />
+     <link rel="self" href="/workspace/123" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/123" />
          </workspace>
       </document>

@@ -19,6 +19,7 @@ Currently this endpoint can only be consumed with admin permissions.
 You can add a new email address to a SAML partner domain with a POST request to the emails endpoint.
 
 ### Request
+
 ```http
 POST /samlpartners/123/emails HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
@@ -48,7 +49,6 @@ Location: /samlpartners/123/emails/1234
 | Actor does not have admin permission                                             | 403 Forbidden    |
 | Requested SAML Partner Id does not exist                                         | 404 Not Found    |
 | Specified email address already exists within the same or different SAML Partner | 409 Conflict     |
-
 
 ---
 

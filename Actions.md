@@ -2,14 +2,12 @@
 
 Actions API is for retrieving the status, details and assignment status of actions (File Requests, To Do's, and Approvals). e.g. An approval with multiple assignees will return one record with the file name, mime-type, and other details along with status of each assignee.
 
-# Status
+## Operations
 
 | **Operation**                                                         |
 |:----------------------------------------------------------------------|
 |[Retrieve the actions summary collection](#retrieve-actions-summary)   |
 |[Retrieve the actions stats](#retrieve-actions-stats)                  |
-
-# Operations
 
 ## Retrieve actions summary
 
@@ -34,7 +32,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
 
-```javascript
+```json
 {
     "overview": [
         {

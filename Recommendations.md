@@ -1,145 +1,148 @@
 # Summary
 
-Recommendations represent the list of recommended documents for a given user.
+Recommendations are a relevance-ordered list of **documents** suggested for a user. The resource is served by the **Files API**; public URLs use the **`/files/`** prefix.
 
-# Status
+The **`userId`** in the path must be the **currently authenticated user**; you cannot request another user’s list.
+
+## Operations
 
 | **Operation** |
 |:--------------|
-|Retrieving a list of recommended documents|
+| [Get recommended documents](#get-recommended-documents) |
 
-# Operations
+## Get recommended documents
 
-## Retrieving a recommendations list
+### Request
 
-You can GET the recommended documents for a user and this will display a relevance ordered list of recommended documents based on the actions of the given user.
+| Method | Path |
+|:-------|:-----|
+| `GET` | `/files/documents/recommendations/{userId}` |
 
-Recommendations will only return the top 50 recommended documents.
+Optional query keys (present on the URI template only; not used to slice results in the current implementation): `page`, `pagesize`.
 
-Please see [Document](Document) for more details of this resource.
-
-### Example
-
-In this example we are asking for the list of recommendations for user with id 123.
+### Example (XML)
 
 #### Request
 
-```
+```http
 GET /files/documents/recommendations/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response
+#### Response (recommendations present)
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-```
-<recommendations xmlns="http://schema.huddle.net/2011/02/">
-   <link rel="self" href="..." />
-
-   <recommendation>
-     <document title="..." description="...">
-       <link rel="self" href="..." />
-
-       ... other document elements ...
-     </document>
-
-     <workspace title="...">
-       <link rel="self" href="..." />
-     </workspace>
-
-   </recommendation>
-   <recommendation>
-     <document title="..." description="...">
-       <link rel="self" href="..." />
-
-       ... other document elements ...
-     </document>
-
-     <workspace title="...">
-       <link rel="self" href="..." />
-     </workspace>
-
-   </recommendation>
+```xml
+<recommendations>
+  <link rel="self" href="https://api.example.com/files/documents/recommendations/123" />
+  <recommendation>
+    <document>
+      <link rel="self" href="https://api.example.com/files/documents/1001" />
+    </document>
+  </recommendation>
+  <recommendation>
+    <document>
+      <link rel="self" href="https://api.example.com/files/documents/1002" />
+    </document>
+  </recommendation>
 </recommendations>
+```
+
+Each **`recommendation`** uses the **compact** shape: a **`document`** element whose **`link`** entries identify the document (typically **`rel="self"`**). Titles, descriptions, and **`workspace`** blocks are **not** emitted by the current Files API view builder (a fuller **`RecommendationFullView`** type exists in code but is not used for this endpoint today).
+
+#### Response (no recommendations)
+
+```http
+HTTP/1.1 204 No Content
+```
+
+### Example (JSON)
+
+#### Request
+
+```http
+GET /files/documents/recommendations/123 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+#### Response
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "links": [
+    { "rel": "self", "href": "https://api.example.com/files/documents/recommendations/123" }
+  ],
+  "recommendations": [
+    {
+      "document": {
+        "links": [
+          { "rel": "self", "href": "https://api.example.com/files/documents/1001" }
+        ]
+      }
+    },
+    {
+      "document": {
+        "links": [
+          { "rel": "self", "href": "https://api.example.com/files/documents/1002" }
+        ]
+      }
+    }
+  ]
+}
+```
+
+### Properties
+
+| **Name** | **Description** |
+|:---------|:----------------|
+| `recommendation` | One suggested document, as a compact **`document`** with **`links`**. |
+| `document` | Use **`GET`** on the document **`self`** URI for full metadata ([Document](Document)). |
+
+### Link relations
+
+| **Name** | **Description** | **Methods** |
+|:---------|:----------------|:------------|
+| `self` | This recommendations list | `GET` |
+
+### Status codes
+
+| **Code** | **Meaning** |
+|:---------|:------------|
+| `200 OK` | Body contains `recommendations` |
+| `204 No Content` | No recommendations for this user |
+| `401 Unauthorized` | Missing or invalid token |
+| `403 Forbidden` | Authenticated user is not allowed to read this resource (e.g. **`userId`** does not match the token) |
+
+Responses may be cacheable per Files API policy (**private**, short **`max-age`** in typical setups).
+
+### Schema (informal)
+
+```
+recommendations = element recommendations {
+  link+,
+  recommendation*
+}
+
+recommendation = element recommendation {
+  element document {
+    link+
+  }
+}
 ```
 
 ---
 
-# Syntax
+## See also
 
-## Examples
-
-```
-<recommendations xmlns="http://schema.huddle.net/2011/02/">
-   <link rel="self" href="..." />
-
-   <recommendation>
-     <document title="..." description="...">
-       <link rel="self" href="..." />
-
-       ... other document elements ...
-     </document>
-
-     <workspace title="...">
-       <link rel="self" href="..." />
-     </workspace>
-
-   </recommendation>
-   <recommendation>
-     <document title="..." description="...">
-       <link rel="self" href="..." />
-
-       ... other document elements ...
-     </document>
-
-     <workspace title="...">
-       <link rel="self" href="..." />
-     </workspace>
-
-   </recommendation>
-</recommendations>
-```
-
-Request with parameter
-
-```
-GET /files/documents/recommendations/123 HTTP/1.1
-Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-
-## Properties
-
-| **Name** | **Description** |
-|:---------|:----------------|
-| recommendation | A recommendation element is a representation of the single recommended [Document](Document) for the user. |
-
-## Link relations
-
-| **Name** | **Description** | **Methods** |
-|:---------|:----------------|:------------|
-| self     | The current URI of this recommendation list. | GET         |
-
-## Schema
-
-```
-
-start = recommendations
-
-recommendations = element h:recommendations {
-   link+,
-          recommendation+
-}
-
-recommendation = element h:recommendation  {
-  link+,
-  element h:document{},
-  element h:workspace{}
-}
-
-```
+- [Document](Document) — full document representation behind each **`self`** link

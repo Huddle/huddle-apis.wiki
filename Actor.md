@@ -26,7 +26,8 @@ Actors contain a set of [links](Link) for related resources. The following @rel 
 | alternate     | A reference to a web page containing more information about the user. |
 
 ### Example
-```
+
+```xml
 <actor rel="owner" name="Isidore McHohenheim" email="isidore.mchohenheim@example.com">
     <link rel="self" href="..." />
     <link rel="avatar" href="..." type="image/jpg" />
@@ -50,9 +51,9 @@ start = actor
 
 actor = element actor { 
 
-	attribute name { xsd:string },
-	attribute rel { xsd:string },
+ attribute name { xsd:string },
+ attribute rel { xsd:string },
 
-	link +
+ link +
 }
 ```

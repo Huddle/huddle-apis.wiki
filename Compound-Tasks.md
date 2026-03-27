@@ -2,7 +2,7 @@
 
 A compound task represents a collection of tasks may be grouped together have an status to show the overall progress.
 
-# Available Operations #
+## Operations
 
 | **Operation** |
 |:----------------|
@@ -11,9 +11,10 @@ A compound task represents a collection of tasks may be grouped together have an
 | Adding a task to the collection |
 | Removing a task from the collection |
 
-## Retrieving a compound task ##
+## Retrieving a compound task
 
 ### Request
+
 ```http
 GET /compoundtask/12345 HTTP/1.1
 Accept: application/json
@@ -21,7 +22,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 ### Response
-```
+
+```json
 {
   "links" : [
     "self" : ...
@@ -35,4 +37,3 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   "creator" : ..
 }
 ```
-

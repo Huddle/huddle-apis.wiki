@@ -2,7 +2,7 @@
 
 Recent Items APIs provide the ability for a user to easily track Recent Items they have Viewed / worked on using any device. Any file, and can be listed, added to and removed and any device can add to the list.
 
-# Operations
+## Operations
 
 ## Retrieve a user's Recent Items
 
@@ -29,7 +29,8 @@ Additionally, Last-Modified is included in the response to indicate the last tim
 In this example we are asking for the recent items list for user with id 313.
 
 #### Request
-```
+
+```http
 GET .../files/users/313/recentitems HTTP/1.1
 Accept: application/xml
 Authorization: Bearer theresamooseloose/abootthishoose
@@ -37,12 +38,13 @@ Authorization: Bearer theresamooseloose/abootthishoose
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 Last-Modified: Thu, 14 Oct 2014 11:11:11 GMT
 ```
-```
+
+```xml
 <recentitems>
   <link rel="self" href="..." />
   <maxItems>50</maxItems>
@@ -74,19 +76,22 @@ Last-Modified: Thu, 14 Oct 2014 11:11:11 GMT
 In this example we are asking for the recent items list for User with id 313, with json in the accept header.
 
 #### Request
-```
+
+```http
 GET .../files/users/313/recentitems HTTP/1.1
 Accept: application/json
 Authorization: Bearer theresamooseloose/abootthishoose
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 Last-Modified: Thu, 14 Oct 2014 11:11:11 GMT
 ```
-```
+
+```json
 {
   "links": [
     {
@@ -158,13 +163,15 @@ The list will is sorted on date added UTC (added server-side on POST). An item t
 In this example we successfully add a Document (id=131) to the recent items list of a User (id=313), using XML.
 
 #### Request
-```
+
+```http
 POST .../files/users/313/recentitems HTTP/1.1
 Accept: application/xml
 Content-Type: application/xml
 Authorization: Bearer theresamooseloose/abootthishoose
 ```
-```
+
+```xml
 <recentitem>
   <type>Document</type>
   <link rel="self" href="..."/>
@@ -188,13 +195,15 @@ Location: ...
 In this example we successfully add a Document (id=131) to the recent items list of a User (id=313), using JSON.
 
 #### Request
-```
+
+```http
 POST /files/users/313/recentitems HTTP/1.1
 Accept: application/json
 Content-Type: application/json
 Authorization: Bearer theresamooseloose/abootthishoose
 ```
-```
+
+```json
 
 {
   "links": [{
@@ -212,7 +221,7 @@ Authorization: Bearer theresamooseloose/abootthishoose
 
 #### Response
 
-```
+```http
 HTTP/1.1 201 CREATED
 Content-Type: application/json
 Location: ...
@@ -227,7 +236,8 @@ A Document can be removed from a User's recent file list by issuing a DELETE aga
 ### Example: XML
 
 #### Request
-```
+
+```http
 DELETE ... HTTP/1.1
 Accept: application/xml
 Authorization: Bearer theresamooseloose/abootthishoose
@@ -235,6 +245,6 @@ Authorization: Bearer theresamooseloose/abootthishoose
 
 #### Response
 
-```
+```http
 HTTP/1.1 204 No Content
 ```

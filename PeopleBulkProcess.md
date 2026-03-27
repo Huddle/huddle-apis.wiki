@@ -1,15 +1,17 @@
 # Summary
+
 This resource enables operations to be performed against multiple resources in a single request.
 
-
-
 # Status
+
 |Operation|
 |:--------|
 |Bulk Delete|
 
 # Operations
+
 ## Bulk Delete
+
 This resource supports bulk deleting members from one company. To bulk delete, issue a POST request to the bulk-delete endpoint, with an entity body that contains a list of members. Each member should be referenced with their self-link and a rel of 'member'.
 
 The caller must have company manager permissions.
@@ -19,34 +21,45 @@ Any already deleted members in the request will remain unchanged by this operati
 The link for this API is advertised in the company response.
 
 ### Example
+
 Bulk delete members 123 and 456 from company 42
 
 #### XML
+
 #### Request
-```
+
+```http
 POST .../people/companies/42/bulkdelete HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <bulkDelete>
    <link rel="member" href=".../people/companies/42/members/123" />
    <link rel="member" href=".../people/companies/42/members/456" />
 </bulkDelete>
 ```
+
 #### Response
+
 If successful the method returns a 204 No Content code.
-```
+
+```http
 HTTP/1.1 204 No Content
 ```
+
 #### JSON
+
 #### Request
-```
+
+```http
 POST .../people/companies/42/bulkdelete HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```json
 {
 "links": [{
     "rel": "member",
@@ -58,9 +71,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   }]
 }
 ```
+
 #### Response
+
 If successful the method returns a 204 No Content code.
-```
+
+```http
 HTTP/1.1 204 No Content
 ```
 

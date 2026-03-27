@@ -14,7 +14,7 @@ https://api.huddle.net/entry
 
 ### Request
 
-```
+```http
 GET /entry HTTP/1.1
 Host: api.huddle.net
 Authorization: OAuth2 dingdongmerrily
@@ -22,7 +22,7 @@ Authorization: OAuth2 dingdongmerrily
 
 ### Response
 
-```
+```http
 HTTP/1.1 303 See Other
 Location: /users/17654
 ```

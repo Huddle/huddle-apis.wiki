@@ -143,7 +143,7 @@ In this example we are asking for the list of offline items for user with id 123
 
 #### Request
 
-```
+```http
 GET /files/users/123/offlineitems HTTP/1.1
 Accept: application/json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty

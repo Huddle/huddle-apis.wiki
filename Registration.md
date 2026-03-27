@@ -4,9 +4,8 @@ Registrations represent activation requests for Huddle users.
 
 Registrations are a Classic API. See [Classic](Classic).
 
-
-
 # Status
+
 | **Operation** |
 |:--------------|
 |Make a public registration request|Released    |
@@ -15,24 +14,27 @@ Registrations are a Classic API. See [Classic](Classic).
 
 # Operations
 
-
 ## Make a public registration request
 
 Make a registration request as a public user.
 
 ### Method
+
 POST
 
 ### URL Format
-https://api.huddle.net/v2/registration
+
+<https://api.huddle.net/v2/registration>
 
 ### Example Request
-```
+
+```http
 POST https://api.huddle.net/v2/registration
 Accept: application/vnd.huddle.registration.confirmation+xml,application/vnd.huddle.error+xml
 Content-Type: application/vnd.huddle.registration.request+xml
 ```
-```
+
+```xml
 <RegistrationRequest xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <User>
         <FirstName>Barry</FirstName>
@@ -63,7 +65,7 @@ Content-Type: application/vnd.huddle.registration.request+xml
 | EmailAddress | User's email address |
 | Password | User's password |
 | Culture  | (optional) User's culture settings |
-| TimeZone | (optional) User's time zone using the TZ code http://en.wikipedia.org/wiki/Zone.tab. (default) "Europe/London" |
+| TimeZone | (optional) User's time zone using the TZ code <http://en.wikipedia.org/wiki/Zone.tab>. (default) "Europe/London" |
 | Language | (optional) User's language. (default) "en-gb"|
 | Provider | The provider of registrations |
 | Name     | The provider is normally "Huddle" |
@@ -71,11 +73,13 @@ Content-Type: application/vnd.huddle.registration.request+xml
 | Name     | (optional) the standard package is "Package\_FreeTrial"  |
 
 ### Example Response
-```
+
+```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.registration.confirmation+xml
 ```
-```
+
+```xml
 <RegistrationConfirmation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
     <Status xmlns="http://schema.huddle.net/xml/registration-status">
         <UserSummary Id="61" Uri="http://api.huddle.net/users/61" xmlns="http://schema.huddle.net/xml/user-summary">
@@ -94,7 +98,6 @@ Content-Type: application/vnd.huddle.registration.confirmation+xml
 </RegistrationConfirmation>
 ```
 
-
 ## Make a trusted registration request
 
 Make a registration request requiring superuser-level authentication for the provider specified within the request.
@@ -102,13 +105,16 @@ Make a registration request requiring superuser-level authentication for the pro
 The content-type of the request must be `application/vnd.huddle.trusted.registration.request+xml`
 
 ### Method
+
 POST
 
 ### URL Format
-https://api.huddle.net/v2/registration/trusted
+
+<https://api.huddle.net/v2/registration/trusted>
 
 ### Example Request Body
-```
+
+```xml
 <TrustedRegistrationRequest xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <User>
         <FirstName>Barry</FirstName>
@@ -135,7 +141,8 @@ https://api.huddle.net/v2/registration/trusted
 **Please note:** Package is an optional field, which determines whether the user ill be created with or without an account. Including a valid package name will create the user with an account corresponding to that package; omitting the field will create the user without an account.
 
 ### Example Response
-```
+
+```xml
 <RegistrationConfirmation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
     <Status xmlns="http://schema.huddle.net/xml/registration-status">
         <UserSummary Id="61" Uri="http://api.huddle.net/users/61" xmlns="http://schema.huddle.net/xml/user-summary">
@@ -155,20 +162,22 @@ https://api.huddle.net/v2/registration/trusted
 </RegistrationConfirmation>
 ```
 
-
 ## Request the status of a previous registration request
 
 ### Method
+
 GET
 
 ### URL Format
-https://api.huddle.net/v2/registration/{username}
+
+<https://api.huddle.net/v2/registration/{username}>
 
 |{username} |The username of the created user whose status is being requested.|
 |:----------|:----------------------------------------------------------------|
 
 ### Example Response
-```
+
+```xml
 <Status xmlns="http://schema.huddle.net/xml/registration-status">
     <UserSummary Id="61" Uri="http://api.huddle.net/users/61" xmlns="http://schema.huddle.net/xml/user-summary">
         <DisplayName>Barry Potter</DisplayName>
@@ -182,6 +191,7 @@ https://api.huddle.net/v2/registration/{username}
 ```
 
 ## Error Codes
+
 400: Invalid request information was provided
 
 401: Authentication error

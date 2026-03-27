@@ -1,24 +1,40 @@
-## Summary
+# Summary
 
-The Membership Users API is a representation of a given User within Huddle
+The **Membership Users API** exposes create, read, update profile, and update status for a Huddle user.
+
+All paths below use the **`/membership`** virtual path (gateway / reverse proxy). Clients should call **`/membership/users/...`**.
+
+Link relations: **`self`**; **`update`** → `.../editable` when the caller may edit the profile; **`update-status`** → `.../status` when the caller is a **Huddle administrator**.
 
 ## Status
 
-| **Operation**                                   |
-|:------------------------------------------------|
-| [Retrieving a User](#retrieving-a-user)          |
-| [Updating User Profile](#updating-a-user)       |
-| [Creating a User](#creating-a-user)             |
-| [Updating User Status](#updating-user-status)   |
+| **Operation** |
+|:--------------|
+| [Retrieving a User](#retrieving-a-user) |
+| [Updating a User](#updating-a-user) |
+| [Creating a User](#creating-a-user) |
+| [Updating User Status](#updating-user-status) |
 
 ## Operations
 
-### Retrieving a User
+| Operation | Method | Path (via gateway) |
+|:----------|:-------|:-------------------|
+| Get user | `GET` | `/membership/users/{userId}` |
+| Get editable fields | `GET` | `/membership/users/{userId}/editable` |
+| Update profile | `PUT` | `/membership/users/{userId}/editable` |
+| Create user | `POST` | `/membership/users` |
+| Update status | `POST` | `/membership/users/{userId}/status` |
+
+---
+
+## Retrieving a User
+
+### Example
 
 Request:
 
 ```http
-GET /users/123 HTTP/1.1
+GET /membership/users/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -28,7 +44,9 @@ Response:
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+```
 
+```json
 {
     "firstName": "Joe",
     "lastName": "Bloggs",
@@ -42,15 +60,14 @@ Content-Type: application/vnd.huddle.data+json
     "mobile": "07712 345678",
     "status": "Active",
     "links": [
-        { "rel" : "self", "href": "/users/123" },
-        { "rel" : "update", "href": "/users/123/editable" }
-        { "rel" : "update-status", "href": "/users/123/status" } 
+        { "rel": "self", "href": "/membership/users/123" },
+        { "rel": "update", "href": "/membership/users/123/editable" },
+        { "rel": "update-status", "href": "/membership/users/123/status" }
     ]
 }
 ```
 
-**NB**
-Any fields with null values will be omitted in the response body. For example:
+**NB:** Any fields with null values are omitted in the response body. For example:
 
 ```json
 {
@@ -60,48 +77,50 @@ Any fields with null values will be omitted in the response body. For example:
     "company": "Huddle",
     "status": "Active",
     "links": [
-        { "rel" : "self", "href": "/users/123" },
-        { "rel" : "update", "href": "/users/123/editable" }
+        { "rel": "self", "href": "/membership/users/123" },
+        { "rel": "update", "href": "/membership/users/123/editable" }
     ]
 }
 ```
 
-Response Properties:
+The **`update-status`** link is present only when the authenticated actor is a **Huddle administrator**.
 
-| **Name** | **Description**          |
-|:---------|:-------------------------|
-| user     | The User resource        |
+### Response properties
 
-Response Link Relations:
+| **Name** | **Description** |
+|:---------|:----------------|
+| (body)   | The **User** resource fields above |
 
-| **Name** | **Description**                                                                                          | **Methods** |
-|:---------|:---------------------------------------------------------------------------------------------------------|:------------|
-| self     | The URI of this User resource                                                                            | GET         |
-| update   | If you have permission, the URI to get editable fields to [Update a User Profile](#update-a-user-profile)| GET         |
-| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)                       | PUT         |
+### Response link relations
 
-Other Responses:
+| **Name** | **Description** | **Methods** |
+|:---------|:----------------|:------------|
+| `self` | The URI of this user resource | GET |
+| `update` | Editable profile (`.../editable`) | GET, PUT |
+| `update-status` | Suspend / activate user (`.../status`); **admin only** | POST |
 
-| **Name**                               | **Response**     |
-|:---------------------------------------|:-----------------|
-| Invalid authorization token            | 401 Unauthorized |
-| Insufficient permissions to view User  | 403 Forbidden    |
-| User does not exist                    | 404 Not Found    |
+### Other responses
 
-### Updating a User
+| **Case** | **Response** |
+|:---------|:-------------|
+| Invalid authorization token | `401 Unauthorized` |
+| Insufficient permissions to view user | `403 Forbidden` |
+| User does not exist | `404 Not Found` |
 
-Updating a User Profile has two stages.
-                                         
-#### Retrieve editable User Profile fields
+---
 
-##### *Retrieve Example*
+## Updating a User
 
-The following example requests User Profile editable fields for User with Id 123.
+Updating a user profile has two stages.
+
+### Retrieve editable user profile fields
+
+#### Example
 
 Request:
 
 ```http
-GET /users/123/editable HTTP/1.1
+GET /membership/users/123/editable HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -111,7 +130,9 @@ Response:
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+```
 
+```json
 {
     "firstName": "Joe",
     "lastName": "Bloggs",
@@ -124,48 +145,40 @@ Content-Type: application/vnd.huddle.data+json
     "phone": "01234 567890",
     "mobile": "07712 345678",
     "links": [
-        { "rel" : "self", "href": "/users/123/editable" },
-        { "rel" : "parent", "href": "/users/123" },
-        { "rel" : "update", "href": "/users/123/editable" }
+        { "rel": "self", "href": "/membership/users/123/editable" },
+        { "rel": "parent", "href": "/membership/users/123" },
+        { "rel": "update", "href": "/membership/users/123/editable" }
     ]
 }
 ```
 
-Response Properties:
+### Response link relations (editable)
 
-| **Name** | **Description**                                            |
-|:---------|:-----------------------------------------------------------|
-| user     | The editable fields for the user, and their current values |
+| **Name** | **Description** | **Methods** |
+|:---------|:----------------|:------------|
+| `self` | Editable resource for this user | GET |
+| `parent` | Full user resource | GET |
+| `update` | Submit profile update | PUT |
 
-Response Link Relations:
+### Other responses (get editable)
 
-| **Name** | **Description**                                                                                          | **Methods** |
-|:---------|:---------------------------------------------------------------------------------------------------------|:------------|
-| self     | The URI of editable fields for this User's Profile                                                       | GET         |
-| parent   | The URI of this User resource                                                                            | GET         |
-| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)                       | PUT         |
+| **Case** | **Response** |
+|:---------|:-------------|
+| Email cannot be changed (validation) | `400 Bad Request` |
+| First name, last name, or email not supplied | `400 Bad Request` |
+| Invalid authorization token | `401 Unauthorized` |
+| Insufficient permissions | `403 Forbidden` |
+| User does not exist | `404 Not Found` |
+| Email already in use | `409 Conflict` |
 
-Other Responses:
+### Update a user profile
 
-| **Name**                                     | **Response**     |
-|:-------------------------------------------- |:-----------------|
-| Email address can't be changed               | 400 Bad request  |
-| First name, last name, or Email not supplied | 400 Bad Request  |
-| Invalid authorization token                  | 401 Unauthorized |
-| Insufficient permissions to view User        | 403 Forbidden    |
-| User does not exist                          | 404 Not Found    |
-| Users email is already in use                | 409 Conflict     |
+#### Example
 
-#### Update a User Profile
-
-##### *Update Example*
-
-The following examples updates a User Profile for User with Id 123.
-                                   
 Request:
 
 ```http
-PUT /users/123/editable HTTP/1.1
+PUT /membership/users/123/editable HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -189,8 +202,10 @@ Response:
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /users/123
+Content-Location: /membership/users/123
+```
 
+```json
 {
     "firstName": "Joe",
     "lastName": "Bloggs",
@@ -204,59 +219,49 @@ Content-Location: /users/123
     "mobile": "07712 345678",
     "status": "Active",
     "links": [
-        { "rel" : "self", "href": "/users/123" },
-        { "rel" : "update", "href": "/users/123/editable" }
+        { "rel": "self", "href": "/membership/users/123" },
+        { "rel": "update", "href": "/membership/users/123/editable" }
     ]
 }
 ```
-Example where user's email address change means that domain whitelisting would be affected.
 
-Response:
+Example where the email change conflicts with workspace whitelist rules:
 
 ```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /users/123
+Content-Location: /membership/users/123
+```
+
+```json
 {
     "errors": [
-        { "email" : "self", "message": "Existing email address is part of a workspace whitelist. It cannot be changed." }
+        { "email": "self", "message": "Existing email address is part of a workspace whitelist. It cannot be changed." }
     ]
 }
 ```
 
-Response Properties:
+### Other responses (put editable)
 
-| **Name** | **Description**   |
-|:---------|:------------------|
-| user     | The User resource |
+| **Case** | **Response** |
+|:---------|:-------------|
+| Email cannot be changed | `400 Bad Request` |
+| Empty required fields | `400 Bad Request` |
+| Invalid authorization token | `401 Unauthorized` |
+| Insufficient permissions to update user | `403 Forbidden` |
+| User does not exist | `404 Not Found` |
+| Email already in use | `409 Conflict` |
 
-Response Link Relations:
+---
 
-| **Name** | **Description**                                                                                          | **Methods** |
-|:---------|:---------------------------------------------------------------------------------------------------------|:------------|
-| self     | The URI of this User resource                                                                            | GET         |
-| update   | If you have permission, the URI to get editable fields to [Update a User Profile](#update-a-user-profile)| GET         |
-| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)                       | PUT         |
+## Creating a User
 
-Other Responses:
+Only **Huddle support / administrators** can create a user. **Email** (username) and **password** are required; other fields are optional.
 
-| **Name**                                | **Response**     |
-|:----------------------------------------|:-----------------|
-| Email address cannot be changed         | 400 Bad Request  |
-| Empty required fields                   | 400 Bad Request  |
-| Invalid authorization token             | 401 Unauthorized |
-| Insufficient permissions to update User | 403 Forbidden    |
-| User does not exist                     | 404 Not Found    |
-| Email already in use                    | 409 Conflict     |
-
-### Creating a User
-
-Only Huddle support can create a user. An email address (that will be the user's username) and a password are required, all other fields are optional.
-
-Example request:
+### Example request
 
 ```http
-POST /users HTTP/1.1
+POST /membership/users HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
@@ -275,12 +280,14 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-Example response:
+### Example response
 
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
+```
 
+```json
 {
     "firstName": "Joe",
     "lastName": "Bloggs",
@@ -294,70 +301,67 @@ Content-Type: application/vnd.huddle.data+json
     "mobile": "07712 345678",
     "status": "Active",
     "links": [
-        { "rel" : "self", "href": "/users/123" },
-        { "rel" : "update", "href": "/users/123/editable" }
+        { "rel": "self", "href": "/membership/users/123" },
+        { "rel": "update", "href": "/membership/users/123/editable" }
     ]
 }
 ```
 
-**NB** As with user retrieval, any fields with null values will be omitted in the response body.
+**NB:** As with user retrieval, null fields are omitted in the response body.
 
-Response Properties:
+### Other responses (create)
 
-| **Name** | **Description**          |
-|:---------|:-------------------------|
-| user     | The User resource        |
+| **Case** | **Response** |
+|:---------|:-------------|
+| Missing required fields or invalid fields | `400 Bad Request` |
+| Invalid authorization token | `401 Unauthorized` |
+| Insufficient permissions (not Huddle administrator) | `403 Forbidden` |
+| Email already in use | `409 Conflict` |
 
-Response Link Relations:
+---
 
-| **Name** | **Description**                                                                                          | **Methods** |
-|:---------|:---------------------------------------------------------------------------------------------------------|:------------|
-| self     | The URI of this User resource                                                                            | GET         |
-| update   | If you have permission, the URI to get editable fields to [Update a User Profile](#update-a-user-profile)| GET         |
-| update   | If you have permission, the URI to [Update a User Profile](#update-a-user-profile)                       | PUT         |
+## Updating User Status
 
-Other Responses:
+Sets user status to **active** or **suspended**. The JSON body includes **`status`** (e.g. **`Active`** or **`Suspended`**).
 
-| **Name**                                  | **Response**     |
-|:------------------------------------------|:-----------------|
-| Missing required fields or invalid fields | 400 Bad Request  |
-| Invalid authorization token               | 401 Unauthorized |
-| Insufficient permissions to create User (only Huddle administrators can create a user) | 403 Forbidden    |
-| Email already in use                      | 409 Conflict     |
-
-### Updating User Status
-
-Allows user status to be set to active or suspended.
-
-Request:  
+### Request
 
 ```http
-POST /users/123/status HTTP/1.1  
-Accept: application/json  
-Authorization: Bearer frootymcnooty/vonbootycherooty  
+POST /membership/users/123/status HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
 
-{  
-    "status": "suspended"  
+{
+    "status": "Suspended"
 }
 ```
 
-|**Status**|**Description**                           |
-|:---------|:-----------------------------------------|
-|active    | Set user status to active                |
-|suspended | Set user status to suspended (not active)|
+| **Status** | **Description** |
+|:-----------|:----------------|
+| `Active` | User is active |
+| `Suspended` | User is suspended (not active) |
 
-Response:
+(Lowercase strings may be accepted depending on JSON serializer configuration; enum names are **`Active`** / **`Suspended`**.)
+
+### Response
 
 ```http
 HTTP/1.1 204 No Content
-Content-Location: /users/123
+Content-Location: /membership/users/123
 ```
 
-Other Responses:
+### Other responses (status)
 
-| **Name**                                | **Response**     |
-|:----------------------------------------|:-----------------|
-| Status not recognised                   | 400 Bad Request  |
-| Invalid authorization token             | 401 Unauthorized |
-| Insufficient permissions to update user | 403 Forbidden    |
-| User does not exist                     | 404 Not Found    |
+| **Case** | **Response** |
+|:---------|:-------------|
+| Status not recognised | `400 Bad Request` |
+| Invalid authorization token | `401 Unauthorized` |
+| Insufficient permissions to update user | `403 Forbidden` |
+| User does not exist | `404 Not Found` |
+
+---
+
+## Related
+
+- [User](User) — legacy XML user document and schema (Actor **`self`**); not the same shape as the Membership JSON user resource above.

@@ -3,6 +3,7 @@
 User resources describe registered users of the Huddle applications. A user resource contains profile and contact information, and details of the user's relationship to [workspaces](Workspace), [accounts](Account), and [providers](Provider). From the User resource, you can navigate to active or archived [workspaces](Workspace) of which the user is a member, and perform operations against resources they contain.
 
 # Status
+
 | **Operation** |
 |:--------------|
 |Retrieving a user|
@@ -16,18 +17,21 @@ Every [Actor](Actor) will advertise a _self_ link, which you can use to GET the 
 ### Example
 
 #### Request
-```
+
+```http
 GET /users/17654 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <user xmlns="http://schema.huddle.net/2011/02/">
   <link rel="alternate" type="text/html" href="..." />
   <link rel="avatar" type="image/jpg" href="..." />
@@ -83,7 +87,7 @@ Content-Type: application/vnd.huddle.data+xml
 
   <internationalisation>
     <timezone>Europe/London</timezone>
-    <utcOffset>60</utfOffset>
+    <utcOffset>60</utcOffset>
     <languageCode>en-gb</languageCode>
   </internationalisation>
 
@@ -93,15 +97,13 @@ Content-Type: application/vnd.huddle.data+xml
 </user>
 ```
 
-
 ---
-
 
 # Syntax
 
 ## Example
 
-```
+```xml
 <user xmlns="http://schema.huddle.net/2011/02/">
   <link rel="alternate" type="text/html" href="..." />
   <link rel="avatar" type="image/jpg" href="..." />
@@ -181,7 +183,7 @@ Content-Type: application/vnd.huddle.data+xml
 
   <client>
     <isMobilePinEnabled>False</isMobilePinEnabled>
-  <client>
+  </client>
 </user>
 ```
 
@@ -275,7 +277,6 @@ User is a complex resource.
 |:---------|:----------------|
 | @isMobilePinEnabled | True if the user is in a company that uses Mobile Pin, this will be consumed by mobile clients. |
 
-
 #### Contacts
 
 The contacts section comprises many contact whose @rel values are described below
@@ -286,7 +287,6 @@ The contacts section comprises many contact whose @rel values are described belo
 | mobile | The mobile phone of the user.  |
 | skype | The Skype identifier of the user. |
 | www  | An external website related to the containing resource. |
-
 
 ## Link relations
 

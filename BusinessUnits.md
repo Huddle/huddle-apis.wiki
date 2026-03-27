@@ -13,6 +13,7 @@ You can GET the Business Units for a given Company and it will display all Busin
 In this example we are asking for the Business Units of a Company with id 123
 
 #### Request
+
 ```
 GET /people/companies/123/businessunits HTTP/1.1
 Accept: application/vnd.huddle.data+xml
@@ -25,6 +26,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
+
 ```
 <businessUnits>
   <link rel="self" href="people/companies/123/businessunits" />
@@ -48,12 +50,12 @@ Content-Type: application/vnd.huddle.data+xml
 </businessUnits>
 ```
 
-
 ### JSON Example
 
 In this example we are asking for a company specifying json in the accept header.
 
 #### Request
+
 ```
 GET /people/companies/123/businessunits HTTP/1.1
 Accept: application/vnd.huddle.data+json
@@ -66,6 +68,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
+
 ```
 
   {
@@ -100,18 +103,25 @@ Content-Type: application/vnd.huddle.data+json
 |Company does not exist|404 Not Found|
 
 ## Edit a Business Unit
+
 In order to edit a Business Unit, you first need to obtain the edit URI (@rel=edit) from a representation of that Business Unit. By issuing a GET request against the edit URI you can get the subset of the resource data that can be modified locally. You can then issue a PUT request against that URI including the new representation of the Business Unit in the body.
+
 ### XML Example
+
 In this example we are updating the name of the Business Unit, specifying XML in the accept header.
 
 Issuing a GET request will return a representation of the resource data that we can edit.
+
 #### Request
+
 ```
 GET /people/companies/123/businessunits/456/edit
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
+
 #### Response
+
 ```
 <businessunit>
    <name>Marketing</name>
@@ -119,33 +129,44 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 To update the resource, we can issue a PUT request using the representation we received in the previous GET request.
+
 #### Request
+
 ```
 PUT /people/companies/123/businessunits/456/edit
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
+
 ```
 <businessunit>
    <name>Sales</name>
 </businessunit>
 ```
+
 #### Response
+
 ```
 HTTP/1.1 204 No Content
 Location: /people/companies/123/businessunits/456
 ```
+
 ### JSON Example
+
 In this example we are updating the name of the Business Unit, specifying JSON in the accept header.
 
 Issuing a GET request will return a representation of the resource data that we can edit.
+
 #### Request
+
 ```
 GET /people/companies/123/businessunits/456/edit
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
+
 #### Response
+
 ```
 {
    "name":"Marketing"
@@ -153,23 +174,30 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 To update the resource, we can issue a PUT request using the representation we received in the previous GET request.
+
 #### Request
+
 ```
 PUT /people/companies/123/businessunits/456/edit
 Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
+
 ```
 {
    "name": "Sales"
 }
 ```
+
 #### Response
+
 ```
 HTTP/1.1 204 No Content
 Location: /people/companies/123/businessunits/456
 ```
+
 #### Other responses
+
 |Case|Response|
 |:---|:-------|
 |Name exceeds maximum length|400 Bad Request|

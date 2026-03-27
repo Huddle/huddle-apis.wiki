@@ -1,7 +1,9 @@
 # Summary
+
 The Company API is a representation of Companies within Huddle.
 
 # Operations
+
 ## Retrieve a given company
 
 You can GET the company for a given ID and it will display the representation for a single Company.
@@ -9,8 +11,10 @@ You can GET the company for a given ID and it will display the representation fo
 ### XML Example
 
 In this example we are asking for the company with id 123
+
 #### Request
-```
+
+```http
 GET /people/companies/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -18,11 +22,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 ```
-```
+
+```xml
 <company>
   <link rel="self" href="..." />
   <link rel="members" href="..." />
@@ -48,7 +53,8 @@ Content-Type: application/xml
 In this example we are asking for a company specifying json in the accept header.
 
 #### Request
-```
+
+```http
 GET /people/companies/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -56,7 +62,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```json
 {
   "links" : [
     { "rel": "self", "href": "..."},
@@ -79,6 +85,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 ### Other Responses
+
 |Case|Response|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|
@@ -95,7 +102,8 @@ You can GET all companies you manage by making a call to the company endpoint an
 In this example we are asking for all companies.
 
 #### Request
-```
+
+```http
 GET /people/companies HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -103,11 +111,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <companies>
 <link rel="self" href="people/companies" />
 <company>
@@ -143,13 +152,13 @@ Content-Type: application/vnd.huddle.data+xml
 </companies>
 ```
 
-
 ### JSON Example
 
 In this example we are asking for all companies specifying json in the accept header.
 
 #### Request
-```
+
+```http
 GET /people/companies HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -157,9 +166,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-
-```
-
+```json
   {
     "links" : [{
       "rel" : "self",
@@ -243,18 +250,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       "name" : "AnotherCompany"
     }]
   }
-
 ```
-
 
 ---
 
-
 ## Add company manager
 
-To make a member a manager of a company see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers
-
+To make a member a manager of a company see <https://github.com/Huddle/huddle-apis/wiki/CompanyManagers>
 
 ## Remove company manager
 
-For removing manager permissions for a member see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers
+For removing manager permissions for a member see <https://github.com/Huddle/huddle-apis/wiki/CompanyManagers>

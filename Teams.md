@@ -1,36 +1,49 @@
 # Summary
 
-The Teams API is a representation of Teams in a Workspace within Huddle.
+**People API:** List teams for a workspace with **`GET /people/workspaces/{workspaceId}/teams`**.
+
+**Membership API:** The same information (and team create/update/delete and members) is available under **`/membership/workspaces/{workspaceId}/teams/`** (and related paths). The **`teams`** link on a People workspace often points at Membership when workspace-invite is enabled — **use the link `href`**.
+
+# Status
+
+| **Operation** |
+|:--------------|
+| [Retrieve teams for a workspace](#retrieve-the-teams-of-a-given-workspace) |
 
 # Operations
 
-## Retrieve the Teams of a given Workspace
+| Operation | Method | Path (People, typical) | Path (Membership, typical) |
+|:----------|:-------|:------------------------|:----------------------------|
+| List teams | `GET` | `/people/workspaces/{workspaceId}/teams` | `/membership/workspaces/{workspaceId}/teams/` |
 
-A GET will retrieve all of the Teams of which the Actor is a member in the given Workspace.
+On Membership, listing teams often supports query parameters such as **`name`**, **`pagesize`**, **`skip`**, and **`hasUser`** — see [WorkspaceNew](WorkspaceNew).
 
-A Company Manager (of the Company in which the Workspace was created) or a Workspace Manager (of the Workspace) will GET all of the Teams in the Workspace.
+---
 
-### XML Example
+## Retrieve the teams of a given workspace
 
-In this example we are requesting the Teams of a Workspace with id 123, with xml in the accept header.
+**People:** Company managers or workspace managers see **all** teams in the workspace; other users must belong to at least one team in the workspace or they receive **`403 Forbidden`**. The workspace must exist and the user must be in the workspace’s company.
+
+### XML example
 
 #### Request
-```
+
+```http
 GET /people/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <teams>
   <link rel="self" href="people/workspaces/123/teams" />
-
   <team>
     <link rel="self" href="..." />
     <name>Team Keen</name>
@@ -42,50 +55,56 @@ Content-Type: application/vnd.huddle.data+xml
 </teams>
 ```
 
-
-### JSON Example
-
-In this example we are requesting the Teams of a Workspace with id 123, with json in the accept header.
+### JSON example
 
 #### Request
-```
+
+```http
 GET /people/workspaces/123/teams HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
 
-  {
-    "links" : [{ "rel" : "self", "href" : "..." }],
-    "teams" : [{
-      "links" : [ { "rel" : "self", "href" : "..." }],
-      "name" : "Team Keen"
-    },{
-      "links" : [ { "rel" : "self", "href" : "..." }],
-      "name" : "Dev Leppard"
-    }]
-  }
-
+```json
+{
+  "links": [{ "rel": "self", "href": "..." }],
+  "teams": [
+    {
+      "links": [{ "rel": "self", "href": "..." }],
+      "name": "Team Keen"
+    },
+    {
+      "links": [{ "rel": "self", "href": "..." }],
+      "name": "Dev Leppard"
+    }
+  ]
+}
 ```
 
 ## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| self     | The current URI of this team list. | GET         |
+| `self` | This teams list resource. | GET |
 
-#### Other Responses
+### Other responses
 
-|Case|Response|
-|:---|:-------|
-|Invalid authorization token|401 Unauthorized|
-|Actor is in the company, but not in the workspace (unless an appropriate manager)|403 Forbidden|
-|Workspace does not exist (may have been deleted)|404 Not Found|
-|Actor is not in the workspace and not in the company|404 Not Found|
+| Case | Response |
+|:-----|:---------|
+| Invalid authorization | `401 Unauthorized` |
+| User in company but not in workspace (unless workspace/company manager) | `403 Forbidden` |
+| Workspace missing / user not in company | `404 Not Found` |
+
+---
+
+## Related
+
+- [Workspaces](Workspaces) — single workspace **`WorkspaceView`**.
+- [WorkspaceNew](WorkspaceNew) — Membership teams CRUD and members.

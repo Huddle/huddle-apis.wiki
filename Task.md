@@ -1,5 +1,7 @@
 # Summary
+
 # These apis are now deprecated
+
 **We are creating a new REST api for [tasks](tasks)**
 
 Tasks represent work items to be completed by an arbitary set of assignees.
@@ -17,7 +19,8 @@ When [retrieving a calendar](Calendar) the response will contain a list of tasks
 ### Example
 
 #### Request
-```
+
+```http
 GET /v2/calendar/events/123 HTTP/1.1
 Accept: application/xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -25,11 +28,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 ```
-```
+
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Task xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Id="..." Uri="...">
   <Title>A new test task</Title>
@@ -67,12 +71,13 @@ Workspace managers or task creators have full access to edit a task. An assignee
 
 #### Request
 
-```
+```http
 PUT /v2/calendar/events/123 HTTP/1.1
 Content-Type: application/xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Task xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Id="..." Uri="...">
   <Title>A new test task</Title>
@@ -103,7 +108,7 @@ Any member of the workspace is allowed to add comments to the task.
 
 #### Request
 
-```
+```http
 POST /v2/calendar/events/11368352/comments HTTP/1.1
 Content-Type: application/xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -111,7 +116,8 @@ Host: api.huddle.dev
 Content-Length: 4902
 Expect: 100-continue
 ```
-```
+
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Comment xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Id="0">
   <CreatedDate xsi:nil="true" />
@@ -130,7 +136,8 @@ You can delete a task by issuing a DELETE request to the task URI
 ### Example
 
 #### Request
-```
+
+```http
 DELETE /v2/calendar/events/123 HTTP/1.1
 Accept: application/xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -140,14 +147,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 If successful, this operation will return a [200 OK](HttpStatusCodes).
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 ```
 
-
 ---
-
 
 # Syntax
 
@@ -155,7 +160,7 @@ Content-Type: application/xml
 
 #### A task
 
-```
+```xml
 <Task Id="..." Uri="...">
   <Title>My Task</Title>
   <Description>My Description</Description>

@@ -4,14 +4,15 @@
 
 If you are not already familiar with the basic concepts of Huddle, start with the following pages:
 
-  * [How do I authenticate with the Huddle API?](Authentication)
-  * [How do Huddle control access to resources?](AccessControl)
-  * [What are media types?](MediaType)
-  * [What are links and relations?](Link)
-  * [What are forms?](Form)
+* [How do I authenticate with the Huddle API?](Authentication)
+* [How do Huddle control access to resources?](AccessControl)
+* [What are media types?](MediaType)
+* [What are links and relations?](Link)
+* [What are forms?](Form)
 
 If you need to use one of our older style APIs, for backward compatibility or because we have not issued a new hypermedia aware API yet, start with the following page
-  * [How do I use a Classic Huddle API](Classic)
+
+* [How do I use a Classic Huddle API](Classic)
 
 ### Typographical conventions
 
@@ -21,6 +22,7 @@ This documentation uses the following conventions:
   1. **Attribute** names are prefaced with an @, as in the following quote:  
      > If a document has binary content, it will advertise a [link](Link) with a @rel value of _content_ and a @title value giving the filename of the document.
   1. **URIs** are frequently omitted. Where we have not included a URI, the URI is replaced with an ellipsis ( ... ) as in:  
+
      ```xml
      <link rel="self" href="..." />
      ```

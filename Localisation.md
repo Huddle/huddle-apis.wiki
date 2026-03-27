@@ -1,54 +1,57 @@
-# Summary #
+# Summary
 
 The Localisation API allows you to receive translated text resources that Huddle uses within its own applications.
 
 Please note that JSON and JSONP ([MediaType#JSONP\_support](MediaType#JSONP_support)) are currently the only return types for all of the endpoints of this API. Also you do not require a OAuth2 token.
 
-# Operations #
-
-## Get Cultures ##
+## Get Cultures
 
 You can retrieve the cultures that currently have translations.
 
-### Example ###
+### Example
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /localisation/cultures HTTP/1.1
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
-```
+
+```json
 {
    "fr":"/localisation/cultures/fr/categories",
    "en-gb":"/localisation/cultures/en-gb/categories
 }
 ```
 
-
 ---
 
-## Get Categories ##
+## Get Categories
 
 You can retrieve all of the categories.
 
-### Example ###
+### Example
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /localisation/cultures/categories HTTP/1.1
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
-```
+
+```json
 {
    "categories":
    [
@@ -65,24 +68,26 @@ Content-Type: application/json
 
 ---
 
-
-## Get Categories for a specific language ##
+## Get Categories for a specific language
 
 You can retrieve all of the categories for a culture.
 
-### Example ###
+### Example
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /localisation/cultures/en-gb/categories HTTP/1.1
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
-```
+
+```json
 {
    "categories":
    [
@@ -99,7 +104,7 @@ Content-Type: application/json
 
 ---
 
-## Retrieving resources ##
+## Retrieving resources
 
 You can retrieve a category's resources in multiple languages.  The language code must be a valid ISO language code (please see [Language codes](http://msdn.microsoft.com/en-gb/goglobal/bb896001.aspx)).
 
@@ -107,27 +112,29 @@ The Localisation API supports requests for cultures it does not yet have transla
 
 Note that Localisation API currently supports the current formats only:
 
-  * 2 letter code e.g. fr (French)
-  * 3 letter code e.g. syr (Syriac‎)
-  * 2 letter code with 2 letter sub culture e.g. en-gb (English United Kingdom)
-  * 3 letter code with 2 letter sub culture e.g. gsw-fr (Alsatian France)
-
+* 2 letter code e.g. fr (French)
+* 3 letter code e.g. syr (Syriac‎)
+* 2 letter code with 2 letter sub culture e.g. en-gb (English United Kingdom)
+* 3 letter code with 2 letter sub culture e.g. gsw-fr (Alsatian France)
 
 There are two different end points for retrieving resources. One where you can specify the language code in the URL and another one where you can specify it in the Accept-Language header
 
-### Example for obtaining a specific language by URI ###
+### Example for obtaining a specific language by URI
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /localisation/cultures/en-gb/categories/filesappdetails HTTP/1.1
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
-```
+
+```json
 { 
    "category": "filesappdetails",
    "resources": {
@@ -137,18 +144,21 @@ Content-Type: application/json
 }
 ```
 
-### Example for French (language code in the URI) ###
+### Example for French (language code in the URI)
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /localisation/cultures/fr/categories/filesappdetails HTTP/1.1
 ```
 
-#### Response ####
+#### Response
+
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
+
 ```
 { 
    "category": "filesappdetails",
@@ -159,20 +169,23 @@ Content-Type: application/json
 }
 ```
 
-### Example for obtaining a resource by Accept-Language header ###
+### Example for obtaining a resource by Accept-Language header
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /localisation/cultures/categories/filesappdetails HTTP/1.1
 Accept-Language: en-gb
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
-```
+
+```json
 { 
    "category": "filesappdetails",
    "resources": {
@@ -181,7 +194,3 @@ Content-Type: application/json
    }
 }
 ```
-
-
-
----

@@ -136,15 +136,15 @@ Authorization: OAuth2 <access_token>
 
 | Parameter | Type | Mandatory | Description |
 |:----------|:-----|:---------|:------------|
-| `query`          | string  | ✅ Yes | The search term. | 
-| `pagesize`       | integer | ❌ No  | Maximum number of results to return (1-100). Default: 100 | 
+| `query`          | string  | ✅ Yes | The search term. |
+| `pagesize`       | integer | ❌ No  | Maximum number of results to return (1-100). Default: 100 |
 | `workspaceids`   | string  | ❌ No  | Comma-separated list of workspace IDs to search within. (Ex: 1,2,3) |
 | `updatedfrom`    | date    | ❌ No  | Start date for last modified filter (ISO 8601 format). Ignored when `updatedto` is not provided. |
 | `updatedto`      | date    | ❌ No  | End date for last modified filter (ISO 8601 format). Ignored when `updatedfrom` is not provided. |
 | `createdfrom`    | date    | ❌ No  | Start date for creation date filter (ISO 8601 format). Ignored when `createdTo` is not provided. |
 | `createdto`      | date    | ❌ No  | End date for creation date filter (ISO 8601 format). Ignored when `createdFrom` is not provided. |
-| `includetitle`   | boolean | ❌ No  | Include document title in search scope. |
-| `includecontent` | boolean | ❌ No  | Include document content, description and tag in search scope. |
+| `includetitle`   | boolean | ✅ Yes | Include document title in search scope. |
+| `includecontent` | boolean | ✅ Yes | Include document content, description and tag in search scope. |
 | `nocache`        | boolean | ❌ No  | Bypasses cache for a fresh response. Default to false |
 
 ### Workspace Filtering
@@ -154,6 +154,7 @@ The `workspaceids` parameter is optional. When omitted, the search returns resul
 **Best Practice:** Always specify workspace IDs to improve performance and relevance of search results.
 
 **Example with workspace filtering:**
+
 ```http
 GET /files/search/documents?query=something&workspaceids=1,3 HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
@@ -192,15 +193,15 @@ Authorization: OAuth2 <access_token>
                 <links rel="self" href="..." />
                 <links rel="alternate" href="http://my.huddle.net/workspace/469/folders/123" type="text/html" />
                 <actors name="document owner" email="document.owner@huddle.net" rel="owner">
-               		<links rel="self" href="https://..." />
-               		<links rel="avatar" href="https://..." />
-               		<links rel="alternate" href="https://..." type="text/html" />
+                 <links rel="self" href="https://..." />
+                 <links rel="avatar" href="https://..." />
+                 <links rel="alternate" href="https://..." type="text/html" />
                 </actors>
-		        <updated>Thu, 07 Feb 2013 12:12:58 GMT</updated>
-        		<created>Thu, 06 Dec 2012 17:43:40 GMT</created>
-        		<workspace title="workspace title">
-        		        <links rel="self" href="https://..." />
-	            </workspace>
+          <updated>Thu, 07 Feb 2013 12:12:58 GMT</updated>
+          <created>Thu, 06 Dec 2012 17:43:40 GMT</created>
+          <workspace title="workspace title">
+                  <links rel="self" href="https://..." />
+             </workspace>
             </folder>
         </result>
     </results>
@@ -211,8 +212,8 @@ Authorization: OAuth2 <access_token>
 
 | Parameter | Type | Mandatory | Description |
 |:----------|:-----|:---------|:------------|
-| `query`          | string  | ✅ Yes | The search term. | 
-| `pagesize`       | integer | ❌ No  | Maximum number of results to return (1-100). Default: 100 | 
+| `query`          | string  | ✅ Yes | The search term. |
+| `pagesize`       | integer | ❌ No  | Maximum number of results to return (1-100). Default: 100 |
 | `workspaceids`   | string  | ❌ No  | Comma-separated list of workspace IDs to search within. (Ex: 1,2,3) |
 | `updatedfrom`    | date    | ❌ No  | Start date for last modified filter (ISO 8601 format). Ignored when `updatedto` is not provided. |
 | `updatedto`      | date    | ❌ No  | End date for last modified filter (ISO 8601 format). Ignored when `updatedfrom` is not provided. |

@@ -1,27 +1,31 @@
 # Summary
 
-The Membership Workspaces API is a representation of a given Workspace within Huddle.
+The **Membership Workspaces API** covers workspace lifecycle and related resources (managers, users, teams, invitations, search).
 
-# Table of contents
+Examples use the **`/membership`** path prefix (typical API gateway mapping). The underlying service may mount the same routes without that prefix.
+
+**People** exposes read-oriented workspace documents and company workspace lists — see [Workspaces](Workspaces). On a People workspace, **`teams`** and **`bulkInvitation`** links may point at **Membership** when workspace-invite is enabled; follow each link’s **`href`**.
+
+## Table of contents
 
 | **Operation**                                                                                          |
 | :----------------------------------------------------------------------------------------------------- |
-| [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)                                            |
-| [Retrieving user workspaces](WorkspaceNew#Retrieve-User-Workspaces)                                    |
-| [Create a workspace](WorkspaceNew#Create-a-Workspace)                                                  |
-| [Create a workspace (Template)](WorkspaceNew#create-a-workspace-using-another-workspace-as-a-template) |
-| [Leave a workspace](WorkspaceNew#Leave-a-Workspace)                                                    |
-| [Retrieving workspace managers](WorkspaceNew#Retrieve-Workspace-managers)                              |
-| [Add workspace managers](WorkspaceNew#Add-Workspace-managers)                                          |
-| [Remove workspace managers](WorkspaceNew#Remove-Workspace-managers)                                    |
-| [Retrieve workspace users](WorkspaceNew#retrieve-workspace-users)                                      |
-| [Retrieve workspace user](WorkspaceNew#retrieve-workspace-user)                                        |
+| [Retrieving a workspace](#retrieve-a-workspace)                                            |
+| [Retrieving user workspaces](#retrieve-user-workspaces)                                    |
+| [Create a workspace](#create-a-workspace)                                                  |
+| [Create a workspace (Template)](#create-a-workspace-using-another-workspace-as-a-template) |
+| [Leave a workspace](#leave-a-workspace)                                                    |
+| [Retrieving workspace managers](#retrieve-workspace-managers)                              |
+| [Add workspace managers](#add-workspace-managers)                                          |
+| [Remove workspace managers](#remove-workspace-managers)                                    |
+| [Retrieve workspace users](#retrieve-workspace-users)                                      |
+| [Retrieve workspace user](#retrieve-workspace-user)                                        |
 | [Retrieving User Teams](#retrieving-user-teams)                                                        |
 | [Update Workspace User](#update-workspace-user)                                                        |
-| [Remove a user from a workspace](WorkspaceNew#Remove-a-user-from-a-workspace)                 
-| [Bulk Invitations To Teams](Bulk-Invitations-To-Teams)                    |
+| [Remove a user from a workspace](#remove-a-user-from-a-workspace)         |
+| [Bulk invitations to workspaces](Bulk-Invitations-To-Workspaces)         |
 
-# Operations
+---
 
 ## Retrieve a Workspace
 
@@ -32,7 +36,7 @@ You can GET a given Workspace by its ID.
 Example request, asking for the Workspace with ID 123:
 
 ```http
-GET /workspaces/123 HTTP/1.1
+GET /membership/workspaces/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -71,7 +75,7 @@ Content-Type: application/vnd.huddle.data+json
 | :------- | :--------------------------------------------------------- | :---------- |
 | self     | The URI of this Workspace.                                 | GET         |
 | parent   | The URI of the Account the Workspace belongs to.           | GET         |
-| leave    | The URI to leave this Workspace.                           | GET         |
+| leave    | The URI to leave this Workspace.                           | POST        |
 | teams    | The URI to request the list of Teams for the Workspace.    | GET         |
 | managers | The URI to request the list of Managers for the Workspace. | GET         |
 
@@ -94,12 +98,12 @@ An example of a request to get all workspaces accessible to an authorised user.
 #### Request
 
 ```http
-GET /workspaces HTTP/1.1
+GET /membership/workspaces HTTP/1.1
 Accept: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-## Request Properties
+### Request Properties
 
 There is no request body and therefore no request properties for this API endpoint.
 
@@ -137,7 +141,7 @@ Content-Type: application/json
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name**   | **Description**                                                      |
 | :--------- | :------------------------------------------------------------------- |
@@ -145,7 +149,7 @@ Content-Type: application/json
 
 ### Response Link relations
 
-See [Retrieving a workspace](WorkspaceNew#Retrieve-a-Workspace)
+See [Retrieving a workspace](#retrieve-a-workspace)
 
 #### Other Responses
 
@@ -168,7 +172,7 @@ The workspace creator will be added as a workspace manager of the new workspace 
 #### Request
 
 ```http
-POST /accounts/456/workspaces HTTP/1.1
+POST /membership/accounts/456/workspaces HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -185,7 +189,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
-Location: .../workspaces/12345
+Location: .../membership/workspaces/12345
 ```
 
 ```json
@@ -203,7 +207,7 @@ Location: .../workspaces/12345
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name**    | **Description**                    |
 | :---------- | :--------------------------------- |
@@ -228,7 +232,7 @@ Below are responses related to this resource
 #### Request
 
 ```http
-POST /accounts/456/workspaces HTTP/1.1
+POST /membership/accounts/456/workspaces HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -255,7 +259,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
-Location: .../workspaces/12346
+Location: .../membership/workspaces/12346
 ```
 
 ```json
@@ -272,7 +276,7 @@ Location: .../workspaces/12346
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name**    | **Description**                    |
 | :---------- | :--------------------------------- |
@@ -297,7 +301,7 @@ Below are responses related to this resource
 #### Request
 
 ```http
-POST /workspaces/123/leave HTTP/1.1
+POST /membership/workspaces/123/leave HTTP/1.1
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
@@ -327,7 +331,7 @@ You can GET all workspace managers and the metadata of the managers in a workspa
 Example request, asking for the Workspace managers from the Workspace with ID 123:
 
 ```http
-GET /workspaces/123/managers HTTP/1.1
+GET /membership/workspaces/123/managers HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -365,7 +369,7 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name** | **Description**                              |
 | :------- | :------------------------------------------- |
@@ -401,7 +405,7 @@ Query string parameters are used to filter the managers in a workspace. Returns 
 Request:
 
 ```http
-GET /workpaces/123/managers?q=jon&pagesize=20&skip=0 HTTP/1.1
+GET /membership/workspaces/123/managers?q=jon&pagesize=20&skip=0 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -412,7 +416,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | `pagesize`    | `20`              |                                                               |
 | `skip`        | `0`               |                                                               |
 
-Response shape is the same as in [Retrieve Workspace Managers](WorkspaceNew#retrieve-workspace-managers)
+Response shape is the same as in [Retrieve Workspace Managers](#retrieve-workspace-managers)
 
 ## Add Workspace Managers
 
@@ -423,7 +427,7 @@ You can add managers to a workspace.
 Example request to add workspace managers for the Workspace with ID 123:
 
 ```http
-POST /workspaces/123/managers/add HTTP/1.1
+POST /membership/workspaces/123/managers/add HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
@@ -435,14 +439,14 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-### Example response:
+### Example response
 
 If successful, this method will return with a 200 OK status code. The response body will be the updated Workspace Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /workspaces/123/managers
+Content-Location: /membership/workspaces/123/managers
 ```
 
 ```json
@@ -471,7 +475,7 @@ Content-Location: /workspaces/123/managers
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name** | **Description**                                        |
 | :------- | :----------------------------------------------------- |
@@ -496,7 +500,7 @@ You can remove managers from a workspace.
 Example request for removing workspace managers from the workspace with ID 123:
 
 ```http
-POST /workspaces/123/managers/remove HTTP/1.1
+POST /membership/workspaces/123/managers/remove HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
@@ -508,15 +512,17 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-### Example response:
+### Example response
 
 If successful, this method will return with a 200 OK status code. The response body will be the updated Workspace Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /workspaces/123/managers
+Content-Location: /membership/workspaces/123/managers
+```
 
+```json
 {
   "links" : [
     { "rel" : "self", "href" : "..." },
@@ -542,7 +548,7 @@ Content-Location: /workspaces/123/managers
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name** | **Description**                                        |
 | :------- | :----------------------------------------------------- |
@@ -567,7 +573,7 @@ You can GET all workspace users and their associated metadata.
 Example request, asking for the Workspace users from the Workspace with ID 123:
 
 ```http
-GET /workspaces/123/users HTTP/1.1
+GET /membership/workspaces/123/users HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -591,7 +597,7 @@ Content-Type: application/vnd.huddle.data+json
         {
           "name": "team1",
           "links": [{"rel": "self", "href": "..."}]
-        },
+        }
       ],
       "links" : [
         { "rel" : "self", "href" : "..." },
@@ -603,7 +609,7 @@ Content-Type: application/vnd.huddle.data+json
         { "rel" : "remove-from-workspace", "href": "..." },
         { "rel" : "remove-from-account", "href": "..." }
       ]
-    },
+    }
   ],
   "links" : [
     { "rel" : "self", "href" : "..." },
@@ -615,7 +621,7 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-## Response Properties
+### Response Properties
 
 | **Name** | **Description**                          |
 | :------- | :--------------------------------------- |
@@ -654,7 +660,7 @@ Query string parameters are used to filter the users in a workspace. Returns emp
 Request:
 
 ```http
-GET /workpaces/123/users?q=jon&pagesize=20&skip=0&isWorkspaceManager=true HTTP/1.1
+GET /membership/workspaces/123/users?q=jon&pagesize=20&skip=0&isWorkspaceManager=true HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -666,12 +672,12 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | `pagesize`          | `20`              |                                                            |
 | `skip`              | `0`               |                                                            |
 
-Response shape is the same as in [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users)
+Response shape is the same as in [Retrieve Workspace Users](#retrieve-workspace-users)
 
-### Retrieve Workspace user
+### Retrieve workspace user
 
-```
-GET /workspaces/123/users/999 HTTP/1.1
+```http
+GET /membership/workspaces/123/users/999 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -723,14 +729,14 @@ Content-Type: application/json
 
 ### Retrieving User Teams
 
-Retrieves a collection of [Teams](https://github.com/Huddle/huddle-apis/wiki/TeamsNew) that the User belongs to.
+Retrieves a collection of teams the user belongs to in the workspace. For the **People** teams list resource, see [Teams](Teams). On Membership, team routes live under **`/workspaces/{workspaceId}/teams/`** (with the **`/membership`** prefix in examples below).
 
 #### Request
 
-Retrive a list of Teams for User Id `456` belongs to in Workspace `123`.
+Retrieve teams for user **`456`** in workspace **`123`**.
 
 ```http
-GET /workspaces/123/users/456/teams HTTP/1.1
+GET /membership/workspaces/123/users/456/teams HTTP/1.1
 Accept: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -740,7 +746,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 Filters are query string parameters that are used to filter the list of teams returned, e.g.
 
 ```http
-GET /workspaces/123/users/456/teams?pagesize=20&skip=0
+GET /membership/workspaces/123/users/456/teams?pagesize=20&skip=0
 ```
 
 | **Parameter** | **Default value** | **Additional Notes**                                                               |
@@ -753,27 +759,27 @@ GET /workspaces/123/users/456/teams?pagesize=20&skip=0
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+```
 
+```json
 {
-    "teams": [
-        {
-            "links": [
-                { "rel" : "self", "href": "/workspaces/123/teams/12" },
-                { "rel" : "parent", "href" : "/workspaces/123" },
-                etc...
-            ],
-            "name": "My Team 1",
-            "description": "Description of My Team 1"
-        },
-        ...
-    ],
-    "links": [
-        { "rel" : "self", "href": /workspaces/123/users/456/teams" },
-        { "rel" : "parent", "href": "/workspaces/123/users/456" },
-        { "rel" : "first", "href" : "..." },
-        { "rel" : "previous", "href" : "..." },
-        { "rel" : "next", "href" : "..." }
-    ]
+  "teams": [
+    {
+      "links": [
+        { "rel": "self", "href": "/membership/workspaces/123/teams/12" },
+        { "rel": "parent", "href": "/membership/workspaces/123" }
+      ],
+      "name": "My Team 1",
+      "description": "Description of My Team 1"
+    }
+  ],
+  "links": [
+    { "rel": "self", "href": "/membership/workspaces/123/users/456/teams" },
+    { "rel": "parent", "href": "/membership/workspaces/123/users/456" },
+    { "rel": "first", "href": "..." },
+    { "rel": "previous", "href": "..." },
+    { "rel": "next", "href": "..." }
+  ]
 }
 ```
 
@@ -807,7 +813,7 @@ If you have permission, you can update a workspace user's workspace manager role
 Example request to update the Workspace user. The updates are to; remove them as a workspace manager, add them to a new team and remove them from a team.
 
 ```http
-POST /workspaces/123/users/999 HTTP/1.1
+POST /membership/workspaces/123/users/999 HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -824,14 +830,14 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-### Response:
+### Response
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
 
-The response shape and details match [Retrieve Workspace Users](WorkspaceNew#retrieve-workspace-users), except for in the case of partial success.
+The response shape and details match [Retrieve Workspace Users](#retrieve-workspace-users), except for in the case of partial success.
 
 ### Other Responses
 
@@ -847,14 +853,14 @@ NB: In the case of an error code, partial success is possible when using this en
 
 ## Remove a user from a workspace
 
-You can get the required URL from [Retrieve workspace users](WorkspaceNew#retrieve-workspace-users) response link for `remove-from-workspace`
+You can get the required URL from [Retrieve workspace users](#retrieve-workspace-users) response link for `remove-from-workspace`
 
 ### Example
 
 Example request, asking to remove a user from a workspace:
 
 ```http
-DELETE /workspaces/123/users/456 HTTP/1.1
+DELETE /membership/workspaces/123/users/456 HTTP/1.1
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 

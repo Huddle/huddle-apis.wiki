@@ -1,45 +1,51 @@
-# (Note): #
-This page's API has become obsolete and has been moved to tasksBFF [https://git.niniansolutions.com/Huddle/TasksBFF/wiki/API-Wiki](https://git.niniansolutions.com/Huddle/TasksBFF/wiki/API-Wiki)
+# Note
 
-# Summary #
+This API is obsolete and has moved to TasksBFF: [TasksBFF API Wiki](https://github.com/Huddle/TasksBFF/wiki/API-Wiki).
 
-It is possible for a user to request approval of a [Document](Document) resource from a set of specified assignees. The DocumentApprovals resource represents this collection of approval assignments for a given document.
+This page is retained as a legacy reference for the original `DocumentApprovals` resource and should remain internally consistent for teams maintaining or reviewing older integrations.
 
-# Status #
+## Summary
+
+It is possible for a user to request approval of a [Document](Document) resource from a set of specified assignees. The `DocumentApprovals` resource represents this collection of approval assignments for a given document.
+
+## Operations
+
 | **Operation** |
-|:--------------|
-|Retrieving approvals for a document|
-|Creating or updating a document approval|
-|Updating document approval assignees|
-|Updating document approval assignment status|
+| :-------------- |
+| [Retrieving approvals for a document](#retrieving-approvals-for-a-document) |
+| [Creating or updating a document approval](#creating-or-updating-a-document-approval) |
+| [Updating document approval assignees](#updating-document-approval-assignees) |
+| [Updating document approval assignment status](#updating-approval-assignment-status) |
 
-# Operations #
+---
 
-## Retrieving approvals for a document ##
+## Retrieving approvals for a document
 
-The [document](Document) resource will advertise a link with @rel value of _approvals_. To retrieve the document approvals, GET the _approvals_ URI which will return a DocumentApprovals resource.
+The [document](Document) resource will advertise a link with a @rel value of `approvals`. To retrieve the document approvals, send a `GET` request to the `approvals` URI. The server will return a `DocumentApprovals` resource.
 
-### Example ###
+### Example
 
-#### Request ####
-```
-GET files/documents/123/approvals HTTP/1.1
+#### Request
+
+```http
+GET /files/documents/123/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-```
+```xml
 <documentApprovals xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="files/documents/123/approvals" />
-  <link rel="updateassigness" href="files/documents/123/approvals/updateassignees" />
-  <link rel="approvalrequest" href="files/documents/123/approvals/request" />
-  <link rel="parent" href="files/documents/123" />
+  <link rel="self" href="/files/documents/123/approvals" />
+  <link rel="updateassignees" href="/files/documents/123/approvals/updateassignees" />
+  <link rel="approvalrequest" href="/files/documents/123/approvals/request" />
+  <link rel="parent" href="/files/documents/123" />
 
   <status>Open</status>
   <dueDate>2007-10-10T09:02:17Z</dueDate>
@@ -75,26 +81,28 @@ Content-Type: application/vnd.huddle.data+xml
       <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
-
 </documentApprovals>
 ```
 
-## Updating document approval assignees ##
+---
 
-The DocumentApprovals resource will advertise a link with @rel value of _updateassignees_. This allows you to update the approval's assignee list by posting the full list to the link.
+## Updating document approval assignees
 
-The request may optionally include an X-Allow-Invalid-Reviewers header, which should be true or false (these are case insensitive). It determines whether the update assignees request should fail (returning a 400 BAD REQUEST) if _any_ of the users cannot be added to the list of approvers for some reason, or just return a 200 OK to indicate that the update assignees request was sent to as many users as possible.
+The `DocumentApprovals` resource will advertise a link with a @rel value of `updateassignees`. This allows you to replace the approval's assignee list by posting the full list to that link.
 
-### Example ###
+The request may optionally include an `X-Allow-Invalid-Reviewers` header, which should be `true` or `false` (case-insensitive). It determines whether the update-assignees request should fail with a `400 Bad Request` if any of the users cannot be added to the list of approvers, or return a `200 OK` to indicate that the request was sent to as many users as possible.
 
-#### Request ####
-```
-POST files/documents/123/approvals/updateassignees HTTP/1.1
+### Example
+
+#### Request
+
+```http
+POST /files/documents/123/approvals/updateassignees HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-```
+```xml
 <updateApprovalAssignees>
   <message>Can you all approve this please?</message>
   <assignee href="..." />
@@ -102,29 +110,36 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 </updateApprovalAssignees>
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-```
+```xml
 <documentApprovals xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="files/documents/123/approvals" />
-  <link rel="updateassigness" href="files/documents/123/approvals/updateassignees" />
-  <link rel="approvalrequest" href="files/documents/123/approvals/request" />
-  <link rel="parent" href="files/documents/123" />
+  <link rel="self" href="/files/documents/123/approvals" />
+  <link rel="updateassignees" href="/files/documents/123/approvals/updateassignees" />
+  <link rel="approvalrequest" href="/files/documents/123/approvals/request" />
+  <link rel="parent" href="/files/documents/123" />
 
   <status>Open</status>
   <dueDate>2007-10-10T09:02:17Z</dueDate>
 
   <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="requester">
+    <link rel="self" href="..." />
+    <link rel="avatar" href="..." type="image/jpg" />
+    <link rel="alternate" href="..." type="text/html" />
   </actor>
 
   <assignments>
     <assignment>
       <link rel="self" href="..." />
       <actor name="Peter Gibson" email="peter.gibson@example.com" rel="assignee">
+        <link rel="self" href="..." />
+        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="alternate" href="..." type="text/html" />
       </actor>
       <status>Complete</status>
       <created>2007-10-10T09:02:17Z</created>
@@ -135,23 +150,25 @@ Content-Type: application/vnd.huddle.data+xml
       <link rel="self" href="..." />
       <link rel="edit" href="..." />
       <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="assignee">
+        <link rel="self" href="..." />
+        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="alternate" href="..." type="text/html" />
       </actor>
       <status>Open</status>
       <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
-
 </documentApprovals>
 ```
 
-##### Failed Response #####
+#### Failed Response
 
-```
-HTTP/1.1 400 BAD REQUEST
+```http
+HTTP/1.1 400 Bad Request
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-```
+```xml
 <updateApprovalAssigneesFailure>
   <reason>The reason was...</reason>
   <link rel="assignee" href="..." />
@@ -159,15 +176,16 @@ Content-Type: application/vnd.huddle.data+xml
 </updateApprovalAssigneesFailure>
 ```
 
-#### Request (with optional header) ####
-```
-POST files/documents/123/approvals/updateassignees HTTP/1.1
+#### Request With Optional Header
+
+```http
+POST /files/documents/123/approvals/updateassignees HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 X-Allow-Invalid-Reviewers: true
 ```
 
-```
+```xml
 <updateApprovalAssignees>
   <message>Can you all approve this please?</message>
   <assignee href="..." />
@@ -175,22 +193,25 @@ X-Allow-Invalid-Reviewers: true
 </updateApprovalAssignees>
 ```
 
-## Creating or updating a document approval ##
+---
 
-The DocumentApprovals resource will advertise a link with @rel value of _approvalrequest_. This allows you create a new document approval, or if one already exists, to update its due date and assignees.
+## Creating or updating a document approval
 
-The request may optionally include an X-Allow-Invalid-Reviewers header, which should be true or false (these are case insensitive). It determines whether the request should fail (returning a 400 BAD REQUEST) if _any_ of the users cannot be added to the list of approvers for some reason, or just return a 200 OK to indicate that the update assignees request was sent to as many users as possible.
+The `DocumentApprovals` resource will advertise a link with a @rel value of `approvalrequest`. This allows you to create a new document approval, or, if one already exists, update its due date and assignees.
 
-### Example ###
+The request may optionally include an `X-Allow-Invalid-Reviewers` header, which should be `true` or `false` (case-insensitive). It determines whether the request should fail with a `400 Bad Request` if any of the users cannot be added to the list of approvers, or return a `200 OK` to indicate that the request was sent to as many users as possible.
 
-#### Request ####
-```
-POST files/documents/123/approvals/request HTTP/1.1
+### Example
+
+#### Request
+
+```http
+POST /files/documents/123/approvals/request HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-```
+```xml
 <approvalRequest>
   <message>Can you all approve this please?</message>
   <assignee href="..." />
@@ -199,18 +220,19 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 </approvalRequest>
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-```
+```xml
 <documentApprovals xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="files/documents/123/approvals" />
-  <link rel="updateassigness" href="files/documents/123/approvals/updateassignees" />
-  <link rel="approvalrequest" href="files/documents/123/approvals/request" />
-  <link rel="parent" href="files/documents/123" />
+  <link rel="self" href="/files/documents/123/approvals" />
+  <link rel="updateassignees" href="/files/documents/123/approvals/updateassignees" />
+  <link rel="approvalrequest" href="/files/documents/123/approvals/request" />
+  <link rel="parent" href="/files/documents/123" />
 
   <status>Open</status>
   <dueDate>2012-10-10T09:02:17Z</dueDate>
@@ -246,48 +268,51 @@ Content-Type: application/vnd.huddle.data+xml
       <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
-
 </documentApprovals>
 ```
 
-## Updating approval assignment status ##
+---
 
-If the authenticated user has a document approval assignment, a link will be displayed on the relevant assignment with rel _edit_. POST to this URI to change the status of the assignment (A GET request for this _edit_ resource is not currently implemented).
+## Updating approval assignment status
 
-### Example ###
+If the authenticated user has a document approval assignment, a link with rel `edit` will be displayed on the relevant assignment. Send a `POST` request to this URI to change the status of the assignment. A `GET` request for this `edit` resource is not currently implemented.
 
-#### Request ####
-```
-POST /documents/123/approvals/assignment HTTP/1.1
+### Example
+
+#### Request
+
+```http
+POST /files/documents/123/approvals/assignment HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-```
+```xml
 <assignment>
-  <status>Complete</status>
+  <status>Rejected</status>
 </assignment>
 ```
 
 | **Name** | **Description** |
 |:---------|:----------------|
-| status   | The desired state of the assignment. Can either be Complete or Rejected |
+| `status` | The desired state of the assignment. Supported values are `Complete` and `Rejected`. |
 
-#### Response ####
-If successful the request will return a 200 OK with the updated DocumentApprovals resource.
+#### Response
 
-```
+If successful, the request will return a `200 OK` with the updated `DocumentApprovals` resource.
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
-Content-Location : http://api.huddle.net/....
+Content-Location: /files/documents/123/approvals
 ```
 
-```
+```xml
 <documentApprovals xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/approvals" />
-  <link rel="parent" href="documents/123" />
-  <link rel="updateassigness" href="documents/123/approvals/updateassignees" />
-  <link rel="approvalrequest" href="documents/123/approvals/request" />
+  <link rel="self" href="/files/documents/123/approvals" />
+  <link rel="parent" href="/files/documents/123" />
+  <link rel="updateassignees" href="/files/documents/123/approvals/updateassignees" />
+  <link rel="approvalrequest" href="/files/documents/123/approvals/request" />
 
   <status>Open</status>
   <dueDate>2007-10-10T09:02:17Z</dueDate>
@@ -318,30 +343,28 @@ Content-Location : http://api.huddle.net/....
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
       </actor>
-      <status>Open</status>
+      <status>Rejected</status>
       <created>2007-10-10T09:02:17Z</created>
+      <completed>2007-10-10T09:05:17Z</completed>
     </assignment>
   </assignments>
-
 </documentApprovals>
 ```
-
 
 ---
 
+## Syntax
 
-# Syntax #
+### Example
 
-## Example ##
+#### Approvals with due date
 
-### Approvals with due date ###
-
-```
+```xml
 <documentApprovals xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/approvals" />
-  <link rel="parent" href="documents/123" />
-  <link rel="updateassigness" href="documents/123/approvals/updateassignees" />
-  <link rel="approvalrequest" href="documents/123/approvals/request" />
+  <link rel="self" href="/files/documents/123/approvals" />
+  <link rel="parent" href="/files/documents/123" />
+  <link rel="updateassignees" href="/files/documents/123/approvals/updateassignees" />
+  <link rel="approvalrequest" href="/files/documents/123/approvals/request" />
 
   <status>Open</status>
   <dueDate>2007-10-10T09:02:17Z</dueDate>
@@ -376,18 +399,17 @@ Content-Location : http://api.huddle.net/....
       <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
-
 </documentApprovals>
 ```
 
-### Approvals with no due date ###
+#### Approvals with no due date
 
-```
+```xml
 <documentApprovals xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/approvals" />
-  <link rel="parent" href="documents/123" />
-  <link rel="updateassigness" href="documents/123/approvals/updateassignees" />
-  <link rel="approvalrequest" href="documents/123/approvals/request" />
+  <link rel="self" href="/files/documents/123/approvals" />
+  <link rel="parent" href="/files/documents/123" />
+  <link rel="updateassignees" href="/files/documents/123/approvals/updateassignees" />
+  <link rel="approvalrequest" href="/files/documents/123/approvals/request" />
 
   <status>Open</status>
 
@@ -413,7 +435,7 @@ Content-Location : http://api.huddle.net/....
     <assignment>
       <link rel="self" href="..." />
       <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="assignee">
-        <link rel="self" href="..." type="text/html" />
+        <link rel="self" href="..." />
         <link rel="avatar" href="..." type="image/jpg" />
         <link rel="alternate" href="..." type="text/html" />
       </actor>
@@ -421,18 +443,17 @@ Content-Location : http://api.huddle.net/....
       <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
-
 </documentApprovals>
 ```
 
-### Approvals with open assignment for the authenticated user ###
+#### Approvals with open assignment for the authenticated user
 
-```
+```xml
 <documentApprovals xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/approvals" />
-  <link rel="parent" href="documents/123" />
-  <link rel="updateassigness" href="documents/123/approvals/updateassignees" />
-  <link rel="approvalrequest" href="documents/123/approvals/request" />
+  <link rel="self" href="/files/documents/123/approvals" />
+  <link rel="parent" href="/files/documents/123" />
+  <link rel="updateassignees" href="/files/documents/123/approvals/updateassignees" />
+  <link rel="approvalrequest" href="/files/documents/123/approvals/request" />
 
   <status>Open</status>
   <dueDate>2007-10-10T09:02:17Z</dueDate>
@@ -468,49 +489,52 @@ Content-Location : http://api.huddle.net/....
       <created>2007-10-10T09:02:17Z</created>
     </assignment>
   </assignments>
-
 </documentApprovals>
 ```
 
-## Properties ##
+### Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
-| status (for the documentApproval element) | Present if the document has approval assignments. Value of 'Open' if there are still outstanding assignments, or 'Complete' if all approvals are complete |
-| dueDate  | Present if the document has approval assignments that require a completion date.  |
-| actor  | The actor will be of rel "requester".  This field will not be present if the approval was created before 2015-Sept.  |
-| assignment| An assignment represents a document approval request for one assignee. |
-| status (for the assignment element) | Value of 'Open' if assignee has yet to approve the [Document](Document) resource, or 'Complete' if assignee has approved the document |
-| completed | Present if the assigment status is in 'Complete' state. The date at which the assignee approved the document |
+| `status` (for the `documentApprovals` element) | Present if the document has approval assignments. The value is `Open` if there are still outstanding assignments, or `Complete` if all assignments are completed. |
+| `dueDate` | Present if the document approval has a completion date. |
+| `actor` | The requester for the approval. This actor has `rel="requester"`. |
+| `assignments` | The container for the document's approval assignments. |
+| `assignment` | An assignment represents a document approval request for one assignee. |
+| `status` (for the `assignment` element) | The assignment state. Values shown by this legacy contract are `Open`, `Complete`, and `Rejected`. |
+| `created` | The date and time at which the assignment was created. |
+| `completed` | Present if the assignment status is `Complete` or `Rejected`. It is the date and time at which the assignment was completed. |
 
-## Link relations ##
+### Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| self     | The current URI of this DocumentApprovals resource. | GET         |
-| parent   | Retrieves the [document](Document) that this resource belongs to. | GET         |
-| updateassignees | Used to replace the assignee list for the approval of the document. | POST        |
-| edit (for the assignment element) | If the authenticated user has an approval assignment, this link can be used to edit the status of that assignment. This link will be present on the relevant assignment. | POST        |
+| `self` | The current URI of this `DocumentApprovals` resource. | `GET` |
+| `parent` | Retrieves the [document](Document) that this resource belongs to. | `GET` |
+| `updateassignees` | Replaces the assignee list for the approval on the document. | `POST` |
+| `approvalrequest` | Creates a new approval request or updates the existing approval's due date and assignees. | `POST` |
+| `edit` (for the `assignment` element) | If the authenticated user has an open approval assignment, this link can be used to update the status of that assignment. This link is present on the relevant assignment only while it is editable. | `POST` |
 
-## Schema ##
+### Schema
+
+The schema below is illustrative and partial. It is intended to describe the legacy `DocumentApprovals` shape used in the examples on this page, not to exhaustively define every optional child element or link variant.
 
 ```
-
 start = documentApprovals
 
-documentApprovals= element h:documentApprovals{
+documentApprovals = element h:documentApprovals {
   link+,
-  element h:status? {"Complete"|"Open"},
-  actor,
-  element h:dueDate? {xsd:dateTime},
-  element h:assignments{assignment*}
+  element h:status {"Complete"|"Open"}?,
+  element h:dueDate {xsd:dateTime}?,
+  actor?,
+  element h:assignments { assignment* }
 }
 
-assignment= element h:assignment{
+assignment = element h:assignment {
   link+,
-  actor,
-  element h:status {"Complete"|"Open"},
+  actor?,
+  element h:status {"Open"|"Complete"|"Rejected"},
   element h:created {xsd:dateTime},
-  element h:completed? {xsd:dateTime}
+  element h:completed {xsd:dateTime}?
 }
 ```

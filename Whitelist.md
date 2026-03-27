@@ -5,22 +5,27 @@ A Whitelist represents the allowed emails and email domains that members of a Co
 # Operations
 
 ## Retrieving the Whitelist
+
 If a Whitelist has not been created for a Company then a default Whitelist, which is disabled and has no workspaces or entries, will be returned.
 
 ### XML Example
+
 #### Request
-```
+
+```http
 GET /people/companies/123/whitelist
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <whitelist>
   <links>
     <link href="..." rel="self"/>
@@ -46,19 +51,23 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 ### JSON Example
+
 #### Request
-```
+
+```http
 GET /people/companies/123/whitelist
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+
+```json
 {
   "links": [{
     "rel": "self",
@@ -90,6 +99,7 @@ Content-Type: application/vnd.huddle.data+json
 ```
 
 ### Link relations
+
 |Name|Description|Methods|
 |:---|:-------|:------|
 |self|The current URI of this company whitelist|GET|
@@ -97,6 +107,7 @@ Content-Type: application/vnd.huddle.data+json
 |edit|The URI to update the whitelist|PUT|
 
 ### Other Responses
+
 |Case|Response|
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|

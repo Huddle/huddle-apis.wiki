@@ -1,17 +1,16 @@
 # Summary
 
-The BulkProcess  resource enables operations to be performed against multiple resources in one request.
+The BulkProcess resource enables operations to be performed against multiple resources in one request.
 
-# Status
-| **Operation**         |
-|:----------------------|
-|Bulk Delete            |
-|Bulk Move              |
-|Bulk Download          |
-|Bulk Publish           |
-|Bulk Version Download  |
+## Operations
 
-# Operations
+| **Operation** |
+|:--------------|
+| [Bulk Delete](BulkProcess#bulk-delete) |
+| [Bulk Move](BulkProcess#bulk-move) |
+| [Bulk Download](BulkProcess#bulk-download) |
+| [Bulk Publish](BulkProcess#bulk-publish) |
+| [Bulk Download Versions](BulkProcess#bulk-download-versions) |
 
 ## Bulk Delete
 
@@ -30,11 +29,13 @@ Subsequently querying that endpoint will return summary information about the do
 Bulk delete documents 12345, 54321 and folder 67890.
 
 #### Request
-```
-POST .../files/bulkprocess/delete HTTP/1.1
+
+```http
+POST .../files/bulkprocess/delete/ HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <bulkDelete>
   <filesCollection>
     <documents>
@@ -49,9 +50,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
+
 If successful, this method will return a 202 Accepted status code and a URI in the header that can be used in subsequent polling GET requests to check the status of the operation.
 
-```
+```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
 Link: <.../files/bulkprocess/delete/7654abcd-ffgg-1234-xy89>;rel="progress"
@@ -66,7 +68,8 @@ The GET call will return a 503 Service Unavailable response with Retry-After if 
 The GET call will return a 404 response if there was a problem finding the progress for the bulk delete operation specified by the URI.
 
 #### Request
-```
+
+```http
 GET .../files/bulkprocess/delete/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -74,11 +77,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response (in progress)
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <bulkDeleteProgress status="InProgress">
   <link rel="self" href=".../files/bulkprocess/delete/7654abcd-ffgg-1234-xy89" />
   <documents>
@@ -106,11 +110,12 @@ Content-Type: application/vnd.huddle.data+xml
 
 #### Response (process complete)
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <bulkDeleteProgress status="Complete">
   <link rel="self" href=".../files/bulkprocess/delete/7654abcd-ffgg-1234-xy89" />
   <documents>
@@ -163,11 +168,13 @@ Subsequently querying that endpoint will return summary information about the do
 Bulk move documents 12345, 54321 and folder 67890 to folder 82453.
 
 #### Request
-```
-POST .../files/bulkprocess/move HTTP/1.1
+
+```http
+POST .../files/bulkprocess/move/ HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <bulkMove>
   <filesCollection>
     <documents>
@@ -185,22 +192,23 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
+
 If successful, this method will return a 202 Accepted status code and a URI in the header that can be used in subsequent polling GET requests to check the status of the operation.
 
-```
+```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
 Link: <.../files/bulkprocess/move/7654abcd-ffgg-1234-xy89>;rel="progress"
 ```
 
-If the request to move is unsuccessful, a 403 response will be returned and the body of the message will explain why.
+If the request to move is unsuccessful, a **403 Forbidden** response is returned with a body describing validation failures. The **`Link: rel="progress"`** header is **not** sent on 403 (only on **202 Accepted**).
 
-```
+```http
 HTTP/1.1 403 Forbidden
 Content-Type: application/vnd.huddle.data+xml
-Link: <.../files/bulkprocess/move/7654abcd-ffgg-1234-xy89>;rel="progress"
 ```
-```
+
+```xml
 <bulkMove>
   <DocumentErrors>
     <DocumentError>
@@ -230,9 +238,8 @@ Link: <.../files/bulkprocess/move/7654abcd-ffgg-1234-xy89>;rel="progress"
       <Link rel="self" href="https://my.huddle.ng2/apigateway/files/folders/67890" />
     </FolderError>
   </FolderErrors>
-<bulkMove>
+</bulkMove>
 ```
-
 
 ### Getting the progress of a bulk move operation
 
@@ -243,7 +250,8 @@ The GET call will return a 503 Service Unavailable response with Retry-After if 
 The GET call will return a 404 response if there was a problem finding the progress for the bulk move operation specified by the URI.
 
 #### Request
-```
+
+```http
 GET .../files/bulkprocess/move/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -251,11 +259,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response (in progress)
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <bulkMoveProgress status="InProgress">
   <link rel="self" href=".../files/bulkprocess/move/7654abcd-ffgg-1234-xy89" />
   <documents>
@@ -284,11 +293,12 @@ Content-Type: application/vnd.huddle.data+xml
 
 #### Response (process complete)
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <bulkMoveProgress status="Complete">
   <link rel="self" href=".../files/bulkprocess/move/7654abcd-ffgg-1234-xy89" />
   <documents>
@@ -323,7 +333,6 @@ Content-Type: application/vnd.huddle.data+xml
 | status flag (on bulkMoveProgress)| The status flag for all the items in the bulk move operation. Will be Complete if all the items have been processed, InProgress otherwise. |
 | invalidItems | Items that were passed in the initial POST request that are deemed invalid identifiers and cannot be matched to a folder or document resource. These items have not been processed |
 
-
 ## Bulk Download
 
 This resource supports downloading multiple [documents](Document) from a single source [folder](Folder) as a ZIP file. You can either download certain documents from the folder, or the whole folder.
@@ -348,11 +357,12 @@ Issue a POST request to the bulk download endpoint that was returned from the [G
 
 Generate a zip file containing every document at the top-level of folder 6738.
 
-```
-POST .../files/bulkprocess/download HTTP/1.1
+```http
+POST .../files/bulkprocess/download/ HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <bulkDownload>
   <sourceFolder>
     <link rel="self" href=".../files/folders/6738" />
@@ -364,11 +374,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 Generate a zip file containing only documents 3512 and 4955, from folder 6738.
 
-```
-POST .../files/bulkprocess/download HTTP/1.1
+```http
+POST .../files/bulkprocess/download/ HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <bulkDownload>
   <sourceFolder>
     <link rel="self" href=".../files/folders/6738" />
@@ -381,9 +392,10 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
+
 If successful, this method will return a 202 Accepted status code, and a URI in the header that can be used in subsequent polling GET requests to check the status of the operation.
 
-```
+```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
 Link: <.../files/bulkprocess/download/7654abcd-ffgg-1234-xy89>;rel="progress"
@@ -398,7 +410,8 @@ The GET call will return a 503 Service Unavailable response with Retry-After if 
 The GET call will return a 404 response if there was a problem finding the progress for the zipping operation specified by the URI.
 
 #### Request
-```
+
+```http
 GET .../files/bulkprocess/download/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -406,11 +419,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response (in progress)
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <bulkDownloadProgress status="InProgress">
   <link rel="self" href=".../files/bulkprocess/download/7654abcd-ffgg-1234-xy89" />
   <documents>
@@ -431,11 +445,12 @@ Content-Type: application/vnd.huddle.data+xml
 
 #### Response (process complete)
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <bulkDownloadProgress status="Complete">
   <link rel="self" href=".../files/bulkprocess/download/7654abcd-ffgg-1234-xy89" />
   <link rel="content" href=".../files/bulkprocess/download/7654abcd-ffgg-1234-xy89/content" />
@@ -466,6 +481,7 @@ Content-Type: application/vnd.huddle.data+xml
 | invalidItems | Items that were passed in the initial POST request that are deemed invalid identifiers and cannot be matched to a folder or document resource. These items will not be processed. |
 
 ### Getting the zipped content of a bulk download operation
+
 Once the requested files have been zipped, the progress endpoint will return a 'content' link (see above). In order to retrieve your zip file, issue a GET request to this endpoint. Accept headers other than 'application/zip' are not supported at the content endpoint.
 
 ## Bulk Publish
@@ -482,11 +498,12 @@ Bulk publish folder 67890.
 
 #### Request
 
-```
+```http
 POST .../files/bulkprocess/publish HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <publish>
   <filesCollection>
     <folders recurse="true">
@@ -498,99 +515,104 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-If successful, this method will return a 202 Accepted status code.
+If successful, this method will return a 202 Accepted status code. (Unlike other bulk operations, the handler does **not** add a `Link` progress header.)
 
-```
+```http
 HTTP/1.1 202 Accepted
 ```
-
 
 ## Bulk Download Versions
 
-This resource supports downloading multiple [versions](DocumentVersion) from a single [document](Document)  as a ZIP file. This API is intended as a convenient way to download multiple versions.
+This resource supports downloading multiple [versions](DocumentVersion) from a single [document](Document) as a ZIP file.
 
-To download versions in bulk, issue a POST request to the URI of the download-all link returned in a [GET Versions](VersionHistory) request.
+The route is registered at **`/files/documents/{documentId}/versions/download/`** on the Files service (full URL typically **`.../files/documents/{documentId}/versions/download/`**). Use the link returned from [GET Versions](VersionHistory) when present.
 
-Zipping a large quantity of data to be downloaded can take some time, and because of this it is treated as an asynchronous process. A successful POST to the download-all endpoint will initiate the asynchronous process and return a 202 Accepted response containing a URI for the progress of the zipping operation.
+POST starts an async job. Progress is keyed by the document’s **latest completed version id** (not an arbitrary id): **`.../files/documents/{documentId}/versions/download/{versionId}`**.
 
-Clients can issue GET requests to the progress resource that was returned with the 202. The response will contain information about the progress of the zipping operation. Once the process is completed, the progress end-point will respond with a link to download the completed ZIP file.
+Zipping can take time; poll the progress URI until complete, then follow the **`content`** link for the ZIP.
 
-#### Initiating a download all operation ###
-
-Issue a POST request to the download all endpoint that was returned from the [GET versions](VersionHistory) request.
+#### Initiating a download-all operation
 
 #### Request
 
-Generate a zip file containing every version of document 6738.
-```
-POST /documents/6738/versions/download HTTP/1.1
-Accept: application/zip
+Generate a zip containing versions for document 6738 (no body; document must have a latest completed version or the API returns **404**).
+
+```http
+POST .../files/documents/6738/versions/download/ HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
+
 #### Response
 
-If successful, this method will return a 202 Accepted status code, and a URI in the header that can be used in subsequent polling GET requests to check the status of the operation.
-```
+**202 Accepted**. The API sets a **`Location`** header whose value is the progress URI in **Web Link** form (implementation uses the same angled-bracket + `rel="progress"` pattern as the `Link` header on other bulk operations), for example:
+
+```http
 HTTP/1.1 202 Accepted
-
-Location: <.../documents/6738/versions/download/1234>
+Location: <.../files/documents/6738/versions/download/1234>;rel="progress"
 ```
 
-### Getting the progress of a download all operation
+Here **`1234`** is the **latest completed document version id** used as the progress key.
 
-Clients can issue GET requests to the URI in the 202 response to query the progress of the zipping operation. A status flag will indicate if the processing of the download all request is complete.
+### Getting the progress of a download-all operation
 
-The GET call will return a 404 response if there was a problem finding the progress for the zipping operation specified by the URI.
+The GET call returns **404** if progress cannot be found.
 
 #### Request
-```
-GET .../documents/6738/versions/download/1234
 
-Accept: application/json
-
+```http
+GET .../files/documents/6738/versions/download/1234 HTTP/1.1
+Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
+
 #### Response (in progress)
-```
+
+JSON property names follow the view model (**`Progress`**, **`Links`**, **`Rel`**, **`Href`**).
+
+```http
 HTTP/1.1 200 OK
-
-Content-Type: application/json
+Content-Type: application/vnd.huddle.data+json
 
 {
-"Progress" : "InProgress"
+  "Progress": "InProgress",
+  "Links": [
+    { "Rel": "self", "Href": ".../files/documents/6738/versions/download/1234" }
+  ]
 }
 ```
+
 #### Response (process complete)
-```
-Content-Type: application/json
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
 
 {
-
-Progress : Complete,
-
-Links : [ {
-
-  "rel" : "content",
-
-  "href": "/documents/6738/versions/download/1234/content"
-
-  }]
+  "Progress": "Complete",
+  "Links": [
+    { "Rel": "self", "Href": ".../files/documents/6738/versions/download/1234" },
+    { "Rel": "content", "Href": ".../files/documents/6738/versions/download/1234/content" }
+  ]
 }
 ```
-### Getting the zipped content of a download all operation
 
-Once the requested files have been zipped, the progress endpoint will return a 'content' link (see above). In order to retrieve your zip file, issue a GET request to this endpoint. Accept headers other than 'application/zip' are not supported at the content endpoint.
+`Progress` may also be **`Error`** or **`Deleted`** depending on cache state.
+
+### Getting the zipped content of a download-all operation
+
+Once complete, use the **`content`** link from the progress payload. **`Accept: application/zip`** is required.
 
 #### Request
-```
-GET .../documents/6738/versions/download/1234/content
 
+```http
+GET .../files/documents/6738/versions/download/1234/content HTTP/1.1
 Accept: application/zip
-
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
+
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 
 Content-Type: application/zip

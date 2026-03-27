@@ -1,4 +1,5 @@
 # Note
+
 The APIs for Account Settings haven't been released to live environment and not ready to be used.
 
 # Summary
@@ -7,7 +8,7 @@ The Membership Account Settings API is a representation of a given Account Setti
 
 - The Account Settings API can be called by Account Manager only. Unauthorised users to call this endpoint are Admin, Company Manager, Workspace Manager, Workspace Member and Non-Workspace Member. Refer [here](https://ideagenplc-my.sharepoint.com/:x:/p/prescilla_pengiran/EWrQR82EkxtNj6HyqgZDi4IB0MxbVwwOftxc8aJs0FCC5Q?e=CmRXS5) for permission matrix.
 
-# Table of contents
+## Operation
 
 | **Operation**                                                           |
 | :---------------------------------------------------------------------- |
@@ -22,8 +23,6 @@ The Membership Account Settings API is a representation of a given Account Setti
 | [Delete Workspace in Account Settings](Account-Settings#account-settings---delete-workspace)       |
 | [Add Account Managers as Workspace Managers in Account Settings](Account-Settings#account-settings---add-account-managers-as-workspace-managers)      |
 | [Modify the branding logo](Account-Settings#account-settings-customization---modify-the-branding-logo)                     |
-
-# Operations
 
 ## Retrieve an Account Settings - Overview
 
@@ -149,7 +148,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Update Account Settings - Overview
 
-To update account settings first [retrieve editable account settings overview](Account-Settings#Retrieve-Editable-Account-Settings---overview) to show which account settings overview can be updated. Then, to update them, make a call to the update account settings endpoint. 
+To update account settings first [retrieve editable account settings overview](Account-Settings#Retrieve-Editable-Account-Settings---overview) to show which account settings overview can be updated. Then, to update them, make a call to the update account settings endpoint.
 
 ### Example
 
@@ -185,6 +184,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 Content-Location: /accounts/123/settings
 ```
+
 ```json
 {
     "status": "0",
@@ -264,10 +264,10 @@ Content-Type: application/vnd.huddle.data+json
       "workspaceManagersCount": 1,
       "links" : [
                       { "rel": "update-status","href": "..." },
-		      { "rel": "finalise","href": "..." },
-		      { "rel": "edit","href": "..." },
-		      { "rel": "delete","href": "..." },
-		      { "rel": "add-managers","href": "..." }
+        { "rel": "finalise","href": "..." },
+        { "rel": "edit","href": "..." },
+        { "rel": "delete","href": "..." },
+        { "rel": "add-managers","href": "..." }
                 ]
       },{
       "title" : "Workspace 2",
@@ -277,10 +277,10 @@ Content-Type: application/vnd.huddle.data+json
       "workspaceManagersCount": 1,
       "links" : [
                       { "rel": "update-status","href": "..." },
-		      { "rel": "finalise","href": "..." },
-		      { "rel": "edit","href": "..." },
-		      { "rel": "delete","href": "..." },
-		      { "rel": "add-managers","href": "..." }
+        { "rel": "finalise","href": "..." },
+        { "rel": "edit","href": "..." },
+        { "rel": "delete","href": "..." },
+        { "rel": "add-managers","href": "..." }
                 ]
     }],
     "totalUsersInWorkspaces": 4,
@@ -378,7 +378,7 @@ Content-Type: application/vnd.huddle.data+json
 
 ## Update Account Settings - Workspace Settings
 
-To update workspace settings first [retrieve editable workspace settings](Account-Settings#Retrieve-editable-account-settings---workspace) to show which workspace settings can be updated. Then, to update them, make a call to the update workspace settings endpoint. 
+To update workspace settings first [retrieve editable workspace settings](Account-Settings#Retrieve-editable-account-settings---workspace) to show which workspace settings can be updated. Then, to update them, make a call to the update workspace settings endpoint.
 
 ### Example
 
@@ -416,6 +416,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 Content-Location: /accounts/123/settings/workspaces
 ```
+
 ```json
 {
     "links" : [{
@@ -430,10 +431,10 @@ Content-Location: /accounts/123/settings/workspaces
       "workspaceManagersCount": 1,
       "links" : [
                       { "rel": "update-status","href": "..." },
-		      { "rel": "finalise","href": "..." },
-		      { "rel": "edit","href": "..." },
-		      { "rel": "delete","href": "..." },
-		      { "rel": "add-managers","href": "..." }
+        { "rel": "finalise","href": "..." },
+        { "rel": "edit","href": "..." },
+        { "rel": "delete","href": "..." },
+        { "rel": "add-managers","href": "..." }
                 ]
       },{
       "title" : "Workspace 2",
@@ -443,10 +444,10 @@ Content-Location: /accounts/123/settings/workspaces
       "workspaceManagersCount": 1,
       "links" : [
                       { "rel": "update-status","href": "..." },
-		      { "rel": "finalise","href": "..." },
-		      { "rel": "edit","href": "..." },
-		      { "rel": "delete","href": "..." },
-		      { "rel": "add-managers","href": "..." }
+        { "rel": "finalise","href": "..." },
+        { "rel": "edit","href": "..." },
+        { "rel": "delete","href": "..." },
+        { "rel": "add-managers","href": "..." }
                 ]
     }],
     "totalUsersInWorkspaces": 4,
@@ -484,7 +485,7 @@ Content-Location: /accounts/123/settings/workspaces
 | Workspace does not exist          | 404 Not Found    |
 | Workspace does not belongs to the Account          | 404 Not Found    |
 
-## Update Account Settings - Workspace Status 
+## Update Account Settings - Workspace Status
 
 To update workspace status to Locked or Active status from Account Settings within Huddle.
 
@@ -520,27 +521,28 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 Content-Location: /accounts/123/settings/workspaces/456/status
 ```
+
 ```json
 {
-	"links": [ { "rel": "self", "href": "..." } ],
-	"workspaces": [
-		{
-			"title": "workspaceA",
-			"createdDate": "2022-08-26T09:53:24.19",
-			"status": 1,
-			"workspaceUsersCount": 1,
-			"workspaceManagersCount": 1,
-			"links": [
-				{ "rel": "update-status","href": "..." },
-				{ "rel": "finalise","href": "..." },
-				{ "rel": "edit","href": "..." },
-				{ "rel": "delete","href": "..." },
-				{ "rel": "add-managers","href": "..." }
-			]
-		}
-	],
-	"totalUsersInWorkspaces": 1,
-	"totalActiveAndLockedWorkspaces": 1
+ "links": [ { "rel": "self", "href": "..." } ],
+ "workspaces": [
+  {
+   "title": "workspaceA",
+   "createdDate": "2022-08-26T09:53:24.19",
+   "status": 1,
+   "workspaceUsersCount": 1,
+   "workspaceManagersCount": 1,
+   "links": [
+    { "rel": "update-status","href": "..." },
+    { "rel": "finalise","href": "..." },
+    { "rel": "edit","href": "..." },
+    { "rel": "delete","href": "..." },
+    { "rel": "add-managers","href": "..." }
+   ]
+  }
+ ],
+ "totalUsersInWorkspaces": 1,
+ "totalActiveAndLockedWorkspaces": 1
 }
 ```
 
@@ -573,7 +575,6 @@ Content-Location: /accounts/123/settings/workspaces/456/status
 | Account does not exist          | 404 Not Found    |
 | Workspace does not exist        | 404 Not Found    |
 
-
 ## Account Settings - Finalise Workspace  
 
 To finalise workspace ( update the workspace status to Archived ) from Account Settings within Huddle.
@@ -601,27 +602,28 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 Content-Location: /accounts/123/settings/workspaces/456/finalise
 ```
+
 ```json
 {
-	"links": [ { "rel": "self", "href": "..." } ],
-	"workspaces": [
-		{
-			"title": "workspaceA",
-			"createdDate": "2022-08-26T09:53:24.19",
-			"status": 1,
-			"workspaceUsersCount": 1,
-			"workspaceManagersCount": 1,
-			"links": [
-				{ "rel": "update-status","href": "..." },
-				{ "rel": "finalise","href": "..." },
-				{ "rel": "edit","href": "..." },
-				{ "rel": "delete","href": "..." },
-				{ "rel": "add-managers","href": "..." }
-			]
-		}
-	],
-	"totalUsersInWorkspaces": 1,
-	"totalActiveAndLockedWorkspaces": 1
+ "links": [ { "rel": "self", "href": "..." } ],
+ "workspaces": [
+  {
+   "title": "workspaceA",
+   "createdDate": "2022-08-26T09:53:24.19",
+   "status": 1,
+   "workspaceUsersCount": 1,
+   "workspaceManagersCount": 1,
+   "links": [
+    { "rel": "update-status","href": "..." },
+    { "rel": "finalise","href": "..." },
+    { "rel": "edit","href": "..." },
+    { "rel": "delete","href": "..." },
+    { "rel": "add-managers","href": "..." }
+   ]
+  }
+ ],
+ "totalUsersInWorkspaces": 1,
+ "totalActiveAndLockedWorkspaces": 1
 }
 ```
 
@@ -718,27 +720,28 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 Content-Location: /accounts/123/settings/workspaces/456/manager/add
 ```
+
 ```json
 {
-	"links": [ { "rel": "self", "href": "..." } ],
-	"workspaces": [
-		{
-			"title": "workspaceA",
-			"createdDate": "2022-08-26T09:53:24.19",
-			"status": 1,
-			"workspaceUsersCount": 1,
-			"workspaceManagersCount": 1,
-			"links": [
-				{ "rel": "update-status","href": "..." },
-				{ "rel": "finalise","href": "..." },
-				{ "rel": "edit","href": "..." },
-				{ "rel": "delete","href": "..." },
-				{ "rel": "add-managers","href": "..." }
-			]
-		}
-	],
-	"totalUsersInWorkspaces": 1,
-	"totalActiveAndLockedWorkspaces": 1
+ "links": [ { "rel": "self", "href": "..." } ],
+ "workspaces": [
+  {
+   "title": "workspaceA",
+   "createdDate": "2022-08-26T09:53:24.19",
+   "status": 1,
+   "workspaceUsersCount": 1,
+   "workspaceManagersCount": 1,
+   "links": [
+    { "rel": "update-status","href": "..." },
+    { "rel": "finalise","href": "..." },
+    { "rel": "edit","href": "..." },
+    { "rel": "delete","href": "..." },
+    { "rel": "add-managers","href": "..." }
+   ]
+  }
+ ],
+ "totalUsersInWorkspaces": 1,
+ "totalActiveAndLockedWorkspaces": 1
 }
 ```
 
@@ -799,6 +802,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 Content-Location: /accounts/123/settings/workspaces/456/managers/add
 ```
+
 ```json
 {
     "links": [

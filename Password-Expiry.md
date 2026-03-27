@@ -2,17 +2,15 @@
 
 **(NB: Not yet available)**
 
-# Summary
+## Summary
 
 Password Expiry API is for retrieving the status of password of current user. Including information such as expiry date, days to expire and whether user is within expiry reminder period.
 
-# Contents
+## Operations
 
 | **Operation**                                                         |
 |:----------------------------------------------------------------------|
 |[Retrieve the password expiry information](#retrieve-password-expiry-info)   |
-
-# Operations
 
 ## Retrieve password expiry info
 
@@ -37,7 +35,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
 
-```javascript
+```json
 {
     "lastUpdateDate": "2024-05-30T08:00:49.697",
     "expiryDate": "2024-06-29T08:00:49.697",

@@ -11,19 +11,24 @@ To assign Company Manager permissions to a [Member](Member), POST the [Member](M
 This end point will only add one Manager - to create multiple Managers, use multiple POST requests.
 
 ### XML Example
+
 #### Request
-```
+
+```http
 POST .../people/companies/123/managers HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <link rel="member" href=".../people/companies/123/members/654" />
 ```
 
 #### Response
+
 If successful the method returns a 201 Created response.
-```
+
+```http
 HTTP/1.1 201 Created
 ```
 
@@ -31,12 +36,13 @@ HTTP/1.1 201 Created
 
 #### Request
 
-```
+```http
 POST /people/companies/123/managers HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```json
 {
   "rel": "member",
   "href": "/people/companies/123/members/654"
@@ -45,7 +51,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
 Location: /people/companies/123/managers/432
@@ -68,10 +74,11 @@ To revoke Company Manager permissions from a [Member](Member), send a DELETE req
 
 If the authenticated user has permissions to remove a member as a company manager, both the [Member](Member) and [Members](Members) resources will advertise a link with a @rel value of _companyManager_. To remove as a company manager, send a DELETE request to the _companyManager_ URI.
 
-
 ### Example
+
 #### Request
-```
+
+```http
 DELETE /people/companies/123/managers/256 HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -80,7 +87,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 If the removal is successful, this method will return an empty response with an 204 No Content status code
 
-```
+```http
 HTTP/1.1 204 No Content
 ```
 
@@ -92,4 +99,3 @@ HTTP/1.1 204 No Content
 |403 Forbidden|Actor does not have company manager permissions|
 |404 Not Found|Company does not exist|
 |404 Not Found|Manager does not exist|
-

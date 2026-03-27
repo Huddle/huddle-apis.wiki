@@ -7,11 +7,13 @@ Documentation about how to use the calendar APIs can be found at the [CalendarAp
 # Operations
 
 ## Retrieving the summary calendar for a user
+
 All query string params must be lowercase.
 
 ### Example
 
 #### Request
+
 ```http
 GET /v2/calendar/workspaces/all HTTP/1.1
 Content-Type: application/xml
@@ -20,6 +22,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
@@ -33,8 +36,8 @@ Content-Type: application/xml
 </SummaryCalendar>
 ```
 
-
 ## Retrieving the summary calendar for a user (paged)
+
 The paged calendar endpoint is the preferred way of retrieving tasks. It returns the same data as the non-paged endpoint.
 In addition to URI parameters controlling paging and sort order, all filters from the non-paged endpoint are available.
 
@@ -49,12 +52,14 @@ If there is a previous page, the link collection will return a `prev` link.
 Use these links to navigate between pages.
 
 ### Link relations
+
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | next     | The URI of the next page, using sort order specified. | GET |
 | prev     | The URI of the previous page, using sort order specified. | GET |
 
 ### Supported Filters
+
 All filters are off by default.
 
 | **Parameter**     | **Example**  |**Additional notes** |
@@ -68,6 +73,7 @@ All filters are off by default.
 ### Example
 
 #### Request
+
 ```http
 GET /v2/calendar/workspaces/all/paged?pagesize=10&skipitems=100 HTTP/1.1
 Content-Type: application/xml
@@ -76,6 +82,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
@@ -94,12 +101,11 @@ Content-Type: application/xml
 </SummaryCalendar>
 ```
 
-
 # Syntax
 
 ## Example
 
-```
+```xml
 <SummaryCalendar Uri="..." AltUri="...">
   <Events>
     <Task ... />

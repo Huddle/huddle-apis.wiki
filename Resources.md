@@ -25,18 +25,19 @@ In this example, the user wishes to change the description of a folder. First th
 
 #### Request
 
-```
-GET /folder/123/edit HTTP/1.1
+```http
+GET /files/folder/123/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <folder title="my folder" description="ORIGINAL DESCRIPTION">
   <link rel="parent" href="..." />
 </folder>
@@ -46,20 +47,20 @@ The user must then PUT the whole resource back to the server, including their ch
 
 #### Request
 
-```
-PUT /folder/123/edit HTTP/1.1
+```http
+PUT /files/folder/123/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <folder title="my folder" description="NEW DESCRIPTION">
   <link rel="parent" href="..." />
 </folder>
 ```
 
-
 #### Response
 
-```
+```http
 HTTP/1.1 204 No Content
 Link: </folder/123>;rel="parent"
 ```

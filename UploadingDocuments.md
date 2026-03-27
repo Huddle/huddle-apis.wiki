@@ -7,21 +7,21 @@ Uploading documents via the Huddle API is a multi part process that follows thes
   1. Once all of the bytes have been sent (and received), the client should [poll for progress](#monitoring-upload-progress), waiting for an indicating that the upload is complete.
   1. If the upload failed, you should consider clean up actions.  For new documents, one recommendation is to [delete the document](Document#deleting-a-document) that was created and start the process again.
 
-
-# Upload binary content
+## Upload binary content
 
 Once you have created either a [new document](Folder#Create_a_file), or a new [document version](Document#create_a_new_version), you can upload binary content.
 
 If the document is locked by someone else, then this operation will fail with a 409 Conflict.
 
-## Finding the upload URI
+### Finding the upload URI
 
 The response to a successful create version, or create document request will contain a [Link](Link) with a @rel value of _upload_.
 
 Parse the body to find this link and extract the @href property. To upload data,
 construct a `multipart/form-data` request and POST it to the upload uri.
 
-## Resumable uploads
+### Resumable uploads
+
 In order to make uploads more resilient, binary content can be uploaded in arbitrary,
 sequential byte ranges in individual requests. That way if one request fails, only
 that range needs to be uploaded again, rather than failing the upload and having
@@ -37,7 +37,7 @@ Content-Range: bytes 50-100/500
 On successful processing of the chunk, the server will respond with 202 Accepted
 containing the uploaded range:
 
-```
+```http
 HTTP/1.1 202 Accepted
 Location: https://api.huddle.net/uploads/abc
 Content-Length: 0
@@ -65,8 +65,7 @@ The `multipart/form-data` [media type](MediaType) is covered by [rfc2388](http:/
 
 If you are working in a browser-environment, you may wish to create an HTML form to perform the upload. Most languages will have some library support for Multipart form data but this article assumes you are writing your own.
 
-
-## Constructing a request programmatically
+### Constructing a request programmatically
 
 A multipart request contains several "chunks" of data, separate by a boundary. To create a multipart request, first create a boundary-string that is unlikely to appear in the file content. This boundary string does not have to be unique, but it must not appear elsewhere in the request body.
 
@@ -74,7 +73,7 @@ A multipart request contains several "chunks" of data, separate by a boundary. T
 
 These examples are illustrative only, and do not represent best, or even sensible, practice.
 
-```
+```csharp
 string createBoundaryString() {
   return "my_upload_client_boundary" + Guid.NewGuid();
 }
@@ -83,19 +82,20 @@ string createBoundaryString() {
 Next, use this boundary string to set your content-type header
 
 #### Example
-```
+
+```csharp
 string MakeContentTypeHeader(string boundary) {
   return "Content-Type: multipart/form-data; boundary=" + boundary;
 }
 ```
 
 You can now use your boundary string to construct the request.
-A successful request must have the following form. Note the leading dashes on *both* the openning and closing boundaries, but the trailing dashes on the closing boundary *only*. We've found that constructing an HTML form is an excellent way of exploring the multipart request format when [debugging uploads](BasicConcepts#Debugging).
-
+A successful request must have the following form. Note the leading dashes on _both_ the openning and closing boundaries, but the trailing dashes on the closing boundary _only_. We've found that constructing an HTML form is an excellent way of exploring the multipart request format when [debugging uploads](BasicConcepts#Debugging).
 
 #### Example
-```
-POST /uploads/abc HTTP/1.1
+
+```http
+POST /files/uploads/abc HTTP/1.1
 Host: api.huddle.net
 Content-Type: multipart/form-data; boundary=[boundary-string]
 Content-Length: 288
@@ -109,12 +109,13 @@ Content-Type: application/msword
 --[boundary-string]--
 ```
 
-## Using HTML Forms
+### Using HTML Forms
+
 HTML forms natively use `multipart/form-data` when uploading files. This makes them ideal for integrating with the Huddle API.
 to upload via an HTML form, create an `<input type="file" />` element with the name _content_. Your form must have a @method of `POST` and an @enctype of `multipart/form-data`
 
+### File Names
 
-## File Names
 When you create a document, see [Create a document](Folder#creating-a-document), create a new version, see [document Creating a new version of a document](Document#Creating_a_new_version_of_a), or update a document's title, see [Updating document title and description](Document#Updating_document_title_and_description) - you provide us with a title that we will use as the base filename, in the Content-Disposition header when you download the document, see [Downloading Document Content](Document#Downloading_document_content).
 
 Note that this is assumed to be the base filename and does not include the extension part of the filename.
@@ -126,22 +127,25 @@ We read the mime type from the Content-Type that you provide in the Content-Type
 So for example if you create a document with
 
 #### Example
-```
-POST /folders/12345/documents HTTP/1.1
+
+```http
+POST /files/folders/12345/documents HTTP/1.1
 Host: api.huddle.net
 Authorization: OAuth2 fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
 X-Upload-Content-Type: application/msword
 X-Upload-Content-Length: 54126
 ```
-```
+
+```xml
 <document title="My File" description="Important Stuff" />
 ```
 
 and then upload the content with
 
 #### Example
-```
+
+```http
 POST /uploads/abc HTTP/1.1
 Host: api.huddle.net
 Content-Type: multipart/form-data; boundary=[boundary-string]
@@ -159,7 +163,8 @@ Content-Type: application/msword
 We will take "My File" from the title and ".doc" from the upload Content-Disposition filename and combine in the Content-Disposition when downloading
 
 #### Example
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/msword
 Content-Length: 198
@@ -173,23 +178,26 @@ Hello - this is the content of your file.
 A common mistake is to supply us the extension as well and the base filename in the Title when creating the document. So it is an likely to have unintended consequences if you create a document as follows:
 
 #### Example
-```
-POST /folders/12345/documents HTTP/1.1
+
+```http
+POST /files/folders/12345/documents HTTP/1.1
 Host: api.huddle.net
 Authorization: OAuth2 fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
 X-Upload-Content-Type: application/msword
 X-Upload-Content-Length: 54126
 ```
-```
+
+```xml
 <document title="My File.doc" description="Important Stuff" />
 ```
 
 and upload the content as follows
 
 #### Example
-```
-POST /uploads/abc HTTP/1.1
+
+```http
+POST /files/uploads/abc HTTP/1.1
 Host: api.huddle.net
 Content-Type: multipart/form-data; boundary=[boundary-string]
 Content-Range: bytes 0-54126/54126
@@ -205,7 +213,8 @@ Content-Type: application/msword
 then we will add the extension to the file, but as the base filename already has what appears to be an extension, it will appear 'doubled up' in the Content-Disposition filename
 
 #### Example
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/msword
 Content-Length: 198
@@ -227,18 +236,20 @@ When no information for the upload progress is available, the following message 
 ### Example
 
 #### Request
-```
-GET /uploads/123 HTTP/1.1
+
+```http
+GET /files/uploads/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-```
+```xml
 <documentUploadProgress xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="/documentuploads/123" />
   <link rel="documentContent" href="/documents/123/content" />
@@ -259,7 +270,8 @@ Content-Type: application/vnd.huddle.data+xml
 #### Examples
 
 ##### A document upload
-```
+
+```xml
 <documentUploadProgress xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="/documentuploads/123" />
   <link rel="documentContent" href="/documents/123/content" />
@@ -284,7 +296,7 @@ Content-Type: application/vnd.huddle.data+xml
 | bytesRemaining | Approximate number of bytes awaiting to be uploaded to Huddle |
 | estimatedSecondsRemaining | Estimate of the remaining time to finish the upload. |
 | percentageComplete | Estimate of what percentage of the document has been uploaded to Huddle. |
-| documentStatus | Complete = the document is not processing | Processing = the document is empty or an upload is in progress | Moving = the document is being moved in another location | Error = a processing error occurred |
+| documentStatus | Complete = the document is not processing; Processing = the document is empty or an upload is in progress; Moving = the document is being moved in another location; Error = a processing error occurred |
 | uploadStatus | Pending = the upload has been initiated but we have not received any bytes yet; Uploading = the upload is in progress, bytes have been recieved and the server is waiting for the next bytes; Processing = all bytes have been received and we are now processing the file; Complete = the upload and subsequent processing is complete; Cancelled = the upload has been cancelled; Error = a processing error occurred; Expired = The upload has not received any bytes within an expected period of time and has therefore presumed to be aborted.  Note, this value may not be included in the reponse until ready for GA. |
 
 ### Link relations
@@ -297,11 +309,10 @@ Content-Type: application/vnd.huddle.data+xml
 ### Schema
 
 ```
-
 start = documentUploadProgress
 
 documentUploadProgress = element documentUploadProgress {
-	  link+,
+   link+,
           element h:totalBytes  {xsd:unsignedLong},
           element h:bytesWritten  {xsd:unsignedLong},
           element h:bytesRemaining  {xsd:unsignedLong},
@@ -310,7 +321,6 @@ documentUploadProgress = element documentUploadProgress {
           element h:documentStatus {"Complete"|"Error"|"Moving"|"Processing"},
           element h:uploadStatus {"Pending"|"Uploading"|"Processing"|"Complete"|"Cancelled"|"Error"|"Expired"},
 }
-
 ```
 
 ## Deleting an upload
@@ -320,12 +330,14 @@ To cancel an upload, perform a HTTP DELETE on the link with @rel value of _uploa
 ### Example
 
 #### Request
-```
-DELETE /uploads/123 HTTP/1.1
+
+```http
+DELETE /files/uploads/123 HTTP/1.1
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```

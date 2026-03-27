@@ -2,9 +2,12 @@
 
 The Membership Account Settings API is a representation of a given Account Settings within Huddle.
 
-- The Account Settings API can be called by Account Manager only. Unauthorised users to call this endpoint are Admin, Company Manager, Workspace Manager, Workspace Member and Non-Workspace Member. 
+All paths below are under the **`/membership`** virtual path (reverse proxy / gateway mapping in deployment). The Membership service mounts these routes at `/accounts/...`; clients should use **`/membership/accounts/...`**.
 
-# Table of contents
+- The Account Settings API can be called by Account Manager only. Unauthorised users to call this endpoint are Admin, Company Manager, Workspace Manager, Workspace Member and Non-Workspace Member.
+- On-demand reports for an account are documented in [Create ODR Report](Create-ODR-Report) (listed in the wiki sidebar under **Membership → Accounts**).
+
+## Operations
 
 | **Operation**                                                           |
 | :---------------------------------------------------------------------- |
@@ -19,8 +22,6 @@ The Membership Account Settings API is a representation of a given Account Setti
 | [Delete Workspace in Account Settings](Account-Settings#account-settings---delete-workspace)       |
 | [Add Account Manager as Workspace Manager in Account Settings](Account-Settings#account-settings---add-account-manager-as-workspace-manager)      |
 
-# Operations
-
 ## Retrieve an Account Settings - Overview
 
 You can GET a given Account Settings overview of an Account by its ID.
@@ -32,7 +33,7 @@ The following example requests account settings overview of an Account with ID 1
 Request:
 
 ```http
-GET /accounts/123/settings HTTP/1.1
+GET /membership/accounts/123/settings HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -46,15 +47,15 @@ Content-Type: application/vnd.huddle.data+json
 
 ```json
 {
-    "status": "0",
+    "status": 0,
     "package": "Package_FreeTrial",
     "createdDate": "2022-07-28T07:39:40.177",
     "domain": "my.huddle.net",
-    "noOfActiveWorkspaces": "1",
-    "noOfUsersInWorkspaces": "1",
-    "anyOneCanCreateWorkspaces": "true",
-    "noOfUserLimit": "1000000",
-    "loginExpiryTimeInMinute": "0",
+    "noOfActiveWorkspaces": 1,
+    "noOfUsersInWorkspaces": 1,
+    "anyOneCanCreateWorkspaces": true,
+    "noOfUserLimit": 1000000,
+    "loginExpiryTimeInMinute": 0,
     "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
@@ -85,6 +86,8 @@ Content-Type: application/vnd.huddle.data+json
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 
+---
+
 ## Retrieve Editable Account Settings - Overview
 
 You can GET editable Account Settings overview of an Account by its ID.
@@ -96,7 +99,7 @@ The following example requests editable account settings overview of an Account 
 Request:
 
 ```http
-GET /accounts/123/settings/editable HTTP/1.1
+GET /membership/accounts/123/settings/editable HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -110,9 +113,9 @@ Content-Type: application/vnd.huddle.data+json
 
 ```json
 {
-    "anyOneCanCreateWorkspaces": "true",
-    "loginExpiryTimeInMinute": "0",
-    "logInExpiryTimeInEnabled": "false",
+    "anyOneCanCreateWorkspaces": true,
+    "loginExpiryTimeInMinute": 0,
+    "logInExpiryTimeEnabled": false,
     "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
@@ -143,9 +146,11 @@ Content-Type: application/vnd.huddle.data+json
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 
+---
+
 ## Update Account Settings - Overview
 
-To update account settings first [retrieve editable account settings overview](Account-Settings#Retrieve-Editable-Account-Settings---overview) to show which account settings overview can be updated. Then, to update them, make a call to the update account settings endpoint. 
+To update account settings first [retrieve editable account settings overview](Account-Settings#Retrieve-Editable-Account-Settings---overview) to show which account settings overview can be updated. Then, to update them, make a call to the update account settings endpoint.
 
 ### Example
 
@@ -161,14 +166,14 @@ The following example requests for update account settings overview of an Accoun
 Request:
 
 ```http
-PUT /accounts/123/settings/editable HTTP/1.1
+PUT /membership/accounts/123/settings/editable HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
 {
-    "anyOneCanCreateWorkspaces": "false"
-    "loginExpiryTimeInMinute": "10"
+    "anyOneCanCreateWorkspaces": false,
+    "loginExpiryTimeInMinute": 10
 }
 ```
 
@@ -179,19 +184,20 @@ If successful, this method will return with a 200 OK status code. The response b
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /accounts/123/settings
+Content-Location: /membership/accounts/123/settings
 ```
+
 ```json
 {
-    "status": "0",
+    "status": 0,
     "package": "Package_FreeTrial",
     "createdDate": "2022-07-28T07:39:40.177",
     "domain": "my.huddle.net",
-    "noOfActiveWorkspaces": "1",
-    "noOfUsersInWorkspaces": "1",
-    "anyOneCanCreateWorkspaces": "false",
-    "noOfUserLimit": "1000000",
-    "loginExpiryTimeInMinute": "10",
+    "noOfActiveWorkspaces": 1,
+    "noOfUsersInWorkspaces": 1,
+    "anyOneCanCreateWorkspaces": false,
+    "noOfUserLimit": 1000000,
+    "loginExpiryTimeInMinute": 10,
     "links": [
         { "rel": "self", "href": "..." },
         { "rel": "parent", "href": "..." },
@@ -223,6 +229,8 @@ Content-Location: /accounts/123/settings
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 
+---
+
 ## Retrieve an Account Settings - Workspaces
 
 You can GET a given Account Settings workspaces of an Account by its ID.
@@ -234,7 +242,7 @@ The following example requests account settings workspaces of an Account with ID
 Request:
 
 ```http
-GET /accounts/123/settings/workspaces HTTP/1.1
+GET /membership/accounts/123/settings/workspaces HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -260,10 +268,10 @@ Content-Type: application/vnd.huddle.data+json
       "workspaceManagersCount": 1,
       "links": [
                       { "rel": "update-status","href": "..." },
-		      { "rel": "finalise","href": "..." },
-		      { "rel": "edit","href": "..." },
-		      { "rel": "delete","href": "..." },
-		      { "rel": "add-managers","href": "..." }
+        { "rel": "finalise","href": "..." },
+        { "rel": "edit","href": "..." },
+        { "rel": "delete","href": "..." },
+        { "rel": "add-managers","href": "..." }
                ]
       },{
       "title": "Workspace 2",
@@ -273,16 +281,18 @@ Content-Type: application/vnd.huddle.data+json
       "workspaceManagersCount": 1,
       "links": [
                       { "rel": "update-status", "href": "..." },
-		      { "rel": "finalise", "href": "..." },
-		      { "rel": "edit", "href": "..." },
-		      { "rel": "delete","href": "..." },
-		      { "rel": "add-managers", "href": "..." }
+        { "rel": "finalise", "href": "..." },
+        { "rel": "edit", "href": "..." },
+        { "rel": "delete","href": "..." },
+        { "rel": "add-managers", "href": "..." }
                 ]
     }],
     "totalUsersInWorkspaces": 4,
     "totalActiveAndLockedWorkspaces": 2
 }
 ```
+
+Each entry in `workspaces` includes only the `links` that apply for that workspace and the authenticated account manager (for example `update-status` only if the status may be changed, `finalise` only when the workspace can be finalised, `add-managers` only when the actor may add themselves as a workspace manager, and `edit` / `delete` only when those actions are allowed).
 
 ### Response Properties
 
@@ -298,7 +308,7 @@ Content-Type: application/vnd.huddle.data+json
 | edit          | The URI to get the editable workspace settings of a workspace from account settings.    | GET         |
 | update-status           | The URI to update the workspace status from account settings.   | PUT         |
 | finalise           | The URI to finalise the workspace from account settings.  | PUT         |
-| add-managers          | The URI to add user as workspace manager from account settings.    | POST         |
+| add-managers          | The URI for the authenticated account manager to add themselves as a workspace manager.    | POST         |
 | delete         | The URI to delete the workspace from account settings.             | DELETE         |
 
 #### Other Responses
@@ -309,6 +319,8 @@ Content-Type: application/vnd.huddle.data+json
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
+
+---
 
 ## Retrieve Editable Account Settings - Workspace
 
@@ -321,7 +333,7 @@ The following example requests for editable workspace settings of a Workspace wi
 Request:
 
 ```http
-GET /accounts/123/settings/workspaces/124/editable HTTP/1.1
+GET /membership/accounts/123/settings/workspaces/124/editable HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -372,9 +384,11 @@ Content-Type: application/vnd.huddle.data+json
 | Workspace does not exist          | 404 Not Found    |
 | Workspace does not belongs to the Account          | 404 Not Found    |
 
+---
+
 ## Update Account Settings - Workspace Settings
 
-To update workspace settings first [retrieve editable workspace settings](Account-Settings#Retrieve-editable-account-settings---workspace) to show which workspace settings can be updated. Then, to update them, make a call to the update workspace settings endpoint. 
+To update workspace settings first [retrieve editable workspace settings](Account-Settings#Retrieve-editable-account-settings---workspace) to show which workspace settings can be updated. Then, to update them, make a call to the update workspace settings endpoint.
 
 ### Example
 
@@ -391,7 +405,7 @@ The following example requests to update workspace settings for workspace ID 124
 Request:
 
 ```http
-PUT /accounts/123/settings/workspaces/124/editable HTTP/1.1
+PUT /membership/accounts/123/settings/workspaces/124/editable HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -410,8 +424,8 @@ If successful, this method will return with a 200 OK status code. The response b
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /accounts/123/settings/workspaces
 ```
+
 ```json
 {
     "links": [{
@@ -426,10 +440,10 @@ Content-Location: /accounts/123/settings/workspaces
       "workspaceManagersCount": 1,
       "links": [
                       { "rel": "update-status", "href": "..." },
-		      { "rel": "finalise", "href": "..." },
-		      { "rel": "edit", "href": "..." },
-		      { "rel": "delete", "href": "..." },
-		      { "rel": "add-managers", "href": "..." }
+        { "rel": "finalise", "href": "..." },
+        { "rel": "edit", "href": "..." },
+        { "rel": "delete", "href": "..." },
+        { "rel": "add-managers", "href": "..." }
                 ]
       },{
       "title": "Workspace 2",
@@ -439,10 +453,10 @@ Content-Location: /accounts/123/settings/workspaces
       "workspaceManagersCount": 1,
       "links": [
                       { "rel": "update-status", "href": "..." },
-		      { "rel": "finalise", "href": "..." },
-		      { "rel": "edit", "href": "..." },
-		      { "rel": "delete", "href": "..." },
-		      { "rel": "add-managers", "href": "..." }
+        { "rel": "finalise", "href": "..." },
+        { "rel": "edit", "href": "..." },
+        { "rel": "delete", "href": "..." },
+        { "rel": "add-managers", "href": "..." }
                 ]
     }],
     "totalUsersInWorkspaces": 4,
@@ -464,7 +478,7 @@ Content-Location: /accounts/123/settings/workspaces
 | edit          | The URI to get the editable workspace settings of a workspace from account settings.    | GET         |
 | update-status           | The URI to update the workspace status from account settings.   | PUT         |
 | finalise           | The URI to finalise the workspace from account settings.  | PUT         |
-| add-managers          | The URI to add user as workspace manager from account settings.    | POST         |
+| add-managers          | The URI for the authenticated account manager to add themselves as a workspace manager.    | POST         |
 | delete         | The URI to delete the workspace from account settings.             | DELETE         |
 
 #### Other Responses
@@ -480,7 +494,9 @@ Content-Location: /accounts/123/settings/workspaces
 | Workspace does not exist          | 404 Not Found    |
 | Workspace does not belongs to the Account          | 404 Not Found    |
 
-## Update Account Settings - Workspace Status 
+---
+
+## Update Account Settings - Workspace Status
 
 To update workspace status to Locked or Active status from Account Settings within Huddle.
 
@@ -497,7 +513,7 @@ The following example requests for update workspace status of a Workspace with I
 Request:
 
 ```http
-PUT /accounts/123/settings/workspaces/456/status HTTP/1.1
+PUT /membership/accounts/123/settings/workspaces/456/status HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -514,29 +530,29 @@ If successful, this method will return with a 200 OK status code. The response b
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /accounts/123/settings/workspaces/456/status
 ```
+
 ```json
 {
-	"links": [ { "rel": "self", "href": "..." } ],
-	"workspaces": [
-		{
-			"title": "workspaceA",
-			"createdDate": "2022-08-26T09:53:24.19",
-			"status": 1,
-			"workspaceUsersCount": 1,
-			"workspaceManagersCount": 1,
-			"links": [
-				{ "rel": "update-status", "href": "..." },
-				{ "rel": "finalise", "href": "..." },
-				{ "rel": "edit", "href": "..." },
-				{ "rel": "delete", "href": "..." },
-				{ "rel": "add-managers", "href": "..." }
-			]
-		}
-	],
-	"totalUsersInWorkspaces": 1,
-	"totalActiveAndLockedWorkspaces": 1
+ "links": [ { "rel": "self", "href": "..." } ],
+ "workspaces": [
+  {
+   "title": "workspaceA",
+   "createdDate": "2022-08-26T09:53:24.19",
+   "status": 1,
+   "workspaceUsersCount": 1,
+   "workspaceManagersCount": 1,
+   "links": [
+    { "rel": "update-status", "href": "..." },
+    { "rel": "finalise", "href": "..." },
+    { "rel": "edit", "href": "..." },
+    { "rel": "delete", "href": "..." },
+    { "rel": "add-managers", "href": "..." }
+   ]
+  }
+ ],
+ "totalUsersInWorkspaces": 1,
+ "totalActiveAndLockedWorkspaces": 1
 }
 ```
 
@@ -554,7 +570,7 @@ Content-Location: /accounts/123/settings/workspaces/456/status
 | edit          | The URI to get the editable workspace settings of a workspace from account settings.    | GET         |
 | update-status           | The URI to update the workspace status from account settings.   | PUT         |
 | finalise           | The URI to finalise the workspace from account settings.  | PUT         |
-| add-managers          | The URI to add user as workspace manager from account settings.    | POST         |
+| add-managers          | The URI for the authenticated account manager to add themselves as a workspace manager.    | POST         |
 | delete         | The URI to delete the workspace from account settings.             | DELETE         |
 
 #### Other Responses
@@ -569,6 +585,7 @@ Content-Location: /accounts/123/settings/workspaces/456/status
 | Account does not exist          | 404 Not Found    |
 | Workspace does not exist        | 404 Not Found    |
 
+---
 
 ## Account Settings - Finalise Workspace  
 
@@ -581,7 +598,7 @@ The following example requests for finalise workspace of a Workspace with ID 456
 Request:
 
 ```http
-PUT /accounts/123/settings/workspaces/456/finalise HTTP/1.1
+PUT /membership/accounts/123/settings/workspaces/456/finalise HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -595,29 +612,29 @@ If successful, this method will return with a 200 OK status code. The response b
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /accounts/123/settings/workspaces/456/finalise
 ```
+
 ```json
 {
-	"links": [ { "rel": "self", "href": "..." } ],
-	"workspaces": [
-		{
-			"title": "workspaceA",
-			"createdDate": "2022-08-26T09:53:24.19",
-			"status": 1,
-			"workspaceUsersCount": 1,
-			"workspaceManagersCount": 1,
-			"links": [
-				{ "rel": "update-status", "href": "..." },
-				{ "rel": "finalise", "href": "..." },
-				{ "rel": "edit", "href": "..." },
-				{ "rel": "delete", "href": "..." },
-				{ "rel": "add-managers", "href": "..." }
-			]
-		}
-	],
-	"totalUsersInWorkspaces": 1,
-	"totalActiveAndLockedWorkspaces": 1
+ "links": [ { "rel": "self", "href": "..." } ],
+ "workspaces": [
+  {
+   "title": "workspaceA",
+   "createdDate": "2022-08-26T09:53:24.19",
+   "status": 1,
+   "workspaceUsersCount": 1,
+   "workspaceManagersCount": 1,
+   "links": [
+    { "rel": "update-status", "href": "..." },
+    { "rel": "finalise", "href": "..." },
+    { "rel": "edit", "href": "..." },
+    { "rel": "delete", "href": "..." },
+    { "rel": "add-managers", "href": "..." }
+   ]
+  }
+ ],
+ "totalUsersInWorkspaces": 1,
+ "totalActiveAndLockedWorkspaces": 1
 }
 ```
 
@@ -635,7 +652,7 @@ Content-Location: /accounts/123/settings/workspaces/456/finalise
 | edit          | The URI to get the editable workspace settings of a workspace from account settings.    | GET         |
 | update-status           | The URI to update the workspace status from account settings.   | PUT         |
 | finalise           | The URI to finalise the workspace from account settings.  | PUT         |
-| add-managers          | The URI to add user as workspace manager from account settings.    | POST         |
+| add-managers          | The URI for the authenticated account manager to add themselves as a workspace manager.    | POST         |
 | delete         | The URI to delete the workspace from account settings.             | DELETE         |
 
 #### Other Responses
@@ -650,6 +667,8 @@ Content-Location: /accounts/123/settings/workspaces/456/finalise
 | Account does not exist          | 404 Not Found    |
 | Workspace does not exist        | 404 Not Found    |
 
+---
+
 ## Account Settings - Delete Workspace  
 
 To delete workspace ( update the workspace status to Deleted ) from Account Settings within Huddle.
@@ -661,7 +680,7 @@ The following example requests to delete workspace of a Workspace with ID 456 an
 Request:
 
 ```http
-DELETE /accounts/123/settings/workspaces/456 HTTP/1.1
+DELETE /membership/accounts/123/settings/workspaces/456 HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -674,8 +693,6 @@ If successful, this method will return with a 204 No Content status code.
 
 ```http
 HTTP/1.1 204 No Content
-Content-Type: application/vnd.huddle.data+json
-Content-Location: /accounts/123/settings/workspaces/456
 ```
 
 #### Other Responses
@@ -692,17 +709,16 @@ Content-Location: /accounts/123/settings/workspaces/456
 
 ## Account Settings - Add account manager as workspace manager
 
-To add account manager as workspace manager from Account Settings within Huddle.
+Adds the **authenticated** account manager as a workspace manager for the given workspace. There is no request body.
 
 ### Example
 
 The following example requests for add a workspace manager into workspace with ID 456 and under an Account with ID 123 by User which is Account Manager.
 
-
 Request:
 
 ```http
-POST /accounts/123/settings/workspaces/456/manager/add HTTP/1.1
+POST /membership/accounts/123/settings/workspaces/456/manager/add HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -716,29 +732,29 @@ If successful, this method will return with a 200 OK status code. The response b
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /accounts/123/settings/workspaces/456/manager/add
 ```
+
 ```json
 {
-	"links": [ { "rel": "self", "href": "..." } ],
-	"workspaces": [
-		{
-			"title": "workspaceA",
-			"createdDate": "2022-08-26T09:53:24.19",
-			"status": 1,
-			"workspaceUsersCount": 1,
-			"workspaceManagersCount": 1,
-			"links": [
-				{ "rel": "update-status", "href": "..." },
-				{ "rel": "finalise", "href": "..." },
-				{ "rel": "edit", "href": "..." },
-				{ "rel": "delete", "href": "..." },
-				{ "rel": "add-managers", "href": "..." }
-			]
-		}
-	],
-	"totalUsersInWorkspaces": 1,
-	"totalActiveAndLockedWorkspaces": 1
+ "links": [ { "rel": "self", "href": "..." } ],
+ "workspaces": [
+  {
+   "title": "workspaceA",
+   "createdDate": "2022-08-26T09:53:24.19",
+   "status": 1,
+   "workspaceUsersCount": 1,
+   "workspaceManagersCount": 1,
+   "links": [
+    { "rel": "update-status", "href": "..." },
+    { "rel": "finalise", "href": "..." },
+    { "rel": "edit", "href": "..." },
+    { "rel": "delete", "href": "..." },
+    { "rel": "add-managers", "href": "..." }
+   ]
+  }
+ ],
+ "totalUsersInWorkspaces": 1,
+ "totalActiveAndLockedWorkspaces": 1
 }
 ```
 
@@ -756,7 +772,7 @@ Content-Location: /accounts/123/settings/workspaces/456/manager/add
 | edit          | The URI to get the editable workspace settings of a workspace from account settings.    | GET         |
 | update-status           | The URI to update the workspace status from account settings.   | PUT         |
 | finalise           | The URI to finalise the workspace from account settings.  | PUT         |
-| add-managers          | The URI to add user as workspace manager from account settings.    | POST         |
+| add-managers          | The URI for the authenticated account manager to add themselves as a workspace manager.    | POST         |
 | delete         | The URI to delete the workspace from account settings.             | DELETE         |
 
 #### Other Responses
@@ -771,4 +787,3 @@ Content-Location: /accounts/123/settings/workspaces/456/manager/add
 | Account does not exist          | 404 Not Found    |
 | Workspace does not exist        | 404 Not Found    |
 | Invalid user Id                 | 404 Not Found    |
-

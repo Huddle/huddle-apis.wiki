@@ -1,17 +1,14 @@
-# Summary #
+# Summary
 
 Huddle use a standard ErrorResult element to signal error information to a client.
 An ErrorResult will contain some human-readable description of the error, plus an enumerated error uri to distinguish classes of error.
 The uri should point to a human-readable description of the error with more information for developers, but can be treated as a error code programatically.
 
+## Syntax
 
+## Example
 
-
-# Syntax #
-
-## Example ##
-
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <ErrorResult xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <StatusCode>410</StatusCode>
@@ -22,7 +19,7 @@ The uri should point to a human-readable description of the error with more info
 </ErrorResult>
 ```
 
-## Properties ##
+## Properties
 
 | Name | Description |
 |:-----|:------------|
@@ -30,7 +27,7 @@ The uri should point to a human-readable description of the error with more info
 | ErrorMessages | A list of messages giving more detail about the error |
 | ErrorCode | A unique identifier for the specific error encountered |
 
-## Schema ##
+## Schema
 
 ```
 start = error
@@ -44,20 +41,20 @@ error = element ErrorResult {
 }
 ```
 
-
-## Example: Failed Validation ##
+## Example: Failed Validation
 
 If validation of a request fails, we may return multiple error messages.
 The example below is the response to a create task operation where the title is null, and the due date is out of bounds.
 
-```
+```http
 HTTP/1.1 400 Bad Request
 Cache-Control: private
 Content-Length: 393
 Content-Type: application/vnd.huddle.error+xml
 Date: Thu, 17 Feb 2011 12:10:41 GMT
 ```
-```
+
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <ErrorResult xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <StatusCode>400</StatusCode>
@@ -69,18 +66,20 @@ Date: Thu, 17 Feb 2011 12:10:41 GMT
 </ErrorResult>
 ```
 
-## Example: Resource matching failed ##
+## Example: Resource matching failed
 
 If we are unable to match your request to a URI, or to match the body of your request to an acceptable resource, we will return a 404 with some debugging information
 The response below is the result of a GET request for a malformed folder URI.
-```
+
+```http
 HTTP/1.1 404 Not Found
 Cache-Control: private
 Content-Length: 394
 Content-Type: application/vnd.huddle.error+xml
 Date: Thu, 17 Feb 2011 12:14:35 GMT
 ```
-```
+
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <ErrorResult>
   <StatusCode>404</StatusCode>
@@ -96,10 +95,10 @@ folderId : foo is not a number
 </ErrorResult>
 ```
 
+## Error Responses
 
-# Error Responses #
+## Create a document
 
-## Create a document ##
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_an\_empty\_document\_with\_description\_more\_than\_2048\_characters\_is\_created|400  |BadRequest |Validation|Description: Must be between 0 and 2048 characters"|
@@ -114,8 +113,8 @@ folderId : foo is not a number
 |When\_creating\_a\_document\_and\_the\_user\_has\_no\_available\_space|403  |Forbidden  |NoSpaceAvailable|Storage capacity has been exceeded for workspace|
 |When\_a\_member\_creates\_a\_document\_in\_a\_folder\_that\_has\_only\_read\_permission|403  |Forbidden  |    | |
 
+## Retrieving a document
 
-## Retrieving a document ##
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_retrieving\_a\_document\_that\_does\_not\_exist\_xml|404  |NotFound   |ObjectNotFound|The object could not be found|
@@ -130,8 +129,8 @@ folderId : foo is not a number
 |When\_a\_manager\_retrieves\_a\_document\_and\_the\_document\_has\_moving\_status|200  |OK         |should not have an unlock link|             |
 |When\_we\_change\_the\_permissions\_of\_the\_current\_user\_to\_none\_between\_two\_calls|     | | | |
 
+## Downloading document content
 
-## Downloading document content ##
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_a\_manager\_downloads\_a\_deleted\_document|410  |Gone       |ObjectDeleted|The object has been deleted|
@@ -145,7 +144,8 @@ folderId : foo is not a number
 |When\_the\_document\_doesnt\_have\_a\_media\_type|200  |OK         |    | |
 |When\_downloading\_document\_content\_and\_the\_document\_has\_moving\_status|409  |Conflict   |DocumentProcessingStatus|The document is currently being moved|
 
-## Uploading document content ##
+## Uploading document content
+
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_a\_workspace\_manager\_tries\_to\_upload\_the\_contents\_of\_a\_document\_locked\_by\_someone\_else |409  |Conflict   |Conflict|The document is locked by another user|
@@ -160,9 +160,8 @@ folderId : foo is not a number
 |When\_the\_upload\_guid\_has\_already\_been\_used|403  |Forbidden  |Authorization|This upload URI has already been used|
 |When\_the\_upload\_id\_does\_not\_exist|404  |NotFound   |ObjectNotFound|The upload id does not exist|
 
+## Updating document title and description
 
-
-## Updating document title and description ##
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_a\_member\_with\_full\_permissions\_on\_the\_folder\_edits\_the\_details\_of\_a\_document\_created\_by\_another\_member|403  |Forbidden  |Authorization|The user is not the owner of the document or the workspace manager|
@@ -189,11 +188,8 @@ folderId : foo is not a number
 |When\_putting\_a\_non\_existing\_document\_id|404  |NotFound   |    | |
 |When\_editing\_document\_details\_and\_the\_document\_has\_moving\_in\_process\_status|409  |Conflict   |DocumentProcessingStatus|The document is currently being moved|
 
+## Move a document
 
-
-
-
-## Move a document ##
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_the\_workspace\_is\_locked\_and\_a\_move\_is\_perfomed|403  |Forbidden  |WorkspaceStatus|The workspace has been locked|
@@ -227,7 +223,8 @@ folderId : foo is not a number
 |When\_the\_destination\_folder\_is\_not\_posted|400  |BadRequest |BadRequest|Parent link was not provided.|
 |When\_moving\_a\_document\_that\_has\_moving\_in\_process\_status|409  |Conflict   |Conflict|The document processing status is not complete|
 
-## Moving a document to a new workspace ##
+## Moving a document to a new workspace
+
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_moving\_a\_document\_that\_is\_processing|409  |Conflict   |Conflict|The document processing status is not complete|
@@ -241,8 +238,8 @@ folderId : foo is not a number
 |When\_moving\_a\_document\_to\_a\_workspace\_that\_is\_locked|403  |Forbidden  |WorkspaceStatus|The workspace has been locked|
 |When\_moving\_a\_document\_to\_a\_workspace\_that\_is\_finalized|403  |Forbidden  |Authorization|The workspace has been finalised|
 
+## Creating a new version of a document
 
-## Creating a new version of a document ##
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_the\_member\_creates\_new\_document\_version\_on\_a\_folder\_in\_which\_he\_has\_readonly\_permission|403  |Forbidden  |Authorization|Not authorised to write inside this folder|
@@ -265,9 +262,8 @@ folderId : foo is not a number
 |When\_posting\_without\_title\_but\_with\_description|201  |Created    |    | |
 |When\_creating\_a\_new\_version\_and\_the\_document\_has\_moving\_status|409  |Conflict   |DocumentProcessingStatus|The document is currently being moved|
 
+## Deleting a document
 
-
-## Deleting a document ##
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_a\_manager\_deletes\_a\_document\_owned\_by\_someone\_else\_in\_a\_folder\_on\_which\_he\_has\_readonly\_permission|200  |OK         |    | |
@@ -289,7 +285,8 @@ folderId : foo is not a number
 |When\_deleting\_a\_document\_and\_the\_id\_is\_omitted|404  |NotFound   |    | |
 |When\_deleting\_the\_document\_and\_the\_document\_has\_moving\_status|409  |Conflict   |DocumentProcessingStatus|The document is currently being moved|
 
-## Restoring a document ##
+## Restoring a document
+
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_a\_member\_restores\_a\_document\_that\_they\_did\_not\_delete|403  |Forbidden  |Authorization|The user does not have permission to delete document|
@@ -307,7 +304,8 @@ _anotherUser.Username + " is not a member of the workspace_
 |When\_restoring\_a\_document\_and\_the\_id\_is\_omitted|404  |NotFound   |    | |
 |When\_restoring\_a\_permanently\_deleted\_document|410  |Gone       |ObjectDeleted|The object has been permanently deleted|
 
-## Creating a document lock ##
+## Creating a document lock
+
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_an\_owner\_locks\_a\_document\_in\_a\_folder\_on\_which\_he\_has\_readonly\_permission|403  |Forbidden  |Authorization|User does not have edit permission on folder " + _expectedFolderId + " or its contents_|
@@ -329,10 +327,8 @@ _anotherUser.Username + " is not a member of the workspace_
 |When\_locking\_the\_document\_and\_the\_id\_is\_invalid|404  |NotFound   |    | |
 |When\_locking\_the\_document\_and\_the\_document\_has\_moving\_status  |409  |Conflict   |DocumentProcessingStatus|The document is currently being moved|
 
+## Deleting a document lock
 
-
-
-## Deleting a document lock ##
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_the\_member\_unlocks\_a\_document\_that\_someone\_else\_locked\_in\_a\_folder\_with\_edit\_permission|403  |Forbidden  |Authorization|The document is locked by another user|
@@ -356,7 +352,8 @@ _anotherUser.Username + " is not a member of the workspace_
 |When\_a\_manager\_unlocks\_a\_document\_and\_the\_document\_id\_is\_invalid|404  |NotFound   |ResourceMatchingFailed|
 |When\_a\_manager\_unlocks\_a\_document\_and\_the\_document\_has\_moving\_status|409  |Conflict   |DocumentProcessingStatus|The document is currently being moved|
 
-## Retrieving document version history lock ##
+## Retrieving document version history lock
+
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_the\_filename\_is\_empty|400  |BadRequest |Validation|FileName: Must be between 1 and 2048 characters|
@@ -373,7 +370,8 @@ _anotherUser.Username + " is not a member of the workspace_
 |When\_getting\_the\_history\_and\_the\_document\_id\_is\_invalid|404  |NotFound   |    | |
 |When\_getting\_the\_history\_and\_the\_document\_id\_is\_omitted|404  |NotFound   |    | |
 
-## Restoring a folder ##
+## Restoring a folder
+
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_a\_member\_with\_permissions\_restores\_a\_folder\_deleted\_by\_the\_member|204  |NoContent  |    | |
@@ -394,7 +392,8 @@ _anotherUser.Username + " is not a member of the workspace_
 |When\_restoring\_a\_folder\_and\_the\_id\_is\_omitted|404  |NotFound   |    | |
 |When\_restoring\_a\_permanently\_deleted\_folder|410  |Gone       |ObjectDeleted|The object has been permanently deleted|
 
-## Notification Headers ##
+## Notification Headers
+
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_the\_x-notification-scope\_has\_no\_value|400  |BadRequest |BadRequest|Value required for notification scope header|
@@ -404,7 +403,8 @@ _anotherUser.Username + " is not a member of the workspace_
 |When\_the\_x-in\_reply\_to\_value\_is\_not\_a\_guid|400  |BadRequest |BadRequest|The notification provided is not a valid Guid for discussion 123|
 |When\_the\_x-in\_reply\_to\_is\_a\_guid\_that\_does\_not\_correspond\_to\_the\_discussion|404  |NotFound   |ObjectNotFound|Cannot retrieve notifications group for notification id 123|
 
-## Editing an assignment ##
+## Editing an assignment
+
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_an\_open\_assignment\_is\_rejected\_without\_a\_comment|400  |BadRequest |Validation|A comment must be specified when rejecting an approval|
@@ -414,14 +414,16 @@ _anotherUser.Username + " is not a member of the workspace_
 |When\_a\_complete\_assignment\_is\_marked\_complete|400  |BadRequest |Validation|Assignment has already been completed|
 |When\_an\_open\_assignment\_is\_rejected\_with\_a\_comment\_2049\_chars\_in\_length|400  |BadRequest |Validation|Comment: Must be between 0 and 2048 characters|
 
-## Creating a new comment ##
+## Creating a new comment
+
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_a\_comment\_is\_posted\_with\_2049\_chars|400  |BadRequest |Validation|Content: Must be between 1 and 2048 characters|
 |When\_a\_comment\_is\_posted\_with\_0\_chars|400  |BadRequest |Validation|Content: Must be between 1 and 2048 characters|
 |When\_a\_comment\_is\_posted\_with\_a\_stakeholder\_notification\_scope\_but\_no\_id|400  |BadRequest |BadRequest|No x-in-reply-to header specified|
 
-## Retrieving progress for a cascade folder permissions operation ##
+## Retrieving progress for a cascade folder permissions operation
+
 |Case|Error|Description|Code|Error Message|
 |:---|:----|:----------|:---|:------------|
 |When\_the\_folder\_does\_not\_exist|404  |NotFound   |ObjectNotFound|The folder could not be found.|

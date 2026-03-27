@@ -1,5 +1,6 @@
 # Provisional
-## The following link is a proposed API specification and is not currently implemented.
+
+## The following link is a proposed API specification and is not currently implemented
 
 # Update notifications
 
@@ -26,14 +27,15 @@ Any available HTTP header can also be used, but will only be valid using SSE or 
 All connections with the Huddle Push Protocol follow a negotiate/subscribe/publish pattern:
 
 ### Negotiate
-```
+
+```http
 GET https://push.huddle.env/objectUpdated/negotiate?clientProtocol=1.3 HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 or
 
-```
+```http
 GET https://push.huddle.env/objectUpdated/negotiate?clientProtocol=1.3&oauth_token=frootymcnooty/vonbootycherooty HTTP/1.1
 ```
 
@@ -49,14 +51,15 @@ After a client has successfully negotiated with a HuPP endpoint, calls can be ma
 
 The following calls can be sent along a signalR persistentConnection and will receive published messages via the OnReceived event. The manual HTTP call is listed for completeness only.
 
-```
+```http
 POST https://push.huddle.env/send?transport=serverSentEvents&connectionToken=<URLEncoded_ConnectionToken>&oauth_token=frootymcnooty/vonbootycherooty HTTP/1.1 data={messageBody}
 ```
 
 #### Subscribe Messages
+
 The POST will include a JSON representation of an array of 'subscriptionType-subscriptionId' values:
 
-```
+```json
 {
    "requestType": "subscribe",
    "objects": "
@@ -77,11 +80,12 @@ The POST will include a JSON representation of an array of 'subscriptionType-sub
 |:--------|:----------|
 |requestType|currently only 'subscribe' is valid|
 |subscriptionType|topic the we wish to receive notifications on. Currently accepted initial values are 'document' and 'user'|
-|subscriptionId|id (or selfUri) of the subscription to receive published notifications upon. Should include scheme (e.g. https://api.huddle.net/files/documents/29861855) and can include multiple subscribes in a single call.|
+|subscriptionId|id (or selfUri) of the subscription to receive published notifications upon. Should include scheme (e.g. <https://api.huddle.net/files/documents/29861855>) and can include multiple subscribes in a single call.|
 
 Connection Token must also be specified, as well as a valid Huddle OAUTH token using header or QueryString.
 
 ### Publish
+
 #### Published Messages
 
 Upon successfully subscribing to receive a topic of change, any resource that is amended through the Huddle API will result in messages being broadcasted to HuPP subscribed clients.
@@ -96,7 +100,8 @@ The currently supported Topics are 'document' and 'user' these map to a range of
 An event on the HuPP signalR connection will fire OnReceived with a string representation of the message body.
 
 ##### message-body format for documentContentUploaded
-```
+
+```json
 {
     "SubscriptionType": "Document",
     "SubscriptionId": "https://files/selfUri"
@@ -111,9 +116,9 @@ An event on the HuPP signalR connection will fire OnReceived with a string repre
 |messageType     |Type of object the that has changed. currently valid values are documentContentUploaded / offlineItemCreated / offlineItemRemoved|
 |objectId        |id (or selfUri) of the object that has changed (e.g. my.huddle.net/apigateway/files/documents/29861855)|
 
-
 ##### message-body format for documentMetaDataChanged
-```
+
+```json
 {
     "MessageType" : "documentMetaDataChanged",
     "ObjectId" : "https://file/selfUri",
@@ -124,25 +129,26 @@ An event on the HuPP signalR connection will fire OnReceived with a string repre
 ```
 
 And currently DocumentMetaDataChangeTypes are:
-  * **documentUpdated**: Pushed when new version of a document is created.
-  * **objectUpdated**: Pushed when title or description of a document is updated.
-  * **documentCheckedOut**: Pushed when document is locked.
-  * **documentUndoCheckOut**: Pushed when document is unlocked.
-  * **commentCreated**: Pushed when there is a new comment for a document.
-  * **commentDeleted**: Pushed when someone deletes a comment.
-  * **approvalAssignmentAdded**: Pushed when someone is assigned to approve a document.
-  * **objectDeleted**: Pushed when document is deleted.
-  * **approvalAssignmentCompleted**: Pushed when someone approves a document.
-  * **approvalCompleted**: Pushed when document is approved by all users.
-  * **documentMoved**: Pushed when document is moved.
-  * **approvalUpdated**: Pushed when more users are requested to approve a document or some users are removed from approval list.
-  * **documentVersionDeleted**: Pushed when a specific version of a document is deleted.
-  * **documentPublished**: Pushed when document is published to outside of Huddle.
-  * **documentUnpublished**: Pushed when document is unpublished.
 
+* **documentUpdated**: Pushed when new version of a document is created.
+* **objectUpdated**: Pushed when title or description of a document is updated.
+* **documentCheckedOut**: Pushed when document is locked.
+* **documentUndoCheckOut**: Pushed when document is unlocked.
+* **commentCreated**: Pushed when there is a new comment for a document.
+* **commentDeleted**: Pushed when someone deletes a comment.
+* **approvalAssignmentAdded**: Pushed when someone is assigned to approve a document.
+* **objectDeleted**: Pushed when document is deleted.
+* **approvalAssignmentCompleted**: Pushed when someone approves a document.
+* **approvalCompleted**: Pushed when document is approved by all users.
+* **documentMoved**: Pushed when document is moved.
+* **approvalUpdated**: Pushed when more users are requested to approve a document or some users are removed from approval list.
+* **documentVersionDeleted**: Pushed when a specific version of a document is deleted.
+* **documentPublished**: Pushed when document is published to outside of Huddle.
+* **documentUnpublished**: Pushed when document is unpublished.
 
 ##### message-body format for offlineItemCreated
-```
+
+```json
 {
     "MessageType" : "offlineItemCreated",
     "ObjectId" : "https://file/selfUri",
@@ -151,9 +157,9 @@ And currently DocumentMetaDataChangeTypes are:
 }
 ```
 
-
 ##### message-body format for offlineItemDeleted
-```
+
+```json
 {
     "MessageType" : "offlineItemDeleted",
     "ObjectId" : "https://file/selfUri",
@@ -162,11 +168,13 @@ And currently DocumentMetaDataChangeTypes are:
 }
 ```
 
-
 ### Examples
+
 #### user example
+
 **Subscribe**
-```
+
+```json
 {
    "requestType": "subscribe",
    "objects":
@@ -178,8 +186,10 @@ And currently DocumentMetaDataChangeTypes are:
     ]
 }
 ```
+
 **Published messages**
-```
+
+```json
 {
     {
        "subscriptionType": "user",
@@ -195,9 +205,12 @@ And currently DocumentMetaDataChangeTypes are:
     }
 }
 ```
+
 #### document example
+
 **Subscribe**
-```
+
+```json
 {
    "requestType": "subscribe",
    "objects":
@@ -210,8 +223,10 @@ And currently DocumentMetaDataChangeTypes are:
 
 }
 ```
+
 **Published messages**
-```
+
+```json
 {
    "subscriptionType": "document",
    "subscriptionId": "https://files/document/87654"
@@ -235,9 +250,11 @@ And currently DocumentMetaDataChangeTypes are:
 ```
 
 ### Connection lifetime
+
 signalR clients provide a number of abstractions - from multi-protocol support and fallback support, to a comprehensive set of events that describe connectivity state
 
 #### signalR Events
+
 |connected|event fired in signalR client on successful connection (and negotiate)|
 |:--------|:---------------------------------------------------------------------|
 |reconnected|fired after a short-term disconnection  (e.g. network blip). All existing subscriptions **should** be maintained.|
@@ -246,5 +263,6 @@ signalR clients provide a number of abstractions - from multi-protocol support a
 |error    |an error occurred on the connection                                   |
 
 ### Notification History and Lifetime
+
 No history or store of notifications - HuPP is **not** reliable messaging.
 Therefore any client that experiences a break in connectivity should 'GET' the relevant resource first before subscribing for notifications - otherwise a historic change may not be accounted for.

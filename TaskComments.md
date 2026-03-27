@@ -1,5 +1,7 @@
 # Summary
 
+Comments on a task. Served by the Tasks API at **`/tasks/{taskId}/comments`** and **`/tasks/{taskId}/comments/{commentId}`**. For task types and main task operations, see [Tasks (Todo), File Requests and Approvals](Tasks-(Todo),-File-Requests-and-Approvals).
+
 # Status
 | **Operation**                                                   |
 |:----------------------------------------------------------------|

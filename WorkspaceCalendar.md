@@ -13,6 +13,7 @@ Each workspace includes a calendar that contains all the [Task](Task)s for that 
 ### Example
 
 #### Request
+
 ```http
 GET /v2/calendar/workspaces/123 HTTP/1.1
 Content-Type: application/xml
@@ -21,6 +22,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
@@ -40,6 +42,7 @@ Content-Type: application/xml
 ```
 
 ## Retrieving a calendar (paged)
+
 The paged calendar endpoint is the preferred way of retrieving tasks. It returns the same data as the non-paged endpoint.
 In addition to URI parameters controlling paging and sort order, all filters from the non-paged endpoint are available.
 
@@ -50,6 +53,7 @@ In addition to URI parameters controlling paging and sort order, all filters fro
 | `sort`        | `duedate,desc`    | Available fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
 
 ### Link relations
+
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | next     | The URI of the next page, using sort order specified. | GET |
@@ -60,6 +64,7 @@ If there is a previous page, the link collection will return a `prev` link.
 Use these links to navigate between pages.
 
 ### Supported Filters
+
 All filters are off by default.
 
 | **Parameter**     | **Example**  |**Additional notes** |
@@ -74,6 +79,7 @@ All filters are off by default.
 ### Example
 
 #### Request
+
 ```http
 GET /tasks/workspaces/123/paged?pagesize=10&skipitems=100 HTTP/1.1
 Content-Type: application/xml
@@ -82,6 +88,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
+
 ```xml
 HTTP/1.1 200 OK
 Content-Type: application/xml
@@ -114,6 +121,7 @@ When [retrieving a workspace calendar](WorkspaceCalendar#Retrieving_a_calendar) 
 ### Example
 
 #### Request
+
 ```http
 POST /v2/calendar/workspaces/123 HTTP/1.1
 Content-Type: application/xml
@@ -140,9 +148,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 If successful, this operation will return a [201 Created](HttpStatusCodes) with a [Location header](ResponseHeaders) pointing to your new [task](Task), and a representation of your new task in the response body.
 
-
 ---
-
 
 # Syntax
 

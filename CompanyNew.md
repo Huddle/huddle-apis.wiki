@@ -2,7 +2,7 @@
 
 The Membership Companies API is a representation of companies within Huddle.
 
-# Status
+## Operations
 
 | **Operation**                                                                       |
 | :-----------------------------------------------------------------------------------|
@@ -21,7 +21,7 @@ The Membership Companies API is a representation of companies within Huddle.
 | [Remove a member from a company](#remove-a-member-from-a-company)         |
 | [Merge Companies](#merge-companies)                                       |
 
-# Operations
+---
 
 ## Retrieve a company
 

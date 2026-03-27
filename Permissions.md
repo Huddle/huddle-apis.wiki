@@ -1,162 +1,188 @@
 # Summary
 
-Permissions represents the list of actions you can perform over a workspace, folder or document.
+Permissions describe which actions apply to a **workspace**, **folder**, or (via the parent folder) a **document**. These resources are served by the **Files API**; public URLs use the **`/files/`** prefix.
 
+## Operations
 
-
-# Status
 | **Operation** |
 |:--------------|
-|Retrieve permissions|
-|Update permissions|
+| [Retrieve workspace permissions](#retrieving-workspace-permissions) |
+| [Retrieve folder permissions](#retrieving-folder-permissions) |
+| [Update folder permissions](#updating-folder-permissions) |
 
-# Operations
+---
 
-## Retrieving permissions
+## Retrieving workspace permissions
 
-When [retrieving a workspace](Workspace#Retrieve_a_workspace), [retrieving a folder](Folder#Retrieve_a_folder) or [retrieving a document](Document#Retrieve_a_document), the response will contain a link to retrieve its permissions - a list of teams which have permissions for that resource, and what the permissions are.
+When [retrieving a workspace](Workspace#Retrieve_a_workspace), the representation may include a link to the permissions resource for that workspace.
 
-Two faux-teams are included in the response: Workspace Managers, and the Default Permissions. The former is a collection of all the Workspace Managers in the Workspace, and the latter are the permissions that will be granted to new teams added to the workspace as starting defaults.
+### Supported HTTP headers
 
-### Supported HTTP Headers
-
-| **Header** | **More Information** |
-|:---------------------|
-| If-Modified-Since | http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.25 |
+| **Header** | **More information** |
+|:-----------|:---------------------|
+| `If-Modified-Since` | [RFC 2616 §14.25](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.25) |
 
 ### Example
 
-Get the permissions for the folder 123.
-
 #### Request
+
 ```http
-GET /folders/123/permissions
+GET /files/workspaces/54321/permissions HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
 #### Response
 
-This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+Uses [standard error handling](ErrorHandling) and [response headers](ResponseHeaders).
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
+
+The XML root element is **`permissionSet`** (see [folder example](#retrieving-folder-permissions) for shape). Workspace responses do not include per-team **`permissions`** on the folder in the same way as folder permissions; see the property table below.
+
+---
+
+## Retrieving folder permissions
+
+When [retrieving a folder](Folder#Retrieve_a_folder) or [retrieving a document](Document#Retrieve_a_document), the response can include a link to the **folder** permissions resource (for documents, this is the **parent folder** permissions URI).
+
+Two synthetic teams appear in the payload: **Workspace Managers** and **Default Permissions**. The former aggregates workspace managers; the latter defines default rights for new teams.
+
+### Supported HTTP headers
+
+| **Header** | **More information** |
+|:-----------|:---------------------|
+| `If-Modified-Since` | [RFC 2616 §14.25](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.25) |
+
+### Example
+
+Get permissions for folder **123**.
+
+#### Request
+
+```http
+GET /files/folders/123/permissions HTTP/1.1
+Accept: application/vnd.huddle.data+xml
+Authorization: Bearer frootymcnooty/vonbootycherooty
+If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
+```
+
+#### Response
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+xml
+Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
+```
+
 ```xml
-<permissionsSet>
-  <link rel="self" href="/folders/123/permissions" />
+<permissionSet>
+  <link rel="self" href="https://api.example.com/files/folders/123/permissions" />
   <teams>
     <team title="Default Permissions" type="default">
-      <link rel="self" href="/teams/-1" />
+      <link rel="self" href="https://api.example.com/teams/-1" />
       <permissions>
-	 <permission type="Read" />
+        <permission type="Read" />
       </permissions>
       <parentPermissions>
-	 <permission type="Read" />
+        <permission type="Read" />
       </parentPermissions>
-      <members>
-      </members>
+      <members />
     </team>
     <team title="team with no permissions" type="members">
-      <link rel="self" href="/teams/111" />
-       <permissions/>
-       <parentPermissions/>
-       <members>
-       <actor name="Barry Potter" email="barry.potter@example.com" rel="member">
-         <link rel="self" href="..." />
-         <link rel="avatar" href="image/jpg" />
-         <link rel="alternate" href="text/html" />
+      <link rel="self" href="https://api.example.com/teams/111" />
+      <permissions />
+      <parentPermissions />
+      <members>
+        <actor name="Barry Potter" email="barry.potter@example.com" rel="member">
+          <link rel="self" href="https://api.example.com/users/1" />
+          <link rel="avatar" href="https://api.example.com/files/users/1/avatar?h=..." type="image/jpeg" />
+          <link rel="alternate" href="https://my.huddle.example/user/barry" type="text/html" />
         </actor>
-       </members>
-     </team>
-     <team title="Workspace Managers" type="managers">
-        <link rel="self" href="/workspace/54321/managers" />
-        <permissions>
-	  <permission type="Edit" />
-        </permissions>
-        <parentPermissions>
-	  <permission type="Read" />
-	  <permission type="Edit" />
-        </parentPermissions>
-        <members>
-	  <actor name="Barry Potter" email="barry.potter@example.com" rel="manager">
-	    <link rel="self" href="..." />
-	    <link rel="avatar" href="..." type="image/jpg" />
-	    <link rel="alternate" href="..." type="text/html" />
-	  </actor>
-        </members>
-      </team>
-   </teams>
-</permissionsSet>
+      </members>
+    </team>
+    <team title="Workspace Managers" type="managers">
+      <link rel="self" href="https://api.example.com/workspaces/54321/managers" />
+      <permissions>
+        <permission type="Edit" />
+      </permissions>
+      <parentPermissions>
+        <permission type="Read" />
+        <permission type="Edit" />
+      </parentPermissions>
+      <members>
+        <actor name="Barry Potter" email="barry.potter@example.com" rel="manager">
+          <link rel="self" href="https://api.example.com/users/1" />
+          <link rel="avatar" href="https://api.example.com/files/users/1/avatar?h=..." type="image/jpeg" />
+          <link rel="alternate" href="https://my.huddle.example/user/barry" type="text/html" />
+        </actor>
+      </members>
+    </team>
+  </teams>
+</permissionSet>
 ```
 
 #### Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
-| teams    | A list of all teams in the workspace, plus the default team and the workspace managers team |
-| members  | A list of all actors in that team |
-| permissions | The type of permission (optional depending on resource which Permissions refer to - exists for [Folder](Folder), not for [Workspace](Workspace)). An empty element indicates no permissions for that team on the folder. |
-| parentPermissions | This element indicates the team's permissions on the parent folder of the folder whose permissions are being requested. It is returned only when getting folder permissions for a non-top level folder, and when the team has some permissions on the parent folder: it is absent when getting workspace permissions, or permissions on the root folder in the workspace, or in cases where a team has no permissions on the parent folder. |
+| `teams` | Teams in the workspace, plus the default team and workspace managers team |
+| `members` | Actors in that team |
+| `permissions` | Permission types for the team on this resource (may be empty). For **[Folder](Folder)** permissions this reflects folder rights; for **[Workspace](Workspace)** permissions the shape can differ (see live responses for your account). |
+| `parentPermissions` | Parent folder permissions when retrieving **non-root** folder permissions and the team has some rights on the parent; omitted for workspace permissions, root folder, or when the team has no parent rights |
 
 #### Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| self     | The current URI of this permissions. | GET, POST   |
+| `self` | This permissions resource | `GET`, `POST` (POST only for **folder** updates) |
 
-#### Schema
+#### Schema (informal)
 
 ```
+start |= permissionSet
 
-start |= permissionsSet
-
-permissionsSet= element permissionsSet{
-
-  (link + | (
-    link+,
-    element teams{ team* },
-  ))
+permissionSet = element permissionSet {
+  ( link+ | ( link+, element teams { team* } ) )
 }
 ```
 
-
 ---
 
+## Updating folder permissions
 
-## Updating permissions
+To change folder permissions, **`POST`** to the **folder** permissions resource. Besides **Read** and **Edit**, accounts with restricted view can use **Restricted**.
 
-To update permissions for a folder, POST details of changes to teams' permissions to the folder permissions resource. In addition to `read` and `edit` permissions, if an account has restricted view enabled then a permission of type `restricted` can be set.
+Use the **`cascade`** attribute on each **`permissionChange`**: **`true`** applies the change to subfolders as well; **`false`** limits it to the current folder.
 
-When updating permissions, you must indicate whether you want changes to be made the current folder only, or if you want changes to be applied to the current folder and its subfolders. This is controlled by the "cascade" attribute on the permissions element. When "cascade" is "true", then permissions for that team will be cascaded to subfolders (otherwise permissions changes will only be applied to the current folder).
+Updates are **asynchronous**: the API returns **`202 Accepted`** and a **`progress`** link. Poll that URI until completion, then follow **`results`** when present.
 
-Because changing permissions may be a long-running operation, it is treated as an asynchronous process: after submitting the initial request to update permissions for a folder, clients are expected to poll a progress endpoint to retrieve the current status of the operation. Once the cascade operation has completed, the get progress response will include a link to a separate resource for getting the results of the operation.
+Omitted permission types are removed for that team. To clear a team’s permissions on a folder, send an empty **`permissions`** element. When removing access, you must **cascade** to subfolders or the API may respond with **`409 Conflict`**.
 
-For any permission types (e.g. **read** or **edit** or **restricted**) that you wish to grant to a team, include a permission element with the appropriate type. Any permission types that are not explicitly included in the post data will be denied. Therefore, to delete all existing permissions for a team on a folder, send a request with an empty permissions element (i.e. that contains no permission element children). Please note that when removing a team's permissions on a folder, you must cascade the changes to subfolders (otherwise a 409 Conflict response will be returned).
-
-Do not attempt to send a workspace managers team in this request. Although it is returned in the GET request above, workspace manager teams cannot be granted or revoked access to a folder in their workspace. The Default Permissions team, however, can be modified here in the same way as other teams.
+Do not include the **Workspace Managers** team in the payload. The **Default Permissions** team may be updated like other teams.
 
 ### Example
 
-Update the permissions on folder 123
-
 #### Request
+
 ```http
-POST /folders/123/permissions
+POST /files/folders/123/permissions HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
 <permissionChanges>
-  <link rel="self" href="/folders/123/permissions" />
+  <link rel="self" href="https://api.example.com/files/folders/123/permissions" />
   <permissionChange cascade="false">
     <team title="teamA" type="members">
-      <link rel="self" href="/teams/12345" />
+      <link rel="self" href="https://api.example.com/teams/12345" />
       <permissions>
         <permission type="Read" />
         <permission type="Edit" />
@@ -165,14 +191,13 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   </permissionChange>
   <permissionChange cascade="true">
     <team title="teamB" type="members">
-      <link rel="self" href="/teams/22345" />
-      <permissions>
-      </permissions>
+      <link rel="self" href="https://api.example.com/teams/22345" />
+      <permissions />
     </team>
   </permissionChange>
   <permissionChange cascade="true">
     <team title="teamC" type="members">
-      <link rel="self" href="/teams/22345" />
+      <link rel="self" href="https://api.example.com/teams/22345" />
       <permissions>
         <permission type="Restricted" />
       </permissions>
@@ -181,161 +206,29 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 </permissionChanges>
 ```
 
-### Syntax
-
-#### Properties
-
-| **Name** | **Description** |
-|:---------|:----------------|
-| permissionChange | Represents a change to a team's permissions on a folder. |
-
-#### Link relations
-
-| **Name** | **Description** | **Methods** |
-|:---------|:----------------|:------------|
-| self     | The current URI of the permissions resource being updated | GET         |
-
 #### Response
-
-If successful, this method will return a 202 Accepted status code and a link that can be used in subsequent polling GET requests to check the status of the operation.
 
 ```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
 ```
+
 ```xml
-<permissionseUpdate>
-  <link rel="self" href="/folders/123/permissions" />
-  <link rel="progress" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3" />
-</permissionseUpdate>
+<permissionsUpdate>
+  <link rel="self" href="https://api.example.com/files/folders/123/permissions" />
+  <link rel="progress" href="https://api.example.com/files/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3" />
+</permissionsUpdate>
 ```
 
-### Syntax
-
-#### Link relations
+#### Link relations (202 body)
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| self     | The current URI of the permissions resource being updated | GET         |
-| progress | Can be used in subsequent polling GET requests to check the progress of the operation.| GET         |
+| `self` | Folder permissions resource | `GET`, `POST` |
+| `progress` | Poll for operation status | `GET` |
 
-### Getting the progress of a permissions update operation
+---
 
-Authorised API clients can use the link returned by the POST to GET the progress of the permissions update operation. If processing is complete, the response will additionally include a link to the permission update results resource.
+## See also
 
-#### Example
-
-Get progress information for the previously initiated permissions update operation with id 7b512a88-89a6-45f6-b81b-324e8bcfa4c3.
-
-#### Request
-```http
-GET /bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3
-Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-
-#### Response (update in progress)
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml
-```
-```xml
-<permissionseUpdateProgress>
-  <link rel="self" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3" />
-  <isCompleted>60</isCompleted>
-</permissionseUpdateProgress>
-```
-
-#### Properties
-
-| **Name** | **Description** |
-|:---------|:----------------|
-| percentageProcessed | The percentage of folders that have been processed |
-
-#### Link relations
-
-| **Name** | **Description** | **Methods** |
-|:---------|:----------------|:------------|
-| self     |  Link to check the progress of the operation.| GET         |
-
-#### Schema
-```
-start |= permissionseUpdateProgress
-
-permissionseUpdateProgress = element permissionseUpdateProgress {
-  (
-    link,
-    isCompleted { xsd:boolean }
-  )
-}
-```
-
-#### Response (update is completed)
-
-Once the update operation has completed, the response will additionally include a link to GET the results of the operation.
-```http
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml
-```
-```xml
-<permissionsUpdateProgress>
-  <link rel="self" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3" />
-  <link rel="results" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3/results" />
-  <isCompleted>true</isCompleted>
-</permissionsUpdateProgress>
-```
-
-#### Errors
-
-Possible error responses returned by this endpoint can be found on the [Error Handling page](ErrorHandling#Retrieving_progress_for_a_cascade_folder_permissions_operation).
-
-### Getting the results of an update permissions operation
-
-#### Example
-
-Get the results of a completed permissions update operation with id 7b512a88-89a6-45f6-b81b-324e8bcfa4c3.
-
-#### Request
-```http
-GET /bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3/results
-Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-
-#### Response
-```http
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml
-```
-```xml
-<permissionsUpdateResults>
-  <link rel="self" href="/bulkprocess/folderpermissions/7b512a88-89a6-45f6-b81b-324e8bcfa4c3/results" />
-  <teamResults teamId="111">
-    <processedSuccessfully>
-      <folder title="Folder A">
-        <link rel="self" href="..." />
-      </folder>
-    </processedSuccessfully>
-    <skipped />
-  </teamResults>
-  <teamResults teamId="222">
-    <processedSuccessfully>
-      <folder title="Folder A">
-        <link rel="self" href="..." />
-      </folder>
-      <folder title="Subfolder B">
-        <link rel="self" href="..." />
-      </folder>
-    </processedSuccessfully>
-    <skipped />
-  </teamResults>
-</permissionsUpdateResults>
-```
-
-#### Properties
-
-| **Name** | **Description** |
-|:---------|:----------------|
-| processedSuccessfully | This element contains a number of folder elements representing folders which have had the new permissions applied successfully. |
-| skipped  | This element contains a number of folder elements representing folders which have not had the new permissions applied. |
+- [BulkProcess](BulkProcess) — other bulk / progress patterns

@@ -12,7 +12,7 @@ Issue a GET request to the `workspace-tags` URI from the workspace element of a 
 
 #### Request
 
-```
+```http
 GET /files/workspaces/1234/folders/root/tags HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -20,11 +20,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+
+```json
 {
     "links": [
         { "rel": "self", "href": "..." },
@@ -38,7 +39,7 @@ Content-Type: application/vnd.huddle.data+json
 
 #### Request
 
-```
+```http
 GET /files/workspaces/1234/folders/root/tags HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -46,11 +47,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <documentLibraryTags>
     <links>
         <link rel="self" href="..." />
@@ -64,6 +66,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 ## Link relations
+
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | `self`   | The current URI of the document library tags | GET   |
@@ -77,7 +80,7 @@ Issue a GET request to the `workspace-tags` URI from the workspace element of a 
 
 #### Request
 
-```
+```http
 GET /files/workspaces/1234/folders/root/tags?q=my HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -85,11 +88,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+
+```json
 {
     "links": [
         { "rel": "self", "href": "..." },
@@ -106,7 +110,7 @@ Content-Type: application/vnd.huddle.data+json
 
 #### Request
 
-```
+```http
 GET /files/workspaces/1234/folders/root/tags?q=my HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -114,11 +118,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <workspaceTags>
     <links>
         <link rel="self" href="..." />
@@ -132,6 +137,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 ## Schema
+
 ```
 start |= documentLibrarySettings
 

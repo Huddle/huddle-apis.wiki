@@ -16,17 +16,20 @@ We reserve the right to change your rate-limiting status at any time.
 ### Example
 
 #### Request
+
 ```
 GET or HEAD huddle_api/some_endpoint
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 X-RateLimit-Limit: 1000
 X-RateLimit-Remaining: 689
 Retry-After: 360
 ```
+
 The above response example means that your client ID has a rate limit of 1000 requests per window, you have 689 requests remaining, and your rate limit window will reset in 360 seconds.
 
 ## What happens if I make too many requests?
@@ -36,18 +39,21 @@ If the "X-RateLimit-Remaining" header is 0, this means that your user ID has exc
 ### Example
 
 #### Request
+
 ```
 GET or HEAD huddle_api/some_endpoint
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 429 Too Many Requests
 X-RateLimit-Limit: 1000
 X-RateLimit-Remaining: 0
 Retry-After: 29
 ```
-```
+
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <ErrorResult xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <ErrorMessages>

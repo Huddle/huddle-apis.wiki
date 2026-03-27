@@ -1,31 +1,31 @@
 # Summary
 
-The Member Search API provides a list of Members filtered by a query when a given First name, Last name or email address is provided.
+The Member Search API returns members matching a text query. It is intended for lookup across the workspaces the authenticated user can access, with an optional filter to a single workspace.
 
-# Status
+The endpoint lives on the **members** API path (same service as [Member autocomplete](MemberAutocomplete)). Use the exact URL from API responses where possible.
 
-| **Operation**  |
-|:-------------- |
-| Search Members |200         |
+## Operations
 
-# Operations
+| **Operation** |
+|:----------------|
+| [Search members](#search-members) |
 
-## Search Members
+## Search members
 
-When searching for Members, the response will contain a list of Members that match the query across the start of firstname, lastname or email and also depends on the kind of search the Actor has selected. Actor is an abbreviated Member resource. Actor users can also search for themselves.
+`GET /members/search`
 
-The API is hosted on its own website 'members'
+Results match the start of first name, last name, or email (see [Member autocomplete](MemberAutocomplete) for a similar member payload). The caller can appear in results.
 
-### Search for members across all workspaces that the Actor has access to (Currently in live)
+### All workspaces the user can access
 
-In this type of search, the results are filtered by the Workspaces that the Actor is a Member of.
+Results are limited to members in workspaces the authenticated user belongs to (and to companies associated with that user in the search index).
 
 #### Request
 
 ```http
-GET /members/search?q=dom&hits=10
-Accept: application/vnd.huddle.data+xml (or+json)
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+GET /members/search?q=dom&hits=10 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -38,62 +38,76 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
   "links": [
-    { "rel": "self", "href": "..." }
+    { "rel": "self", "href": "/members/search?q=dom&hits=10" }
   ],
-  "members": [{
-    "links": [
-        {"rel": "avatar", "href" : "...", "type" : "..." },
-        {"rel": "profile", "href": "...", "type":"..."}
-    ],
-    "name": "Dominic Green",
-    "email": "dominic.green@huddle.com",
-    "rel": "member",
-    "identity": {
+  "members": [
+    {
+      "links": [
+        { "rel": "avatar", "href": "/members/users/456/avatar?h=...", "type": "image/jpg" },
+        { "rel": "profile", "href": "/user/456" }
+      ],
+      "name": "Dominic Green",
+      "email": "dominic.green@huddle.com",
+      "rel": "member",
+      "identity": {
         "email": "dominic.green@huddle.com"
+      }
     }
-  }]
+  ]
 }
 ```
 
-### Search for single workspace
+The same payload is available as XML with **`Accept: application/vnd.huddle.data+xml`** (root element **`memberAutocomplete`**).
 
-In this type of search, the results are filtered by a single workspace that the Actor is a Member of.
+### Single workspace
+
+Optional query parameter **`workspaceId`** restricts results to that workspace. The caller must be a member of that workspace.
 
 #### Request
 
 ```http
-GET /members/search?q=dom&hits=10&workspaceId=123
-Accept: application/vnd.huddle.data+xml (or+json)
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+GET /members/search?q=dom&hits=10&workspaceId=123 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
 
-```Same as above```
+Same JSON (or XML) shape as above; the **`self`** link includes the same query string (including **`workspaceId`** when it was applied).
+
+If single-workspace search is **not** enabled for the environment, **`workspaceId` is ignored** and the API behaves like the all-workspaces search.
 
 ## Parameters
 
-| **Name**     | **Description**                                                          | **Methods** | **Optional** |
-|:-------------|:-------------------------------------------------------------------------|:------------|:-------------|
-| q            | The query to complete on                                                 | GET         | No           |
-| hits         | The number of results to return. Defaults to 10. Max 50.                 | GET         | Yes          |
-| workspaceId  | The id of the workspace to search for members. Defaults to null          | GET         | Yes          |
+| **Name** | **Description** | **Methods** | **Optional** | **Default** |
+|:---------|:----------------|:------------|:-------------|:------------|
+| `q` | Search text. Must not be empty or whitespace-only. Unlike company autocomplete, a **single character** is allowed. | `GET` | No | — |
+| `hits` | Maximum number of results. | `GET` | Yes | `10` (valid range **1–50**) |
+| `workspaceId` | Workspace to restrict the search to. | `GET` | Yes | — (omitted = all caller workspaces) |
 
 ## Link relations
 
-| **Name** | **Description**          | **Methods** |
-|:---------|:-------------------------|:------------|
-| self     | The URI of the resource  | GET         |
+| **Name** | **Description** | **Methods** |
+|:---------|:----------------|:------------|
+| `self` | The URI of this search result (includes `q`, `hits`, and `workspaceId` when used). | `GET` |
 
-#### Other Responses
+Member entries include **`avatar`** and **`profile`** links; they do not include **`self`** or **`alternate`** on the member itself.
 
-|Case|Response|
-|:--------------------------------------------------|:----------------------|
-|q is empty or whitespaces                          |400 Bad request        |
-|workspaceId is invalid (negative or not an integer)|400 Bad request        |
-|Actor is not found                                 |404 Not Found          |
-|No company ids found for that actor                |404 Not Found          |
-|Hits less than 1                                   |400 Bad request        |
-|Hits more than 50                                  |400 Bad request        |
-|POST, DELETE, PUT used                             |405 Method not allowed |
-|Elastic Search is unavailable                      |503 Service unavailable|
+## Other responses
+
+| Case | Response |
+|:-----|:---------|
+| `q` is missing, empty, or whitespace only | `400 Bad Request` |
+| `hits` is not an integer, or is outside **1–50** | `400 Bad Request` (may include an error body for invalid hit count) |
+| `workspaceId` is not a positive integer | `400 Bad Request` (e.g. invalid or non-numeric value) |
+| Member search is disabled for the environment | `404 Not Found` |
+| No actor record for the authenticated user | `404 Not Found` |
+| Actor has no company IDs in the index | `404 Not Found` |
+| Actor has no workspace IDs in the index | `404 Not Found` |
+| `workspaceId` is not a workspace the caller belongs to | `404 Not Found` |
+| `POST`, `PUT`, or `DELETE` | `405 Method Not Allowed` |
+| Search backend unavailable | `503 Service Unavailable` |
+
+## See also
+
+- [MemberAutocomplete](MemberAutocomplete) — company-scoped autocomplete (`GET /members/companies/{companyId}/autocomplete`)

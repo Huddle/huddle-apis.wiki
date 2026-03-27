@@ -19,7 +19,7 @@ The Presence API is a representation of user presentities within Huddle.
 
 ## Retrieve Audit Entry
 
-This API is to get the audit list based on the given User. The audit lists will be used to verify the previous actions performed by the given User. 
+This API is to get the audit list based on the given User. The audit lists will be used to verify the previous actions performed by the given User.
 
 ### Example
 
@@ -88,10 +88,9 @@ Content-Type: application/json
 | Invalid authorization token | 401 Unauthorized | AccessTokenInvalid |
 | User does not exist         | 404 Not Found    | UserNotFound       |
 
-
 ## Create Presence
 
-This API will be called when users turn on their OOO setting. This API will not invalidate the previous Presence data and will create a new instance of Presence instead. 
+This API will be called when users turn on their OOO setting. This API will not invalidate the previous Presence data and will create a new instance of Presence instead.
 
 ### Example
 
@@ -105,8 +104,8 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 ```json
 { 
-  "isActive": true, 	
-  "startDate": "2022-04-19T16:30:29+00:00", 	
+  "isActive": true,  
+  "startDate": "2022-04-19T16:30:29+00:00",  
   "endDate": "2022-04-20T16:30:29+00:00", 
   "message": "out of office" 
 }
@@ -164,10 +163,9 @@ Content-Location: .../presence/456
 | Message exceeds 280 characters | 400 Bad Request  | MessageLengthLimitExceeded |
 | Invalid authorization token    | 401 Unauthorized | AccessTokenInvalid         |
 
-
 ## Retrieve Presence by User
 
-This API is designed to allow the user to able to retrieve the Presence data for a single User. This API can only be called by the User themselves when they are trying to view/change their own OOO setting. The User will need to have a valid authentication token to call this API. 
+This API is designed to allow the user to able to retrieve the Presence data for a single User. This API can only be called by the User themselves when they are trying to view/change their own OOO setting. The User will need to have a valid authentication token to call this API.
 
 ### Example
 
@@ -225,7 +223,6 @@ Content-Type: application/json
 | No User provided            | 400 Bad Request  | UserNotProvided    |
 | Invalid authorization token | 401 Unauthorized | AccessTokenInvalid |
 | User does not exist         | 404 Not Found    | UserNotFound       |
-
 
 ## Retrieve Presence by Users
 
@@ -318,7 +315,6 @@ Content-Type: application/json
 | Invalid authorization token | 401 Unauthorized | AccessTokenInvalid |
 | User does not exist         | 404 Not Found    | UserNotFound       |
 
-
 ## Retrieve Presence by Team
 
 This API is designed to allow the user to able to retrieve the list of Presence data based on the given Team and a range of dates. This API can be called by User who is able to view the Team. (eg. The Team creator, the Team members) Firstly, the User must be authenticated by using the authentication token. Then, the User will go through authorization process to ensure the User has the sufficient permission to access the Team information to call this API.
@@ -409,7 +405,6 @@ Content-Type: application/json
 | User is not a member of the Team  | 403 Forbidden    | TeamMembershipRequired  |
 | Team is deleted                   | 403 Forbidden    | TeamDeleted             |
 | No valid Team provided            | 404 Not Found    | TeamNotFound            |
-
 
 ## Retrieve Presence by Workspace
 
@@ -504,8 +499,7 @@ Content-Type: application/json
 | Workspace is deleted                   | 403 Forbidden    | WorkspaceDeleted             |
 | No valid Workspace provided            | 404 Not Found    | WorkspaceNotFound            |
 
-
-## Update Presence 
+## Update Presence
 
 This API will be called to update the details within the OOO setting for a User. (eg. isActive , startDate, endDate, message) If the User or Presence is invalid, no Presence will be updated. Only the User(owner) can update the OOO setting by themselves with a valid authentication token.  
 
@@ -578,7 +572,7 @@ Content-Location: /presence/123/456
 | No valid User provided      | 404 Not Found    | UserNotFound            |
 | No valid Presence provided  | 404 Not Found    | PresenceNotFound        |
 
-## Delete Presence 
+## Delete Presence
 
 This API will be called to remove the current OOO status for a User.  
 

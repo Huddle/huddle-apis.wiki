@@ -4,14 +4,11 @@
 
 Changes represent the list of changes made to an object and its children.
 
+# Operations
 
-
-# Status
 | **Operation** |
 |:--------------|
 |Retrieving a changes list|
-
-# Operations
 
 ## Retrieving a changes list
 
@@ -25,6 +22,7 @@ The earliest set of changes is advertised by the _last_ link. The most recent ch
 In this example we are asking for the list of changes of a folder and its children.
 
 #### Request
+
 ```
 GET /workspaces/12345/changes
 Accept: application/vnd.huddle.data+xml
@@ -41,6 +39,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
+
 ```
 <changes xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="..." />
@@ -78,9 +77,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 </changes>
 ```
 
-
 ---
-
 
 # Syntax
 
@@ -124,13 +121,14 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 </changes>
 ```
 
-
 ## Parameters
+
 | **Name** | **Description** | **Methods** | **Optional** |
 |:---------|:----------------|:------------|:-------------|
 | pagesize | Number of elements to return per page, between 50 - 2000. Default: 50 | GET         | Yes          |
 
 Request with parameter
+
 ```
 GET /workspaces/12345/changes?pagesize=200
 Accept: application/vnd.huddle.data+xml
@@ -142,11 +140,10 @@ If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 
 | **Name** | **Description** |
 |:---------|:----------------|
-| change	  | A change element is a representation of the single change made to a folder or to one of its children, or a user. |
-| type	    | The type of the change made to the resource. The possible types are: ObjectCreated, ObjectUpdated, ObjectDeleted, ObjectArchived, CommentCreated, CommentDeleted, DocumentMoved, DocumentUpdated, DocumentCheckedOut, DocumentUndoCheckOut, FolderMoved,  DocumentCopied, DocumentVersionDeleted, WorkflowUpdated, WorkflowCompleted, WorkflowAssignmentCompleted, WorkflowAssignmentClosed, PermissionChanged, |
-| created	 | The date of the change. |
+| change   | A change element is a representation of the single change made to a folder or to one of its children, or a user. |
+| type     | The type of the change made to the resource. The possible types are: ObjectCreated, ObjectUpdated, ObjectDeleted, ObjectArchived, CommentCreated, CommentDeleted, DocumentMoved, DocumentUpdated, DocumentCheckedOut, DocumentUndoCheckOut, FolderMoved,  DocumentCopied, DocumentVersionDeleted, WorkflowUpdated, WorkflowCompleted, WorkflowAssignmentCompleted, WorkflowAssignmentClosed, PermissionChanged, |
+| created  | The date of the change. |
 | correlationId | If a set of change elements are related, they will all include a correlationId . This Id is a string representation of a Guid and will have the same value for all related change events. |
-
 
 ## Link relations
 

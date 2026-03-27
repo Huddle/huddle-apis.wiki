@@ -1,7 +1,9 @@
 # Summary
+
 The Company Settings API allows company managers to enable or disable authentication company settings for the company. Note this endpoint does not go via the apigateway
 
 # Operations
+
 ## Retrieve the settings
 
 As a company manager, I can get the settings of my company.
@@ -9,8 +11,10 @@ As a company manager, I can get the settings of my company.
 ### XML Example
 
 In this example we are asking for the settings from the company with id 123
+
 #### Request
-```
+
+```http
 GET /identity/companies/123/settings HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -18,11 +22,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 ```
-```
+
+```xml
 <companysettings>
   <link rel="self" href="..." />
   <link rel="edit" href="..." />  
@@ -40,7 +45,8 @@ Content-Type: application/xml
 In this example we are asking for a company's settings whilst specifying json in the accept header.
 
 #### Request
-```
+
+```http
 GET /identity/companies/123/settings HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -48,7 +54,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```json
 {
   "links": [
     {
@@ -76,14 +82,17 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 ### Link relations
+
 |Name|Description|Methods|
 |:---|:-------|:------|
 |self|The current URI of this company's settings|GET|
 |edit|The URI to update the settings for the company|PUT|
 
 ### Other Responses
+
 |Case|Response|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|
 |403 Not Found|Not a company manager|
+
 ---

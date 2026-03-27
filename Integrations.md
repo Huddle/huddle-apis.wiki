@@ -1,4 +1,5 @@
 # Summary
+
 The integrations endpoint is used to retrieve information about available integrations on a folder or document. Which integrations are available depends on the account and, if applicable, the type of the document.
 
 We support the following integrations;
@@ -6,20 +7,25 @@ We support the following integrations;
 [Office Online](Integrations-OfficeOnline)
 
 ## Document Integrations
+
 Document integrations can be used to view or edit a document using a third party client. The link to this endpoint is advertised on the [document response](Document#retrieving-a-document) with the @rel value `integrations`.
 
 ### Example
+
 #### Request
+
 ```http
 GET .../files/integrations/document/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 ```
 
 #### Response
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
+
 ```json
 {
     "officeOnline": {
@@ -34,13 +40,15 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-#### Response - Other (no body) ###
+#### Response - Other (no body)
+
 | Status Code | Reason |
 |:------------|:-------|
 | 401         | Invalid authorization token |
 | 404         | Document not found |
 
-#### Error Codes - DisabledReasons ####
+#### Error Codes - DisabledReasons
+
 These string values are returned to indicate the reason(s) that an specific integration is not available.
 
 | Code | Reason |
@@ -48,8 +56,8 @@ These string values are returned to indicate the reason(s) that an specific inte
 | ACCOUNT_SETTING_DISABLED | - |
 | WORKSPACE_SETTING_DISABLED (or DOC_LIB_SETTING_DISABLED) | Workspace setting disabled |
 
-
 ## Folder Integrations
+
 Folder integrations can be used to determine which integrations are available. The link to this endpoint is advertised on the
 [folder response](Folder#retrieving-a-folder) with the @rel value `integrations`.
 
@@ -58,17 +66,21 @@ It will return a list of integrations that are available.  This is currently onl
 If a user can edit the folder, the response contains document template integrations links with a @rel value `create` for every available mime type.
 
 ### Example
+
 #### Request
+
 ```http
 GET .../files/integrations/folder/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 ```
 
 #### Response
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
+
 ```json
 {
     "documentTemplates": {
@@ -94,6 +106,7 @@ Content-Type: application/vnd.huddle.data+json
 ```
 
 #### Response - Other (no body) ###
+
 | Status Code | Reason |
 |:------------|:-------|
 | 401         | Invalid authorization token |

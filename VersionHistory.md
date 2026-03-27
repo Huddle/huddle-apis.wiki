@@ -4,14 +4,11 @@ The VersionHistory resource represents the collection of the [versions](Document
 
 Individual versions adhere to the [documentVersion](DocumentVersion) schema.
 
+## Operations
 
-
-# Status
 | **Operation** |
 |:--------------|
-|Retrieving a document version history|
-
-# Operations
+|[Retrieving a document version history](#retrieve-document-version-history)|
 
 ## Retrieve document version history
 
@@ -25,19 +22,21 @@ Also included is a template that can be used to generate an ad-hoc difference be
 ### Example
 
 #### Request
-```
-GET /documents/123/versions HTTP/1.1
+
+```http
+GET /files/documents/123/versions HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
 
-```
+```json
 {
   "links": [
     {"rel": "self", "href": "..."},
@@ -143,15 +142,13 @@ Content-Type: application/vnd.huddle.data+json
 
 ```
 
-
 ---
-
 
 # Syntax
 
 ## Example
 
-```
+```json
 {
   "links": [
     {"rel": "self", "href": "..."},

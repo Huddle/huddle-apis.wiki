@@ -15,16 +15,18 @@ The response returns a collection of Invitations. If they are new members, then 
 The Invitations link is obtained from a particular Workspace and all Team links must be Teams within that Workspace.
 
 #### Request
+
 The request will invite each of the supplied email addresses into Huddle and all of the supplied teams. Teams are supplied as links with a _rel_ of _parent_. All invitations will include the same supplied message. Existing Huddle users will only receive the message if the 'isDefaultMessage' flag is set to false.
 
-In the examples newuser@huddle.com has never used Huddle before and existinguser@huddle.com is a member of a company in Huddle.
+In the examples <newuser@huddle.com> has never used Huddle before and <existinguser@huddle.com> is a member of a company in Huddle.
 
-```
+```http
 POST .../people/workspaces/123/invitations HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml (or +json)
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <invitations>
   <link rel="parent" href="..."/>
   <emails>
@@ -35,7 +37,8 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
   <isDefaultMessage>true</isDefaultMessage>
 </invitations>
 ```
-```
+
+```json
 {
   links: [{
     rel: "parent",
@@ -48,12 +51,14 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
+
 If successful the method returns a 202 Accepted. One invitation will be returned per email address that was supplied in the request, even if the email addresses are being invited into multiple teams.
 
-```
+```http[]
 HTTP/1.1 202 Accepted
 ```
-```
+
+```xml
 <invitations>
   <invitation>
     <email>newuser@huddle.com</email>
@@ -83,7 +88,8 @@ HTTP/1.1 202 Accepted
   </invitation>
 </invitations>
 ```
-```
+
+```json
 {
   "invitations": [
     {
@@ -121,12 +127,13 @@ HTTP/1.1 202 Accepted
 
 #### Request
 
-```
+```http
 POST .../people/workspaces/123/invitations HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml (or +json)
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <invitations>
   <link rel="parent" href="..."/>
   <emails>
@@ -139,7 +146,8 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
   <isDefaultMessage>true</isDefaultMessage>
 </invitations>
 ```
-```
+
+```json
 {
   links: [{
     rel: "parent",
@@ -153,11 +161,12 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+
+```xml
 <error>
   <link
     rel="companyManager"
@@ -178,7 +187,8 @@ Content-Type: application/vnd.huddle.data+json
   </emails>
 </error>
 ```
-```
+
+```json
 {
   "links":
   [

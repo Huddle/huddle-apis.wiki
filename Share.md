@@ -1,39 +1,41 @@
 # Summary
 
-It is possible for a user to share a resource with a set of specified recipients.
+A user can share a **document** or **folder** with explicit recipients (users and/or teams) and an optional message.
 
-The user can optionally share a resource directly with a list of email users, those email users will be invited to join Huddle if they are not already in Huddle. To use this feature you must also specify which team(s) the new email users should be invited to.
+For **documents**, the request may also include an **invite** block: email addresses for people not yet in Huddle, plus the **team** URIs they should be invited into. That path requires valid emails, at least one team, a cap on email count, and permission checks on those teams (see [Error and validation behaviour](#error-and-validation-behaviour)).
 
 # Status
 
-| **Operation** |
-|:--------------|
-|Sharing a resource|Live        |
+| Operation | Status |
+|:----------|:-------|
+| Sharing a resource | Live |
 
-# Resources that support Sharing
-  * [Document](https://github.com/Huddle/huddle-apis/wiki/Document#sharing-a-document)
-  * [Folder](https://github.com/Huddle/huddle-apis/wiki/Folder#sharing-a-folder)
+# Resources that support sharing
+
+* [Document](Document#sharing-a-document) — **`POST /files/documents/{documentId}/share`**
+* [Folder](Folder#sharing-a-folder) — **`POST /files/folders/{folderId}/share`**
+
+Both are implemented in the **Files API** (paths below include the **`/files/`** prefix used behind the gateway).
 
 # Operations
 
 ## Sharing a resource
 
-If the resource supports sharing, it will advertise a link with @rel value of _share_. For example, to share a document, issue a POST request to the _share_ URI. The request body should contain a list of recipients and an optional message.
+If sharing is allowed, the document or folder representation includes a link with **`rel="share"`**. Issue **POST** to that URI. The body is a **`share`** payload: recipient links (unless you rely only on **invite** for documents), optional **`message`**, and optional **`sendToEveryone`** (see [Payload](#payload)).
 
-The request may optionally include an X-Allow-Invalid-Recipients header, which should be true or false (these are case insensitive). It determines whether the share request should fail (returning a 400 BAD REQUEST) if _any_ of the users cannot be shared with for some reason, or just return a 202 ACCEPTED to indicate that the share request will be sent to as many users as possible.
+### `X-Allow-Invalid-Recipients`
 
-See the response details below for more information on what information is included in a 400 BAD REQUEST response.
+Optional header: **`true`** or **`false`** ( **`bool.TryParse`** — typical HTTP casing such as **`True`** / **`true`** works).
 
-All shared documents are audited and stored within the [audit trail](AuditTrail).
+* When **`false`** or omitted: if any resolved recipient cannot be notified (e.g. cannot read the document/folder), the API returns **400 Bad Request** with a **`shareFailure`** body listing failing user **`recipient`** links.
+* When **`true`**: invalid recipients are dropped and the share proceeds for the rest; response is still **202 Accepted** (with **`Link`**) when processing is accepted.
 
-### Example
+### Example — document (with message)
 
-#### Request (with a message)
-
-```
-POST /documents/123/share HTTP/1.1
+```http
+POST /files/documents/123/share HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ##### XML
@@ -51,31 +53,25 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 ```json
 {
-    "recipients" : [
-        {
-            "rel" : "recipient",
-            "href" : "..."
-        },{
-            "rel" : "recipient",
-            "href" : "..."
-        },{
-            "rel" : "recipient",
-            "href" : "..."
-        }
+    "recipients": [
+        { "rel": "recipient", "href": "..." },
+        { "rel": "recipient", "href": "..." },
+        { "rel": "recipient", "href": "..." }
     ],
-    "message" : "Hey, take a look at this exhilarating TPS report!"
+    "message": "Hey, take a look at this exhilarating TPS report!"
 }
 ```
 
-#### Request (without a message)
+### Example — document (without message)
 
-```
-POST /documents/123/share HTTP/1.1
+```http
+POST /files/documents/123/share HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ##### XML
+
 ```xml
 <share>
     <link rel="recipient" href="..." />
@@ -85,29 +81,25 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 ##### JSON
+
 ```json
 {
-    "recipients" : [
-        {
-            "rel" : "recipient",
-            "href" : "..."
-        },{
-            "rel" : "recipient",
-            "href" : "..."
-        },{
-            "rel" : "recipient",
-            "href" : "..."
-        }
+    "recipients": [
+        { "rel": "recipient", "href": "..." },
+        { "rel": "recipient", "href": "..." },
+        { "rel": "recipient", "href": "..." }
     ]
 }
 ```
 
-#### Request (with invites to new users)
+### Example — document (invites to new users)
 
-```
-POST /documents/123/share HTTP/1.1
+Recipient **`href`** values must point at **user** or **team** API resources (the server matches **`users`** / **`teams`** in the path to parse ids). Invite **`teams`** entries are **`link`** elements with team **`href`** values.
+
+```http
+POST /files/documents/123/share HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ##### XML
@@ -115,18 +107,16 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```xml
 <share>
     <link rel="recipient" href="..." />
-    <link rel="recipient" href="..." />
-    <link rel="recipient" href="..." />
     <message>Hey, take a look at this exhilarating TPS report!</message>
     <invite>
-       <teams>
-         <link rel="self" href="..." />
-         <link rel="self" href="..." />
-       </teams>
-       <emails>
-         <email>newuser@huddle.com</email>
-         <email>existinguser@huddle.com</email>
-       </emails>
+        <teams>
+            <link rel="self" href="..." />
+            <link rel="self" href="..." />
+        </teams>
+        <emails>
+            <email>newuser@huddle.com</email>
+            <email>existinguser@huddle.com</email>
+        </emails>
     </invite>
 </share>
 ```
@@ -135,97 +125,108 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 ```json
 {
-    "recipients" : [
-        {
-            "rel" : "self",
-            "href" : "..."
-        },{
-            "rel" : "self",
-            "href" : "..."
-        }
+    "recipients": [
+        { "rel": "recipient", "href": "..." },
+        { "rel": "recipient", "href": "..." }
     ],
-    "invite" : {
-        "teams" : [
-        {
-            "rel" : "self",
-            "href" : "..."
-        },{
-            "rel" : "self",
-            "href" : "..."
-        }],
-        "emails": [ "newuser@huddle.com", "existinguser@huddle.com" ]
+    "invite": {
+        "teams": [
+            { "rel": "self", "href": "..." },
+            { "rel": "self", "href": "..." }
+        ],
+        "emails": ["newuser@huddle.com", "existinguser@huddle.com"]
     },
-    "message" : "Hey, take a look at this exhilarating TPS report!"
+    "message": "Hey, take a look at this exhilarating TPS report!"
 }
 ```
 
-#### Request (optional header)
+### Example — optional header
 
-```
-POST /documents/123/share HTTP/1.1
+```http
+POST /files/documents/123/share HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 X-Allow-Invalid-Recipients: true
 ```
 
+### Example — folder
 
-### Properties
+Folders use the same **`share`** root shape; there is **no** **`invite`** block in the **Files** API folder view (recipients only).
 
-| **Name** | **Description** |
-|:---------|:----------------|
-| message  | An optional message to attach to the share which the recipients will see. Max length is 5000 characters. |
-| invite  | An optional element that allows the requester to share and invite new users into Huddle by email. The element contains the email addresses of the recipients and the team ids they will be invited to.  |
+```http
+POST /files/folders/456/share HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+## Payload
+
+| Name | Description |
+|:-----|:------------|
+| **`message`** | Optional. Max length **5000** characters. |
+| **`invite`** | **Documents only.** Optional. **`emails`** (strings) and **`teams`** (links to team resources). Required whenever you supply invitation emails: at least one team, at most **300** emails, all emails valid, and at least one invited team must have permission to read the document. |
+| **`sendToEveryone`** | Optional boolean. When **`false`** (typical), each **`recipients`** entry must have a non-null **`href`**. When **`true`** on **document** share, the handler **does not** read user/team ids from **`recipients`** (those links are ignored); you must satisfy validation via **invite** emails + teams, or you will hit the empty-list error. **Folders** do not support invite; **`sendToEveryone: true`** with no recipients/teams fails validation. |
 
 ## Link relations
 
-| **Name** | **Description** |
-|:---------|:----------------|
-| recipient | The URI of a user with whom the resource should be shared. |
+| Name | Description |
+|:-----|:------------|
+| **`recipient`** | On request links: target user (or team — team links are expanded to members server-side). On **`shareFailure`**: failing **user** URIs. |
 
-#### Response
-If successful the request will return a 202 ACCEPTED.
+## Response
 
-If the resource could not be shared with any of the recipients, the share will not take place and the response will return a 400 BAD REQUEST with a list of the recipients with whom the resource could not be shared.
+On success the handler returns **202 Accepted** and adds a **`Link`** response header pointing at the **share information** resource (correlation id for polling status). The URI path segment is **`notifications/shares/{correlationId}`** (relative to your notifications/BFF base — not **`notification/`** singular).
 
-If the message is longer than 5000 characters then the share will not take place and the response will return a 400 BAD REQUEST.
+### Successful response
 
-When email addresses are supplied in the request a 400 BAD REQUEST response is sent if:
-* any of the email addresses in the request are invalid
-* more than 300 email addresses are supplied
-* no teams are supplied
-* at least one of the teams provided must have permission to view the document
-
-You will receive a link header to the share information resource.
-
-##### Successful Response
-
-```
-HTTP/1.1 202 ACCEPTED
+```http
+HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
-Link: </notification/shares/5df96158-5f6c-4d7f-a716-7877ad92c560>;rel="share-information"
+Link: </notifications/shares/5df96158-5f6c-4d7f-a716-7877ad92c560>;rel="share-information"
 ```
 
-##### Failed Response
+### Failed response (invalid recipients, header not allowing partial send)
 
-```
-HTTP/1.1 400 BAD REQUEST
+```http
+HTTP/1.1 400 Bad Request
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-```
+```xml
 <shareFailure>
-    <reason>The reason was...</reason>
+    <reason>These recipients could not be notified.</reason>
     <link rel="recipient" href="..." />
 </shareFailure>
 ```
 
-## Schema
+## Error and validation behaviour
+
+| Case | Typical outcome |
+|:-----|:----------------|
+| Invalid / unreadable recipients and **`X-Allow-Invalid-Recipients`** not true | **400** + **`shareFailure`** (per-user links). |
+| **`message`** longer than 5000 characters | **400** (bad request; message from server). |
+| Document: empty recipient/team list **and** no invite emails | **400** (“empty or not provided”). |
+| Document invite: emails present but **no** team ids | **400**. |
+| Document invite: **more than 300** emails | **400**. |
+| Document invite: invalid email(s) | **400**. |
+| Document invite: **none** of the invited teams can read the document | **400**. |
+| Document: **`href`** missing on a recipient link when not using **`sendToEveryone`** | **400** (plain error result: missing href). |
+| Folder: empty recipient and team lists | **400**. |
+| User cannot share (policy) | Error from policy layer (treat as forbidden / error as surfaced by host). |
+
+Shared documents are audited; see the [audit trail](AuditTrail).
+
+## Schema (informal)
+
+The **`message`** element is optional; at least one of recipients (and/or **document** invite emails with teams) must satisfy server validation.
 
 ```
 start = share
 
-share= element h:share{
+share = element share {
   link+,
-  element h:message{xsd:string}
+  element message { xsd:string }?,
+  element invite { ... }?,
+  element sendToEveryone { xsd:boolean }?
 }
 ```

@@ -1,154 +1,210 @@
-# Retrieving Document Content #
+# Retrieving Document Content
 
+Documents have binary content associated with them. If a document has binary content, it will advertise a link with a `rel` value of `content`. The `title` attribute of the link gives the filename, and the `type` attribute gives the MIME type.
 
+If a document has multiple versions, the content link points to the latest active version (not deleted, and with content successfully uploaded). If no binary content exists for the document, the server returns **404 Not Found**.
 
-## Status ##
-| **Operation** |
-|:--------------|
-| Getting the raw content of a document | Live       |
-| Getting the content of a document in a different format | Draft      |
+## Operation
 
-## Getting the raw content of a document ##
-Documents have binary content associated with them. If a document has binary content, it will advertise a link with a `rel` value of `content`. To download the content, GET the URI advertised in the link. The `title` attribute of the link will give the filename of the document, and the `type` attribute will give the mime-type.
+| **Operation** | **Status** |
+|:--------------|:-----------|
+| [Getting the raw content of a document](#getting-the-raw-content-of-a-document) | Live |
+| [Getting the content of a document in a different format](#getting-the-content-of-a-document-in-a-different-format) | Draft |
 
-To retrieve the original binary content of a document, issue a GET request to the `content` link with _no `Accept` header_.
+## Routes
 
-If a document has multiple versions the content link will point to the content of the latest active version, which will be a version that is not deleted and has had content uploaded to it successfully.
+All routes support both `GET` and `HEAD`.
 
-A 204 HTTP No Content response will be returned from this endpoint in the case where the document has no binary content.
+| Route | Description |
+|:------|:------------|
+| `/files/documents/{documentId}/versions/latest/content` | Download the content of the latest active version |
+| `/files/documents/{versionId}/content` | Download the content of a specific version |
+| `/files/documents/{versionId}/content/{fileName}` | Same as above; `{fileName}` is a browser hint for the saved filename |
 
+On all routes, the desired MIME type can be specified either via the `Accept` request header or the `mimetype` query string parameter (useful in browser contexts that cannot set headers). If both are provided, the query string takes precedence.
 
+## Getting the raw content of a document
 
-### Example ###
+To retrieve the original binary content, issue a `GET` to the `content` link with no `Accept` header (or `Accept: */*`).
 
-In this example we request the content of a document. The _content_ link that was advertised had an href of `.../files/documents/123/content`. The content of this document is a text file.
+### Request headers
 
-#### Request ####
-```
-GET ... HTTP/1.1
+| **Header** | **Description** |
+|:-----------|:----------------|
+| `Accept` | MIME type to download. Omit (or use `*/*`) for the original format. Set to a specific MIME type to request a converted version. |
+| `X-Download-Reason` | Reason for the download. See [x-download-reason](#x-download-reason-request-header). |
+| `Range` | Request a byte range. E.g. `bytes=0-1023`. See [Partial content](#example-partial-content-206-partial-content). |
+| `If-None-Match` | Returns 304 if the ETag matches (client cache is fresh). |
+| `If-Modified-Since` | Returns 304 if content has not been modified since the given date. |
+| `If-Match` | Returns 412 if the ETag does not match. |
+| `If-Unmodified-Since` | Returns 412 if content has been modified since the given date. |
+| `If-Range` | Combined with `Range`: if the ETag is stale, returns full content instead of partial. |
+
+### Response headers
+
+| **Header** | **Present on** | **Description** |
+|:-----------|:--------------|:----------------|
+| `Content-Type` | 200, 206 | MIME type of the downloaded content. |
+| `Content-Length` | 200, 206 | Total bytes in the response body (or in the partial range). |
+| `Content-Disposition` | 200, 206 | Filename. E.g. `attachment; filename="report.pdf"`. |
+| `Supported-Accept` | 200, 202, 406, 500 | Comma-separated list of MIME types available for this document. |
+| `Vary` | All | `Accept` — signals that the response varies by Accept header. |
+| `ETag` | 200, 206, 304 | Entity tag for cache validation. |
+| `Last-Modified` | 200, 206, 304 | Date the content was last updated (RFC 1123). |
+| `Cache-Control` | 200, 206, 304 | `no-cache, no-store` |
+| `Expires` | 200, 206, 304 | `Thu, 01 Jan 1970 00:00:00 GMT` |
+| `Accept-Ranges` | 200, 206 | `bytes` — indicates byte-range requests are supported. |
+| `Content-Range` | 206, 416 | Byte range returned, or total size on 416. E.g. `bytes 0-1023/4096` or `bytes */4096`. |
+| `Location` | 202 | URI of the conversion progress endpoint to poll. |
+
+### Response codes
+
+| **Code** | **Description** |
+|:---------|:----------------|
+| 200 OK | Full content returned. |
+| 202 Accepted | Conversion required; poll the `Location` URI for progress. |
+| 206 Partial Content | Partial content returned (byte range request). |
+| 304 Not Modified | Content unchanged since last request; no body returned. |
+| 400 Bad Request | Invalid `X-Download-Reason` value or malformed `mimetype` parameter. |
+| 404 Not Found | Document or version not found. |
+| 406 Not Acceptable | Conversion to the requested MIME type is not supported for this document. |
+| 412 Precondition Failed | Conditional request failed (`If-Match`/`If-Unmodified-Since`). |
+| 416 Range Not Satisfiable | Requested range is outside the content bounds. |
+| 500 Internal Server Error | A previous conversion attempt failed. |
+
+### Example: Basic download (200 OK)
+
+#### Request
+
+```http
+GET /files/documents/456/versions/latest/content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: text/plain
 Content-Length: 198
 Content-Disposition: attachment; filename="filename.txt"
 Supported-Accept: text/plain, application/pdf
 Vary: Accept
-x-download-reason: file-preview
+ETag: "a1b2c3d4"
+Last-Modified: Tue, 25 Mar 2025 10:00:00 GMT
+Cache-Control: no-cache, no-store
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Accept-Ranges: bytes
 
 Hello - this is the content of your text file. You uploaded it to Huddle to keep it safe and
 secure, but now it has been used in an API example by a bad developer and so everybody can see it. Oh no!
 ```
 
-#### Headers ####
+### Example: Partial content (206 Partial Content)
 
-| **Name** | **Definition** |
-|:---------|:---------------|
-| Content-Type | The [media type](MediaType) of the file content you are downloading. |
-| Content-Length | The total length of the file you are downloading. |
-| Content-Disposition | The filename of the file you are downloading |
-| Supported-Accept | A comma-separated list of MIME types to which your document may be converted. (This may differ between documents.) |
-| Vary     | Used to indicate that different `Accept` headers may provoke different responses |
-| x-download-reason     | Used to decribe the reason for download.  This value is then stored in the description field of the download activity entry |
+To download a specific byte range, include a `Range` header.
 
-Note, only the following download reasons are supported;
+Notes:
 
-| Download reason code | Description |
-|:---------------------|:------------|
-| "unspecified" | Reason not known|
-| "other/{freetext reason}"| Other download reason (note, reason has max length of 100 chars)|
-| "file-preview"  | Download to preview file  |
-| "open-file-other-app"  | Download to open in another app  |
-| "offline-file"  | Automatic download for offline files  |
-| "offline-file-preview"  | Automatic download for offline files (preview)  |
-| "suggested-file-preview"  | Automatic download for suggested files |
+- Multipart ranges (e.g. `Range: bytes=0-100, 200-300`) are **not supported**. Use a single range.
+- Syntactically invalid `Range` headers are silently ignored and the full content is returned.
+- If the range start is beyond the end of the file, a 416 is returned.
+- If the range end exceeds the file size, it is silently clipped to the end of the file.
 
-If x-download-reason is specified, but not one of the support values, a 400 Bad Request will be returned.
+#### Request
 
-## Getting the content of a document in a different format ##
-
-Huddle supports automatic conversion of documents into different formats. For example, Word documents (`application/msword`) can be converted on-demand into a PDF (`application/pdf`) format and downloaded.
-
-To retrieve the converted content, issue a GET request to the `content` link advertised on the [Document](Document) response, with the `Accept` header set to the MIME type of the converted format you wish to download.
-
-Supported MIME types for a given document will be indicated by a `Supported-Accept` header.
-
-If there already exists a converted copy of the document with the correct format, the binary content of that copy will be immediately returned in the response to the GET request, with a 200 OK status code.
-
-If the document doesn't have a version with the MIME type specified by the `Accept` header, one will need to be generated. The response to your GET request will have a _202 Accepted_ status code and a `Location` header containing a link at which you can monitor the generation process. When the converted document has been generated, the progress endpoint will return a _200 OK_ status code and a a link containing the content download URI for your document. Issuing a GET to that endpoint with your original Accept header will return the content. If the conversion fails, the progress endpoint will return a _500 Internal Server Error_; the response body will contain an error message describing the failure.
-
-If conversion to the requested MIME type is not supported for your document, the `content` response will contain a _406 Not Acceptable_ status code, along with a list of MIME types that are supported for that document.
-
-Specifying a MIME type equal to that of the originally uploaded document is equivalent to specifying no MIME type at all (it will return the original content).
-
- In addition to requesting the converted document via the accept header the client can also use the query string parameter 'mimetype'. This is useful in browser interactions which are unable to send headers.
-
-You can retrieve the supported MIME types with the HEAD request. The mime type can also be specified on the accept header, or as a query string parameter which return 200 if the content is available or 202 if the file needs to be converted.
-
-### Example: retrieving the supported MIME types ###
-
-#### Request  ####
 ```http
-HEAD .../content HTTP/1.1
+GET /files/documents/456/versions/latest/content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Range: bytes=0-1023
 ```
 
-#### Response ####
+#### Response
 
 ```http
-HTTP/1.1 200 OK
-Content-Type: application/pdf
-Content-Length: 198
-Content-Disposition: attachment; filename="filename.pdf"
-Supported-Accept: application/msword, text/plain, application/pdf
-Vary: Accept
+HTTP/1.1 206 Partial Content
+Content-Type: text/plain
+Content-Range: bytes 0-1023/4096
+Accept-Ranges: bytes
+ETag: "a1b2c3d4"
+Last-Modified: Tue, 25 Mar 2025 10:00:00 GMT
+Cache-Control: no-cache, no-store
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+
+... first 1024 bytes of content ...
 ```
 
-### Example: checking if the content for a particular MIME type is ready ###
+### Example: Range not satisfiable (416)
 
-#### Request (QS)  ####
+#### Request
+
 ```http
-HEAD .../content?mimetype=application%2Fmsword HTTP/1.1
+GET /files/documents/456/versions/latest/content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Range: bytes=9999-10000
 ```
 
-#### Request (HEADER) ####
+#### Response
+
 ```http
-HEAD .../content HTTP/1.1
+HTTP/1.1 416 Range Not Satisfiable
+Content-Range: bytes */198
+```
+
+### Example: Conditional GET — not modified (304)
+
+If the client already has a cached copy with a matching ETag, the server returns 304 with no body.
+
+#### Request
+
+```http
+GET /files/documents/456/versions/latest/content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
-Accept: application%2Fmsword
+If-None-Match: "a1b2c3d4"
 ```
 
-#### Response available ####
+#### Response
 
 ```http
-HTTP/1.1 200 OK
-Content-Type: application/msword
-Content-Length: 198
-Content-Disposition: attachment; filename="filename.pdf"
-Supported-Accept: application/msword, text/plain, application/pdf
-Vary: Accept
+HTTP/1.1 304 Not Modified
+ETag: "a1b2c3d4"
+Last-Modified: Tue, 25 Mar 2025 10:00:00 GMT
+Cache-Control: no-cache, no-store
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
 ```
 
-#### Response requires conversion ####
+### Example: Conditional GET — precondition failed (412)
+
+#### Request
 
 ```http
-HTTP/1.1 202 OK
-Content-Type: application/msword
-Content-Length: 198
-Content-Disposition: attachment; filename="filename.pdf"
-Supported-Accept: application/msword, text/plain, application/pdf
-Vary: Accept
+GET /files/documents/456/versions/latest/content HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+If-Match: "outdated-etag"
 ```
 
-### Example: Content already generated ###
-Here, the client requests an `application/pdf` version of a document, for which a PDF conversion has already been carried out (perhaps by a previous user). The content is returned directly.
+#### Response
 
-#### Sequence diagram ####
+```http
+HTTP/1.1 412 Precondition Failed
+```
+
+## Getting the content of a document in a different format
+
+Huddle supports automatic conversion of documents into different formats. For example, Word documents (`application/msword`) can be converted on-demand to PDF (`application/pdf`).
+
+To request a converted format, issue a `GET` to the `content` link with the `Accept` header set to the desired MIME type. The supported MIME types for a document are listed in the `Supported-Accept` response header.
+
+Specifying the same MIME type as the original document is equivalent to omitting the `Accept` header.
+
+In addition to using the `Accept` header, the MIME type can be specified via the `mimetype` query string parameter (useful in browser contexts that cannot set headers).
+
+### Example: Content already generated (200 OK)
+
+If a converted copy already exists, it is returned immediately.
+
+#### Sequence diagram
+
 ```
 Client                            Server
   |           GET content              |
@@ -164,20 +220,22 @@ Client                            Server
   |      ...binary content...          |
 ```
 
-#### Request (via header) ####
+#### Request (via Accept header)
+
 ```http
-GET .../content HTTP/1.1
+GET /files/documents/456/versions/latest/content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/pdf
 ```
 
-#### Request (via query string) ####
+#### Request (via query string)
+
 ```http
-GET .../content?mimetype=application%2Fpdf HTTP/1.1
+GET /files/documents/456/versions/latest/content?mimetype=application%2Fpdf HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 ```http
 HTTP/1.1 200 OK
@@ -186,18 +244,22 @@ Content-Length: 198
 Content-Disposition: attachment; filename="filename.pdf"
 Supported-Accept: application/msword, text/plain, application/pdf
 Vary: Accept
+ETag: "a1b2c3d4"
+Last-Modified: Tue, 25 Mar 2025 10:00:00 GMT
+Cache-Control: no-cache, no-store
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Accept-Ranges: bytes
 
 ... generated binary PDF content ...
 ```
 
+### Example: Content not yet generated — polling flow (202 Accepted)
 
-### Example: Content not yet generated ###
+If no converted copy exists, the server responds with **202 Accepted** and a `Location` header pointing to a progress endpoint. The client should poll this endpoint until the conversion is complete, then follow the `content` link.
 
-Here, the client requests an `application/pdf` version of a document, for which a PDF version has never been generated. The client is invited to poll an endpoint to monitor the conversion; on the second poll the conversion is completed and the client is redirected back to the content endpoint.
+#### Sequence diagram
 
-#### Sequence diagram ####
 ```
-Client                            Server
 Client                            Server
   |           GET content              |
   |     Accept: application/pdf        |
@@ -223,7 +285,7 @@ Client                            Server
   | ------------------------------>    |
   |                                    |
   | <------------------------------    |
-  |          200 Accepted              |
+  |          200 OK                    |
   |    Link: .../content/...           |
   |      (conversion complete)         |
   |                                    |
@@ -238,38 +300,41 @@ Client                            Server
   |      ...binary content...          |
 ```
 
-#### Request (via header) ####
+#### Request (via Accept header)
+
 ```http
-GET .../content HTTP/1.1
+GET /files/documents/456/versions/latest/content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/pdf
 ```
 
-#### Request (via query string) ####
+#### Request (via query string)
+
 ```http
-GET .../content?mimetype=application%2Fpdf HTTP/1.1
+GET /files/documents/456/versions/latest/content?mimetype=application%2Fpdf HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response (202 Accepted — conversion queued)
 
 ```http
 HTTP/1.1 202 Accepted
-Location: .../versions/235253235/conversion/application%2Fpdf
+Location: /files/documents/456/versions/235253235/conversion/application/pdf
 Supported-Accept: application/msword, text/plain, application/pdf
 Vary: Accept
 ```
 
-Now the client follows the link in the `Location` header and learns that the conversion is still in progress:
+Now poll the `Location` URI. While conversion is in progress:
 
-#### Request ####
+#### Request
+
 ```http
-GET .../versions/235253235/conversion/application%2Fpdf HTTP/1.1
+GET /files/documents/456/versions/235253235/conversion/application/pdf HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/json
 ```
 
-#### Response ####
+#### Response (still in progress)
 
 ```http
 HTTP/1.1 200 OK
@@ -278,22 +343,15 @@ Content-Type: application/json
 {
     "status": "InProgress",
     "links": [
-        {"rel": "self", "href": ".../versions/235253235/conversion/application%2Fpdf"},
-        {"rel": "content":, "href": ".../content"}
+        {"rel": "self", "href": "/files/documents/456/versions/235253235/conversion/application/pdf"},
+        {"rel": "content", "href": "/files/documents/versions/235253235/content?mimetype=application%2Fpdf"}
     ]
 }
 ```
 
-On the second poll, the conversion has completed:
+On the next poll, the conversion has completed:
 
-#### Request ####
-```http
-GET .../versions/235253235/conversion/application%2Fpdf HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-Accept: application/json
-```
-
-#### Response ####
+#### Response (complete)
 
 ```http
 HTTP/1.1 200 OK
@@ -302,22 +360,23 @@ Content-Type: application/json
 {
     "status": "Complete",
     "links": [
-        {"rel": "self", "href": ".../versions/235253235/conversion/application%2Fpdf"},
-        {"rel": "content":, "href": ".../content"}
+        {"rel": "self", "href": "/files/documents/456/versions/235253235/conversion/application/pdf"},
+        {"rel": "content", "href": "/files/documents/versions/235253235/content?mimetype=application%2Fpdf"}
     ]
 }
 ```
 
-Now the client can follow the redirect with the desired `Accept` header to re-issue the original request and get the content.
+Follow the `content` link with the desired `Accept` header to download the converted file.
 
-#### Request ####
+#### Request
+
 ```http
-GET .../content HTTP/1.1
+GET /files/documents/versions/235253235/content?mimetype=application%2Fpdf HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/pdf
 ```
 
-#### Response ####
+#### Response
 
 ```http
 HTTP/1.1 200 OK
@@ -326,23 +385,28 @@ Content-Length: 198
 Content-Disposition: attachment; filename="filename.pdf"
 Supported-Accept: application/msword, text/plain, application/pdf
 Vary: Accept
+ETag: "a1b2c3d4"
+Last-Modified: Tue, 25 Mar 2025 10:00:00 GMT
+Cache-Control: no-cache, no-store
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Accept-Ranges: bytes
 
 ... generated binary PDF content ...
 ```
 
+### Example: MIME type not supported (406 Not Acceptable)
 
-### Example: conversion to specified MIME type not supported ###
+If the requested MIME type is not listed in `Supported-Accept`, the server returns 406.
 
-Here the client sets the `Accept` header to a MIME type which is not one of the MIME types listed in the `Supported-Accept` header (in other words, conversion to that format is not supported for this document). The server responds with a 406 Not Acceptable, and the `Supported-Accept` header details the MIME types which are supported for that document.
+#### Request
 
-#### Request ####
 ```http
-GET .../content HTTP/1.1
+GET /files/documents/456/versions/latest/content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: video/mp4
 ```
 
-#### Response ####
+#### Response
 
 ```http
 HTTP/1.1 406 Not Acceptable
@@ -350,39 +414,43 @@ Supported-Accept: application/msword, text/plain, application/pdf
 Vary: Accept
 ```
 
+### Example: Document conversion process failed (500 Internal Server Error)
 
-### Example: document conversion process failed ###
+If a previous conversion attempt failed, the server returns 500.
 
-While polling the progress endpoint, the client learns that the conversion process has failed due to an error. Retrying the conversion for this document _may_ result in success.
-
-#### Request ####
-```http
-GET .../versions/235253235/conversion/application%2Fpdf HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-Accept: application/json
-```
-
-#### Response ####
+#### Request
 
 ```http
-HTTP/1.1 500 Internal Server Error
-Content-Type: application/json
-```
-
-## Checking if a specific mime type is ready ##
-
-We can check if a document is readily available for download or it's necessary to perform the conversion step.
-
-#### Request ####
-```http
-HEAD .../content HTTP/1.1
+GET /files/documents/456/versions/latest/content HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Accept: application/pdf
 ```
 
-#### Response ####
+#### Response
 
-##### Document is available #####
+```http
+HTTP/1.1 500 Internal Server Error
+Supported-Accept: application/msword, text/plain, application/pdf
+Vary: Accept
+```
+
+Retrying the conversion for this document _may_ result in success.
+
+## Checking if content for a specific MIME type is ready (HEAD)
+
+Use a `HEAD` request to determine whether converted content is available without downloading it. The response has the same headers as a `GET` but no body.
+
+### Example: Supported MIME types (HEAD, no Accept)
+
+#### Request
+
+```http
+HEAD /files/documents/456/versions/latest/content HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Response
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/msword
@@ -392,12 +460,101 @@ Supported-Accept: application/msword, text/plain, application/pdf
 Vary: Accept
 ```
 
-##### Document is requires conversion #####
+### Example: Content available (HEAD + Accept)
+
+#### Request (via query string)
+
 ```http
-HTTP/1.1 202 Accepted
-Content-Type: application/pdf
+HEAD /files/documents/456/versions/latest/content?mimetype=application%2Fmsword HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+```
+
+#### Request (via Accept header)
+
+```http
+HEAD /files/documents/456/versions/latest/content HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Accept: application/msword
+```
+
+#### Response
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/msword
 Content-Length: 198
-Content-Disposition: attachment; filename="filename.pdf"
+Content-Disposition: attachment; filename="filename.docx"
 Supported-Accept: application/msword, text/plain, application/pdf
 Vary: Accept
 ```
+
+### Example: Content requires conversion (HEAD + Accept)
+
+#### Request
+
+```http
+HEAD /files/documents/456/versions/latest/content HTTP/1.1
+Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Accept: application/pdf
+```
+
+#### Response
+
+```http
+HTTP/1.1 202 Accepted
+Supported-Accept: application/msword, text/plain, application/pdf
+Vary: Accept
+```
+
+## x-download-reason request header
+
+The `X-Download-Reason` request header allows the client to record why a file is being downloaded. This value is stored in the audit log's download activity entry.
+
+If `X-Download-Reason` is not provided, the reason defaults to `unspecified`.
+
+If an unsupported value is provided, the server returns **400 Bad Request**.
+
+The following values are supported:
+
+| **Reason code** | **Description** |
+|:----------------|:----------------|
+| `unspecified` | Reason not known (default if header is omitted) |
+| `file-preview` | Download to preview the file |
+| `open-file-other-app` | Download to open in another app |
+| `offline-file` | Automatic download for offline files |
+| `offline-file-preview` | Automatic download for offline files (preview) |
+| `suggested-file-preview` | Automatic download for suggested files |
+| `other/{freetext reason}` | Other reason (freetext, max 100 characters) |
+
+**Note:** For `other/` reasons, the freetext portion is HTML-encoded server-side before storage.
+
+## Conversion progress endpoint
+
+When the server responds with **202 Accepted** to a content request, the `Location` header contains the URI of a conversion progress endpoint.
+
+**Route:** `GET /files/documents/{documentId}/versions/{versionId}/conversion/{mediaType}/{subType}`
+
+An optional `?q={quality}` parameter is appended when a quality preference was included in the original request.
+
+### Response codes
+
+| **Code** | **status value** | **Description** |
+|:---------|:-----------------|:----------------|
+| 200 OK | `InProgress` | Conversion is still in progress. Continue polling. |
+| 200 OK | `Complete` | Conversion is complete. Follow the `content` link to download. |
+| 404 Not Found | `NotFound` | Conversion record not found (e.g. expired or never started). |
+| 500 Internal Server Error | `Failed` | Conversion failed. Retrying may succeed. |
+
+### Response body
+
+```json
+{
+    "status": "InProgress",
+    "links": [
+        {"rel": "self", "href": "/files/documents/456/versions/235253235/conversion/application/pdf"},
+        {"rel": "content", "href": "/files/documents/versions/235253235/content?mimetype=application%2Fpdf"}
+    ]
+}
+```
+
+The `self` link points back to this progress endpoint. The `content` link points to the version content endpoint pre-configured with the requested MIME type.

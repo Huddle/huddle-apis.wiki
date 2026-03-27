@@ -1,5 +1,6 @@
 # Summary
-Assignment of [Users](User) to [Tasks](FileRequest), can be used to indicate who should fulfill a File Request.
+
+Assignment of [Users](User) to [tasks](Tasks-(Todo),-File-Requests-and-Approvals) (including file requests). URLs are under the Tasks API: **`/tasks/{taskId}/assignments`** and **`/tasks/{taskId}/assignments/{assignmentId}`**; replace assignees via **`POST /tasks/{taskId}/assignments/replace`** (see [replacing assignees](#replacing-assignees-on-a-task)).
 
 # Status
 | **Operation**                                                   |
@@ -17,7 +18,7 @@ Assignment of [Users](User) to [Tasks](FileRequest), can be used to indicate who
 ### Link relations
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
-| `self`   | The URI of the Asssignment.                         |       `GET` |
+| `self`   | The URI of the Assignment.                            |       `GET` |
 | `parent` | The URI of the [Task](Task).                        |       `GET` |
 | `delete` | The URI to delete the Assignment.                   |    `DELETE` |
 

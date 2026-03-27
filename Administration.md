@@ -16,5 +16,4 @@ Response
 
     204 No Content
 
-
 If you don't have a valid administrator's access token, you will receive a 403 Forbidden status code.

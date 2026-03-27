@@ -12,5 +12,3 @@ Password security ensures user login validation, by allowing company managers th
 ## User Login Validation
 
 ## User Reset Password
-
-

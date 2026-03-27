@@ -6,14 +6,10 @@ Every resource in the system has an [owner](#Resource_Owners) who has absolute c
 
 Resources exist within [workspaces](Workspace). A workspace has [teams](Team) of [users](User) who can work with the contained resources. Each team may have a different set of permissions.
 
-A workspace also has a set of [managers](#Managers). Managers will generally have full permissions on a resource.
+A workspace also has a set of [managers](#managers). Managers will generally have full permissions on a resource.
 
 # Resource Owners
 
-
-
 # Managers
-
-
 
 # Resource Parents

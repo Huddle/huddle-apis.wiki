@@ -1,238 +1,247 @@
 # Summary
 
-Notifications are alerts of changes to content in Huddle. These include such events as new comments being added to a Document a user has created, requests for approval, and Documents that an author chose to share with other users.
+Notifications surface activity relevant to the signed-in user (comments, approvals, shares, previews, and similar events).
 
-# Status
+The **current** HTTP API for **status**, **received list**, **single notification**, and **last-seen** is implemented by the **Babble API** (`Huddle.Babble.Api`). Paths are rooted under **`/babble/`** on the API host (for example `https://api.huddle.net/babble/...`). The user is identified from the **bearer token**; these routes do **not** put `userId` in the path.
 
-| **Operation** |
-|:--------------|
-|Get Unseen Notification Status|
-|Set Last Seen Notification|
-|Get Notifications|
-
-# Operations
+Related docs: [Share notification information](ShareNotificationInformation), [Activities notification](ActivitiesNotification). Older Atom/XML style docs are summarized under [Notifications (V1)](NotificationsV1).
 
 ---
 
-## Get Unseen Notification Status
+## Base paths
 
-This returns a count of unseen Notifications, the URI of the last Notification seen, and the date/time for that Notification.
+| Use case | Method | Path |
+|:---------|:-------|:----------------------------|
+| Unseen count & last seen | `GET` | `/babble/notifications/status` |
+| Received notifications (page) | `GET` | `/babble/notifications/received` |
+| One notification | `GET` | `/babble/notifications/received/{notificationId}` |
+| Update last seen | `PUT` | `/babble/notifications/last-seen` |
 
-An If-Modified-Since header can be specified in the Request.  If there are no changes since the client last requested the Document (determined by the If-Modified-Since header) then HTTP 304 Not Modified will be returned, with no resource (body). This is useful for [Caching](Caching).
+**Example**
+
+`GET /babble/notifications/status`
+
+Use **`Authorization: Bearer …`** (or your environment’s equivalent). Prefer **`Accept: application/json`** unless you rely on another negotiated format.
+
+---
+
+## Get unseen notification status
+
+Returns how many notifications are **unseen** for the current user and the **last seen** notification id, plus links (`self`, and an **edit** link for `last-seen`).
+
+### Query parameters
+
+| Name | Type | Description |
+|:-----|:-----|:------------|
+| `isMobileStatus` | bool | When `true`, last-seen state can be tracked separately for mobile vs web (see **PUT last-seen**). Default `false`. |
+
+### Caching
+
+You may send **`If-Modified-Since`**. When nothing relevant changed, the API can respond with **304 Not Modified** and no body.
 
 ### Example
 
 #### Request
 
 ```http
-GET /notifications/user/123/received/last-seen HTTP/1.1
-Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+GET /babble/notifications/status HTTP/1.1
+Host: api.huddle.net
+Accept: application/json
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
 
 ```http
 HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml
-Last-Modified: Thu, 24 Apr 2013 11:15:22 GMT
+Content-Type: application/json
 ```
 
-```xml
-<notifications>
- <lastNotificationSeen>
-  <id>...</id>
-  <created>2013-04-24T11:15:22Z</created>
- </lastNotificationSeen>
- <unseenCount>1</unseenCount>
- <link rel="alternate" title="Received Notifications">
- <link rel="self" href="...">
-</notifications>
-```
-
-### Schema
-
-```
-
-start = notifications
-
-notifications = element notifications {
- link+,
- element h:unseenCount {xsd:unsignedInt},
- lastNotificationSeen,
+```json
+{
+  "lastSeenNotification": {
+    "notificationId": 172135,
+    "links": [
+      {
+        "rel": "edit",
+        "href": "https://api.huddle.net/babble/notifications/last-seen"
+      }
+    ]
+  },
+  "unseenNotificationCount": 0,
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://api.huddle.net/babble/notifications/status"
+    }
+  ]
 }
-
-lastNotificationSeen = element h:lastNotificationSeen {
- id,
- element h:created {xsd:dateTime}
-}
-
 ```
 
 ---
 
-## Set Unseen Notification Status
+## Get received notifications
 
-This sets the last Notification seen. For this request, a PUT method is used because this is not the persisting of a completely new resource, the client is only updating which Notification was seen last. The date/time that this Notification was created and the `unseenCount` are both maintained by the API.
+Returns a **page** of notifications for the current user as JSON (collection with `notifications`, `links`, etc.). This is what the web UI typically loads when opening the notification bell (often with `pagesize` and `includeNotificationSummary=true`).
 
-The schema for this is the same as that returned from the GET request above.
+### Query parameters
+
+| Name | Type | Description |
+|:-----|:-----|:------------|
+| `pageSize` | int | Page size (e.g. `100`). |
+| `isRead` | bool? | Filter by read state when supported. |
+| `notifiableEventTypes` | string | Filter by event types. |
+| `huddleObjectType` | string | Filter by object type. |
+| `orderBy` | string | Sort field (e.g. created date). |
+| `direction` | string | Paging direction (e.g. `forwards`). |
+| `maxOrderByValue` | string | Key-set paging cursor (value). |
+| `maxOrderById` | int? | Key-set paging cursor (id). |
+| `includeNotificationSummary` | bool? | When `true`, responses include summary-friendly fields for list rendering. |
+
+### Caching
+
+**`If-Modified-Since`** may yield **304 Not Modified** when appropriate.
 
 ### Example
 
 #### Request
 
 ```http
-PUT /notifications/user/123/received/last-seen HTTP/1.1
-Accept: application/vnd.huddle.data+xml
-Content-Type: application/vnd.huddle.data+xml
-Content-Length: 106
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+GET /babble/notifications/received?pagesize=100&includeNotificationSummary=true HTTP/1.1
+Host: api.huddle.net
+Accept: application/json
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-```xml
-<notifications>
- <lastNotificationSeen>
-  <id>...</id>
- </lastNotificationSeen>
-</notifications>
+#### Response (shape)
+
+```json
+{
+  "id": "urn:uuid:…",
+  "links": [
+    {
+      "href": "https://api.huddle.net/babble/notifications/received",
+      "rel": "self"
+    }
+  ],
+  "notifications": [
+    {
+      "action": "DocumentApprovalUpdated",
+      "content": "",
+      "id": "134138",
+      "links": [
+        {
+          "href": "https://api.huddle.net/files/documents/742681",
+          "rel": "alternate"
+        }
+      ],
+      "publishedDate": "Fri, 26 Jul 2024 06:48:15 GMT",
+      "recipients": [
+        {
+          "email": "user@example.com",
+          "name": "Example User",
+          "links": [
+            { "href": "https://api.huddle.net/users/921355", "rel": "self" },
+            { "href": "https://api.huddle.net/files/users/921355/avatar?h=…", "rel": "avatar", "type": "image/jpeg" }
+          ]
+        }
+      ],
+      "recipientsCount": 1,
+      "sender": {
+        "email": "user@example.com",
+        "name": "Example User",
+        "links": [
+          { "href": "https://api.huddle.net/users/921355", "rel": "self" },
+          { "href": "https://api.huddle.net/files/users/921355/avatar?h=…", "rel": "avatar", "type": "image/jpeg" }
+        ]
+      },
+      "title": "Huddle apps for desktop and mobile",
+      "workspace": {
+        "title": "Your first workspace",
+        "links": [
+          { "href": "https://api.huddle.net/workspaces/921357", "rel": "self" }
+        ]
+      }
+    }
+  ],
+  "title": ""
+}
 ```
 
-#### Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+xml
-```
-
-```xml
-<notifications>
- <lastNotificationSeen>
-  <id>...</id>
-  <created>2013-04-24T11:15:22Z</created>
- </lastNotificationSeen>
- <unseenCount>1</unseenCount>
- <link rel="alternate" title="Received Notifications">
- <link rel="self" href="...">
-</notifications>
-```
+`action`, optional `content`, and link sets vary by notification type. Paging links (`first`, `next`, etc.) appear when the server returns additional pages.
 
 ---
 
-## Get notifications by page
+## Get one notification
 
-This returns the current page (subscription document) of an Atom Feed of Notifications. The current page is dynamic, containing the latest Notifications. Once the number of Notifications to be returned by the current page has exceeded the limit for a single response, all of the current Notifications will be archived on a static archive page.
+```http
+GET /babble/notifications/received/{notificationId} HTTP/1.1
+Authorization: Bearer …
+```
 
-Any feed page can contain 'prev-archive' and 'next-archive' links, which refer to the next oldest and next newest page respectively. Both the current page and the first archive page will contain only a 'prev-archive' link, and the oldest feed page will contain only a 'next-archive' link. Archive pages additionally include a 'current' link.
+Invalid or non-positive `notificationId` yields **400 Bad Request**.
 
-Any archive page after the first page is guaranteed to be static; they will not have any new content added, and the URI will also remain static. This allows clients of the API to maintain a local cache of archive feed pages, cached on the URI.
+---
 
-When loading unseen Notifications it should be noted that if the number of unseen Notifications exceeds the number on the current page, the client should use the 'prev-archive' links to download all the Notifications which have not yet been seen.
+## Set last seen notification
 
-The Notifications contained within the pages are a filtered set of Notifications applicable only to the user specified in the Authorization header.
+Marks how far the user has read the stream. Use **`PUT`** to `notifications/last-seen` with a JSON body. The server updates unseen counts and last-seen pointers; **web** vs **mobile** can be separated using **`isMobileStatus`** (must align with how you call **`GET …/status`**).
 
-This endpoint will return an Atom feed, which is a standard XML-based Web content and metadata syndication format. The RFC for the Atom Syndication Format is available at <http://www.ietf.org/rfc/rfc4287>. The static pages will also follow this format, as described in the RFC Feed Paging and Archiving available at <http://tools.ietf.org/html/rfc5005>.
+### Request body
 
-An If-Modified-Since header can be specified in the Request.  If there are no changes since the client last requested the Document (determined by the If-Modified-Since header) then HTTP 304 Not Modified will be returned, with no resource (body). This is useful for [Caching](Caching).
+| Field | Type | Description |
+|:------|:-----|:------------|
+| `notificationId` | int | Id of the newest notification the user has seen (same id as in the received list / status payload). |
+| `isMobileStatus` | bool | `true` when updating mobile last-seen; `false` for web. |
 
 ### Example
 
 #### Request
 
 ```http
-GET /notifications/user/123/received HTTP/1.1
-Accept: application/atom+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+PUT /babble/notifications/last-seen HTTP/1.1
+Host: api.huddle.net
+Content-Type: application/json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
+{
+  "notificationId": 172135,
+  "isMobileStatus": false
+}
 ```
 
 #### Response
 
-```http
-HTTP/1.1 200 OK
-Content-Type: application/atom+xml
-Last-Modified: Thu, 24 Apr 2013 11:15:22 GMT
-```
+**204 No Content** on success (no response body).
 
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns:huddle="http://www.huddle.com/" xmlns="http://www.w3.org/2005/Atom">
-    <title type="text">Notifications for Frooty McNooty - Page ...</title>
-    <id>...</id>
-    <updated>2013-06-19T13:11:21Z</updated>
-    <link rel="self" href="..." />
-    <link rel="next-archive" title="Page ..." href="..." />
-    <link rel="prev-archive" title="Page ..." href="..." />
-    <entry>
-        <id>...</id>
-        <title type="text">Social Media Policy</title>
-        <published>2013-01-02T10:20:20Z</published>
-        <updated>2013-01-02T10:20:20Z</updated>
-        <author>
-            <name>Ron Swanson</name>
-            <email>ron.swanson@example.com</email>
-            <link rel="self" href="..." />
-            <link rel="avatar" type="image/jpeg" href="..." />
-        </author>
-        <link rel="alternate" href="..." />
-        <content type="text">This is the comment. It's an optional field, based on whether it's appropriate or not.</content>
-        <huddle:notificationAction>DocumentUpdated</huddle:notificationAction>
-        <huddle:workspace title="My Workspace">
-            <link rel="self" href="..." />
-        </huddle:workspace>
-        <huddle:recipients>
-            <huddle:actor name="Peter Gibson" email="peter.gibson@example.com">
-                <link rel="self" href="..." />
-                <link rel="avatar" href="..." type="image/jpg" />
-            </huddle:actor>
-        </huddle:recipients>
-        <huddle:recipientsCount>1</huddle:recipientsCount>
-        <huddle:dueDate>2013-08-01T11:10:18Z</huddle:dueDate>
-    </entry>
-    <entry>
-        ...
-        <published>2013-04-24T11:15:22+00:00</published>
-        ...
-    </entry>
-    <entry>
-        ...
-        <published>2013-04-24T10:12:39+00:00</published>
-        ...
-    </entry>
-</feed>
-```
+---
 
-### Schema
+## Mobile host paths (`/mobile/notifications/...`)
 
-This feed fits the [Atom RELAX NG Compact Schema](http://tools.ietf.org/html/rfc4287#appendix-B). As well as that, there are custom elements as described below.
+Some clients still call the **API** host with the **user id in the path** (these are **not** the same URLs as `…/babble/notifications/…` above):
 
-```
-namespace atom = "http://www.w3.org/2005/Atom"
-namespace xhtml = "http://www.w3.org/1999/xhtml"
-namespace s = "http://www.ascc.net/xml/schematron"
+| Operation | Example |
+|:----------|:--------|
+| Received list | `GET https://api.huddle.net/mobile/notifications/user/{userId}/received` |
+| Last-seen status / update surface | `GET` / `PUT` `https://api.huddle.net/mobile/notifications/user/{userId}/received/last-seen` |
 
-start = feed
+Responses may include links such as **`rel="alternate"`** pointing at legacy-style paths (for example `notifications/user/-1/received`). Treat these as **compatibility** links; prefer **Babble** paths under `/babble/` for new work.
 
-feed = element feed {
- atomEntry,
+### Example: `GET /mobile/notifications/user/{userId}/received/last-seen`
+
+```json
+{
+  "unseenCount": 4,
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://api.huddle.net/mobile/notifications/user/921355/received/last-seen"
+    },
+    {
+      "rel": "alternate",
+      "title": "Received Notifications",
+      "href": "https://api.huddle.net/notifications/user/-1/received"
+    }
+  ]
 }
-
-atomEntry = element atom:entry {
- huddleWorkspace,
- huddleRecipients,
- element huddle:notificationAction {text}
-}
-
-huddleWorkspace = element huddle:workspace {
- atomLink+
-}
-
-huddleRecipients = element huddle:recipients {
- huddleActor*
-}
-
-huddleActor = element huddle:actor {
- attribute name {text},
- attribute email {text},
- atomLink+
-}
-
 ```

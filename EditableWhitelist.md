@@ -5,22 +5,27 @@ The GET operation shows which fields are editable and provides a template for th
 # Operations
 
 ## Retrieving the EditableWhitelist
+
 If a Whitelist has not been created for a Company then a default EditableWhitelist, which is disabled and has no workspaces or entries, will be returned.
 
 ### XML Example
+
 #### Request
-```
+
+```http
 GET /people/companies/123/whitelist/edit
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <whitelist>
   <enabled>true</enabled>
   <entries>
@@ -34,19 +39,23 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 ### JSON Example
+
 #### Request
-```
+
+```http
 GET /people/companies/123/whitelist/edit
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+
+```json
 {
   "enabled": true,
   "entries": [
@@ -61,15 +70,16 @@ Content-Type: application/vnd.huddle.data+json
 ```
 
 #### Other Responses
+
 |Case|Response|
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
 |Not a Company Manager|403 Forbidden|
 
-
 ---
 
 ## Creating/Updating the Whitelist
+
 A PUT to the Whitelist API will create or update it (overwriting the previous Whitelist setup for the company) to the contents of the request.
 
 All emails and email domains should be well formed and a maximum of 500 entries can be added to the Whitelist.
@@ -79,13 +89,16 @@ Adding no workspaces will make the Whitelist apply to all workspaces.
 The Actor must be a Company Manager to update the Whitelist.
 
 ### XML Example
+
 #### Request
-```
+
+```http
 PUT /people/companies/123/whitelist/edit
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <whitelist>
   <enabled>true</enabled>
   <entries>
@@ -99,11 +112,13 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <whitelist>
   <enabled>true<enabled>
   <entries>
@@ -117,13 +132,16 @@ Content-Type: application/vnd.huddle.data+xml
 ```
 
 ### JSON Example
+
 #### Request
-```
+
+```http
 PUT /people/companies/123/whitelist/edit
 Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
-```
+
+```json
 {
   "enabled": true,
   "entries": [
@@ -138,11 +156,13 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Response
-```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+
+```json
 {
   "enabled": true,
   "entries": [
@@ -157,6 +177,7 @@ Content-Type: application/vnd.huddle.data+json
 ```
 
 #### Other Responses
+
 |Case|Response|
 |:---|:-------|
 |Invalid authorization token|401 Unauthorized|
