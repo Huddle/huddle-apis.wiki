@@ -2,6 +2,8 @@
 
 The Workspaces API is a representation of Workspaces of a Company within Huddle.
 
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [CompanyNew](CompanyNew).
+
 ## Operations
 
 | Method | Path | Purpose | Details |

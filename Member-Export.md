@@ -2,7 +2,7 @@
 
 Asynchronously exports **all members** of a company to **CSV**. The **People** API implements this under **`/people/companies/{companyId}/members/export`**. A **`POST`** starts the job (**`202 Accepted`** with a **`progress`** link); clients poll progress until **`Finished`**, then follow **`content`** to download the file.
 
-Membership advertises the entry point on the [Company](Company) resource as link relation **`members-export`** (absolute URI points at the People export URL for that company).
+Membership advertises the entry point on the [People](People) resource as link relation **`members-export`** (absolute URI points at the People export URL for that company).
 
 **Limit:** companies with **10,000 or more** members receive **`403`** with **`MemberLimitExceeded`** (see below).
 

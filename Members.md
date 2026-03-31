@@ -4,6 +4,8 @@ The **members** resource is the **collection** of people in a company. It is imp
 
 For a **single** member (read, edit, delete), see [Member](Member). For **CSV export**, see [Member-Export](Member-Export).
 
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [CompanyNew](CompanyNew).
+
 # Status
 
 | **Operation** | **Status** |

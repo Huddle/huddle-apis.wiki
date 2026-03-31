@@ -2,6 +2,8 @@
 
 The GET operation shows which fields are editable and provides a template for the PUT operation, which updates the company settings. The link for editing the settings can be found by retrieving the settings.
 
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [CompanyNew](CompanyNew).
+
 ## Operations
 
 | Method | Path | Purpose | Details |

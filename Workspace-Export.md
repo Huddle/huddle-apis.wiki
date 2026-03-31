@@ -10,7 +10,7 @@ This resource supports the creation of a CSV file containing all Workspaces of a
 
 A successful POST will initiate this process and return a 202 Accepted response containing a link header with a URI to GET the progress of the action.
 
-The link to this API can be found on the [Company](Company) resource with the rel "workspaces-export". (Still to be implemented)
+The link to this API can be found on the [People](People) resource with the rel "workspaces-export". (Still to be implemented)
 
 #### Request
 

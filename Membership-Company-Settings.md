@@ -2,6 +2,8 @@
 
 The Company Settings API allows company managers to enable or disable company settings for the company
 
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [CompanyNew](CompanyNew).
+
 # Operations
 
 ## Retrieve the settings

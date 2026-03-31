@@ -877,3 +877,136 @@ HTTP/1.1 204 No Content
 | Invalid authorization token             | 401 Unauthorized |
 | Actor is not an authorised user         | 403 Forbidden    |
 | Workspace or User does not exist        | 404 Not Found    |
+
+## Bulk Invitations To Workspaces
+
+Bulk invitations add people to teams in a workspace via Membership. The request must include at least one team link (`rel: "parent"`) that belongs to the target workspace.
+
+### Create Invitation(s)
+
+POST emails, team links, a required `message` (non-null, max 2500 chars), and `isDefaultMessage`.
+
+Existing users only receive the custom message when `isDefaultMessage` is `false`.
+
+#### Request
+
+```http
+POST /membership/workspaces/123/invitations/bulk HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+```json
+{
+  "links": [
+    {
+      "rel": "parent",
+      "href": "..."
+    }
+  ],
+  "emails": ["newuser@huddle.com", "existinguser@huddle.com"],
+  "message": "Hello!",
+  "isDefaultMessage": false
+}
+```
+
+#### Response
+
+`202 Accepted` with one result per email.
+
+```http
+HTTP/1.1 202 Accepted
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "invitations": [
+    {
+      "email": "newuser@huddle.com",
+      "accepted": false
+    },
+    {
+      "email": "existinguser@huddle.com",
+      "accepted": true,
+      "member": {
+        "links": [
+          { "rel": "self", "href": "..." },
+          { "rel": "delete", "href": "..." },
+          { "rel": "company", "href": "..." },
+          { "rel": "user", "href": "..." },
+          { "rel": "avatar", "href": "..." },
+          { "rel": "profile", "href": "..." },
+          { "rel": "edit", "href": "..." }
+        ],
+        "displayName": "Existing User",
+        "firstName": "Existing",
+        "lastName": "User",
+        "emailAddress": "existinguser@huddle.com"
+      }
+    }
+  ]
+}
+```
+
+### Invalid / non-whitelisted emails
+
+#### Request
+
+```http
+POST /membership/workspaces/123/invitations/bulk HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+```json
+{
+  "links": [
+    {
+      "rel": "parent",
+      "href": "..."
+    }
+  ],
+  "emails": ["invalid.email", "nonallowlisted@huddle.com", "inviter@huddle.com", "valid@huddle.com"],
+  "message": "Hello!",
+  "isDefaultMessage": true
+}
+```
+
+#### Response
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "links": [
+    {
+      "rel": "companyManager",
+      "href": "..."
+    }
+  ],
+  "emails": [
+    { "value": "invalid.email", "reason": "Invalid" },
+    { "value": "nonallowlisted@huddle.com", "reason": "NotInWhitelist" },
+    { "value": "inviter@huddle.com", "reason": "SelfInvited" }
+  ]
+}
+```
+
+#### Other Responses
+
+| Case | Response |
+|:-----|:---------|
+| Any team does not exist | `400 Bad Request` |
+| Teams are not all in the workspace for this URL | `400 Bad Request` |
+| Any email is invalid | `400 Bad Request` |
+| Any email is not on company allowlist / whitelist | `400 Bad Request` |
+| Actor invited themselves | `400 Bad Request` |
+| Missing/null message, no team links, or message over 2500 chars | `400 Bad Request` |
+| Invalid authorization token | `401 Unauthorized` |
+| Actor is not allowed to invite | `403 Forbidden` |
+| Workspace does not exist | `404 Not Found` |
+| Actor not in the same company as the workspace | `404 Not Found` |

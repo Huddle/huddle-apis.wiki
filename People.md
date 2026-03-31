@@ -1,6 +1,8 @@
 # Summary
 
-The Company API is a representation of Companies within Huddle.
+The **People API** (`/people`) is the original API for managing companies and their resources within Huddle. It exposes company details, members, workspaces, managers, and related sub-resources under the `/people/companies/{companyId}/...` and `/people/workspaces/{workspaceId}/...` URL patterns.
+
+The **Membership API** (`/membership`) is the newer API covering much of the same functionality with additional capabilities — see [CompanyNew](CompanyNew). Both APIs are valid and supported; the `/membership` API is recommended for new integrations.
 
 # Operations
 

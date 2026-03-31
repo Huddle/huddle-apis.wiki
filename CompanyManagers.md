@@ -1,12 +1,14 @@
 # Summary
 
-The Company Managers API is a representation of [Members](Members) who are Managers of a [Company](Company) within Huddle.
+The Company Managers API is a representation of [Members](Members) who are Managers of a [Company](People) within Huddle.
+
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [CompanyNew](CompanyNew).
 
 # Operations
 
 ## Assign Company Manager permissions
 
-To assign Company Manager permissions to a [Member](Member), POST the [Member](Member) link to the _managers_ link from the [Company](Company). The request will return an empty response with the location header indicating the location of the newly-created Manager.
+To assign Company Manager permissions to a [Member](Member), POST the [Member](Member) link to the _managers_ link from the [Company](People). The request will return an empty response with the location header indicating the location of the newly-created Manager.
 
 This end point will only add one Manager - to create multiple Managers, use multiple POST requests.
 

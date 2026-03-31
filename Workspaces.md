@@ -2,26 +2,15 @@
 
 Company **workspace** resources are exposed by the **People** API:
 
-- **`GET /people/workspaces/{workspaceId}`** (and related routes under **`/people/workspaces/...`**).
-- **`GET /people/companies/{companyId}/workspaces`** and **`GET /people/companies/{companyId}/workspaces/{workspaceId}`** when you address workspaces in company context.
-
 **Membership** covers create workspace, leave, managers, users, invitations, and workspace search — see [WorkspaceNew](WorkspaceNew).
 
 On a People workspace representation, **`teams`** and **`bulkInvitation`** links may target **Membership** URLs when workspace-invite behaviour is enabled in your environment; otherwise they stay on People. **Always use the `href` from the response.**
-
-# Status
-
-| Method | Path | Purpose | Details |
-| :-- | :-- | :-- | :-- |
-| `GET` | `-` | Retrieve a workspace | [Jump](#retrieve-a-given-workspace) |
 
 # Operations
 
 | Method | Path | Purpose | Details |
 | :-- | :-- | :-- | :-- |
 | `GET` | `/people/workspaces/{workspaceId}` | Retrieve a workspace | [Jump](#retrieve-a-given-workspace) |
-| `GET` | `/people/companies/{companyId}/workspaces/{workspaceId}` | Retrieve a workspace (company-scoped) | [Jump](#retrieve-a-given-workspace) |
-| `GET` | `/people/companies/{companyId}/workspaces` | List company workspaces | [Jump](#retrieve-a-given-workspace) |
 
 ---
 

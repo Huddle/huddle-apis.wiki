@@ -1,14 +1,10 @@
 # Summary
 
+> **Note:** This document uses the `/user` API prefix. A newer `/membership` equivalent is also available — see [Membership user](UsersNew).
+
 User resources describe registered users of the Huddle applications. A user resource contains profile and contact information, and details of the user's relationship to [workspaces](Workspace), [accounts](Account), and [providers](Provider). From the User resource, you can navigate to active or archived [workspaces](Workspace) of which the user is a member, and perform operations against resources they contain.
 
-# Status
-
-| **Operation** |
-|:--------------|
-|Retrieving a user|
-
-# Operations
+## Operations
 
 | Method | Path | Purpose | Details |
 | :-- | :-- | :-- | :-- |
@@ -50,54 +46,54 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="assignee-approvals" href="..."/>
   <link rel="locks-owned" href="..."/>
   <link rel="hub" href="..."/>
+  <link rel="offline-items" href="..." />
   <link rel="recent-items" href="..."/>
-  <link rel="home" href="..."/>
-  <link rel="sessions" href="..." />
-
+  <!-- Additional link -->
   <membership>
     <workspaces>
-      <workspace title="My workspace" type="shared">
-        <link rel="self" href="..." />
-        <link rel="documentLibrary" href="..." />
-        <link rel="assignee-approvals" href="..." />
-
-        <settings>
-          <setting name="CanSync" value="true" />
-          <setting name="IsManager" value="true" />
-          <setting name="Status" value="Active" />
-          ...
-          <setting name="SomethingElse" value="foofoofoo" />
-        </settings>
-
+      <workspace type="shared" title="for member 1.33.1" accountid="920337" accountname="Account 920337" subdomain="my">
+        <link rel="self" href="https://api.huddle.test/workspaces/923119" />
+        <link rel="documentLibrary" href="https://api.huddle.test/files/workspaces/923119/folders/root" />
+        <link rel="workspaceMembers" href="https://api.huddle.test/v2/workspaces/923119/members" />
       </workspace>
+      <!-- Additional workspaces omitted for brevity -->
     </workspaces>
   </membership>
-
   <profile>
     <personal>
       <firstname>Bob</firstname>
       <lastname>Gregory</lastname>
       <displayname>Bob The Mighty</displayname>
     </personal>
-
     <company name="Huddle" role="Senior developer">
       <link rel="www" href="http://www.huddle.com" />
     </company>
-
     <contacts>
       <contact rel="mail" href="..." />
     </contacts>
   </profile>
-
   <internationalisation>
     <timezone>Europe/London</timezone>
     <utcOffset>60</utcOffset>
     <languageCode>en-gb</languageCode>
   </internationalisation>
-
   <client>
     <IsMobilePinEnabled>False</IsMobilePinEnabled>
   </client>
+  <settings>
+    <hasSeenNewUserWebOnBoarding>true</hasSeenNewUserWebOnBoarding>
+    <isTwoFactorAuthEnabled>false</isTwoFactorAuthEnabled>
+    <hasViewedWorkspaceOverviewGuidance>true</hasViewedWorkspaceOverviewGuidance>
+    <hasViewedFolderGuidance>true</hasViewedFolderGuidance>
+    <hasViewedFilesDetailsGuidance>true</hasViewedFilesDetailsGuidance>
+    <hasPerformedNewUserAction>true</hasPerformedNewUserAction>
+    <hasViewedTaskGuidance>false</hasViewedTaskGuidance>
+    <hasViewedFileRequestGuidance>true</hasViewedFileRequestGuidance>
+    <hasViewedCompanyManagerGuidance>false</hasViewedCompanyManagerGuidance>
+    <hasViewedOfficeOnlineGuidance>true</hasViewedOfficeOnlineGuidance>
+    <hasViewedGlobalNavigationGuidance>false</hasViewedGlobalNavigationGuidance>
+    <isNotificationsCenterEnabled>false</isNotificationsCenterEnabled>
+    </settings>
 </user>
 ```
 

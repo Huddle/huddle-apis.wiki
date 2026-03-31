@@ -6,25 +6,15 @@ All paths below use the **`/membership`** virtual path (gateway / reverse proxy)
 
 Link relations: **`self`**; **`update`** → `.../editable` when the caller may edit the profile; **`update-status`** → `.../status` when the caller is a **Huddle administrator**.
 
-## Status
-
-| Method | Path | Purpose | Details |
-| :-- | :-- | :-- | :-- |
-| `-` | `-` | Retrieving a User | [Jump](#retrieving-a-user) |
-| `-` | `-` | Updating a User | [Jump](#updating-a-user) |
-| `-` | `-` | Creating a User | [Jump](#creating-a-user) |
-| `-` | `-` | Updating User Status | [Jump](#updating-user-status) |
-
 ## Operations
 
 | Method | Path | Purpose | Details |
 | :-- | :-- | :-- | :-- |
-| `GET` | `/membership/users/{userId}` | `GET` | [Jump](#get) |
-| `GET` | `/membership/users/{userId}/editable` | `GET` | [Jump](#get) |
-| `PUT` | `/membership/users/{userId}/editable` | `PUT` | [Jump](#update-profile) |
-| `POST` | `/membership/users` | `POST` | [Jump](#create-user) |
-| `POST` | `/membership/users/{userId}/status` | `POST` | [Jump](#update-status) |
-
+| `GET` | `/membership/users/{userId}`          | Retrieving a User | [Jump](#retrieving-a-user) |
+| `GET` | `/membership/users/{userId}/editable` | Retrieve a User editable profile | [Jump](#retrieve-a-user-editable-profile) |
+| `PUT` | `/membership/users/{userId}/editable` | Updating a User | [Jump](#update-a-user-profile) |
+| `POST` | `/membership/users`                  | Creating a User | [Jump](#creating-a-user) |
+| `POST` | `/membership/users/{userId}/status`  | Updating User Status | [Jump](#updating-user-status) |
 
 ---
 
@@ -110,7 +100,7 @@ The **`update-status`** link is present only when the authenticated actor is a *
 
 ---
 
-## Updating a User
+## Retrieve a user editable profile
 
 Updating a user profile has two stages.
 
@@ -172,7 +162,7 @@ Content-Type: application/vnd.huddle.data+json
 | User does not exist | `404 Not Found` |
 | Email already in use | `409 Conflict` |
 
-### Update a user profile
+## Update a user profile
 
 #### Example
 

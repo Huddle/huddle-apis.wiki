@@ -1,5 +1,7 @@
 To provision users into Huddle, there's a number of APIs that support the [SCIM](http://www.simplecloud.info/) specification.
 
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [Users](UsersNew).
+
 # Authentication
 
 To authenticate to the SCIM APIs, use the [client credentials flow](https://github.com/Huddle/huddle-apis/wiki/OAuth%20Integration#client-credentials-flow) to obtain an access token

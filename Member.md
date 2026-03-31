@@ -1,17 +1,10 @@
 # Summary
 
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [CompanyNew](CompanyNew).
+
 A **member** is one person’s membership in a company. These operations are served by the **People** API. URLs follow the pattern **`/people/companies/{companyId}/members/{memberId}`** (and **`.../edit`** for the editable form). Membership and other services surface the same targets via link relations (for example **`members`** list entries expose **`self`**, **`edit`**, **`delete`**). Discover the member URI from [Members](Members) or from company/workspace flows.
 
 For company-manager permissions, see [CompanyManagers](CompanyManagers).
-
-## Status
-
-| **Operation** | **Status** |
-|:--------------|:-----------|
-| [Get member](#get-member) | Live |
-| [Get editable member](#get-editable-member) | Live |
-| [Update member](#update-member) | Live |
-| [Delete member](#delete-member) | Live |
 
 ## Operations
 
@@ -21,7 +14,6 @@ For company-manager permissions, see [CompanyManagers](CompanyManagers).
 | `GET` | `/people/companies/{companyId}/members/{memberId}/edit` | Get editable member | [Jump](#get-editable-member) |
 | `PUT` | `/people/companies/{companyId}/members/{memberId}/edit` | Update member | [Jump](#update-member) |
 | `DELETE` | `/people/companies/{companyId}/members/{memberId}` | Delete member | [Jump](#delete-member) |
-
 
 Path segments **`companyId`** and **`memberId`** are numeric identifiers for the company and the member.
 
@@ -189,7 +181,7 @@ Send **`DELETE`** to the **`delete`** link from the member or list item.
 Example shape (use the actual **`href`** from the response):
 
 ```http
-DELETE /membership/companies/123/members/456 HTTP/1.1
+DELETE /people/companies/123/members/456 HTTP/1.1
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 

@@ -1,16 +1,10 @@
 # Summary
 
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [TeamsNew](TeamsNew).
+
 **People API:** List teams for a workspace with **`GET /people/workspaces/{workspaceId}/teams`**.
 
-**Membership API:** The same information (and team create/update/delete and members) is available under **`/membership/workspaces/{workspaceId}/teams/`** (and related paths). The **`teams`** link on a People workspace often points at Membership when workspace-invite is enabled — **use the link `href`**.
-
-# Status
-
-| Method | Path | Purpose | Details |
-| :-- | :-- | :-- | :-- |
-| `GET` | `-` | Retrieve teams for a workspace | [Jump](#retrieve-the-teams-of-a-given-workspace) |
-
-# Operations
+## Operations
 
 | Method | Path | Purpose | Details |
 | :-- | :-- | :-- | :-- |

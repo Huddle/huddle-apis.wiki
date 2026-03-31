@@ -1,8 +1,10 @@
 # Summary
 
+> **Note:** This document uses the `/workspace` API prefix. A newer `/membership` equivalent is also available — see [Membership workspace](WorkspaceNew).
+
 Workspaces always contains a DocumentLibrary [folder](Folder) that is the root folder from which you can create new [documents](Document) or [folders](Folder).
 
-# Operations
+## Operations
 
 ## Retrieving a Workspace
 

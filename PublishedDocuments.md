@@ -69,7 +69,7 @@ The `unpublish` link is only present when the caller has permission to unpublish
 
 ## Retrieving a list of published documents by Company
 
-The list of all documents that have been published by an organisation will be advertised by the [Company](Company) resource with a @rel value of _publications_ .
+The list of all documents that have been published by an organisation will be advertised by the [People](People) resource with a @rel value of _publications_ .
 
 This endpoint gives information on who published which documents, and whether they are published internally or to the web.
 

@@ -2,5 +2,5 @@
 - [Accounts](https://github.com/Huddle/huddle-apis/wiki/Accounts)
 - [Workspaces](https://github.com/Huddle/huddle-apis/wiki/WorkspaceNew)
 - [Teams](https://github.com/Huddle/huddle-apis/wiki/TeamsNew)
-- [Users](https://github.com/Huddle/huddle-apis/wiki/Users)
+- [Users](https://github.com/Huddle/huddle-apis/wiki/UsersNew)
 - [Entry](https://github.com/Huddle/huddle-apis/wiki/Entry)
