@@ -3,15 +3,23 @@
 Comments on a task. Served by the Tasks API at **`/tasks/{taskId}/comments`** and **`/tasks/{taskId}/comments/{commentId}`**. For task types and main task operations, see [Tasks (Todo), File Requests and Approvals](Tasks-(Todo),-File-Requests-and-Approvals).
 
 # Status
-| **Operation**                                                   |
-|:----------------------------------------------------------------|
-| [Retrieve a comment](#retrieve-a-comment)                       |
-| [Retrieve all comments on a task](#retrieve-all-comments-on-a-task) |
-| [Add a comment to a task](#add-a-comment-to-a-task)             |
-| [Add an approval comment to a task](#add-an-approval-comment-to-a-task)|
-| [Delete a comment](#delete-a-comment)                           |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve a comment | [Jump](#retrieve-a-comment) |
+| `GET` | `-` | Retrieve all comments on a task | [Jump](#retrieve-all-comments-on-a-task) |
+| `-` | `-` | Add a comment to a task | [Jump](#add-a-comment-to-a-task) |
+| `-` | `-` | Add an approval comment to a task | [Jump](#add-an-approval-comment-to-a-task) |
+| `DELETE` | `-` | Delete a comment | [Jump](#delete-a-comment) |
 
 # Operations
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/{taskId}/comments/{commentId}` | Retrieve a comment | [Jump](#retrieve-a-comment) |
+| `GET` | `/tasks/{taskId}/comments` | Retrieve all comments on a task | [Jump](#retrieve-all-comments-on-a-task) |
+| `POST` | `/tasks/{taskId}/comments` | Add a comment to a task | [Jump](#add-a-comment-to-a-task) |
+| `POST` | `/tasks/{taskId}/comments` | Add an approval comment to a task | [Jump](#add-an-approval-comment-to-a-task) |
+| `DELETE` | `/tasks/{taskId}/comments/{commentId}` | Delete a comment | [Jump](#delete-a-comment) |
 
 ## Retrieve a comment
 

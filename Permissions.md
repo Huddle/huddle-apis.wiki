@@ -4,11 +4,11 @@ Permissions describe which actions apply to a **workspace**, **folder**, or (via
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-| [Retrieve workspace permissions](#retrieving-workspace-permissions) |
-| [Retrieve folder permissions](#retrieving-folder-permissions) |
-| [Update folder permissions](#updating-folder-permissions) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/workspaces/54321/permissions` | Retrieve workspace permissions | [Jump](#retrieving-workspace-permissions) |
+| `GET` | `/files/folders/123/permissions` | Retrieve folder permissions | [Jump](#retrieving-folder-permissions) |
+| `POST` | `/files/folders/123/permissions` | Update folder permissions | [Jump](#updating-folder-permissions) |
 
 ---
 

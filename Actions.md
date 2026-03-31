@@ -4,10 +4,10 @@ Actions API is for retrieving the status, details and assignment status of actio
 
 ## Operations
 
-| **Operation**                                                         |
-|:----------------------------------------------------------------------|
-|[Retrieve the actions summary collection](#retrieve-actions-summary)   |
-|[Retrieve the actions stats](#retrieve-actions-stats)                  |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/actions/workspace/123` | Retrieve the actions summary collection | [Jump](#retrieve-actions-summary) |
+| `GET` | `/tasks/actions/workspace/123/stats` | Retrieve the actions stats | [Jump](#retrieve-actions-stats) |
 
 ## Retrieve actions summary
 

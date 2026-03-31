@@ -6,24 +6,24 @@ Examples use the **`/membership`** path prefix (typical API gateway mapping). Th
 
 **People** exposes read-oriented workspace documents and company workspace lists — see [Workspaces](Workspaces). On a People workspace, **`teams`** and **`bulkInvitation`** links may point at **Membership** when workspace-invite is enabled; follow each link’s **`href`**.
 
-## Table of contents
+## Operations
 
-| **Operation**                                                                                          |
-| :----------------------------------------------------------------------------------------------------- |
-| [Retrieving a workspace](#retrieve-a-workspace)                                            |
-| [Retrieving user workspaces](#retrieve-user-workspaces)                                    |
-| [Create a workspace](#create-a-workspace)                                                  |
-| [Create a workspace (Template)](#create-a-workspace-using-another-workspace-as-a-template) |
-| [Leave a workspace](#leave-a-workspace)                                                    |
-| [Retrieving workspace managers](#retrieve-workspace-managers)                              |
-| [Add workspace managers](#add-workspace-managers)                                          |
-| [Remove workspace managers](#remove-workspace-managers)                                    |
-| [Retrieve workspace users](#retrieve-workspace-users)                                      |
-| [Retrieve workspace user](#retrieve-workspace-user)                                        |
-| [Retrieving User Teams](#retrieving-user-teams)                                                        |
-| [Update Workspace User](#update-workspace-user)                                                        |
-| [Remove a user from a workspace](#remove-a-user-from-a-workspace)         |
-| [Bulk invitations to workspaces](Bulk-Invitations-To-Workspaces)         |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/membership/workspaces/{workspaceId}` | Retrieving a workspace | [Jump](#retrieve-a-workspace) |
+| `GET` | `/membership/workspaces` | Retrieving user workspaces | [Jump](#retrieve-user-workspaces) |
+| `POST` | `/membership/workspaces` | Create a workspace | [Jump](#create-a-workspace) |
+| `POST` | `/membership/workspaces` | Create a workspace (Template) | [Jump](#create-a-workspace-using-another-workspace-as-a-template) |
+| `POST` | `/membership/workspaces/{workspaceId}/leave` | Leave a workspace | [Jump](#leave-a-workspace) |
+| `GET` | `/membership/workspaces/{workspaceId}/managers` | Retrieving workspace managers | [Jump](#retrieve-workspace-managers) |
+| `POST` | `/membership/workspaces/{workspaceId}/managers` | Add workspace managers | [Jump](#add-workspace-managers) |
+| `DELETE` | `/membership/workspaces/{workspaceId}/managers/{userId}` | Remove workspace managers | [Jump](#remove-workspace-managers) |
+| `GET` | `/membership/workspaces/{workspaceId}/users` | Retrieve workspace users | [Jump](#retrieve-workspace-users) |
+| `GET` | `/membership/workspaces/{workspaceId}/users/{userId}` | Retrieve workspace user | [Jump](#retrieve-workspace-user) |
+| `GET` | `/membership/workspaces/{workspaceId}/users/{userId}/teams` | Retrieving User Teams | [Jump](#retrieving-user-teams) |
+| `POST` | `/membership/workspaces/{workspaceId}/users/{userId}` | Update Workspace User | [Jump](#update-workspace-user) |
+| `DELETE` | `/membership/workspaces/{workspaceId}/users/{userId}` | Remove a user from a workspace | [Jump](#remove-a-user-from-a-workspace) |
+| `POST` | `/membership/workspaces/{workspaceId}/invitations/bulk` | Bulk invitations to workspaces | [Jump](#bulk-invitations-to-workspaces) |
 
 ---
 

@@ -6,12 +6,13 @@ Documents can be published publicly or privately. A published document has a uni
 
 ## Operations
 
-| Operation | Method | Typical public URL |
-|:----------|:-------|:--------------------|
-| Start publish (latest version) | `POST` | `/files/documents/{documentId}/publications` |
-| List publication history / links | `GET` | `/files/documents/{documentId}/publications` |
-| Unpublish | `DELETE` | `/files/documents/{documentId}/publications` |
-| Poll publish progress | `GET` | Use absolute URI from **`rel="progress"`** on the `202` response |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/files/documents/{documentId}/publications` | Publish latest document version | [Jump](#publishing-a-document) |
+| `GET` | `/files/documents/{documentId}/publications` | Retrieve publication history and links | [Jump](#retrieving-a-list-of-document-versions-for-which-publication-was-requested) |
+| `DELETE` | `/files/documents/{documentId}/publications` | Unpublish a document | [Jump](#unpublishing-a-document) |
+| `GET` | `/publishing/progress/{operationId}` | Retrieve publish progress | [Jump](#retrieving-the-progress-of-a-publishing-action) |
+
 
 ---
 

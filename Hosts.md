@@ -6,6 +6,11 @@ Currently this endpoint can only be consumed with admin permissions.
 
 ## Operations
 
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/samlpartners/123/emailhosts` | Adding a new email host for SAML partner | [Jump](#adding-a-new-email-host-for-saml-partner) |
+| `DELETE` | `/samlpartners/123/emailhosts/1234` | Deleting an email host from SAML partner | [Jump](#deleting-an-email-host-from-saml-partner) |
+
 ## Adding a new email host for SAML partner
 
 You can add a new email host to a SAML partner domain with a POST request to the emailhosts endpoint.

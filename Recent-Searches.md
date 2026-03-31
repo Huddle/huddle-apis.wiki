@@ -4,13 +4,11 @@ The Recent Searches API lets a user read and update their recent search history 
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-| [Retrieve recent searches](#retrieve-recent-searches) |
-| [Create a recent search](#create-a-recent-search) |
-| [Delete a recent search](#delete-a-recent-search) |
-| [Error handling](#error-handling) |
-| [Best practices](#best-practices) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/users/{userId}/recentsearches` | Retrieve recent searches | [Jump](#retrieve-recent-searches) |
+| `POST` | `/files/users/{userId}/recentsearches` | Create a recent search | [Jump](#create-a-recent-search) |
+| `DELETE` | `/files/users/123/recentsearches/10243` | Delete a recent search | [Jump](#delete-a-recent-search) |
 
 ---
 

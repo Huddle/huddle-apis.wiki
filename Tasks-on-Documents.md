@@ -6,13 +6,26 @@ APIs for to-dos tied to a [Document](Document), served by the Tasks API under **
 
 ## Status
 
-| **Operation**                                                                      |
-|:-----------------------------------------------------------------------------------|
-|[Retrieve the to-do collection for attached document](#retrieve-to-dos-attached-document) |
-|[Create a to-do and attach the document](#create-to-do-against-document)            |
-|[Delete a to-do against the document](#delete-to-do-against-document)               |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve the to-do collection for attached document | [Jump](#retrieve-to-dos-attached-document) |
+| `POST` | `-` | Create a to-do and attach the document | [Jump](#create-to-do-against-document) |
+| `DELETE` | `-` | Delete a to-do against the document | [Jump](#delete-to-do-against-document) |
 
 ## Operations
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/document/123/todo` | Retrieve To-dos attached Document | [Jump](#retrieve-to-dos-attached-document) |
+| `GET` | `/tasks/document/123/todo` | Get Request | [Jump](#get-request) |
+| `GET` | `/tasks/document/123/todo` | Get Link Relations | [Jump](#get-link-relations) |
+| `POST` | `/tasks/document/123/todo` | Get Error Responses | [Jump](#get-error-responses) |
+| `POST` | `/tasks/document/123/todo` | Create To-do Against Document | [Jump](#create-to-do-against-document) |
+| `POST` | `/tasks/document/123/todo` | Create Request | [Jump](#create-request) |
+| `DELETE` | `/tasks/document/123/todo/987` | Create Response | [Jump](#create-response) |
+| `DELETE` | `/tasks/document/123/todo/987` | Create Error Responses | [Jump](#create-error-responses) |
+| `DELETE` | `/tasks/document/123/todo/987` | Delete To-do Against-Document | [Jump](#delete-to-do-against-document) |
+| `DELETE` | `/tasks/document/123/todo/987` | Delete Request | [Jump](#delete-request) |
 
 ### Retrieve To-dos attached Document
 

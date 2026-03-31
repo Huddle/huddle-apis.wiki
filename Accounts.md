@@ -2,15 +2,13 @@
 
 The Membership Accounts API is a representation of a given Account within Huddle.
 
-All paths below are under the **`/membership`** virtual path (reverse proxy / gateway mapping in deployment). The Membership service itself may mount routes at `/accounts`; clients should use the **`/membership/accounts/...`** URLs.
-
 ## Operations
 
-| **Operation**                                                           |
-| :---------------------------------------------------------------------- |
-| [Retrieve an Account](Accounts#Retrieve-an-account)                     |
-| [Remove a user from an account](Accounts#Remove-a-user-from-an-account) |
-| [Retrieving account managers](Accounts#Retrieve-account-managers)       |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/membership/accounts/123` | Retrieve an Account | [Jump](#retrieve-an-account) |
+| `DELETE` | `/membership/accounts/123/users/456` | Remove a user from an account | [Jump](#remove-a-user-from-an-account) |
+| `GET` | `/membership/accounts/123/managers` | Retrieving account managers | [Jump](#retrieve-account-managers) |
 
 ## Retrieve an Account
 

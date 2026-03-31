@@ -4,12 +4,12 @@ The DocumentVersion resource represents one distinct version of a [Document](Doc
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-| [Get a document version](#get-a-document-version) |
-| [Create a document version](#create-a-document-version) |
-| [Promote auto-save to published version](#promote-auto-save-to-published-version) |
-| [Delete a document version](#delete-a-document-version) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/documents/123/version/456` | Get a document version | [Jump](#get-a-document-version) |
+| `POST` | `/files/documents/123/version` | Create a document version | [Jump](#create-a-document-version) |
+| `POST` | `/files/documents/123/promote/latest` | Promote auto-save to published version | [Jump](#promote-auto-save-to-published-version) |
+| `DELETE` | `/files/documents/123/version/456` | Delete a document version | [Jump](#delete-a-document-version) |
 
 ## Get a document version
 

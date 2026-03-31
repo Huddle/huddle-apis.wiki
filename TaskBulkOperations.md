@@ -2,13 +2,19 @@
 
 Bulk create, edit, and delete for tasks in a workspace. Served by **Huddle.Tasks.Api** under **`/tasks/workspace/{workspaceId}/bulk-create`**, **`.../bulk-edit`**, **`.../bulk-delete`**, with operation status at **`/tasks/bulk-create/{operationId}`** (and corresponding **`bulk-edit`** / **`bulk-delete`** paths).
 
-| **Operation**                           |
-|:----------------------------------------|
-| [Bulk create Tasks](#bulk-create-tasks) |
-| [Bulk edit Tasks](#bulk-edit-tasks)     |
-| [Bulk delete Tasks](#bulk-delete-tasks) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `-` | Bulk create Tasks | [Jump](#bulk-create-tasks) |
+| `POST` | `-` | Bulk edit Tasks | [Jump](#bulk-edit-tasks) |
+| `DELETE` | `-` | Bulk delete Tasks | [Jump](#bulk-delete-tasks) |
 
 # Operations
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/tasks/workspace/{workspaceId}/bulk-create` | Bulk create Tasks | [Jump](#bulk-create-tasks) |
+| `POST` | `/tasks/workspace/{workspaceId}/bulk-edit` | Bulk edit Tasks | [Jump](#bulk-edit-tasks) |
+| `DELETE` | `/tasks/workspace/{workspaceId}/bulk-delete` | Bulk delete Tasks | [Jump](#bulk-delete-tasks) |
 
 ## Bulk create tasks
 

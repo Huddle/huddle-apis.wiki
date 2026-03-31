@@ -5,9 +5,9 @@ Shows all APIs available for the current authenticated user.
 
 ## Operations
 
-| **Operation** | **Status** |
-|:--------------|:-----------|
-|[Retrieve available APIs](#retrieve-available-apis)|Alpha|
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/entry` | Retrieve available APIs | [Jump](#retrieve-available-apis) |
 
 ---
 

@@ -2,11 +2,16 @@
 
 Workspace task audit trail. Served by the Tasks API at **`GET /tasks/workspace/{workspaceId}/audits`** (JSON or CSV via `Accept`).
 
-| **Operation**                                                                                 |
-|:----------------------------------------------------------------------------------------------|
-| [Retrieve the Audits for Tasks in a Workspace](#retrieve-the-audits-for-tasks-in-a-workspace) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve the Audits for Tasks in a Workspace | [Jump](#retrieve-the-audits-for-tasks-in-a-workspace) |
 
 ## Operations
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/workspace/{workspaceId}/audits` | Retrieve the Audits for Tasks in a Workspace | [Jump](#retrieve-the-audits-for-tasks-in-a-workspace) |
+| `GET` | `/tasks/workspace/123/audits` | Retrieve the Audits in a CSV file | [Jump](#retrieve-the-audits-in-a-csv-file) |
 
 ### Retrieve the Audits for Tasks in a Workspace
 

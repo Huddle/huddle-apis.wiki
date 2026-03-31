@@ -4,10 +4,10 @@ This API allows workspace managers to view and edit settings which will affect a
 
 ## Operations
 
-| **Operation**                                                            |
-|:-------------------------------------------------------------------------|
-|[Retrieve document library settings](#retrieve-document-library-settings) |
-|[Editable document library settings](#editable-document-library-settings) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/workspaces/12345/folders/root/settings` | Retrieve document library settings | [Jump](#retrieve-document-library-settings) |
+| `GET` | `/files/workspaces/12345/folders/root/settings/edit` | Editable document library settings | [Jump](#editable-document-library-settings) |
 
 ## Retrieve document library settings
 

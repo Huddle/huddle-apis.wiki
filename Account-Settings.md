@@ -9,18 +9,18 @@ All paths below are under the **`/membership`** virtual path (reverse proxy / ga
 
 ## Operations
 
-| **Operation**                                                           |
-| :---------------------------------------------------------------------- |
-| [Retrieve an Account Settings - Overview](Account-Settings#retrieve-an-account-settings---overview)                     |
-| [Retrieve an Editable Account Settings - Overview](Account-Settings#retrieve-editable-account-settings---overview) |
-| [Update an Account Settings - Overview](Account-Settings#update-account-settings---overview)       |
-| [Retrieve an Account Settings - Workspaces](Account-Settings#retrieve-an-account-settings---workspaces)       |
-| [Retrieve an Editable Account Settings - Workspace](Account-Settings#retrieve-editable-account-settings---workspace)       |
-| [Update an Account Settings - Workspace Settings](Account-Settings#update-account-settings---workspace-settings)       |
-| [Update an Account Settings - Workspace Status](Account-Settings#update-account-settings---workspace-status)       |
-| [Finalise Workspace in Account Settings](Account-Settings#account-settings---finalise-workspace)       |
-| [Delete Workspace in Account Settings](Account-Settings#account-settings---delete-workspace)       |
-| [Add Account Manager as Workspace Manager in Account Settings](Account-Settings#account-settings---add-account-manager-as-workspace-manager)      |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/membership/accounts/123/settings` | Retrieve an Account Settings - Overview | [Jump](#Account-Settings#retrieve-an-account-settings---overview) |
+| `GET` | `/accounts/{accountId}/settings` | Retrieve an Editable Account Settings - Overview | [Jump](#Account-Settings#retrieve-editable-account-settings---overview) |
+| `POST` | `/accounts/{accountId}/settings` | Update an Account Settings - Overview | [Jump](#Account-Settings#update-account-settings---overview) |
+| `GET` | `/membership/accounts/123/settings/workspaces` | Retrieve an Account Settings - Workspaces | [Jump](#Account-Settings#retrieve-an-account-settings---workspaces) |
+| `GET` | `/accounts/{accountId}/settings/workspaces/{workspaceId}/edit` | Retrieve an Editable Account Settings - Workspace | [Jump](#Account-Settings#retrieve-editable-account-settings---workspace) |
+| `POST` | `/accounts/{accountId}/settings/workspaces/{workspaceId}` | Update an Account Settings - Workspace Settings | [Jump](#Account-Settings#update-account-settings---workspace-settings) |
+| `POST` | `/accounts/{accountId}/settings/workspaces/{workspaceId}/status` | Update an Account Settings - Workspace Status | [Jump](#Account-Settings#update-account-settings---workspace-status) |
+| `POST` | `/accounts/{accountId}/settings/workspaces/{workspaceId}/finalise` | Finalise Workspace in Account Settings | [Jump](#Account-Settings#account-settings---finalise-workspace) |
+| `DELETE` | `/accounts/{accountId}/settings/workspaces/{workspaceId}` | Delete Workspace in Account Settings | [Jump](#Account-Settings#account-settings---delete-workspace) |
+| `POST` | `/accounts/{accountId}/settings/workspaces/{workspaceId}/managers` | Add Account Manager as Workspace Manager in Account Settings | [Jump](#Account-Settings#account-settings---add-account-manager-as-workspace-manager) |
 
 ## Retrieve an Account Settings - Overview
 

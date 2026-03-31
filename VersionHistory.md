@@ -6,9 +6,9 @@ Individual versions adhere to the [documentVersion](DocumentVersion) schema.
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-|[Retrieving a document version history](#retrieve-document-version-history)|
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/documents/123/versions` | Retrieving a document version history | [Jump](#retrieve-document-version-history) |
 
 ## Retrieve document version history
 

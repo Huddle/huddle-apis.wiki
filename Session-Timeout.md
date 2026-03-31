@@ -4,9 +4,10 @@ The Session Timeout API which logs the user out of its current session.
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-|SessionTimeout |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/sessiontimeout` | SessionTimeout | [Jump](#sessiontimeout) |
+
 
 ## Logout
 

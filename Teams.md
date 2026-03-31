@@ -6,15 +6,15 @@
 
 # Status
 
-| **Operation** |
-|:--------------|
-| [Retrieve teams for a workspace](#retrieve-the-teams-of-a-given-workspace) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve teams for a workspace | [Jump](#retrieve-the-teams-of-a-given-workspace) |
 
 # Operations
 
-| Operation | Method | Path (People, typical) | Path (Membership, typical) |
-|:----------|:-------|:------------------------|:----------------------------|
-| List teams | `GET` | `/people/workspaces/{workspaceId}/teams` | `/membership/workspaces/{workspaceId}/teams/` |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/people/workspaces/{workspaceId}/teams` | Retrieve teams for a workspace | [Jump](#retrieve-the-teams-of-a-given-workspace) |
 
 On Membership, listing teams often supports query parameters such as **`name`**, **`pagesize`**, **`skip`**, and **`hasUser`** — see [WorkspaceNew](WorkspaceNew).
 

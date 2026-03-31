@@ -4,22 +4,22 @@ The Membership Companies API is a representation of companies within Huddle.
 
 ## Operations
 
-| **Operation**                                                                       |
-| :-----------------------------------------------------------------------------------|
-| [Retrieve a company](#retrieve-a-company)                                 |
-| [Retrieve all companies](#retrieve-all-companies)                         |
-| [Create a company](#create-a-company)                                     |
-| [Retrieving company managers](#retrieve-company-managers)                 |
-| [Add company managers](#add-company-managers)                             |
-| [Remove company managers](#remove-company-managers)                       |
-| [Bulk remove members](#bulk-remove-members)                               |
-| [Retrieve all workspaces in a Company](#retrieve-company-workspaces)      |
-| [Retrieve Company Settings](#retrieve-company-settings)                   |
-| [Retrieve Editable Company Settings](#retrieve-editable-company-settings) |
-| [Update Company Settings](#update-company-settings)                       |
-| [Get Company Members](#get-company-members)                               |
-| [Remove a member from a company](#remove-a-member-from-a-company)         |
-| [Merge Companies](#merge-companies)                                       |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/membership/companies/123` | Retrieve a company | [Jump](#retrieve-a-company) |
+| `GET` | `/membership/companies` | Retrieve all companies | [Jump](#retrieve-all-companies) |
+| `POST` | `/membership/companies` | Create a company | [Jump](#create-a-company) |
+| `GET` | `/membership/companies/123/managers` | Retrieving company managers | [Jump](#retrieve-company-managers) |
+| `POST` | `/membership/companies/123/managers/add` | Add company managers | [Jump](#add-company-managers) |
+| `POST` | `/membership/companies/123/managers/remove` | Remove company managers | [Jump](#remove-company-managers) |
+| `POST` | `/membership/companies/123/bulkdelete` | Bulk remove members | [Jump](#bulk-remove-members) |
+| `GET` | `/membership/companies/123/workspaces` | Retrieve all workspaces in a Company | [Jump](#retrieve-company-workspaces) |
+| `GET` | `/membership/companies/123/settings` | Retrieve Company Settings | [Jump](#retrieve-company-settings) |
+| `GET` | `/membership/companies/123/settings/editable` | Retrieve Editable Company Settings | [Jump](#retrieve-editable-company-settings) |
+| `PUT` | `/membership/companies/123/settings/editable` | Update Company Settings | [Jump](#update-company-settings) |
+| `GET` | `/membership/companies/123/members` | Get Company Members | [Jump](#get-company-members) |
+| `DELETE` | `/membership/companies/123/members/456` | Remove a member from a company | [Jump](#remove-a-member-from-a-company) |
+| `PUT` | `/membership/companies/123/merge` | Merge Companies | [Jump](#merge-companies) |
 
 ---
 

@@ -8,22 +8,22 @@ Folders in Huddle are conceptually similar to folders on a hard drive in that fo
 
 ## Operations
 
-| **Operation**                         |
-|:--------------------------------------|
-| [Retrieving a folder](#retrieving-a-folder) |
-| [Retrieving a root folder](#retrieving-a-root-folder) |
-| [Retrieving a folder using paging](#retrieving-a-folder-using-paging) |
-| [Folder locking](#folder-locking) |
-| [Creating a document](#creating-a-document) |
-| [Deleting a folder](#deleting-a-folder) |
-| [Restoring a folder](#restoring-a-folder) |
-| [Updating folder title and description](#updating-folder-title-and-description) |
-| [Creating a subfolder](#creating-a-subfolder) |
-| [Moving a folder](#moving-a-folder) |
-| [Sharing a folder](#sharing-a-folder) |
-| [Copying a folder](#copying-a-folder) |
-| [Uploading an archive](#uploading-an-archive) |
-| [Exporting a folder](#exporting-a-folder) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/folders/12345` | Retrieving a folder | [Jump](#retrieving-a-folder) |
+| `GET` | `/files/workspaces/123/folders/root` | Retrieving a root folder | [Jump](#retrieving-a-root-folder) |
+| `GET` | `/files/folders/12345` | Retrieving a folder using paging | [Jump](#retrieving-a-folder-using-paging) |
+| `POST` | `/files/folders/12345/documents` | Folder locking | [Jump](#folder-locking) |
+| `POST` | `/files/folders/12345/documents` | Creating a document | [Jump](#creating-a-document) |
+| `DELETE` | `/files/folders/123432` | Deleting a folder | [Jump](#deleting-a-folder) |
+| `PUT` | `/files/folders/123/restore` | Restoring a folder | [Jump](#restoring-a-folder) |
+| `PUT` | `/files/folders/123/edit` | Updating folder title and description | [Jump](#updating-folder-title-and-description) |
+| `POST` | `/files/folders/12345` | Creating a subfolder | [Jump](#creating-a-subfolder) |
+| `GET` | `/files/folders/1/edit` | Moving a folder | [Jump](#moving-a-folder) |
+| `GET` | `.../files/folders/123` | Sharing a folder | [Jump](#sharing-a-folder) |
+| `GET` | `.../files/folders/123` | Copying a folder | [Jump](#copying-a-folder) |
+| `POST` | `/files/folders/12345/archives` | Uploading an archive | [Jump](#uploading-an-archive) |
+| `POST` | `/files/folders/12345/export` | Exporting a folder | [Jump](#exporting-a-folder) |
 
 ## Retrieving a folder
 

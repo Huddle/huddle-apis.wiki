@@ -10,12 +10,12 @@ When a client issues a GET request to a [Folder](Folder) or [PagedFolder](PagedF
 
 It is worth noting that this resource extends the [Lock](Lock) resource used for [Document](Document) with additional properties reflecting the operation that the server locked the resource for. By contrast a [Document](Document) [Lock](Lock) is always user initiated.
 
-## Operation
+## Operations
 
-| **Operation** |
-|:--------------|
-|[Retrieving a Lock](#retrieving-a-lock)|
-|[Unlocking a Folder](#unlocking-a-folder)|
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/folders/{folderId}` | Retrieving a Lock | [Jump](#retrieving-a-lock) |
+| `DELETE` | `/files/locks/{lockId}` | Unlocking a Folder | [Jump](#unlocking-a-folder) |
 
 ---
 

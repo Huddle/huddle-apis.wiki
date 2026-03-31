@@ -14,7 +14,7 @@ In this example we are asking for the Business Units of a Company with id 123
 
 #### Request
 
-```
+```http
 GET /people/companies/123/businessunits HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -22,12 +22,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-```
+```xml
 <businessUnits>
   <link rel="self" href="people/companies/123/businessunits" />
 
@@ -56,7 +56,7 @@ In this example we are asking for a company specifying json in the accept header
 
 #### Request
 
-```
+```http
 GET /people/companies/123/businessunits HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -64,13 +64,12 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
 
-```
-
+```json
   {
     "links" : [{ "rel" : "self", "href" : "..." }],
     "businessUnits" : [{
@@ -91,7 +90,6 @@ Content-Type: application/vnd.huddle.data+json
       "name" : "Second Business Unit"
     }]
   }
-
 ```
 
 #### Other Responses
@@ -114,7 +112,7 @@ Issuing a GET request will return a representation of the resource data that we 
 
 #### Request
 
-```
+```http
 GET /people/companies/123/businessunits/456/edit
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -122,7 +120,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```xml
 <businessunit>
    <name>Marketing</name>
 </businessunit>
@@ -132,13 +130,13 @@ To update the resource, we can issue a PUT request using the representation we r
 
 #### Request
 
-```
+```http
 PUT /people/companies/123/businessunits/456/edit
 Content-Type: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-```
+```xml
 <businessunit>
    <name>Sales</name>
 </businessunit>
@@ -146,7 +144,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 204 No Content
 Location: /people/companies/123/businessunits/456
 ```
@@ -159,7 +157,7 @@ Issuing a GET request will return a representation of the resource data that we 
 
 #### Request
 
-```
+```http
 GET /people/companies/123/businessunits/456/edit
 Accept: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
@@ -167,7 +165,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```json
 {
    "name":"Marketing"
 }
@@ -177,13 +175,13 @@ To update the resource, we can issue a PUT request using the representation we r
 
 #### Request
 
-```
+```http
 PUT /people/companies/123/businessunits/456/edit
 Content-Type: application/vnd.huddle.data+json
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
-```
+```json
 {
    "name": "Sales"
 }
@@ -191,7 +189,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-```
+```http
 HTTP/1.1 204 No Content
 Location: /people/companies/123/businessunits/456
 ```

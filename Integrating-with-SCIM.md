@@ -6,6 +6,14 @@ To authenticate to the SCIM APIs, use the [client credentials flow](https://gith
 
 ## Operations
 
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/people/companies/123/users` | Create a new user | [Jump](#create-a-new-user) |
+| `GET` | `/people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce` | Retrieve a user | [Jump](#retrieve-a-user) |
+| `PUT` | `/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645` | Update a user | [Jump](#update-a-user) |
+| `GET` | `/people/companies/{companyId}/users?filter=username eq \"...\"` | Query for SCIM User | [Jump](#query-for-scim-user) |
+| `DELETE` | `/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645` | Delete SCIM User | [Jump](#delete-scim-user) |
+
 ## Users
 
 ### Create a new user

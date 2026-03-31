@@ -4,9 +4,9 @@ The Workspaces API is a representation of Workspaces of a Company within Huddle.
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-| [Retrieve Workspaces of a given Company](#retrieve-workspaces-of-a-given-company) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/people/companies/123/workspaces` | Retrieve Workspaces of a given Company | [Jump](#retrieve-workspaces-of-a-given-company) |
 
 ---
 

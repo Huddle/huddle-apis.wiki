@@ -5,12 +5,12 @@ A locked [document](document) can only be edited by the participants of the lock
 
 ## Operations
 
-| **Operation** | **Status** |
-|:--------------|:-----------|
-| [Locking a document](#locking-a-document-when-a-lock-already-exists) | Live |
-| [Releasing a lock](#release-a-lock) | Live |
-| [Retrieving a lock](#retrieving-a-lock) | Live |
-| [Retrieving locks by owner](#retrieving-locks-by-owner) | Live |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/files/documents/123/lock` | Locking a document | [Jump](#locking-a-document-when-a-lock-already-exists) |
+| `DELETE` | `/files/documents/123/lock` | Releasing a lock | [Jump](#release-a-lock) |
+| `GET` | `/files/documents/123/lock` | Retrieving a lock | [Jump](#retrieving-a-lock) |
+| `GET` | `/files/lockowners/789/locks` | Retrieving locks by owner | [Jump](#retrieving-locks-by-owner) |
 
 ## Locking a document (when no lock exists)
 

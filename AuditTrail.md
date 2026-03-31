@@ -4,10 +4,10 @@ The AuditTrail resource represents a collection of changes made to a specific [d
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-|[Retrieving a document's audit trail](#retrieving-a-documents-audit-trail)|
-|[Adding a change to a document's audit trail](#adding-a-change-to-a-documents-audit-trail)|
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/documents/123/audittrail?limit=1000` | Retrieving a document's audit trail | [Jump](#retrieving-a-documents-audit-trail) |
+| `GET` | `/files/documents/123` | Adding a change to a document's audit trail | [Jump](#adding-a-change-to-a-documents-audit-trail) |
 
 ## Retrieving a document's audit trail
 

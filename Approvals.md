@@ -5,10 +5,10 @@ It is possible to assign a document to one or more users ("assignees") for appro
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-|Retrieving approvals by assignee |
-|Retrieving approvals by document owner|
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/assignees/999/approvals` | Retrieving approvals by assignee | [Jump](#retrieving-approvals-by-assignee) |
+| `GET` | `/files/documentowner/888/approvals` | Retrieving approvals by document owner | [Jump](#retrieving-approvals-by-document-owner) |
 
 ## Retrieving approvals by assignee
 

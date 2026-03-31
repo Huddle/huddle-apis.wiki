@@ -4,28 +4,28 @@ Documents represent files stored within Huddle, including spreadsheets, PDFs, im
 
 ## Operations
 
-| **Operation**                                                                         |
-|:--------------------------------------------------------------------------------------|
-| [Retrieving a Document](#retrieving-a-document)                                       |
-| [Downloading Document Content](#downloading-document-content)                         |
-| [Publishing](#publishing)                                                             |
-| [Approvals](#approvals)                                                               |
-| [Lock](#lock)                                                                         |
-| [Updating Document Title and Descriptions](#updating-document-title-and-description)  |
-| [Moving a Document](#moving-a-document)                                               |
-| [Creating a New Version of a Document](#creating-a-new-version-of-a-document)         |
-| [Difference between document versions](#difference-between-document-versions)         |
-| [Version Promotion](#version-promotion)                                               |
-| [Deleting a Document](#deleting-a-document)                                           |
-| [Copying a Document](#copying-a-document)                                             |
-| [Converting a Document](#converting-a-document)                                       |
-| [Retrieving a Document Thumbnail](#retrieving-a-document-thumbnail)                   |
-| [Pins](#pins)                                                                         |
-| [Comments](#comments)                                                                 |
-| [Tracking Document Changes](#tracking-document-changes)                               |
-| [Sharing a Document](#sharing-a-document)                                             |
-| [Previews](#previews)                                                                 |
-| [Last viewed version of document](#last-viewed-version-of-document)                   |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/documents/123` | Retrieving a Document | [Jump](#retrieving-a-document) |
+| `GET` | `/files/documents/123/edit` | Downloading Document Content | [Jump](#downloading-document-content) |
+| `GET` | `/files/documents/123/edit` | Publishing | [Jump](#publishing) |
+| `GET` | `/files/documents/123/edit` | Approvals | [Jump](#approvals) |
+| `GET` | `/files/documents/123/edit` | Lock | [Jump](#lock) |
+| `GET` | `/files/documents/123/edit` | Updating Document Title and Descriptions | [Jump](#updating-document-title-and-description) |
+| `GET` | `/files/documents/1/edit` | Moving a Document | [Jump](#moving-a-document) |
+| `POST` | `/files/documents/12345/version` | Creating a New Version of a Document | [Jump](#creating-a-new-version-of-a-document) |
+| `POST` | `/files/documents/12345/promote/latest` | Difference between document versions | [Jump](#difference-between-document-versions) |
+| `POST` | `/files/documents/12345/promote/latest` | Version Promotion | [Jump](#version-promotion) |
+| `DELETE` | `/files/documents/123` | Deleting a Document | [Jump](#deleting-a-document) |
+| `POST` | `/files/documents/123/copy` | Copying a Document | [Jump](#copying-a-document) |
+| `POST` | `/documents/123/convert` | Converting a Document | [Jump](#converting-a-document) |
+| `GET` | `/files/documents/123` | Retrieving a Document Thumbnail | [Jump](#retrieving-a-document-thumbnail) |
+| `GET` | `/files/documents/{documentId}/pins` | Pins | [Jump](#pins) |
+| `GET` | `/files/documents/{documentId}/comments` | Comments | [Jump](#comments) |
+| `GET` | `/files/documents/{documentId}/changes` | Tracking Document Changes | [Jump](#tracking-document-changes) |
+| `GET` | `/files/documents/{documentId}/share` | Sharing a Document | [Jump](#sharing-a-document) |
+| `GET` | `/files/documents/{documentId}/previews` | Previews | [Jump](#previews) |
+| `GET` | `/files/documents/{documentId}/lastviewed` | Last viewed version of document | [Jump](#last-viewed-version-of-document) |
 
 ---
 

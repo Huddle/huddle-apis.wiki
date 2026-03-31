@@ -3,16 +3,24 @@
 Assignment of [Users](User) to [tasks](Tasks-(Todo),-File-Requests-and-Approvals) (including file requests). URLs are under the Tasks API: **`/tasks/{taskId}/assignments`** and **`/tasks/{taskId}/assignments/{assignmentId}`**; replace assignees via **`POST /tasks/{taskId}/assignments/replace`** (see [replacing assignees](#replacing-assignees-on-a-task)).
 
 # Status
-| **Operation**                                                   |
-|:----------------------------------------------------------------|
-| [Retrieve an assignment](#retrieve-an-assignment)                     |
-| [Retrieve assignments for a task](#retrieve-assignments-for-a-task)   |
-| [Add assignee(s) to a task](#add-assignees-to-a-task)                 |
-| [Replacing assignees on a task](#replacing-assignees-on-a-task)         |
-| [Un-assign task from user](#un-assign-task-from-user)                 |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve an assignment | [Jump](#retrieve-an-assignment) |
+| `GET` | `-` | Retrieve assignments for a task | [Jump](#retrieve-assignments-for-a-task) |
+| `-` | `-` | Add assignee(s) to a task | [Jump](#add-assignees-to-a-task) |
+| `-` | `-` | Replacing assignees on a task | [Jump](#replacing-assignees-on-a-task) |
+| `-` | `-` | Un-assign task from user | [Jump](#un-assign-task-from-user) |
 
 
 # Operations
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/{taskId}/assignments/{assignmentId}` | Retrieve an assignment | [Jump](#retrieve-an-assignment) |
+| `GET` | `/tasks/{taskId}/assignments` | Retrieve assignments for a task | [Jump](#retrieve-assignments-for-a-task) |
+| `POST` | `/tasks/{taskId}/assignments` | Add assignee(s) to a task | [Jump](#add-assignees-to-a-task) |
+| `POST` | `/tasks/{taskId}/assignments/replace` | Replacing assignees on a task | [Jump](#replacing-assignees-on-a-task) |
+| `DELETE` | `/tasks/{taskId}/assignments/{assignmentId}` | Un-assign task from user | [Jump](#un-assign-task-from-user) |
+
 ## Retrieve an assignment
 
 ### Link relations

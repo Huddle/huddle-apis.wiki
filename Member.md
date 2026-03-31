@@ -15,12 +15,13 @@ For company-manager permissions, see [CompanyManagers](CompanyManagers).
 
 ## Operations
 
-| Operation | Method | Path (typical public URL) |
-|:----------|:-------|:----------------|
-| Get member | `GET` | `/people/companies/{companyId}/members/{memberId}` |
-| Get editable member (form) | `GET` | `/people/companies/{companyId}/members/{memberId}/edit` |
-| Update member | `PUT` | `/people/companies/{companyId}/members/{memberId}/edit` |
-| Delete member | `DELETE` | Use **`delete`** link href (usually **`/membership/.../members/{memberId}`**) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/people/companies/{companyId}/members/{memberId}` | Get member | [Jump](#get-member) |
+| `GET` | `/people/companies/{companyId}/members/{memberId}/edit` | Get editable member | [Jump](#get-editable-member) |
+| `PUT` | `/people/companies/{companyId}/members/{memberId}/edit` | Update member | [Jump](#update-member) |
+| `DELETE` | `/people/companies/{companyId}/members/{memberId}` | Delete member | [Jump](#delete-member) |
+
 
 Path segments **`companyId`** and **`memberId`** are numeric identifiers for the company and the member.
 

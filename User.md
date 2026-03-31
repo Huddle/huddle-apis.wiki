@@ -10,6 +10,10 @@ User resources describe registered users of the Huddle applications. A user reso
 
 # Operations
 
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/users/{userId}` | Retrieving a user | [Jump](#retrieving-a-user) |
+
 ## Retrieving a user
 
 Every [Actor](Actor) will advertise a _self_ link, which you can use to GET the user.

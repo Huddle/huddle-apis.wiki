@@ -4,6 +4,11 @@ The GET operation shows which fields are editable and provides a template for th
 
 ## Operations
 
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/people/companies/123/settings/edit` | Retrieve the editable company settings | [Jump](#retrieve-the-editable-company-settings) |
+| `PUT` | `/people/companies/{companyId}/settings/edit` | Creating or updating the settings | [Jump](#creating-or-updating-the-settings) |
+
 ## Retrieve the editable company settings
 
 If the company settings has not been created for a Company then a default template, which has  as disabled, will be returned.

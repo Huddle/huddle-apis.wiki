@@ -1,14 +1,22 @@
 # WebHooks
 
-**(NB: Not yet available)**
-
-Huddle offers facility for HTTP callbacks via a WebHooks mechanism. The specification that we adhere to can be found at [https://github.com/cloudevents/spec/blob/v1.0.1/http-webhook.md](https://github.com/cloudevents/spec/blob/v1.0.1/http-webhook.md).
+The HTTP subscription and delivery behaviour is implemented in the **`Huddle.WebHooks.Api`** project (WebHooks solution). Incoming HTTP calls are mounted under a **`/webhooks`** path base (see below). Delivery-target validation follows the HTTP webhook rules in [CloudEvents HTTP Webhook 1.0.1](https://github.com/cloudevents/spec/blob/v1.0.1/http-webhook.md).
 
 #### Contents
 
 * [Delivery Target Requirements](#delivery-target-requirements)
 * [Subscription Creation - File Added to Folder](#subscription-creation---file-added-to-folder)
 * [Subscription Deletion](#subscription-deletion)
+
+## Host and path base
+
+`RequestPropsForHostMiddleware` sets **`PathBase`** so the same app serves two URL shapes:
+
+| Host pattern | Path base | Example subscription URL |
+|:-------------|:----------|:-------------------------|
+| `api.huddle.*` | `/webhooks` | `https://api.huddle.example/webhooks/subscriptions/Folder/123/FileAdded` |
+
+The route templates in code use **`Folder`** and **`FileAdded`** (Pascal case). ASP.NET Core routing is **case-insensitive by default**, so lowercase segments in clients usually still match.
 
 ## Delivery Target Requirements
 
@@ -52,17 +60,19 @@ The system may take actions depending on the response received from a notificati
 A subscription to receive a notification whenever a file is added to a folder (either by creation or by being moved or copied) can be created as follows:
 
 ```http
-POST /webhooks/subscriptions/folder/{folderId}/fileadded HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+POST /webhooks/subscriptions/Folder/{folderId}/FileAdded HTTP/1.1
+Host: api.huddle.example
+Authorization: Bearer frootymcnooty/vonbootycherooty
+Content-Type: application/json
 ..other headers omitted for brevity..
 
 {
-  “deliveryTargetUri”: “https://api.example.com/your-delivery-target/”,
-  “deliveryTargetSecret”: “Basic 4398hfubf54:dkcjbwekfj”
+  "deliveryTargetUri": "https://api.example.com/your-delivery-target/",
+  "deliveryTargetSecret": "Basic 4398hfubf54:dkcjbwekfj"
 }
 ```
 
-..where `{folderId}` is the ID of the folder to subscribe to, `deliveryTarget` is the URI of the delivery target, and `deliveryTargetSecret` is optional - but will be used as the value of the `Authorization` header of all requests sent to the delivery target if provided.
+..where `{folderId}` is the ID of the folder to subscribe to, **`deliveryTargetUri`** is the URI of the delivery target, and **`deliveryTargetSecret`** is optional — if provided, it is used as the value of the **`Authorization`** header on notification **POST** requests to the delivery target.
 
 Note that:
 
@@ -91,17 +101,18 @@ Notifications for file added to folder events look like this:
 
 ```http
 POST /your-delivery-target/ HTTP/1.1
+Content-Type: application/json
 ..headers omitted for brevity..
 
 {
-    link: {
-        rel: “Folder.FileAdded”,
-        href: “https://api.huddle.net/files/folders/1234/files/documents/5678”
-    }
+  "link": {
+    "rel": "Folder.FileAdded",
+    "href": "https://api.huddle.net/files/documents/5678"
+  }
 }
 ```
 
-..where the `href` is the URI of document added to the folder.
+..where **`href`** is the URI of the document added to the folder.
 
 ## Subscription Deletion
 
@@ -109,7 +120,7 @@ Subscriptions can be deleted by sending a DELETE request to the `Location` retur
 
 ```http
 DELETE /webhooks/subscriptions/{subscriptionId} HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ..other headers omitted for brevity..
 ```
 

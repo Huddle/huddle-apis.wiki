@@ -8,31 +8,18 @@ For the read-only teams list on **People**, see [Teams](Teams).
 
 The Membership Teams API is in **Alpha**.
 
-## Status
-
-| **Operation** | **Status** |
-| :------------ | :--------- |
-| [List teams in workspace](#list-of-teams-in-workspace) | Alpha |
-| [Retrieve a team](#retrieve-a-team) | Alpha |
-| [Create a team](#create-a-team) | Alpha |
-| [Update a team](#update-a-team) | Alpha |
-| [Delete a team](#delete-a-team) | Alpha |
-| [Add members to a team](#add-members-to-a-team) | Alpha |
-| [Retrieve team members](#retrieve-team-members) | Alpha |
-| [Remove members from a team](#remove-members-from-a-team) | Alpha |
-
 ## Operations
 
-| Operation | Method | Path (via `/membership`) |
-| :-------- | :----- | :------------------------ |
-| List teams | `GET` | `/membership/workspaces/{workspaceId}/teams/` |
-| Get team | `GET` | `/membership/teams/{teamId}` |
-| Create team | `POST` | `/membership/workspaces/{workspaceId}/teams/` |
-| Update team | `PATCH` | `/membership/workspaces/{workspaceId}/teams/{teamId}` |
-| Delete team | `DELETE` | `/membership/workspaces/{workspaceId}/teams/{teamId}` |
-| Add members | `POST` | `/membership/workspaces/{workspaceId}/teams/{teamId}/members` |
-| List members | `GET` | `/membership/workspaces/{workspaceId}/teams/{teamId}/members` |
-| Remove members | `POST` | `/membership/workspaces/{workspaceId}/teams/{teamId}/members/remove` |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/membership/workspaces/{workspaceId}/teams/` | List teams in workspace | [Jump](#list-of-teams-in-workspace) |
+| `GET` | `/membership/teams/{teamId}` | Retrieve a team | [Jump](#retrieve-a-team) |
+| `POST` | `/membership/workspaces/{workspaceId}/teams/` | Create a team | [Jump](#create-a-team) |
+| `PATCH` | `/membership/workspaces/{workspaceId}/teams/{teamId}` | Update a team | [Jump](#update-a-team) |
+| `DELETE` | `/membership/workspaces/{workspaceId}/teams/{teamId}` | Delete a team | [Jump](#delete-a-team) |
+| `POST` | `/membership/workspaces/{workspaceId}/teams/{teamId}/members` | Add members to a team | [Jump](#add-members-to-a-team) |
+| `GET` | `/membership/workspaces/{workspaceId}/teams/{teamId}/members` | Retrieve team members | [Jump](#retrieve-team-members) |
+| `POST` | `/membership/workspaces/{workspaceId}/teams/{teamId}/members/remove` | Remove members from a team | [Jump](#remove-members-from-a-team) |
 
 ---
 

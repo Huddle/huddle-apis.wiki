@@ -4,13 +4,13 @@ The BulkProcess resource enables operations to be performed against multiple res
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-| [Bulk Delete](BulkProcess#bulk-delete) |
-| [Bulk Move](BulkProcess#bulk-move) |
-| [Bulk Download](BulkProcess#bulk-download) |
-| [Bulk Publish](BulkProcess#bulk-publish) |
-| [Bulk Download Versions](BulkProcess#bulk-download-versions) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/files/bulkprocess/delete/` | Bulk Delete | [Jump](#bulk-delete) |
+| `POST` | `/files/bulkprocess/move/` | Bulk Move | [Jump](#bulk-move) |
+| `POST` | `/files/bulkprocess/download/` | Bulk Download | [Jump](#bulk-download) |
+| `POST` | `/files/bulkprocess/publish` | Bulk Publish | [Jump](#bulk-publish) |
+| `POST` | `/files/bulkprocess/download/` | Bulk Download Versions | [Jump](#bulk-download-versions) |
 
 ## Bulk Delete
 
@@ -31,7 +31,7 @@ Bulk delete documents 12345, 54321 and folder 67890.
 #### Request
 
 ```http
-POST .../files/bulkprocess/delete/ HTTP/1.1
+POST /files/bulkprocess/delete/ HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
@@ -56,7 +56,7 @@ If successful, this method will return a 202 Accepted status code and a URI in t
 ```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
-Link: <.../files/bulkprocess/delete/7654abcd-ffgg-1234-xy89>;rel="progress"
+Link: </files/bulkprocess/delete/7654abcd-ffgg-1234-xy89>;rel="progress"
 ```
 
 ### Getting the progress of a bulk delete operation
@@ -70,7 +70,7 @@ The GET call will return a 404 response if there was a problem finding the progr
 #### Request
 
 ```http
-GET .../files/bulkprocess/delete/7654abcd-ffgg-1234-xy89
+GET /files/bulkprocess/delete/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -84,7 +84,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```xml
 <bulkDeleteProgress status="InProgress">
-  <link rel="self" href=".../files/bulkprocess/delete/7654abcd-ffgg-1234-xy89" />
+  <link rel="self" href="/files/bulkprocess/delete/7654abcd-ffgg-1234-xy89" />
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/12345" />
@@ -117,7 +117,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```xml
 <bulkDeleteProgress status="Complete">
-  <link rel="self" href=".../files/bulkprocess/delete/7654abcd-ffgg-1234-xy89" />
+  <link rel="self" href="/files/bulkprocess/delete/7654abcd-ffgg-1234-xy89" />
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/12345" />
@@ -170,7 +170,7 @@ Bulk move documents 12345, 54321 and folder 67890 to folder 82453.
 #### Request
 
 ```http
-POST .../files/bulkprocess/move/ HTTP/1.1
+POST /files/bulkprocess/move/ HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
@@ -198,7 +198,7 @@ If successful, this method will return a 202 Accepted status code and a URI in t
 ```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
-Link: <.../files/bulkprocess/move/7654abcd-ffgg-1234-xy89>;rel="progress"
+Link: </files/bulkprocess/move/7654abcd-ffgg-1234-xy89>;rel="progress"
 ```
 
 If the request to move is unsuccessful, a **403 Forbidden** response is returned with a body describing validation failures. The **`Link: rel="progress"`** header is **not** sent on 403 (only on **202 Accepted**).
@@ -252,7 +252,7 @@ The GET call will return a 404 response if there was a problem finding the progr
 #### Request
 
 ```http
-GET .../files/bulkprocess/move/7654abcd-ffgg-1234-xy89
+GET /files/bulkprocess/move/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -266,7 +266,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```xml
 <bulkMoveProgress status="InProgress">
-  <link rel="self" href=".../files/bulkprocess/move/7654abcd-ffgg-1234-xy89" />
+  <link rel="self" href="/files/bulkprocess/move/7654abcd-ffgg-1234-xy89" />
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/12345" />
@@ -300,7 +300,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```xml
 <bulkMoveProgress status="Complete">
-  <link rel="self" href=".../files/bulkprocess/move/7654abcd-ffgg-1234-xy89" />
+  <link rel="self" href="/files/bulkprocess/move/7654abcd-ffgg-1234-xy89" />
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/12345" />
@@ -358,7 +358,7 @@ Issue a POST request to the bulk download endpoint that was returned from the [G
 Generate a zip file containing every document at the top-level of folder 6738.
 
 ```http
-POST .../files/bulkprocess/download/ HTTP/1.1
+POST /files/bulkprocess/download/ HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
@@ -375,7 +375,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 Generate a zip file containing only documents 3512 and 4955, from folder 6738.
 
 ```http
-POST .../files/bulkprocess/download/ HTTP/1.1
+POST /files/bulkprocess/download/ HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
@@ -398,7 +398,7 @@ If successful, this method will return a 202 Accepted status code, and a URI in 
 ```http
 HTTP/1.1 202 Accepted
 Content-Type: application/vnd.huddle.data+xml
-Link: <.../files/bulkprocess/download/7654abcd-ffgg-1234-xy89>;rel="progress"
+Link: </files/bulkprocess/download/7654abcd-ffgg-1234-xy89>;rel="progress"
 ```
 
 ### Getting the progress of a bulk download operation
@@ -412,7 +412,7 @@ The GET call will return a 404 response if there was a problem finding the progr
 #### Request
 
 ```http
-GET .../files/bulkprocess/download/7654abcd-ffgg-1234-xy89
+GET /files/bulkprocess/download/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
@@ -426,7 +426,7 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```xml
 <bulkDownloadProgress status="InProgress">
-  <link rel="self" href=".../files/bulkprocess/download/7654abcd-ffgg-1234-xy89" />
+  <link rel="self" href="/files/bulkprocess/download/7654abcd-ffgg-1234-xy89" />
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/3512" />
@@ -452,8 +452,8 @@ Content-Type: application/vnd.huddle.data+xml
 
 ```xml
 <bulkDownloadProgress status="Complete">
-  <link rel="self" href=".../files/bulkprocess/download/7654abcd-ffgg-1234-xy89" />
-  <link rel="content" href=".../files/bulkprocess/download/7654abcd-ffgg-1234-xy89/content" />
+  <link rel="self" href="/files/bulkprocess/download/7654abcd-ffgg-1234-xy89" />
+  <link rel="content" href="/files/bulkprocess/download/7654abcd-ffgg-1234-xy89/content" />
   <documents>
     <documentProgress>
       <link rel="self" href=".../files/documents/3512" />
@@ -499,7 +499,7 @@ Bulk publish folder 67890.
 #### Request
 
 ```http
-POST .../files/bulkprocess/publish HTTP/1.1
+POST /files/bulkprocess/publish HTTP/1.1
 Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 

@@ -5,9 +5,9 @@ The APIs for Workspace Search with search term and creation date range.
 
 ## Operations
 
-| **Operation**                                                           |
-| :---------------------------------------------------------------------- |
-| [Search for Workspaces](#search-for-workspaces)                         |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/membership/workspaces/search?query=enhance&pageSize=100` | Search for Workspaces | [Jump](#search-for-workspaces) |
 
 ## Search for Workspaces
 

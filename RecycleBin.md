@@ -6,9 +6,9 @@ Workspace managers (or whoever your account’s **view recycle bin** policy allo
 
 # Operations
 
-| **Operation** |
-|:--------------|
-| [List deleted items](#get-workspace-recycle-bin) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/workspaces/{workspaceId}/deletedItems` | List deleted items | [Jump](#get-workspace-recycle-bin) |
 
 ## GET workspace recycle bin
 

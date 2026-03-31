@@ -4,9 +4,10 @@ Friends represent a list of users that are in the same workspace(s) as the speci
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-|Retrieving a friends list|
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/users/12345/friends` | Retrieving a friends list | [Jump](#retrieving-a-friends-list) |
+
 
 ## Retrieving a friends list
 

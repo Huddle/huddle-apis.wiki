@@ -6,9 +6,9 @@ The **`userId`** in the path must be the **currently authenticated user**; you c
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-| [Get recommended documents](#get-recommended-documents) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/documents/recommendations/123` | Get recommended documents | [Jump](#get-recommended-documents) |
 
 ## Get recommended documents
 

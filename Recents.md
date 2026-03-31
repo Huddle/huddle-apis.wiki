@@ -4,6 +4,12 @@ Recent Items APIs provide the ability for a user to easily track Recent Items th
 
 ## Operations
 
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/users/{userId}/recentitems` | Retrieve a user's Recent Items | [Jump](#retrieve-a-users-recent-items) |
+| `POST` | `/files/users/{userId}/recentitems` | Add a File to a user's Recent Items List | [Jump](#add-a-file-to-a-users-recent-items-list) |
+| `DELETE` | `/files/users/{userId}/recentitems/{recentItemId}` | Remove a File from a user's Recent Item List | [Jump](#remove-a-file-from-a-users-recent-item-list) |
+
 ## Retrieve a user's Recent Items
 
 The maximum number of recent items is 50 with subsequent entries resulting in the earliest entries moving off the list.

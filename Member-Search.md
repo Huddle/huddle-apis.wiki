@@ -6,9 +6,9 @@ The endpoint lives on the **members** API path (same service as [Member autocomp
 
 ## Operations
 
-| **Operation** |
-|:----------------|
-| [Search members](#search-members) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/members/search?q=dom&hits=10` | Search members | [Jump](#search-members) |
 
 ## Search members
 

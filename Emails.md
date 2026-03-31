@@ -8,11 +8,11 @@ Currently this endpoint can only be consumed with admin permissions.
 
 ## Operations
 
-| Operation
-|:----------------------------------------------------------------------------------------|
-| [Creating new email address within partner](#creating-new-email-address-within-partner) |
-| [Retrieve email addresses for partner](#retrieve-email-addresses-for-partner)           |
-| [Deleting an email address from partner](#deleting-an-email-address-from-partner)       |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/samlpartners/123/emails` | Creating new email address within partner | [Jump](#creating-new-email-address-within-partner) |
+| `GET` | `/samlpartners/123/emails` | Retrieve email addresses for partner | [Jump](#retrieve-email-addresses-for-partner) |
+| `DELETE` | `/samlpartners/123/emails/1234` | Deleting an email address from partner | [Jump](#deleting-an-email-address-from-partner) |
 
 ## Creating new email address within partner
 

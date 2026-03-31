@@ -6,9 +6,9 @@ This endpoint is linked from Membership company resources via `rel="memberautoco
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-|[Autocomplete Members](#autocomplete-members)|
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/members/companies/123/autocomplete?q=isi&hits=10` | Autocomplete Members | [Jump](#autocomplete-members) |
 
 ## Autocomplete Members
 

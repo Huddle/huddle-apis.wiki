@@ -2,15 +2,22 @@
 Attachments are a way of associating a [Document](Document) with a [Task](FileRequest) and can be used to fufill a File Request.
 
 # Status
-| **Operation**                                                   |
-|:----------------------------------------------------------------|
-| [Retrieve an attachment](#retrieve-an-attachment) |
-| [Retrieve all attachments on a task](#retrieve-all-attachments-on-a-task) |
-| [Attach documents to a task](#attach-documents-to-a-task) |
-| [Delete an attachment](#delete-an-attachment) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve an attachment | [Jump](#retrieve-an-attachment) |
+| `GET` | `-` | Retrieve all attachments on a task | [Jump](#retrieve-all-attachments-on-a-task) |
+| `-` | `-` | Attach documents to a task | [Jump](#attach-documents-to-a-task) |
+| `DELETE` | `-` | Delete an attachment | [Jump](#delete-an-attachment) |
 
 
 # Operations
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/{taskId}/attachments/{attachmentId}` | Retrieve an attachment | [Jump](#retrieve-an-attachment) |
+| `GET` | `/tasks/{taskId}/attachments` | Retrieve all attachments on a task | [Jump](#retrieve-all-attachments-on-a-task) |
+| `POST` | `/tasks/{taskId}/attachments` | Attach documents to a task | [Jump](#attach-documents-to-a-task) |
+| `DELETE` | `/tasks/{taskId}/attachments/{attachmentId}` | Delete an attachment | [Jump](#delete-an-attachment) |
+
 ## Retrieve an attachment
 ### Link relations
 | **Name** | **Description**                                     | **Methods** |

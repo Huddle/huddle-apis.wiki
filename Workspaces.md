@@ -11,17 +11,17 @@ On a People workspace representation, **`teams`** and **`bulkInvitation`** links
 
 # Status
 
-| **Operation** |
-|:--------------|
-| [Retrieve a workspace](#retrieve-a-given-workspace) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve a workspace | [Jump](#retrieve-a-given-workspace) |
 
 # Operations
 
-| Operation | Method | Path (typical, via `/people`) |
-|:----------|:-------|:------------------------------|
-| Get workspace | `GET` | `/people/workspaces/{workspaceId}` |
-| Get workspace (company-scoped) | `GET` | `/people/companies/{companyId}/workspaces/{workspaceId}` |
-| List company workspaces | `GET` | `/people/companies/{companyId}/workspaces` |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/people/workspaces/{workspaceId}` | Retrieve a workspace | [Jump](#retrieve-a-given-workspace) |
+| `GET` | `/people/companies/{companyId}/workspaces/{workspaceId}` | Retrieve a workspace (company-scoped) | [Jump](#retrieve-a-given-workspace) |
+| `GET` | `/people/companies/{companyId}/workspaces` | List company workspaces | [Jump](#retrieve-a-given-workspace) |
 
 ---
 

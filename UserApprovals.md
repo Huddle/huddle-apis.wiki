@@ -4,9 +4,10 @@ It is possible for a user to request approval of a [Document](Document) resource
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-|Retrieving user approvals|
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/users/123/approvals` | Retrieving user approvals | [Jump](#retrieving-user-approvals) |
+
 
 ## Retrieving user approvals
 

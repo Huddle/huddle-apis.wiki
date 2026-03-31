@@ -4,9 +4,9 @@ When a user views a document, the view is recorded in the documents activity tra
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-|[Get last viewed](#get-last-viewed)|
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/documents/15538/versions/last-viewed` | Get last viewed | [Jump](#get-last-viewed) |
 
 ## Get last viewed
 

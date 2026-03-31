@@ -8,22 +8,22 @@ To add or remove assignees after a task exists, see [TaskAssignments](TaskAssign
 
 ## Operations
 
-| **Operation** |
-| :------------- |
-| [Retrieve a Task](#retrieve-a-task) |
-| [Retrieve all Tasks in a workspace](#retrieve-all-tasks-in-a-workspace) |
-| [Retrieve all Tasks for the current user](#retrieve-all-tasks-for-the-current-user) |
-| [Retrieve Workspace Task stats](#retrieve-workspace-task-stats) |
-| [Create a Todo](#create-a-todo) |
-| [Create an Approval](#create-an-approval) |
-| [Create a File Request](#create-a-file-request) |
-| [Edit a Todo](#edit-a-todo) |
-| [Edit a File Request](#edit-a-file-request) |
-| [Update Task status](#update-task-status) |
-| [Export Tasks to CSV](#export-tasks-to-csv) |
-| [Delete a Task](#delete-a-task) |
-| [Restore a Task](#restore-a-task) |
-| [Update a Task's assignments, attachments and custom fields](#update-a-tasks-assignments-attachments-and-custom-fields) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/12345` | Retrieve a Task | [Jump](#retrieve-a-task) |
+| `GET` | `/tasks/workspace/123?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=duedate,desc&include=assignments&customfield=3,Red` | Retrieve all Tasks in a workspace | [Jump](#retrieve-all-tasks-in-a-workspace) |
+| `GET` | `/tasks?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=duedate,desc&include=assignments` | Retrieve all Tasks for the current user | [Jump](#retrieve-all-tasks-for-the-current-user) |
+| `GET` | `/tasks/workspace/123/stats?types=FileRequest` | Retrieve Workspace Task stats | [Jump](#retrieve-workspace-task-stats) |
+| `POST` | `/tasks/workspace/123` | Create a Todo | [Jump](#create-a-todo) |
+| `POST` | `/tasks/workspace/123` | Create an Approval | [Jump](#create-an-approval) |
+| `GET` | `/tasks/workspace/123` | Create a File Request | [Jump](#create-a-file-request) |
+| `PUT` | `/tasks/12345` | Edit a Todo | [Jump](#edit-a-todo) |
+| `GET` | `/tasks/workspace/123` | Edit a File Request | [Jump](#edit-a-file-request) |
+| `PUT` | `/tasks/12345/status` | Update Task status | [Jump](#update-task-status) |
+| `GET` | `/tasks/workspace/123/csv` | Export Tasks to CSV | [Jump](#export-tasks-to-csv) |
+| `DELETE` | `/tasks/12345` | Delete a Task | [Jump](#delete-a-task) |
+| `POST` | `/tasks/12345/restore` | Restore a Task | [Jump](#restore-a-task) |
+| `POST` | `/tasks/12345/update` | Update a Task's assignments, attachments and custom fields | [Jump](#update-a-tasks-assignments-attachments-and-custom-fields) |
 
 ## Retrieve a task
 

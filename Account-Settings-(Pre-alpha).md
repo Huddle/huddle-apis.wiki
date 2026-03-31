@@ -10,19 +10,19 @@ The Membership Account Settings API is a representation of a given Account Setti
 
 ## Operation
 
-| **Operation**                                                           |
-| :---------------------------------------------------------------------- |
-| [Retrieve an Account Settings - Overview](Account-Settings#retrieve-an-account-settings---overview)                     |
-| [Retrieve an Editable Account Settings - Overview](Account-Settings#retrieve-editable-account-settings---overview) |
-| [Update an Account Settings - Overview](Account-Settings#update-account-settings---overview)       |
-| [Retrieve an Account Settings - Workspaces](Account-Settings#retrieve-an-account-settings---workspaces)       |
-| [Retrieve an Editable Account Settings - Workspace](Account-Settings#retrieve-editable-account-settings---workspace)       |
-| [Update an Account Settings - Workspace Settings](Account-Settings#update-account-settings---workspace-settings)       |
-| [Update an Account Settings - Workspace Status](Account-Settings#update-account-settings---workspace-status)       |
-| [Finalise Workspace in Account Settings](Account-Settings#account-settings---finalise-workspace)       |
-| [Delete Workspace in Account Settings](Account-Settings#account-settings---delete-workspace)       |
-| [Add Account Managers as Workspace Managers in Account Settings](Account-Settings#account-settings---add-account-managers-as-workspace-managers)      |
-| [Modify the branding logo](Account-Settings#account-settings-customization---modify-the-branding-logo)                     |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve an Account Settings - Overview | [Jump](#Account-Settings#retrieve-an-account-settings---overview) |
+| `GET` | `-` | Retrieve an Editable Account Settings - Overview | [Jump](#Account-Settings#retrieve-editable-account-settings---overview) |
+| `POST` | `-` | Update an Account Settings - Overview | [Jump](#Account-Settings#update-account-settings---overview) |
+| `GET` | `-` | Retrieve an Account Settings - Workspaces | [Jump](#Account-Settings#retrieve-an-account-settings---workspaces) |
+| `GET` | `-` | Retrieve an Editable Account Settings - Workspace | [Jump](#Account-Settings#retrieve-editable-account-settings---workspace) |
+| `POST` | `-` | Update an Account Settings - Workspace Settings | [Jump](#Account-Settings#update-account-settings---workspace-settings) |
+| `POST` | `-` | Update an Account Settings - Workspace Status | [Jump](#Account-Settings#update-account-settings---workspace-status) |
+| `-` | `-` | Finalise Workspace in Account Settings | [Jump](#Account-Settings#account-settings---finalise-workspace) |
+| `DELETE` | `-` | Delete Workspace in Account Settings | [Jump](#Account-Settings#account-settings---delete-workspace) |
+| `-` | `-` | Add Account Managers as Workspace Managers in Account Settings | [Jump](#Account-Settings#account-settings---add-account-managers-as-workspace-managers) |
+| `-` | `-` | Modify the branding logo | [Jump](#Account-Settings#account-settings-customization---modify-the-branding-logo) |
 
 ## Retrieve an Account Settings - Overview
 

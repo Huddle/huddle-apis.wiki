@@ -8,22 +8,23 @@ Link relations: **`self`**; **`update`** → `.../editable` when the caller may 
 
 ## Status
 
-| **Operation** |
-|:--------------|
-| [Retrieving a User](#retrieving-a-user) |
-| [Updating a User](#updating-a-user) |
-| [Creating a User](#creating-a-user) |
-| [Updating User Status](#updating-user-status) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `-` | `-` | Retrieving a User | [Jump](#retrieving-a-user) |
+| `-` | `-` | Updating a User | [Jump](#updating-a-user) |
+| `-` | `-` | Creating a User | [Jump](#creating-a-user) |
+| `-` | `-` | Updating User Status | [Jump](#updating-user-status) |
 
 ## Operations
 
-| Operation | Method | Path (via gateway) |
-|:----------|:-------|:-------------------|
-| Get user | `GET` | `/membership/users/{userId}` |
-| Get editable fields | `GET` | `/membership/users/{userId}/editable` |
-| Update profile | `PUT` | `/membership/users/{userId}/editable` |
-| Create user | `POST` | `/membership/users` |
-| Update status | `POST` | `/membership/users/{userId}/status` |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/membership/users/{userId}` | `GET` | [Jump](#get) |
+| `GET` | `/membership/users/{userId}/editable` | `GET` | [Jump](#get) |
+| `PUT` | `/membership/users/{userId}/editable` | `PUT` | [Jump](#update-profile) |
+| `POST` | `/membership/users` | `POST` | [Jump](#create-user) |
+| `POST` | `/membership/users/{userId}/status` | `POST` | [Jump](#update-status) |
+
 
 ---
 

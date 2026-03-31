@@ -4,11 +4,11 @@ The On Demand Reporting (ODR) API is to create ODR report for Account Activity a
 
 - Permission access inherited Account Settings.
 
-## Operation
+## Operations
 
-| **Operation**                                 |
-| :-------------------------------------------- |
-| [Create an ODR report](#create-an-odr-report) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/membership/accounts/{accountId}/settings/ondemandreport` | Create an ODR report | [Jump](#create-an-odr-report) |
 
 ## Create an ODR report
 

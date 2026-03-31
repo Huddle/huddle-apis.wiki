@@ -135,14 +135,13 @@
 
 ---
 
-### Notifications, presence & real-time
+### Notifications & real-time
 
 - [Notifications](Notifications)
   - [Shares](ShareNotificationInformation)
   - [Activities](ActivitiesNotification)
 - [Push Update Notifications](UpdateNotifications)
 - [Changes](Changes)
-- [Presence](Presence)
 
 ---
 
@@ -178,5 +177,6 @@
 - [Workspaces](WorkspacesRetired)
 - [News](News)
 - [Quotas](Quotas)
+- [Approvals (Retired)](DocumentApprovalsRetired)
 
 </details>

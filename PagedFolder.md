@@ -12,11 +12,11 @@ The link for a paged folder is included in the [Folder](Folder) response with a 
 
 # Operations
 
-| **Operation**                                                                 |
-|:------------------------------------------------------------------------------|
-| [General Operations on a Paged Folder](#general-operations-on-a-paged-folder) |
-| [Retrieving a Paged Folder](#retrieving-a-paged-folder)                       |
-| [Controlling Paging in a Paged Folder](#controlling-paging-in-a-paged-folder) |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/pagedfolders/{folderId}` | General Operations on a Paged Folder | [Jump](#general-operations-on-a-paged-folder) |
+| `GET` | `/files/pagedfolders/{folderId}` | Retrieving a Paged Folder | [Jump](#retrieving-a-paged-folder) |
+| `GET` | `/files/pagedfolders/{folderId}?pagesize={n}&skip={n}` | Controlling Paging in a Paged Folder | [Jump](#controlling-paging-in-a-paged-folder) |
 
 ## General operations on a paged folder
 

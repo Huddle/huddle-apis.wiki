@@ -8,9 +8,9 @@ Password Expiry API is for retrieving the status of password of current user. In
 
 ## Operations
 
-| **Operation**                                                         |
-|:----------------------------------------------------------------------|
-|[Retrieve the password expiry information](#retrieve-password-expiry-info)   |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/actions/workspace/123` | Retrieve the password expiry information | [Jump](#retrieve-password-expiry-info) |
 
 ## Retrieve password expiry info
 

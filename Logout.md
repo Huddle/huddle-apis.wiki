@@ -4,9 +4,9 @@ The Logout API signs the user out on the device they were using.
 
 ## Operations
 
-| **Operation** |
-|:--------------|
-|[Logout](#logout) |200 |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/logout` | Logout | [Jump](#logout) |
 
 ## Logout
 

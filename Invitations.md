@@ -6,11 +6,15 @@ The API to invite people to a workspace is a Classic API See [Classic](Classic)
 
 # Status
 
-| **Operation** |
-|:--------------|
-|[Invite someone to a workspace](#invite-someone-to-a-workspace)|Released |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `-` | `-` | Invite someone to a workspace | [Jump](#invite-someone-to-a-workspace) |
 
 # Operations
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/v1/xml/workspaces/{workspaceId}/invite` | Invite someone to a workspace | [Jump](#invite-someone-to-a-workspace) |
 
 ## Invite someone to a workspace
 
