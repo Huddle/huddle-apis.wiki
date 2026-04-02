@@ -4,22 +4,15 @@ Documents have binary content associated with them. If a document has binary con
 
 If a document has multiple versions, the content link points to the latest active version (not deleted, and with content successfully uploaded). If no binary content exists for the document, the server returns **404 Not Found**.
 
-## Operation
+## Operations
 
-| **Operation** | **Status** |
-|:--------------|:-----------|
-| [Getting the raw content of a document](#getting-the-raw-content-of-a-document) | Live |
-| [Getting the content of a document in a different format](#getting-the-content-of-a-document-in-a-different-format) | Draft |
-
-## Routes
-
-All routes support both `GET` and `HEAD`.
-
-| Route | Description |
-|:------|:------------|
-| `/files/documents/{documentId}/versions/latest/content` | Download the content of the latest active version |
-| `/files/documents/{versionId}/content` | Download the content of a specific version |
-| `/files/documents/{versionId}/content/{fileName}` | Same as above; `{fileName}` is a browser hint for the saved filename |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET`, `HEAD` | `/files/documents/{documentId}/versions/latest/content` | Get latest document content (raw or converted) | [Jump](#getting-the-raw-content-of-a-document) |
+| `GET`, `HEAD` | `/files/documents/{versionId}/content` | Get specific version content (raw or converted) | [Jump](#getting-the-raw-content-of-a-document) |
+| `GET`, `HEAD` | `/files/documents/{versionId}/content/{fileName}` | Get specific version content with filename hint | [Jump](#getting-the-raw-content-of-a-document) |
+| `HEAD` | `/files/documents/{documentId}/versions/latest/content` | Check whether converted content is ready | [Jump](#checking-if-content-for-a-specific-mime-type-is-ready-head) |
+| `GET` | `/files/documents/{documentId}/versions/{versionId}/conversion/{mediaType}/{subType}` | Poll conversion progress for requested format | [Jump](#conversion-progress-endpoint) |
 
 On all routes, the desired MIME type can be specified either via the `Accept` request header or the `mimetype` query string parameter (useful in browser contexts that cannot set headers). If both are provided, the query string takes precedence.
 
