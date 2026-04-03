@@ -1,19 +1,16 @@
-# Summary #
+# Summary
 
 The VersionHistory resource represents the collection of the [versions](DocumentVersion) of a [document](Document).
 
 Individual versions adhere to the [documentVersion](DocumentVersion) schema.
 
+## Operations
 
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/documents/123/versions` | Retrieving a document version history | [Jump](#retrieve-document-version-history) |
 
-# Status #
-| **Operation** |
-|:--------------|
-|Retrieving a document version history|
-
-# Operations #
-
-## Retrieve document version history ##
+## Retrieve document version history
 
 The VersionHistory for a document is returned.
 If the authenticated user can view the version history, the document resource will advertise a link with @rel value of _version-history_. To retrieve the document version history, GET the _version-history_ URI.
@@ -22,22 +19,24 @@ The version may also include links to view the differences between a version and
 
 Also included is a template that can be used to generate an ad-hoc difference between any two versions.  For futher information, please see see [Document Version Difference](Difference).
 
-### Example ###
+### Example
 
-#### Request ####
-```
-GET /documents/123/versions HTTP/1.1
+#### Request
+
+```http
+GET /files/documents/123/versions HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
 
-```
+```json
 {
   "links": [
     {"rel": "self", "href": "..."},
@@ -143,15 +142,13 @@ Content-Type: application/vnd.huddle.data+json
 
 ```
 
-
 ---
 
+# Syntax
 
-# Syntax #
+## Example
 
-## Example ##
-
-```
+```json
 {
   "links": [
     {"rel": "self", "href": "..."},
@@ -242,7 +239,7 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -253,7 +250,7 @@ Content-Type: application/vnd.huddle.data+json
 | difference-previous-version | Generate and view the differences between this version and the previous version. For details on differences between document versions, see [Document Version Difference](Difference). | GET, POST         |
 | difference-latest-version | Generate and view the differences between this version and the latest version. For details on differences between document versions, see [Document Version Difference](Difference). | GET, POST         |
 
-## Schema ##
+## Schema
 
 ```
 

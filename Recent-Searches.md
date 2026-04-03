@@ -1,37 +1,38 @@
 # Summary
 
-The Recent Searches API allows users to manage their search history within the Huddle platform. This API provides functionality to retrieve and store recent search queries, enabling a personalized search experience with quick access to frequently used search terms.
+The Recent Searches API lets a user read and update their recent search history in Huddle. It is exposed on the **Files API** (public paths are under `/files/`).
 
-## Table of Contents
+## Operations
 
-- [Retrieve Recent Searches](#retrieve-recent-searches)
-  - [Request Example](#request-example)
-  - [Response Example](#response-example)
-- [Store Recent Searches](#store-result-searches)
-  - [Request Example](#store-request-example)
-  - [Response](#store-response)
-- [Error Handling](#error-handling)
-- [Best Practices](#best-practices)
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/users/{userId}/recentsearches` | Retrieve recent searches | [Jump](#retrieve-recent-searches) |
+| `POST` | `/files/users/{userId}/recentsearches` | Create a recent search | [Jump](#create-a-recent-search) |
+| `DELETE` | `/files/users/123/recentsearches/10243` | Delete a recent search | [Jump](#delete-a-recent-search) |
 
 ---
 
-## Retrieve Recent Searches
+## Retrieve recent searches
 
-### Endpoint
+### Request
 
-```
-GET /users/{userId}/recentsearches
-```
+| Method | Path |
+|:-------|:-----|
+| `GET` | `/files/users/{userId}/recentsearches` |
 
-### Request Example
+The `{userId}` in the path must match the authenticated user; otherwise the API returns **403 Forbidden**.
+
+### Request example
 
 ```http
 GET /files/users/{userId}/recentsearches HTTP/1.1
-Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 <access_token>
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-### Response Example
+### Response example
+
+The collection includes a **self** link. Each item includes the search text, when it was added, whether it is pinned, and the search type. The list response does not include per-item **links** or a separate identifier field in the JSON view; use the **Location** header from a successful **POST** when you need the URI for a specific entry.
 
 ```json
 {
@@ -44,87 +45,103 @@ Authorization: OAuth2 <access_token>
   "maxItems": 5,
   "items": [
     {
-      "search": "huddle_5",
-      "links": [
-        {
-          "rel": "delete",
-          "href": "https://my.huddle.dev/apigateway/files/users/123/recentsearches/10243"
-        },
-        {
-          "rel": "self",
-          "href": "https://my.huddle.dev/apigateway/files/users/123/recentsearches/10243"
-        }
-      ],
-      "addedDate": "Fri, 22 Aug 2025 10:03:23 GMT",
+      "search": "project timeline",
+      "addedDate": "2025-08-22T10:03:23Z",
       "isPinned": false
     },
     {
-      // Other recent search
+      "search": "design",
+      "addedDate": "2025-08-21T14:00:00Z",
+      "isPinned": true
     }
   ]
 }
 ```
 
-### Response Parameters
+### Response parameters
 
-| Parameter  | Type    | Required | Description                                                                 |
-|------------|---------|----------|-----------------------------------------------------------------------------|
-| `search`   | string  | Yes      | Search term.                                                                |
-| `links`    | object  | Yes      | Related link include self, delete link.                                     |
-| `addedDate`| date    | Yes      | The date of the search refers to the timestamp when the keyword was queried.|
-| `isPinned` | string  | Yes      | Recent searches are preserved and cannot be deleted.                        |
-| `maxItems` | string  | Yes      | The maximum number of recent search items that can be stored.             |
+| Parameter    | Type    | Required | Description |
+|--------------|---------|----------|-------------|
+| `links`      | array   | Yes      | Includes `rel: "self"` for the collection. |
+| `maxItems`   | number  | Yes      | Configured maximum number of recent searches stored for a user. |
+| `items`      | array   | Yes      | Recent search entries (newest first in typical usage). |
+| `search`     | string  | Yes      | Search text or tag value. |
+| `addedDate`  | string  | Yes      | When the entry was recorded (ISO 8601 in JSON). |
+| `isPinned`   | boolean | Yes      | When true, the entry is treated as pinned in the product model. |
+| `searchType` | string  | Yes      | `SearchTerm` or `Tag` (see [Create a recent search](#create-a-recent-search)). |
 
 ---
 
-## Store Recent Searches
+## Create a recent search
 
-### Endpoint
+### Request
 
-```
-POST /users/{userId}/recentsearches
-```
+| Method | Path |
+|:-------|:-----|
+| `POST` | `/files/users/{userId}/recentsearches` |
 
-### Store Request Example
+### Create request example
 
 ```http
 POST /files/users/{userId}/recentsearches HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 <access_token>
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
 {
-    "search": "huddle_1"
+  "search": "project timeline"
 }
 ```
 
-### Store Response
+### Create response
+
+**201 Created** with a **Location** header pointing at the new resource, for example:
 
 ```http
 HTTP/1.1 201 Created
-Content-Type: application/json
-Date: Fri, 23 Aug 2013 09:23:33 GMT
+Location: https://my.huddle.dev/apigateway/files/users/123/recentsearches/10243
 ```
 
 ---
 
-## Error Handling
+## Delete a recent search
 
-The API returns standard HTTP status codes:
+### Request
 
-| Status Code | Description |
-|-------------|-------------|
-| `200 OK` | Request successful |
-| `201 Created` | Recent search successfully stored |
-| `204 No Content` | Recent search successfully deleted |
-| `400 Bad Request` | Invalid parameters (e.g., empty search term, search term too long) |
-| `401 Unauthorized` | Missing or invalid authentication token |
-| `403 Forbidden` | User does not have permission to access this resource |
-| `404 Not Found` | User or search entry does not exist |
-| `429 Too Many Requests` | Rate limit exceeded |
-| `500 Internal Server Error` | Server error occurred |
+| Method | Path |
+|:-------|:-----|
+| `DELETE` | `/files/users/{userId}/recentsearches/{recentSearchId}` |
 
-## Best Practices
+### Delete request example
 
-### Search Term Management
+```http
+DELETE /files/users/123/recentsearches/10243 HTTP/1.1
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
 
-1. **Normalize Search Terms**: Trim whitespace and convert to lowercase before storing to prevent duplicates
-2. **Character Limits**: Keep search terms under 255 characters for optimal performance
+Use the **recentSearchId** from the **Location** header returned when the entry was created, or from your client’s own tracking if your integration already stores it.
+
+### Delete response
+
+**204 No Content** on success.
+
+---
+
+## Error handling
+
+| Status code | When it applies |
+|-------------|-----------------|
+| **200 OK** | **GET** succeeded; body is the recent searches collection (possibly empty). |
+| **201 Created** | **POST** succeeded; **Location** identifies the new entry. |
+| **204 No Content** | **DELETE** succeeded. |
+| **304 Not Modified** | Backing store (e.g. Redis) unavailable; handler returns this instead of failing the call in some paths. |
+| **400 Bad Request** | Invalid body: missing/invalid `searchType`, empty or overlong `search`, or validation failure on the command. |
+| **401 Unauthorized** | Missing or invalid token (typical gateway / auth behaviour). |
+| **403 Forbidden** | `{userId}` does not match the authenticated user. |
+| **500 Internal Server Error** | Unexpected server error. |
+
+---
+
+## Best practices
+
+1. **Respect length limits** — Keep `search` between 1 and 255 characters after trimming meaningful input on the client if you want to avoid **400**.
+2. **Persist the created URI when needed** — If you need to delete an entry later, retain the id from the **Location** header on **201**, since the list payload does not expose a separate id field in the public view model.

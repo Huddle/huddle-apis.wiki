@@ -1,10 +1,10 @@
-# Summary #
+# Summary
 
 Offline items reference documents that a user has selected to be easily accessible and selected to be available offline, and can be listed, added to and removed.
 
-# Operations #
+# Operations
 
-## Retrieve a user's offline items ##
+## Retrieve a user's offline items
 
 You can GET the offline items for a user. Currently, the only type of offline item being returned is one referencing a document, but clients should aim to be compatible with an offline items resource that references other types.
 
@@ -18,30 +18,31 @@ Please Note:
 
 - offline items returned represent a subset of a standard document response, with some permission-based action links and metadata (move, create-version, delete) removed for implementation efficiency.
 
-
 - when a document has been deleted, the corresponding offline item's `available` element will contain the value 'false', and the element's `reason` attribute will contain the value 'Deleted'. In this case, the only information returned about the document is its self link.
 
 - similarly, when permission has been removed from user, the corresponding offline item's `available` element will contain the value 'false', and the element's `reason` attribute will contain the value 'Permission'. In this case, the only information returned about the document is its self link.
 
-### Example ###
+### Example
 
 In this example we are asking for the list of offline items for user with id 123.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /files/users/123/offlineitems HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
 ```
-```
+
+```xml
 <offlineitems>
   <link rel="self" href="files/users/123/offlineitems" />
   <maxItems>50</maxItems>
@@ -134,26 +135,23 @@ Last-Modified: Thu, 04 Dec 1986 12:45:26 GMT
 </offlineitems>
 ```
 
-
 ---
 
-
-
-### Example ###
+### Example
 
 In this example we are asking for the list of offline items for user with id 123, specifying json in the accept header.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /files/users/123/offlineitems HTTP/1.1
 Accept: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
-
+```json
 {
   "links": [{
     "rel": "self",
@@ -288,12 +286,9 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
     }
   }]
 }
-
-
 ```
 
-## Create an offline item ##
-
+## Create an offline item
 
 You can POST a document link to this resource to add it to the user's list of offline items. The request will return an empty response with the location header indicating the location of the newly-created offline item.
 
@@ -303,107 +298,109 @@ If you have a full offline items list, then POSTing a new item will return a 409
 
 In order to add a document to offline items, a user must have read access permissions on that document. If the user lacks this permission, the request will return a 403 Forbidden response code.
 
-### Example: XML ###
+### Example: XML
 
 In this example we successfully add the document with id 456 to the offline items list of user with id 123, using XML.
 
-#### Request ####
-```
+#### Request
+
+```http
 POST /files/users/123/offlineitems HTTP/1.1
 Accept: application/xml
 Content-Type: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <document>
   <link rel="self" href="/files/documents/456"/>
 </document>
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 201 CREATED
 Content-Type: application/xml
 Location: /files/users/123/offlineitems/789
 ```
 
-
-
-### Example: JSON ###
+### Example: JSON
 
 In this example we successfully add the document with id 456 to the offline items list of user with id 123, using JSON. Note that in JSON, we are posting a single item array.
 
-#### Request ####
-```
+#### Request
+
+```http
 POST /files/users/123/offlineitems HTTP/1.1
 Accept: application/json
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
-```
+
+```json
 {"links": [{"rel": "document", "href": "/files/documents/2326246"}]}
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 201 CREATED
 Content-Type: application/json
 Location: /files/users/123/offlineitems/789
 ```
 
-
-### Example ###
+### Example
 
 In this example we attempt to add the document with id 456 to the offline items list of user with id 123, but the user's list is already full.
 
-#### Request ####
-```
+#### Request
+
+```http
 POST /files/users/123/offlineitems HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <document>
   <link rel="self" href="/files/documents/456"/>
 </document>
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 409 CONFLICT
 Content-Type: application/xml
 ```
-```
+
+```xml
 <error>
 Offline items list is full for this user. Item has not been added.
 </error>
 ```
 
-
 ---
 
-
-
-## Delete an offline item ##
+## Delete an offline item
 
 You can remove a document from a users offline items list by sending a DELETE request to a specific offline item resource.
 
-### Example ###
+### Example
 
 In this example we are deleting the offline item with id 456 from the list of the user with id 123.
 
-#### Request ####
-```
+#### Request
+
+```http
 DELETE /files/users/123/offlineitems/456 HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 204 No Content
 ```

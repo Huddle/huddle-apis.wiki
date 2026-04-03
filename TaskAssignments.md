@@ -1,23 +1,32 @@
 # Summary
-Assignment of [Users](User) to [Tasks](FileRequest), can be used to indicate who should fulfill a File Request.
 
-# Status #
-| **Operation**                                                   |
-|:----------------------------------------------------------------|
-| [Retrieve an assignment](#retrieve-an-assignment)                     |
-| [Retrieve assignments for a task](#retrieve-assignments-for-a-task)   |
-| [Add assignee(s) to a task](#add-assignees-to-a-task)                 |
-| [Replacing assignees on a task](#replacing-assignees-on-a-task)         |
-| [Un-assign task from user](#un-assign-task-from-user)                 |
+Assignment of [Users](User) to [tasks](Tasks-(Todo),-File-Requests-and-Approvals) (including file requests). URLs are under the Tasks API: **`/tasks/{taskId}/assignments`** and **`/tasks/{taskId}/assignments/{assignmentId}`**; replace assignees via **`POST /tasks/{taskId}/assignments/replace`** (see [replacing assignees](#replacing-assignees-on-a-task)).
+
+# Status
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve an assignment | [Jump](#retrieve-an-assignment) |
+| `GET` | `-` | Retrieve assignments for a task | [Jump](#retrieve-assignments-for-a-task) |
+| `-` | `-` | Add assignee(s) to a task | [Jump](#add-assignees-to-a-task) |
+| `-` | `-` | Replacing assignees on a task | [Jump](#replacing-assignees-on-a-task) |
+| `-` | `-` | Un-assign task from user | [Jump](#un-assign-task-from-user) |
 
 
 # Operations
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/{taskId}/assignments/{assignmentId}` | Retrieve an assignment | [Jump](#retrieve-an-assignment) |
+| `GET` | `/tasks/{taskId}/assignments` | Retrieve assignments for a task | [Jump](#retrieve-assignments-for-a-task) |
+| `POST` | `/tasks/{taskId}/assignments` | Add assignee(s) to a task | [Jump](#add-assignees-to-a-task) |
+| `POST` | `/tasks/{taskId}/assignments/replace` | Replacing assignees on a task | [Jump](#replacing-assignees-on-a-task) |
+| `DELETE` | `/tasks/{taskId}/assignments/{assignmentId}` | Un-assign task from user | [Jump](#un-assign-task-from-user) |
+
 ## Retrieve an assignment
 
 ### Link relations
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
-| `self`   | The URI of the Asssignment.                         |       `GET` |
+| `self`   | The URI of the Assignment.                            |       `GET` |
 | `parent` | The URI of the [Task](Task).                        |       `GET` |
 | `delete` | The URI to delete the Assignment.                   |    `DELETE` |
 
@@ -26,7 +35,7 @@ Assignment of [Users](User) to [Tasks](FileRequest), can be used to indicate who
 ```http
 GET /tasks/12345/assignments/23 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 #### JSON Response
 ```http
@@ -86,7 +95,7 @@ Content-Type: application/vnd.huddle.data+xml
     </actor>
 </assignment>
 ```
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
@@ -112,7 +121,7 @@ This is limited to your 500 most recent assignments.
 ```http
 GET /tasks/12345/assignments HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 #### JSON Response
 ```http
@@ -173,7 +182,7 @@ Adds one or more assignees to the  task, you can also add all the members of a t
 ```http
 POST /tasks/12345/assignments HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 [{
@@ -203,7 +212,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 POST /tasks/12345/assignments HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```xml
 <assignments>
@@ -236,7 +245,7 @@ HTTP/1.1 201 Created
 Location: /tasks/12345/assignments
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
@@ -262,7 +271,7 @@ Replaces the current assignees with the new list of assignees which adds and rem
 ```http
 POST /tasks/12345/assignments/replace HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 [{
@@ -292,7 +301,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 POST /tasks/12345/assignments/replace HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```xml
 <assignments>
@@ -319,7 +328,7 @@ HTTP/1.1 204 No Content
 Location: /tasks/12345/assignments
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
@@ -342,7 +351,7 @@ Location: /tasks/12345/assignments
 #### Request
 ```http
 DELETE /tasks/12345/assignments/23 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -353,7 +362,7 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 HTTP/1.1 204 No Content
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|

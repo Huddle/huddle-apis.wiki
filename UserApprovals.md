@@ -1,36 +1,36 @@
-# Summary #
+# Summary
 
 It is possible for a user to request approval of a [Document](Document) resource from a set of specified assignees. The UserApprovals resource represents all the documents where the current authenticated user has an outstanding approval assignment.
 
+## Operations
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/users/123/approvals` | Retrieving user approvals | [Jump](#retrieving-user-approvals) |
 
 
-# Status #
-| **Operation** |
-|:--------------|
-|Retrieving user approvals|
-
-# Operations #
-
-## Retrieving user approvals ##
+## Retrieving user approvals
 
 The [User](User) resource will advertise a link with @rel value of _approvals_. To retrieve the user approvals, GET the _approvals_ URI which will return a UserApprovals resource.
 
-### Example ###
+### Example
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /files/users/123/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-```
+```xml
 <userApprovals xmlns="http://schema.huddle.net/2011/02/" count="2">
   <link rel="self" href="files/users/123/approvals" />
   <link rel="parent" href="users/123" />
@@ -76,18 +76,16 @@ Content-Type: application/vnd.huddle.data+xml
 
 </userApprovals>
 ```
-
 
 ---
 
+# Syntax
 
-# Syntax #
+## Example
 
-## Example ##
+### User with outstanding approvals
 
-### User with outstanding approvals ###
-
-```
+```xml
 <userApprovals xmlns="http://schema.huddle.net/2011/02/" count="2">
   <link rel="self" href="files/users/123/approvals" />
   <link rel="parent" href="users/123" />
@@ -134,9 +132,9 @@ Content-Type: application/vnd.huddle.data+xml
 </userApprovals>
 ```
 
-### User with no outstanding approvals ###
+### User with no outstanding approvals
 
-```
+```xml
 <userApprovals xmlns="http://schema.huddle.net/2011/02/" count="0">
   <link rel="self" href="files/users/123/approvals" />
   <link rel="parent" href="users/123" />
@@ -146,25 +144,23 @@ Content-Type: application/vnd.huddle.data+xml
 </userApprovals>
 ```
 
-
-## Properties ##
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | documents | A list of [Document](Document) resources that have outstanding approval assignments for the current authenticated user. |
 | count    | How many documents are in the documents element |
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The current URI of this UserApprovals resource. | GET         |
 | parent   | Retrieves the [User](User) resource that this resource belongs to. | GET         |
 
-## Schema ##
+## Schema
 
 ```
-
 start = userApprovals
 
 userApprovals= element h:userApprovals{

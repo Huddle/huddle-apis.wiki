@@ -4,13 +4,11 @@ The On Demand Reporting (ODR) API is to create ODR report for Account Activity a
 
 - Permission access inherited Account Settings.
 
-# Table of contents
+## Operations
 
-| **Operation**                                                           |
-| :---------------------------------------------------------------------- |
-| [Create an ODR report]()                    |  |
-
-# Operations
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/membership/accounts/{accountId}/settings/ondemandreport` | Create an ODR report | [Jump](#create-an-odr-report) |
 
 ## Create an ODR report
 
@@ -18,20 +16,22 @@ The On Demand Reporting (ODR) API is to create ODR report for Account Activity a
 
 The following example create an ODR report of an Account with ID 123.
 
-#### Request:
+#### Request
 
 ```http
-POST /accounts/123/settings/ondemandreport HTTP/1.1
+POST /membership/accounts/123/settings/ondemandreport HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
-```
+
+```json
 {
     "OnDemandReportType": 1,
     "StartDate": "2022-04-23T18:25:43.511Z",
     "EndDate": "2022-04-28T18:25:43.511Z"
 }
 ```
+
 ### Request Properties
 
 | **Name** | **Description**         |**Type**| **Value**|
@@ -40,7 +40,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | StartDate | Start date for report activity generate | DateTime (Nullable), format yyyy-MM-dd HH:mm:ss.z | 2022-04-23T18:25:43.511Z|
 | EndDate | End date for report activity generate | DateTime (Nullable), format yyyy-MM-dd HH:mm:ss.z |2022-04-28T18:25:43.511Z|
 
-#### Response:
+#### Response
 
 If successful the method returns a 204 No Content code.
 

@@ -1,31 +1,41 @@
-# Summary #
+# Summary
 
 The Workspaces API is a representation of Workspaces of a Company within Huddle.
 
-# Operations #
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [CompanyNew](CompanyNew).
 
-## Retrieve Workspaces of a given Company ##
+## Operations
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/people/companies/123/workspaces` | Retrieve Workspaces of a given Company | [Jump](#retrieve-workspaces-of-a-given-company) |
+
+---
+
+## Retrieve Workspaces of a given Company
 
 You can GET the Workspaces for a given Company and it will display the first page of Workspaces for that Company.
 
-### XML Example ###
+### XML Example
 
 In this example we are asking for the Workspaces of a Company with id 123
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/companies/123/workspaces HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <workspaces>
   <link rel="self" href="people/companies/123/workspaces" />
 
@@ -76,25 +86,26 @@ Content-Type: application/vnd.huddle.data+xml
 </workspaces>
 ```
 
-
-### JSON Example ###
+### JSON Example
 
 In this example we are asking for a company specifying json in the accept header.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/companies/123/workspaces HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+
+```json
 
   {
     "links" : [{ "rel" : "self", "href" : "..." }],
@@ -143,7 +154,8 @@ Content-Type: application/vnd.huddle.data+json
 
 ```
 
-## Parameters ##
+## Parameters
+
 | **Name** | **Description** | **Methods** | **Optional** | **Default** |
 |:---------|:----------------|:------------|:-------------|:------------|
 | page     | Page that you are requesting | GET         | Yes          | 1           |
@@ -151,13 +163,14 @@ Content-Type: application/vnd.huddle.data+json
 | sort     | Sorting. Can either be in the form of fieldname (case-insensitive), or fieldname:asc/fieldname:desc. If direction is omitted, direction will be asc. Can sort on "name" and "membercount". | GET         | Yes          | name:asc    |
 
 Request with parameter
-```
+
+```http
 GET /people/companies/123/workspaces?page=1&q=workspace 1, workspace 2&sort=name:desc HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -173,7 +186,7 @@ The 'next' link is not present on the last page of workspaces.
 
 The 'last' and 'first' links are not present if there is only a single page.
 
-#### Other Responses ####
+#### Other Responses
 
 |Case|Response|
 |:---|:-------|

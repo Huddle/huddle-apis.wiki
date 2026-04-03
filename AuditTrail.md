@@ -1,37 +1,36 @@
-# Summary #
+# Summary
 
 The AuditTrail resource represents a collection of changes made to a specific [document](Document) resource.
 
-# Status #
-| **Operation** |
-|:--------------|
-|Retrieving a document's audit trail|
-|Adding a change to a document's audit trail|
+## Operations
 
-# Operations #
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/documents/123/audittrail?limit=1000` | Retrieving a document's audit trail | [Jump](#retrieving-a-documents-audit-trail) |
+| `GET` | `/files/documents/123` | Adding a change to a document's audit trail | [Jump](#adding-a-change-to-a-documents-audit-trail) |
 
-## Retrieving a document's audit trail ##
+## Retrieving a document's audit trail
 
 If the authenticated user is authorized to view a document, the document resource will advertise a link with @rel value of _audittrail_. To retrieve the document's audit trail, GET the _audittrail_ URI which will return an AuditTrail resource.
 
 You can specify the maximum number of audit entries you want from the API by specifying a `limit` query-string parameter, up to a maximum of 5000. (If you exceed the maximum, the API will respond with 400 Bad Request.) The most recent audit entries will be returned. Omitting the query string will result in a default limit of 2000 being applied.
 
+### Example
 
-### Example ###
+#### Request
 
-#### Request ####
-
-```
+```http
 GET .../files/documents/123/audittrail?limit=1000  HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
+
 ```xml
 <changes xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <link rel="self" href=".../files/documents/123/audittrail" />
@@ -84,85 +83,90 @@ Content-Type: application/vnd.huddle.data+xml
 </changes>
 ```
 
-Note: Changes of type "Document Shared" include a  ["share-information"](ShareNotificationInformation) link that allows the caller to determine who the document was shared with. The "description" element of indicates the number of people the document was shared with.
+Note: Changes of type "Document Shared" include a ["share-information"](ShareNotificationInformation) link that allows the caller to determine who the document was shared with. The `description` element indicates the number of people the document was shared with.
 
-## Adding a change to a document's audit trail ##
+## Adding a change to a document's audit trail
 
 Most change types are automatically added to a document's audit trail, and cannot be manually added. For instance, when a document is created, an ObjectCreated audit entry is automatically added to the document's audit trail as part of the back-end document creation process.
 
 However, there are certain change types that can be explicitly added by the caller. These change types are documented below. If a change type is not listed below, then it cannot be manually added.
 
-### Printed ###
+### Print preview
 
-Document printing is a purely client-side activity, therefore document printed changes must be manually added to a document's [audit trail](AuditTrail) by the caller.
+Printing is largely a client-side activity; the Files API exposes a **print preview** activity so clients can record that the user printed (or opened print preview) for a given document version.
 
-If the authenticated user is authorized to view a document, the [Document](Document) resource will advertise a link with a @rel value of _printed_. POSTing to this URI will add a change of type DocumentPrinted to the document's [AuditTrail](AuditTrail).
+If the authenticated user is authorized to view a document, the [Document](Document) resource advertises a link with @rel **`print-preview`**. POSTing to that URI (no body) records a **`DocumentPrintPreview`** audit entry.
 
-If the POST operation is successful, the endpoint will return a 201 Created response, along with the URI of the new change in the Location header.
+A successful POST returns **`201 Created`** with an empty body (the handler does not set a `Location` header).
 
-### Example ###
+### Example
 
-#### Step 1. Retrieve the document to get its _printed_ link ####
+#### Step 1. Retrieve the document to get its `print-preview` link
 
-##### Request #####
-```
+##### Request
+
+```http
 GET .../files/documents/123  HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
-##### Response #####
-```
+##### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
+
 ```xml
 <document title="My Document">
   <link rel="self" href=".../files/documents/123" />
-  <link rel="printed" href=".../files/documents/123/versions/456/audittrail/printed" />
+  <link rel="print-preview" href=".../files/documents/123/versions/456/audittrail/printpreview" />
   ... other document elements ...
 </document>
 ```
 
-#### Step 2. Post to the document's printed URI ####
+#### Step 2. POST to the print-preview URI
 
-##### Request #####
-```
-POST .../files/documents/123/versions/456/audittrail/printed  HTTP/1.1
+##### Request
+
+```http
+POST .../files/documents/123/versions/456/audittrail/printpreview  HTTP/1.1
 Content-Length: 0
 ```
 
-##### Response #####
-```
+##### Response
+
+```http
 HTTP/1.1 201 Created
 Content-Length: 0
-Location: .../files/change-sets/document/123/3
 ```
 
-### Viewed ###
+### Viewed (offline / explicit version viewed)
 
-Similarly to Printing, a Document may be viewed on a disconnected client at a time other than download. For example, a disconnected client could download a lot of content ahead of time (implicit / automatic download) and thereafter a user could View the Content.
+Similarly to printing, a document may be viewed on a disconnected client at a time other than download. Clients can POST to record that the user viewed a specific document version.
 
-Therefore we should provide clients with the ability to specify document viewed changes outside of the regular API entries.
+If the authenticated user is authorized to view a document, the [Document](Document) resource advertises a link with @rel **`viewed`**. POSTing to that URI (no body) adds a **`DocumentVersionViewed`** audit entry.
 
-If the authenticated user is authorized to view a document, the [Document](Document) resource will advertise a link with a @rel value of _opened_. POSTing to this URI will add a change of type DocumentViewed to the document's [AuditTrail](AuditTrail).
+A successful POST returns **`201 Created`** with an empty body (the handler does not set a `Location` header).
 
-If the POST operation is successful, the endpoint will return a 201 Created response, along with the URI of the new change in the Location header.
+### Example
 
-### Example ###
+#### Step 1. Retrieve the document to get its `viewed` link
 
-#### Step 1. Retrieve the document to get its _"viewed"_ link ####
+##### Request
 
-##### Request #####
-```
+```http
 GET .../files/documents/123  HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
-##### Response #####
-```
+##### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
+
 ```xml
 <document title="My Document">
   <link rel="self" href=".../files/documents/123" />
@@ -171,26 +175,26 @@ Content-Type: application/vnd.huddle.data+xml
 </document>
 ```
 
-#### Step 2. Post to the document's viewed URI ####
+#### Step 2. Post to the document's viewed URI
 
-##### Request #####
-```
+##### Request
+
+```http
 POST .../files/documents/123/versions/456/audittrail/viewed HTTP/1.1
 Content-Length: 0
 ```
 
-##### Response #####
-```
+##### Response
+
+```http
 HTTP/1.1 201 Created
 Content-Length: 0
-Location: .../files/change-sets/document/123/3
 ```
 
+# Syntax
 
+## Example
 
-# Syntax #
-
-## Example ##
 ```xml
 <changes xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <link rel="self" href=".../files/documents/123/audittrail" />
@@ -243,19 +247,20 @@ Location: .../files/change-sets/document/123/3
 </changes>
 ```
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The URI of this AuditTrail resource. | GET         |
 
-## Query string parameters ##
+## Query string parameters
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | limit    | The maximum number of audit entries to return. |
 
-## Schema ##
+## Schema
+
 ```
 start = changes
 
@@ -268,10 +273,10 @@ change = element h:change {
   link+,
   element h:type {xsd:string},
   actor,
-  element h:created {xsd:dateTime}
-  element h:correlationId? {xsd:string}
-  element h:versionNumber? {xsc:number}
-  element h:description? {xsc:string}
-  element h:clientId? {xsc:string}
+  element h:createdDate {xsd:dateTime},
+  element h:correlationId? {xsd:string},
+  element h:versionNumber? {xsd:string},
+  element h:description? {xsd:string},
+  element h:clientId? {xsd:string}
 }
 ```

@@ -1,262 +1,235 @@
 # Summary
 
-The Membership Team API is a representation of a given Team within Huddle.
+The **Membership Teams API** manages teams inside a workspace: list teams, get/update/delete a team, and manage team members.
+
+For the read-only teams list on **People**, see [Teams](Teams).
 
 ## Beta warning
 
-The Membership Team API is in Alpha
-
-## Status
-
-| **Operation**                                                     | **Status** |
-| :---------------------------------------------------------------- | :--------- |
-| [List of Teams in Workspace](TeamsNew#List-of-Teams-in-Workspace) | Alpha      |
-| [Retrieve a Team](TeamsNew#Retrieve-a-Team)                       | Alpha      |
-| [Create a Team](TeamsNew#Create-a-Team)                           | Alpha      |
-| [Update a Team](TeamsNew#Update-a-Team)                           | Alpha      |
-| [Delete a Team](TeamsNew#Delete-a-Team)                           | Alpha      |
-| [Add Members to a Team](TeamsNew#Add-Members-To-A-Team)           | Alpha      |
-| [Retrieve Team Members](TeamsNew#retrieve-team-members)           | Alpha      |
-| [Remove Members from a Team](TeamsNew#Remove-Members-From-A-Team) | Alpha      |
+The Membership Teams API is in **Alpha**.
 
 ## Operations
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/membership/workspaces/{workspaceId}/teams/` | List teams in workspace | [Jump](#list-of-teams-in-workspace) |
+| `GET` | `/membership/teams/{teamId}` | Retrieve a team | [Jump](#retrieve-a-team) |
+| `POST` | `/membership/workspaces/{workspaceId}/teams/` | Create a team | [Jump](#create-a-team) |
+| `PATCH` | `/membership/workspaces/{workspaceId}/teams/{teamId}` | Update a team | [Jump](#update-a-team) |
+| `DELETE` | `/membership/workspaces/{workspaceId}/teams/{teamId}` | Delete a team | [Jump](#delete-a-team) |
+| `POST` | `/membership/workspaces/{workspaceId}/teams/{teamId}/members` | Add members to a team | [Jump](#add-members-to-a-team) |
+| `GET` | `/membership/workspaces/{workspaceId}/teams/{teamId}/members` | Retrieve team members | [Jump](#retrieve-team-members) |
+| `POST` | `/membership/workspaces/{workspaceId}/teams/{teamId}/members/remove` | Remove members from a team | [Jump](#remove-members-from-a-team) |
+
+---
 
 ## List of Teams in Workspace
 
 ### Example
 
-The following example requests teams for workspace with id 123.
-
 Request:
 
 ```http
-GET /workspaces/123/teams HTTP/1.1
+GET /membership/workspaces/123/teams/ HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-### Request Filters
-
-Filters are query string parameters that are used to filter the list of teams returned, e.g.
+### Request filters
 
 ```http
-GET /workspaces/123/teams?name=my&hasUser=123&pagesize=20&skip=0
+GET /membership/workspaces/123/teams/?name=my&hasUser=123&pagesize=20&skip=0 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-| **Parameter** | **Default value** | **Additional Notes**                                                                                           |
-| :------------ | :---------------- | :------------------------------------------------------------------------------------------------------------- |
-| `name`        |                   | Searches for team names within a workspace which begin with the name query string.                             |
-| `hasUser`     |                   | Checks wether or not a given user belongs to a team or not, indicated by the optional property `userIsMember`. |
-| `pagesize`    | `20`              | The maximum number of elements to return, between 1 - 100.                                                     |
-| `skip`        | `0`               | The number of elements to skip.                                                                                |
+| **Parameter** | **Default** | **Notes** |
+| :------------ | :---------- | :-------- |
+| `name` | — | Team names in the workspace that start with this value |
+| `hasUser` | — | When set, each team may include **`userIsMember`** for that user |
+| `pagesize` | `20` | Page size (allowed range enforced by the service, typically 1–100) |
+| `skip` | `0` | Number of teams to skip |
 
-Response:
+### Response
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
 
-```http
+```json
 {
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    { "rel" : "create-team", "href": "..." },
-    { "rel" : "bulk-invitation", "href": "..." }
-    { "rel" : "first", "href" : "..." },
-    { "rel" : "previous", "href" : "..." },
-    { "rel" : "next", "href" : "..." },
+  "links": [
+    { "rel": "parent", "href": "..." },
+    { "rel": "self", "href": "..." },
+    { "rel": "next", "href": "..." },
+    { "rel": "first", "href": "..." },
+    { "rel": "previous", "href": "..." },
+    { "rel": "create-team", "href": "..." },
+    { "rel": "bulkInvitation", "href": "..." }
   ],
   "teams": [
-        {
-            "links": [
-                { "rel" : "self", "href": "..." },
-                { "rel" : "parent", "href" : "..." },
-                { "rel" : "add-member", "href" : "..." },
-                { "rel" : "update", "href" : "..." },
-                { "rel" : "delete", "href" : "..." },
-                { "rel" : "remove", "href" : "..." }
-            ],
-            "name": "My Team 1",
-            "description": "Description of My Team 1",
-            "userIsMember": true, // optional property, will appear query param hasUser is passed
-            
-        },
-        {
-            "links": [
-                { "rel" : "self", "href": "..." },
-                { "rel" : "parent", "href" : "..." },
-                ...
-            ],
-            "name": "My Team 2",
-            "description": "Description of My Team 2",
-            "userIsMember": false
-        }
-    ]
+    {
+      "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "parent", "href": "..." },
+        { "rel": "members", "href": "...", "count": 3 },
+        { "rel": "add-member", "href": "..." },
+        { "rel": "update", "href": "..." },
+        { "rel": "delete", "href": "..." },
+        { "rel": "remove-members", "href": "..." }
+      ],
+      "name": "My Team 1",
+      "description": "Description of My Team 1",
+      "userIsMember": true
+    },
+    {
+      "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "parent", "href": "..." }
+      ],
+      "name": "My Team 2",
+      "description": "Description of My Team 2",
+      "userIsMember": false
+    }
+  ]
 }
 ```
 
-### Response Properties
+**`create-team`**, **`bulkInvitation`**, and some team-level links appear only when the caller has the right permissions. **`userIsMember`** appears when **`hasUser`** is used in the request.
 
-| **Name** | **Description**                         |
-| :------- | :-------------------------------------- |
-| teams    | The list of the teams for the workspace |
+### Response link relations
 
-### Response Link relations
+| **Context** | **rel** | **Description** | **Methods** |
+| :---------- | :------ | :-------------- | :---------- |
+| Collection | `parent` | Workspace | GET |
+| Collection | `self` | This page of teams | GET |
+| Collection | `first` / `previous` / `next` | Paging | GET |
+| Collection | `create-team` | Create a team | POST |
+| Collection | `bulkInvitation` | Bulk invite (may be People URL) | POST |
+| Each team | `self` | Team | GET |
+| Each team | `parent` | Workspace | GET |
+| Each team | `members` | Team members (optional **`count`**) | GET |
+| Each team | `add-member` | Add members | POST |
+| Each team | `update` | Patch team | PATCH |
+| Each team | `delete` | Delete empty team | DELETE |
+| Each team | `remove-members` | Remove members | POST |
 
-|**Property**        |**Name**          | **Description**                                                                          | **Methods** |
-|:-------------------|:---------------- | :--------------------------------------------------------------------------------------- | :---------- |
-|                    | `self`           | The URI of this collection of teams                                                      | `GET`       |
-|                    | `parent`         | The URI of the workspace the teams collection belongs to                                 | `GET`       |
-|                    | `create-team`    | If you have permission, the URI to [create a new Team](TeamsNew#Create-a-Team)           | `POST`      |
-|                    | `bulk-invitation`| If you have permission, the URI to [bulk invite people to Teams](BulkInvitationsToTeams) | `POST`      |
-|                    | `first`          | The URI of the first page of teams.                                                      | `GET`       |
-|                    | `previous`       | The URI of the previous page of teams.                                                   | `GET`       |
-|                    | `next`           | The URI of the next page of teams.                                                       | `GET`       |
-| `teams`            | `parent`         | The URI of the workspace the team belongs to                                             | `GET`       |
-| `teams`            | `self`           | The URI of the team                                                                      | `GET`       |
-| `teams`            | `add-member`     | The URI to add members to a team                                                         | `POST`      |
-| `teams`            | `update`         | The URI to update team details                                                           | `PATCH`     |
-| `teams`            | `delete`         | The URI to delete the team                                                               | `DELETE`    |
-| `teams`            | `remove-members` | The URI to remove members from a team                                                    | `POST`      |
+### Other responses
 
+| **Case** | **Response** |
+| :------- | :----------- |
+| Invalid authorization | `401 Unauthorized` |
+| Insufficient permissions | `403 Forbidden` |
+| Workspace does not exist | `404 Not Found` |
 
-### Other Responses
-
-| **Case**                              | **Response**     |
-| :------------------------------------ | :--------------- |
-| Invalid authorization token           | 401 Unauthorized |
-| Insufficient permissions to get teams | 403 Forbidden    |
-| Workspace does not exist              | 404 Not Found    |
+---
 
 ## Retrieve a Team
 
-You can GET a given team and it will display the information for that team.
-
 ### Example
 
-The following example requests information for a team with ID 456 within a workspace with id 123.
-
-Request:
-
 ```http
-GET /teams/456 HTTP/1.1
+GET /membership/teams/456 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-Response:
+### Response
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+```
 
+```json
 {
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    { "rel" : "members", "href" : "...", "count": 3 },
-    { "rel" : "add-member", "href" : "..." },
-    { "rel" : "update", "href": "..." },
-    { "rel" : "delete", "href": "..." }
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "members", "href": "...", "count": 3 },
+    { "rel": "add-member", "href": "..." },
+    { "rel": "update", "href": "..." },
+    { "rel": "delete", "href": "..." },
+    { "rel": "remove-members", "href": "..." }
   ],
-  "name" : "My Important team",
-  "description" : "My team description"
+  "name": "My Important team",
+  "description": "My team description"
 }
 ```
 
-### Response Properties
+Optional links (`add-member`, `update`, `delete`, `remove-members`) depend on permissions.
 
-| **Name** | **Description**      |
-| :------- | :------------------- |
-| name     | The name of the team |
+### Other responses
 
-### Response Link relations
+| **Case** | **Response** |
+| :------- | :----------- |
+| Invalid authorization | `401 Unauthorized` |
+| Insufficient permissions | `403 Forbidden` |
+| Team or workspace not found | `404 Not Found` |
 
-| **Name**   | **Description**                                                                      | **Methods** |
-| :--------- | :----------------------------------------------------------------------------------- | :---------- |
-| self       | The URI of this team                                                                 | GET         |
-| parent     | The URI of the workspace the team belongs to                                         | GET         |
-| members    | The URI of the members that belongs to this team                                     | GET         |
-| add-member | If you have permission, the URI to [add user to Team](TeamsNew#Add-a-user-to-a-team) | POST        |
-
-### Other Responses
-
-| **Case**                           | **Response**     |
-| :--------------------------------- | :--------------- |
-| Invalid authorization token        | 401 Unauthorized |
-| Actor has insufficient permissions | 403 Forbidden    |
-| Team or Workspace does not exist   | 404 Not Found    |
+---
 
 ## Create a Team
 
+Workspace team names must be unique within the workspace.
+
 ### Example
 
-The following example requests a team to be created for a workspace with id 123. A workspace cannot contain duplicate team names.
-
-Request:
-
 ```http
-POST /workspaces/123/teams HTTP/1.1
+POST /membership/workspaces/123/teams/ HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
-
-{
-    "name": "My first team!",
-    "description": "Description of my first team!"
-}
 ```
 
-Response:
-
-```http
-HTTP/1.1 201 Created
-Content-Type: application/vnd.huddle.data+json
-Location: /workspaces/123/teams/456
-
+```json
 {
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    { "rel" : "add-member", "href" : "..." }
-
-  ],
-  "name" : "My first team!",
+  "name": "My first team!",
   "description": "Description of my first team!"
 }
 ```
 
-### Request Properties
+### Response
 
-| **Name** | **Description**      |
-| :------- | :------------------- |
-| name     | The name of the team |
+```http
+HTTP/1.1 201 Created
+Content-Type: application/vnd.huddle.data+json
+Location: /membership/teams/456
+```
 
-### Other Responses
+```json
+{
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "members", "href": "...", "count": 0 },
+    { "rel": "add-member", "href": "..." }
+  ],
+  "name": "My first team!",
+  "description": "Description of my first team!"
+}
+```
 
-Refer to [General HTTP Status Codes](HttpStatusCodes).
+### Other responses
 
-Below are responses related to this resource:
+See [HttpStatusCodes](HttpStatusCodes).
 
-| **Case**                           | **Response**  |
-| :--------------------------------- | :------------ |
-| Actor has insufficient permissions | 403 Forbidden |
-| Workspace does not exist           | 404 Not Found |
-| Name already exists                | 409 Conflict  |
+| **Case** | **Response** |
+| :------- | :----------- |
+| Insufficient permissions | `403 Forbidden` |
+| Workspace does not exist | `404 Not Found` |
+| Name already exists | `409 Conflict` |
+
+---
 
 ## Update a Team
 
-You can UPDATE the name and description of a team.
-
 ### Example
 
-Request:
-
 ```http
-PATCH /workspaces/123/teams/456 HTTP/1.1
-Content-Type: application/json
+PATCH /membership/workspaces/123/teams/456 HTTP/1.1
+Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
@@ -267,334 +240,263 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-Response:
-
-If successful, this method will return with a 200 OK status code. The response body will be the updated Team.
-This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+### Response
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+```
 
+```json
 {
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    ...
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." }
   ],
   "name": "New name for Team 1",
   "description": "New description of Team 1"
 }
 ```
 
-### Request Properties
+This response follows [ErrorHandling](ErrorHandling) and [ResponseHeaders](ResponseHeaders).
 
-| **Name**    | **Description**  |
-| :---------- | :--------------- |
-| Name        | Team Name        |
-| Description | Team Description |
+### Other responses
 
-### Other Responses
+| **Case** | **Response** |
+| :------- | :----------- |
+| Invalid authorization | `401 Unauthorized` |
+| Insufficient permissions | `403 Forbidden` |
+| New name conflicts with another team | `409 Conflict` |
 
-Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
-
-| **Case**                                     | **Response**     |
-| :------------------------------------------- | :--------------- |
-| Invalid authorization token                  | 401 Unauthorized |
-| Actor has insufficient permission            | 403 Forbidden    |
-| Actor is not a member of the workspace       | 403 Forbidden    |
-| New Team name matches and existing team name | 409 Conflict     |
+---
 
 ## Delete a Team
 
-You can DELETE a given team that has no Team Members associated with it.
+Only teams **with no members** can be deleted.
 
 ### Example
 
-Request:
-
 ```http
-DELETE /workspaces/123/team/456
+DELETE /membership/workspaces/123/teams/456 HTTP/1.1
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-Response:
+### Response
 
 ```http
 HTTP/1.1 204 No Content
 ```
 
-### Other Responses
+### Other responses
 
-Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
+| **Case** | **Response** |
+| :------- | :----------- |
+| Invalid authorization | `401 Unauthorized` |
+| Insufficient permissions | `403 Forbidden` |
+| Workspace does not exist | `404 Not Found` |
+| Team still has members | `409 Conflict` |
 
-| **Case**                          | **Response**     |
-| :-------------------------------- | :--------------- |
-| Invalid authorization token       | 401 Unauthorized |
-| Actor has insufficient permission | 403 Forbidden    |
-| Workspace does not exist          | 404 Not Found    |
-| Team has one or more members      | 409 Conflict     |
+---
 
 ## Add Members to a Team
 
-You can POST users (only their `self` link needs to be included) to add them as team members
+POST **`rel: member`** links pointing at the users to add (typically user **`self`** URIs).
 
 ### Example
 
-The following example adds a user to the team with ID 456
-
-Request:
-
 ```http
-POST /workspaces/123/teams/456/members HTTP/1.1
+POST /membership/workspaces/123/teams/456/members HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
-
-{
-    "links": [{
-        "rel": "member",
-        "href": "..."
-    }]
-}
 ```
 
-Response:
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+json
-Link: /workspaces/123/teams/456
+```json
 {
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    { "rel" : "add-member", "href" : "..." },
-    { "rel" : "remove-members", "href" : "..." }, 
-    { "rel" : "first", "href" : "..." },
-    { "rel" : "next", "href" : "..." },
-    { "rel" : "previous", "href" : "..." }
-  ],
-  "members" : [
-    {
-        "name" : "Serious Sam",
-        "email" : "really.serious@huddle.com",
-        "links" : [
-            { "rel" : "self", "href" : "..." },
-            { "rel" : "avatar", "href" : "..." },
-            { "rel": "alternate", "href": "..." }
-        ]
-    },
-    ...
+  "links": [
+    { "rel": "member", "href": "..." }
   ]
 }
 ```
 
-### Request Properties
-
-| **Name** | **Description**                                        |
-| :------- | :----------------------------------------------------- |
-| links    | An array containing the "self" link of the user to add |
-
-### Other Responses
-
-Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
-
-| **Case**                          | **Response**  |
-| :-------------------------------- | :------------ |
-| Actor has insufficient permission | 403 Forbidden |
-| Email address is not on allow list| 400 Bad Request |
-| Team does not exist               | 404 Not Found |
-| Users not provided or invalid     | 400 Bad Request |
-
-## Retrieve Team Members
-
-You can GET all team members and the metadata of the members in a team.
-
-### Example
-
-The following example requests information for members of a team with id 456 within a workspace with id 123.
-
-Request:
-
-```http
-GET /workspaces/123/teams/456/members HTTP/1.1
-Accept: application/vnd.huddle.data+json
-Authorization: Bearer frootymcnooty/vonbootycherooty
-```
-
-Response:
+### Response
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
+Content-Location: /membership/workspaces/123/teams/456/members
+```
 
+```json
 {
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    { "rel" : "add-member", "href" : "..." },
-    { "rel" : "first", "href" : "..." },
-    { "rel" : "next", "href" : "..." },
-    { "rel" : "previous", "href" : "..." }
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "add-member", "href": "..." },
+    { "rel": "remove-members", "href": "..." },
+    { "rel": "first", "href": "..." },
+    { "rel": "next", "href": "..." },
+    { "rel": "previous", "href": "..." }
   ],
-  "members" : [
+  "members": [
     {
-        "name" : "Serious Sam",
-        "email" : "really.serious@huddle.com",
-        "links" : [
-            { "rel" : "self", "href" : "..." },
-            { "rel" : "avatar", "href" : "..." },
-            { "rel": "alternate", "href": "..." }
-        ]
-    },
-    ...
-  ]
-}
-```
-
-### Filters
-
-Query string parameters are used to filter the team members in a team. Returns empty list of `members` if no members were found that match your query.
-
-Request:
-
-```http
-GET /workspaces/123/teams/456/members?q=ser&pagesize=20&skip=0 HTTP/1.1
-Accept: application/vnd.huddle.data+json
-Authorization: Bearer frootymcnooty/vonbootycherooty
-```
-
-| **Parameter** | **Default value** | **Additional notes**                                    |
-| :------------ | :---------------- | :------------------------------------------------------ |
-| `q`           |                   | Match a team member on `firstname`, `lastname`, `email` |
-| `pagesize`    | `20`              |                                                         |
-| `skip`   | `0`               |                                                         |
-
-Response shape is the same as in [Retrieve Team Members](TeamsNew#retrieve-team-members)
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/vnd.huddle.data+json
-
-{
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    { "rel" : "add-member", "href" : "..." },
-    { "rel" : "first", "href" : "..." },
-    { "rel" : "next", "href" : "..." },
-    { "rel" : "previous", "href" : "..." }
-  ],
-  "members" : [
-    {
-        "name" : "Serious Sam",
-        "email" : "really.serious@huddle.com",
-        "links" : [
-            { "rel" : "self", "href" : "..." },
-            { "rel" : "avatar", "href" : "..." },
-            { "rel": "alternate", "href": "..." }
-        ]
-    },
-    ...
-  ]
-}
-```
-
-### Response Properties
-
-| **Name** | **Description**          |
-| :------- | :----------------------- |
-| members  | The list of team members |
-
-### Response Link relations
-
-| **Property** | **Name**   | **Description**                                                                      | **Methods** |
-| :----------- | :--------- | :----------------------------------------------------------------------------------- | :---------- |
-|              | self       | The URI of these members                                                             | GET         |
-|              | parent     | The URI of the team the members belong to                                            | GET         |
-|              | add-member | If you have permission, the URI to [add user to Team](TeamsNew#Add-a-user-to-a-team) | POST        |
-|              | first      | The URI to move to the first page                                                    | GET         |
-|              | next       | The URI to move to the next page                                                     | GET         |
-|              | previous   | The URI to move to the previous page                                                 | GET         |
-| members      | self       | The URI of the user                                                                  | GET         |
-| members      | avatar     | The URI of the user's avatar                                                         | GET         |
-| members      | alternate  | The URI of the user's profile                                                        | GET         |
-
-### Other Responses
-
-| **Case**                           | **Response**     |
-| :--------------------------------- | :--------------- |
-| Invalid authorization token        | 401 Unauthorized |
-| Actor has insufficient permissions | 403 Forbidden    |
-| Team or Workspace does not exist   | 404 Not Found    |
-
-## Remove Members from a Team
-
-Only Workspace Managers have the permissions to remove members from a team (including themselves).
-
-### Example
-
-The following example removes a member from a team. The team ID in this example is 456.
-
-Request:
-
-```http
-POST /workspaces/123/teams/456/members/remove HTTP/1.1
-Accept: application/json
-Content-Type: application/json
-Authorization: Bearer frootymcnooty/vonbootycherooty
-
-{
-    "links": [{
-        "rel": "member",
-        "href": "..."
-    }]
-}
-```
-
-Response:
-
-```HTTP
-HTTP/1.1 200 OK
-Content-Location: /workspaces/123/teams/456/members
-Content-Type: application/json
-
-{
-  "links" : [
-    { "rel" : "self", "href" : "..." },
-    { "rel" : "parent", "href" : "..." },
-    { "rel" : "add-member", "href" : "..." },
-    { "rel" : "remove-members", "href" : "..." },
-    { "rel" : "first", "href" : "..." },
-    { "rel" : "next", "href" : "..." },
-    { "rel" : "previous", "href" : "..." }
-  ],
-  "members" : [
-    {
-        "name" : "Serious Sam",
-        "email" : "really.serious@huddle.com",
-        "links" : [
-            { "rel" : "self", "href" : "..." },
-            { "rel" : "avatar", "href" : "..." },
-            { "rel": "alternate", "href": "..." }
-        ]
+      "name": "Serious Sam",
+      "email": "really.serious@huddle.com",
+      "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "avatar", "href": "..." },
+        { "rel": "alternate", "href": "..." }
+      ]
     }
   ]
 }
 ```
 
-### Request Properties
+### Other responses
 
-| **Name** | **Description**                                               |
-| :------- | :------------------------------------------------------------ |
-| links    | An array containing the "self" links of the members to remove |
+| **Case** | **Response** |
+| :------- | :----------- |
+| Missing or invalid body / links | `400 Bad Request` |
+| Allow-list / validation failure | `400 Bad Request` |
+| Insufficient permissions | `403 Forbidden` |
+| Team not found | `404 Not Found` |
 
-### Other Responses
+---
 
-Refer to [General HTTP Status Codes](HttpStatusCodes). Below are responses related to this resource:
+## Retrieve Team Members
 
-| **Case**                          | **Response**  |
-| :-------------------------------- | :------------ |
-| Actor has insufficient permission | 403 Forbidden |
-| Team does not exist               | 404 Not Found |
+### Example
+
+```http
+GET /membership/workspaces/123/teams/456/members HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+### Filters
+
+```http
+GET /membership/workspaces/123/teams/456/members?q=ser&pagesize=20&skip=0 HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+| **Parameter** | **Default** | **Notes** |
+| :------------ | :---------- | :-------- |
+| `q` | — | Match first name, last name, or email |
+| `pagesize` | `20` | Page size |
+| `skip` | `0` | Offset |
+
+### Response
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "add-member", "href": "..." },
+    { "rel": "remove-members", "href": "..." },
+    { "rel": "first", "href": "..." },
+    { "rel": "next", "href": "..." },
+    { "rel": "previous", "href": "..." }
+  ],
+  "members": [
+    {
+      "name": "Serious Sam",
+      "email": "really.serious@huddle.com",
+      "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "avatar", "href": "..." },
+        { "rel": "alternate", "href": "..." }
+      ]
+    }
+  ]
+}
+```
+
+### Response link relations
+
+| **Context** | **rel** | **Description** | **Methods** |
+| :---------- | :------ | :-------------- | :---------- |
+| Collection | `self` | This members list | GET |
+| Collection | `parent` | Team | GET |
+| Collection | `add-member` | Add members | POST |
+| Collection | `remove-members` | Remove members | POST |
+| Collection | `first` / `next` / `previous` | Paging | GET |
+| Each member | `self` | User | GET |
+| Each member | `avatar` | Avatar | GET |
+| Each member | `alternate` | Web profile | GET |
+
+### Other responses
+
+| **Case** | **Response** |
+| :------- | :----------- |
+| Invalid authorization | `401 Unauthorized` |
+| Insufficient permissions | `403 Forbidden` |
+| Team or workspace not found | `404 Not Found` |
+
+---
+
+## Remove Members from a Team
+
+Workspace managers can remove members (including themselves) using **`rel: member`** links for each user to remove.
+
+### Example
+
+```http
+POST /membership/workspaces/123/teams/456/members/remove HTTP/1.1
+Accept: application/vnd.huddle.data+json
+Content-Type: application/vnd.huddle.data+json
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+```json
+{
+  "links": [
+    { "rel": "member", "href": "..." }
+  ]
+}
+```
+
+### Response
+
+```http
+HTTP/1.1 200 OK
+Content-Location: /membership/workspaces/123/teams/456/members
+Content-Type: application/vnd.huddle.data+json
+```
+
+```json
+{
+  "links": [
+    { "rel": "self", "href": "..." },
+    { "rel": "parent", "href": "..." },
+    { "rel": "add-member", "href": "..." },
+    { "rel": "remove-members", "href": "..." },
+    { "rel": "first", "href": "..." },
+    { "rel": "next", "href": "..." },
+    { "rel": "previous", "href": "..." }
+  ],
+  "members": []
+}
+```
+
+### Other responses
+
+| **Case** | **Response** |
+| :------- | :----------- |
+| Insufficient permissions | `403 Forbidden` |
+| Team not found | `404 Not Found` |
+
+---
+
+## Related
+
+- [Teams](Teams) — People API teams list for a workspace
+- [WorkspaceNew](WorkspaceNew) — workspace users and membership flows
+- [BulkInvitationsToTeams](BulkInvitationsToTeams) — bulk invitations to teams

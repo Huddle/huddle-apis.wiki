@@ -1,32 +1,29 @@
 # Summary
 
-Tasks represent work items to be completed by an arbitrary set of assignees. A task is subdived in three types: To-Do (task), file request, and approval.
-The default response format is JSON, but XML is also supported.
+Tasks represent work items to be completed by an arbitrary set of assignees. A task is subdivided into three types: To-Do (task), file request, and approval.
 
-To add or remove assignees, once a task is created, see [Task Assignments](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments).
-To add or remove attachments, once a task is created, see [Task Attachments](https://github.com/Huddle/huddle-apis/wiki/TaskAttachments).
-To add or remove comments, once a task is created, see [Task Comments](https://github.com/Huddle/huddle-apis/wiki/TaskComments).
+These operations are served by **Huddle.Tasks.Api**. Public URLs use the **`/tasks`** prefix (for example **`GET /tasks/{taskId}`**, **`GET /tasks/workspace/{workspaceId}`**, **`GET /tasks?...`** for cross-workspace queries). The default response format is JSON; XML is also supported.
 
-# Status
+To add or remove assignees after a task exists, see [TaskAssignments](TaskAssignments). For attachments, see [TaskAttachments](TaskAttachments). For comments, see [TaskComments](TaskComments).
 
-| **Operation**                                                                       |
-| :------------------------------------------------------------------------------------------------------------------------|
-| [Retrieve a Task](#retrieve-a-task)                                                                                      |
-| [Retrieve all Tasks in a workspace](#retrieve-all-tasks-in-a-workspace)                                                  |
-| [Retrieve all Tasks for the current user](#retrieve-all-tasks-for-the-current-user)                                      |
-| [Retrieve Workspace Task stats](#retrieve-workspace-task-stats)                                                          |
-| [Create a Todo](#create-a-todo)                                                                                          |
-| [Create an Approval](#create-an-approval)                                                                                |
-| [Create a File Request](#create-a-file-request)                                                                          |
-| [Edit a Todo](#edit-a-todo)                                                                                              |
-| [Edit a File Request](#edit-a-file-request)                                                                              |
-| [Update Task status](#update-task-status)                                                                                |
-| [Export Tasks to CSV](#export-tasks-to-csv)                                                                              |
-| [Delete a Task](#delete-a-task)                                                                                          |
-| [Restore a Task](#restore-a-task)                                                                                        |
-| [Update a Task's assignments, attachments and custom fields](#update-a-tasks-assignments-attachments-and-custom-fields)|
+## Operations
 
-# Operations
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/12345` | Retrieve a Task | [Jump](#retrieve-a-task) |
+| `GET` | `/tasks/workspace/123?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=duedate,desc&include=assignments&customfield=3,Red` | Retrieve all Tasks in a workspace | [Jump](#retrieve-all-tasks-in-a-workspace) |
+| `GET` | `/tasks?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=duedate,desc&include=assignments` | Retrieve all Tasks for the current user | [Jump](#retrieve-all-tasks-for-the-current-user) |
+| `GET` | `/tasks/workspace/123/stats?types=FileRequest` | Retrieve Workspace Task stats | [Jump](#retrieve-workspace-task-stats) |
+| `POST` | `/tasks/workspace/123` | Create a Todo | [Jump](#create-a-todo) |
+| `POST` | `/tasks/workspace/123` | Create an Approval | [Jump](#create-an-approval) |
+| `GET` | `/tasks/workspace/123` | Create a File Request | [Jump](#create-a-file-request) |
+| `PUT` | `/tasks/12345` | Edit a Todo | [Jump](#edit-a-todo) |
+| `GET` | `/tasks/workspace/123` | Edit a File Request | [Jump](#edit-a-file-request) |
+| `PUT` | `/tasks/12345/status` | Update Task status | [Jump](#update-task-status) |
+| `GET` | `/tasks/workspace/123/csv` | Export Tasks to CSV | [Jump](#export-tasks-to-csv) |
+| `DELETE` | `/tasks/12345` | Delete a Task | [Jump](#delete-a-task) |
+| `POST` | `/tasks/12345/restore` | Restore a Task | [Jump](#restore-a-task) |
+| `POST` | `/tasks/12345/update` | Update a Task's assignments, attachments and custom fields | [Jump](#update-a-tasks-assignments-attachments-and-custom-fields) |
 
 ## Retrieve a task
 
@@ -41,14 +38,15 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 | `task` |`comments`                               | The URI of the Task's comments.              | `GET`, `POST` |
 | `task` |`attachments`                            | The URI of the Task's attachments.           | `GET`, `POST` |
 | `task` |`assignments`                            | The URI of the Task's assignments.           | `GET`, `POST` |
-| `task` |`custom-fields`                          | The URI of the Tasks's custom field entries  | `GET`         |
-| `task` |`edit`                                   | The URI to edit the Task.                    | `PUT`         |
-| `task` |`replace`                                | The URI to allow assignees to be replaced    | 'POST'        | 
+| `task` |`custom-fields`                          | The URI of the task's custom field entries (typically on **Todo** when custom fields exist). | `GET`         |
+| `task` |`edit`                                   | The URI to replace the full task (`PUT`).    | `PUT`         |
+| `task` |`update-task`                            | The URI to apply partial updates (assignments, attachments, custom fields, etc.) in one request. | `POST`        |
+| `task` |`replace`                                | The URI to replace assignees (`POST` to `.../assignments/replace`). Also listed on the **`assignments`** collection. | `POST`        |
 | `task` |`update-status`                          | The URI to update Task status.               | `PUT`         |
 | `task` |`delete`                                 | The URI to delete the Task.                  | `DELETE`      |
 | `task` |`completed-by`                           | The URI of the user who completed the task.  | `GET`         |
-| `task` |`share-task` (Only FileRequest & Todo)   | The URI to share the task.                   | `GET`         |
-| `task` |`document` (Only Approval)               | The URI to delete the document to approve.   | `GET`         |
+| `task` |`share-task` (Only FileRequest & Todo)   | The URI to share the task with recipients.   | `POST`        |
+| `task` |`document` (Only Approval)               | The URI of the document to approve.          | `GET`         |
 | `task` |`workflow` (Only Approval)               | The URI to get the Task workflow             | `GET`         |
 | `task` |`destination-folder` (Only File Request) | The URI of the [Destination Folder](Folder). | `GET`         |
 | `actor`|`owner`                                  | The URI of the owner user for the task.      | `GET`         |
@@ -60,7 +58,7 @@ To add or remove comments, once a task is created, see [Task Comments](https://g
 ```http
 GET /tasks/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Request JSON
@@ -136,12 +134,12 @@ This endpoint returns all the tasks in a [Workspace](Workspace).
 Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
 
 ```http
-GET /tasks/workspace/123?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=desc&include=assignments&customfield=3,Red
+GET /tasks/workspace/123?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=duedate,desc&include=assignments&customfield=3,Red
 ```
 
 | **Parameter**         | **Default value** | **Additional notes**                                                                                                                     |
 | :-------------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| `types`               | `FileRequest`     | `Todo`, `FileRequest`, `Approval`.                                                                                                       |
+| `types`               | *(see note)*      | Comma-separated `Todo`, `FileRequest`, `Approval`. If omitted, the API defaults to **`FileRequest`** only (legacy behaviour).            |
 | `destinationfolderid` |                   | Single integer id. Valid only for File Request type.                                                                                     |
 | `approvaldocumentId`  |                   | Single integer id. Valid only for Approval type.                                                                                         |
 | `workflowId`          |                   | Single integer id. Valid only for Approval type.                                                                                         |
@@ -154,9 +152,9 @@ GET /tasks/workspace/123?types=todo&destinationfolderid=456&approvaldocumentId=7
 | `latestduedate`       |                   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13`                                                                                  |
 | `pagesize`            | `50`              | Minimum value: 1; Maximum value: 500.                                                                                                    |
 | `skipitems`           | `0`               |                                                                                                                                          |
-| `sort`                | `duedate,desc`    | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `updateddate`; Available directions: `asc`, `desc`. |
+| `sort`                | `duedate,desc`    | Use **`field`** or **`field,direction`** (e.g. `duedate,desc`). A direction alone (e.g. `desc`) is not valid. Fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `updateddate`. Directions: `asc`, `desc`. |
 | `include`             |                   | At the moment only `assignments` is supported.                                                                                           |
-| `customfield`         | `3,Red`           | Two values comma separated, the first is the `customFieldId` and the second is the `customFieldValue` you want to filter on              |
+| `customfield`         |                   | Optional filter: two comma-separated values — custom field id and value to match (example: `3,Red`)                                     |
 
 All filters are disabled by default.
 If there are more tasks than the current page size, the link collection will contain a `next` link.
@@ -169,7 +167,6 @@ Use these links to navigate between pages.
 | :---------------| :----------------------------------------------------------------------------------------------| :---------- |
 | `self`          | The URI of the Task collection.                                                                | `GET`       |
 | `parent`        | The URI of the [Workspace](Workspace).                                                         | `GET`       |
-| `stats`         | The URI of the [Workspace stats](#retrieve-workspace-task-stats), using the specified filters. | `GET`       |
 | `current`       | The URI of the current page, using the specified sort order and filters.                       | `GET`       |
 | `first`         | The URI of the first page, using the specified sort order and filters.                         | `GET`       |
 | `next`          | The URI of the next page, using the specified sort order and filters.                          | `GET`       |
@@ -177,8 +174,11 @@ Use these links to navigate between pages.
 | `create`        | The URI to create Tasks.                                                                       | `POST`      |
 | `custom-fields` | The URI to workspace custom fields.                                                            | `GET`       |
 | `audit-trail`   | The URI to workspace audits.                                                                   | `GET`       |
-| `bulk-delete`   | The URI to bulk delete Tasks                                                                   | `POST`      |
+| `bulk-delete`   | The URI to bulk delete tasks.                                                                  | `POST`      |
 
+Bulk create and bulk edit use **`POST /tasks/workspace/{workspaceId}/bulk-create`** and **`.../bulk-edit`** (see [TaskBulkOperations](TaskBulkOperations)); those URLs are not currently exposed as link relations on this collection.
+
+Workspace statistics are **`GET /tasks/workspace/{workspaceId}/stats`** (see [Retrieve workspace task stats](#retrieve-workspace-task-stats)); that URL is not currently returned as a link on this collection either.
 
 ### Example
 
@@ -268,7 +268,7 @@ Content-Type: application/json
 }
 ```
 
-\*[See Task Assignments response](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments#json-response)
+\*[See Task Assignments — JSON response](TaskAssignments#retrieve-an-assignment)
 
 ### Error Responses
 
@@ -284,15 +284,15 @@ This endpoint returns all the tasks visible to the current [User](User), regardl
 
 ### Filters
 
-Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
+Filters are query string parameters that are used to filter tasks across workspaces for the current user, e.g.
 
 ```http
-GET /tasks?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=desc&include=assignments
+GET /tasks?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=987&statuses=NotStarted&title=hola&assignedtousers=any&attacheddocuments=any&createdbyusers=2,7&earliestduedate=2016-08-13&latestduedate=2019-10-13&pagesize=5&skipitems=0&sort=duedate,desc&include=assignments
 ```
 
 | **Parameter**         | **Default value** | **Additional notes**                                                                                                                     |
 | :-------------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| `types`               | `FileRequest`     | `Todo`, `FileRequest`, `Approval`.                                                                                                       |
+| `types`               | *(see note)*      | Comma-separated `Todo`, `FileRequest`, `Approval`. If omitted, the API defaults to **`FileRequest`** only (legacy behaviour).            |
 | `destinationfolderid` |                   | Single integer id. Valid only for File Request type.                                                                                     |
 | `approvaldocumentId`  |                   | Single integer id. Valid only for Approval type.                                                                                         |
 | `workflowId`          |                   | Single integer id. Valid only for Approval type.                                                                                         |
@@ -305,7 +305,7 @@ GET /tasks?types=todo&destinationfolderid=456&approvaldocumentId=789&workflowId=
 | `latestduedate`       |                   | Expected date format is `YYYY-MM-DD`, e.g. `2016-08-13`                                                                                  |
 | `pagesize`            | `50`              | Minimum value: 1; Maximum value: 500.                                                                                                    |
 | `skipitems`           | `0`               |                                                                                                                                          |
-| `sort`                | `duedate,desc`    | Available fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `updateddate`; Available directions: `asc`, `desc`. |
+| `sort`                | `duedate,desc`    | Use **`field`** or **`field,direction`** (e.g. `duedate,desc`). A direction alone (e.g. `desc`) is not valid. Fields: `title`, `startdate`, `duedate`, `status`, `latestattachmentdate`, `updateddate`. Directions: `asc`, `desc`. |
 | `include`             |                   | At the moment only `assignments` is supported.                                                                                           |
 
 All filters are disabled by default.
@@ -415,7 +415,7 @@ Content-Type: application/json
 }
 ```
 
-\*[See Task Assignments response](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments#json-response)
+\*[See Task Assignments — JSON response](TaskAssignments#retrieve-an-assignment)
 
 ## Retrieve workspace task stats
 
@@ -423,19 +423,33 @@ This endpoint returns task statistics of the selected [Workspace](Workspace).
 
 ### Filters
 
-This endpoint supports the same filters as the [Retrieve all file requests in a workspace](#retrieve-all-file-requests-in-a-workspace) endpoint.
+Stats use a **subset** of the workspace task list filters. Supported query parameters:
+
+| **Parameter**         | **Default** | **Notes** |
+| :-------------------- | :---------- | :-------- |
+| `types`               |             | Comma-separated `Todo`, `FileRequest`, `Approval`. Preferred. If both `types` and `type` are omitted, the server defaults to **`FileRequest`** only (same as the workspace task list). |
+| `type`                |             | Legacy single-type alias; treated like a one-value `types` filter. |
+| `statuses`            |             | Comma-separated `NotStarted`, `InProgress`, `Complete`. |
+| `assignedtousers`     |             | Same values as the workspace task list (`me`, `none`, `any`, or user ids). |
+| `attacheddocuments`   |             | Same as workspace task list. |
+| `createdbyusers`      |             | Comma-separated user ids. |
+| `earliestduedate`     |             | `YYYY-MM-DD`. |
+| `latestduedate`       |             | `YYYY-MM-DD`. |
+| `destinationfolderid` |             | File-request folder filter when applicable. |
+
+**Not** applied to stats (even though they exist on **`GET /tasks/workspace/{id}`**): `title`, `workflowId`, `approvaldocumentId`, `customfield`, `include`, `pagesize`, `skipitems`, `sort`.
 
 ### Link relations
 
 | **Name** | **Description**                                                                                 | **Methods** |
 | :------- | :---------------------------------------------------------------------------------------------- | :---------- |
-| `self`   | The URI of the Workspace stats.                                                                 | `GET`       |
-| `parent` | The URI of the [Tasks in the Workspace collection](#retrieve-all-file-requests-in-a-workspace). | `GET`       |
+| `self`   | The URI of the workspace stats.                                                                 | `GET`       |
+| `parent` | The URI of the [tasks in the workspace collection](#retrieve-all-tasks-in-a-workspace).        | `GET`       |
 
 #### Request
 
 ```http
-GET /tasks/workspace/123/stats?type=filerequest HTTP/1.1
+GET /tasks/workspace/123/stats?types=FileRequest HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -488,7 +502,7 @@ Content-Type: application/vnd.huddle.data+json
 ```http
 POST /tasks/workspace/123 HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -555,7 +569,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
   "type": "approval",
   "status": "InProgress",
   "dueDate": "2011-05-10",
-  "documentContentVersion": 123
+  "documentContentVersion": 123,
   "links":
     [
       { "rel": "document", "href": "...", },
@@ -580,7 +594,7 @@ Location: /tasks/12345
 | ------------------------------------- | ----------------- | ----------------------------- |
 | Title is missing or empty             | `400 Bad Request` | `Invalid`                     |
 | Status is missing or empty            | `400 Bad Request` | `Invalid`                     |
-| Destination Folder URI is malformed   | `400 Bad Request` | `Invalid`                     |
+| Document link missing or invalid      | `400 Bad Request` | `Invalid`                     |
 | Any date is malformed                 | `400 Bad Request` | `Invalid`                     |
 | User is not a member of the Workspace | `403 Forbidden`   | `WorkspaceMembershipRequired` |
 | Workspace is locked                   | `403 Forbidden`   | `WorkspaceLocked`             |
@@ -634,9 +648,9 @@ Location: /tasks/12345
 
 ## Edit a Todo
 
-To add or remove assignees, once a task is created, see [Task Assignments](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments).
+To add or remove assignees, once a task is created, see [TaskAssignments](TaskAssignments).
 
-To add or remove attachments, once a task is created, see [Task Attachments](https://github.com/Huddle/huddle-apis/wiki/TaskAttachments).
+To add or remove attachments, once a task is created, see [TaskAttachments](TaskAttachments).
 
 ### Example
 
@@ -645,7 +659,7 @@ To add or remove attachments, once a task is created, see [Task Attachments](htt
 ```http
 PUT /tasks/12345 HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -665,7 +679,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-If successful, this method will return with a OK status code. The reponse body will the updated Todo.
+If successful, this method will return with an OK status code. The response body will be the updated Todo.
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
 ```http
@@ -689,9 +703,9 @@ HTTP/1.1 200 OK
 
 ## Edit a file request
 
-To add or remove assignees, once a task is created, see [Task Assignments](https://github.com/Huddle/huddle-apis/wiki/TaskAssignments).
+To add or remove assignees, once a task is created, see [TaskAssignments](TaskAssignments).
 
-To add or remove attachments, once a task is created, see [Task Attachments](https://github.com/Huddle/huddle-apis/wiki/TaskAttachments).
+To add or remove attachments, once a task is created, see [TaskAttachments](TaskAttachments).
 
 ### Example
 
@@ -714,11 +728,12 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 #### Response
 
-If successful, this method will return an empty response with a No Content status code.
+If successful, this method returns **`200 OK`** with a JSON body representing the updated file request (same shape as **GET** `/tasks/{taskId}`).
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
 ```http
-HTTP/1.1 204 No Content
+HTTP/1.1 200 OK
+Content-Type: application/json
 ```
 
 ### Error Responses
@@ -810,7 +825,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 #### Response
 
-If successful, this method will return with a OK status code. The reponse body will contain the CSV file to download.
+If successful, this method will return with an OK status code. The response body will contain the CSV file to download.
 
 ```http
 HTTP/1.1 200 OK
@@ -847,8 +862,8 @@ Query string parameters are used to filter the tasks to be retrieved in the CSV.
 Request:
 
 ```http
-GET /tasks/workspace/123/csv?assignedtousers=123&assignedtoteams=456&earliestduedate=MMddyyyy&&latestduedate=MMddyyyy&statuses=InProgress HTTP/1.1
-Accept: application/vnd.huddle.data+json
+GET /tasks/workspace/123/csv?assignedtousers=123&assignedtoteams=456&earliestduedate=2019-01-01&latestduedate=2019-12-31&statuses=InProgress HTTP/1.1
+Accept: text/csv
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
@@ -860,7 +875,9 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | `latestduedate`   |                   | DateTime value                         |
 | `statuses`        |                   | `NotStarted`, `InProgress`, `Complete` |
 
-## Delete a file request
+## Delete a Task
+
+Deletes any task type (Todo, file request, or approval). **`DELETE`** the task’s **`self`** URI (typically **`DELETE /tasks/{taskId}`**). On success the response includes a **[Link header](Link#Header)** with **`rel="restore"`** pointing at **`POST /tasks/{taskId}/restore`**.
 
 ### Example
 
@@ -873,13 +890,15 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 
 #### Response
 
-If successful, this method will return an empty response with a No Content status code and a [link header](Link#header) to restore the deleted Task.
+If successful, this method will return an empty response with a No Content status code and a [Link header](Link#Header) with **`rel="restore"`** to restore the deleted task (see [Restore a Task](#restore-a-task)).
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
 ```http
 HTTP/1.1 204 No Content
-Link: <...>;rel="restore"
+Link: <https://api.example.com/tasks/12345/restore>; rel=restore
 ```
+
+The **`Link`** value uses the restore URL for that task; relation **`rel`** is **`restore`** (see [RFC 5988](https://datatracker.ietf.org/doc/html/rfc5988)).
 
 ### Error Responses
 
@@ -893,7 +912,9 @@ Link: <...>;rel="restore"
 | Workspace is deleted                        | `404 Not Found`   | `WorkspaceDeleted`            |
 | User is not Task Owner or Workspace Manager | `403 Forbidden`   | `InsufficientPermissions`     |
 
-## Restore a file request
+## Restore a Task
+
+Restores a soft-deleted task. Use the URI from the **`Link`** header’s **`restore`** relation after a successful delete, or **`POST /tasks/{taskId}/restore`** when you already know the task id.
 
 ### Example
 
@@ -927,16 +948,18 @@ HTTP/1.1 204 No Content
 
 ## Update a Task's assignments, attachments and custom fields
 
-Allows the assignments, attachments and custom fields of a Task to be modified.
+Allows assignments, attachments, custom fields, and selected task fields to be changed in one request.
+
+`POST` **`/tasks/{taskId}/update`** follows the **`update-task`** link on the task when the caller may update the task. If this capability is not enabled in the deployment, the API returns **`404 Not Found`**.
 
 ### Example
 
 #### Request
 
-```
+```http
 POST /tasks/12345/update HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 {
@@ -999,21 +1022,15 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 #### Response
 
-If successful, this method will return with a No Content status code. This response uses the standard error codes and returns standard response headers.
+If successful, the API returns **`200 OK`** with a JSON body for the updated task (equivalent to **GET** `/tasks/{taskId}`), including **`Content-Location`**. This response uses the standard error codes and standard response headers.
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 Content-Location: /tasks/12345
 ```
 
-#### Response
-If successful, this method will return with a OK status code. The reponse body will contain the the same as if you did a GET /tasks/12345
-
-```
-HTTP/1.1 200 OK
-Content-Type: application/json
-
+```json
 {
   "title": "Updated Task Title",
   "description": "Updated Description",
@@ -1059,6 +1076,7 @@ Content-Type: application/json
 | Assignee with specified ID does not exist                                                                                  | `404 Not Found`   |
 | Attachment with specified ID does not exist                                                                                | `404 Not Found`   |
 | Task with specified ID does not exist                                                                                      | `404 Not Found`   |
+| Partial-update endpoint disabled in the environment                                                                        | `404 Not Found`   |
 | Custom field with specified ID either doesn't exist, is not enabled, has invalid workspace or specified value is not active | `400 Bad Request` |
 | Task title, description, status or due date are missing or invalid                                                         | `400 Bad Request` |
 | A Task Type specific property was specified but the Task was not of that type                                              | `400 Bad Request` |

@@ -1,24 +1,26 @@
-# Summary #
+# Summary
 
 SAML Patners are companies that give access to Huddle via their Single-Sign-On IDP. This endpoint allows managing SAML Partners.
 
 Currently this endpoint can only be consumed with admin permissions.
 
+# Operations
 
-
-# Operations #
-## Creating new SAML partner ##
+## Creating new SAML partner
 
 You can add a new SAML partner with a POST request to the saml partners endpoint.
 
-### Example ###
-#### Request ####
-```
+### Example
+
+#### Request
+
+```http
 POST /samlpartners HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
-```
+
+```json
  {
    "name":"saml partner name",
    "ssoServiceUri":"http://sso.uri",
@@ -29,15 +31,16 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
  }
 ```
 
-### Response ###
+### Response
+
 If POST is successful, this method will return a 201 Created with the Location header pointing to the created SAML partner.
 
-```
+```http
 HTTP/1.1 201 Created
 Location: /samlpartners/123
 ```
 
-#### Other Responses ####
+#### Other Responses
 
 |Case|Response|
 |:---|:-------|
@@ -45,23 +48,23 @@ Location: /samlpartners/123
 |Actor does not have admin permission|403 Forbidden|
 |Specified SAML partner name already exists|409 Conflict|
 
-
 ---
 
-
-## Updating a SAML Partner ##
+## Updating a SAML Partner
 
 You can edit a SAML partner with a PUT request to the saml partners endpoint.
 
+### Example
 
-### Example ###
-#### Request ####
-```
+#### Request
+
+```http
 PUT /samlpartners/123 HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
-```
+
+```json
  {
    "name":"saml partner name",
    "ssoServiceUri":"http://sso.uri",
@@ -72,15 +75,15 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
  }
 ```
 
-#### Response ####
+#### Response
 
 If the update is successful, this method will return 200 OK status code.
 
-```
+```http
 HTTP/1.1 200 OK
 ```
 
-#### Other Responses ####
+#### Other Responses
 
 |Case|Response|
 |:---|:-------|

@@ -1,4 +1,5 @@
-## Office Online Integration
+# Office Online Integration
+
 Huddle provides an integration with Office Online, which allows users to view and edit content stored in Huddle in the Office Online application.
 
 If enabled by the account, the Office Online integration element will be returned with the response.  In the links collection of this element, there will be one with the @rel value `integration`.  This end point lets you know which specific actions you can perform in Office Online.
@@ -21,17 +22,21 @@ Extension | MIME Type | Integration
 A successful GET request has been made to the `integration` uri will return a set of links.  The link with a @rel of `view-session` is the uri to initiate a view (read-only) Office Online session, and the link with a @rel of `edit-session` is the uri for initiating an Office Online editing session.
 
 ### Example
+
 #### Request
+
 ```http
 GET .../officeOnline/integration/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 ```
 
 #### Response - Success
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
+
 ```json
 {
     "links": [
@@ -53,7 +58,8 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-#### Error Codes - CannotEditReasons ####
+#### Error Codes - CannotEditReasons
+
 These string values are returned to indicate the reason(s) that a user is unable to edit a document in Office Online.
 
 | Code | Reason |
@@ -63,8 +69,7 @@ These string values are returned to indicate the reason(s) that a user is unable
 | CANNOT_LOCK | User cannot lock the document |
 | EXCLUSIVELY_LOCKED| The document is already locked by another user |
 
-
-#### Error Codes - CannotViewReasons ####
+#### Error Codes - CannotViewReasons
 These string values are returned to indicate the reason(s) that a user is unable to view a document in Office Online.
 
 | Code | Reason |
@@ -72,14 +77,16 @@ These string values are returned to indicate the reason(s) that a user is unable
 | UNSUPPORTED_MIMETYPE | - |
 | READ_PERMISSION_DENIED| User does not have permissions to view/read the document |
 
-
 ## Editing a document in Office Online
+
 If it is possible to edit the document in Office Online, the Integration endpoint will return a link with a @rel value of `edit-session`.  POSTing to this endpoint will initiate/join the current user to an editing session, and return you the `accessToken` and `editor-src` elements needed to display the Office Online editor.
 
 Note, editing will always be 'co-authoring' enabled.
 
 ### Example
+
 #### Request
+
 ```http
 POST .../officeOnline/integration/123/edit-session HTTP/1.1
 Accept: application/vnd.huddle.data+json
@@ -88,11 +95,13 @@ Accept: application/vnd.huddle.data+json
 ```
 
 #### Response - Success
+
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
 Location: .../officeOnline/integration/123/edit-session
 ```
+
 ```json
 {
     "links": [
@@ -115,10 +124,13 @@ Location: .../officeOnline/integration/123/edit-session
 ```
 
 ## Viewing a document in Office Online
+
 If it is possible to view a document in Office Online, the Integration endpoint will return a link with a @rel value of `view-session`.  POSTing to this endpoint will initiate a viewing session for the user, and return you the `accessToken` and `editor-src` elements needed to display the Office Online viewer.
 
 ### Example
+
 #### Request
+
 ```http
 POST .../officeOnline/integration/123/view-session HTTP/1.1
 Accept: application/vnd.huddle.data+json
@@ -127,11 +139,13 @@ Accept: application/vnd.huddle.data+json
 ```
 
 #### Response - Success
+
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
 Location: .../officeOnline/integration/123/view-session
 ```
+
 ```json
 {
     "links": [
@@ -150,16 +164,20 @@ Location: .../officeOnline/integration/123/view-session
 ```
 
 ## Leaving a session
+
 If the user is already part of an Office Online session, the Integration endpoint will return a link with a @rel value of `leave-session`.  A DELETE to this uri will end the editing session.
 
 ### Example
+
 #### Request
+
 ```http
-DELETE .../officeOnline/integration/123/edit-session HTTP/1.1
+DELETE /officeOnline/integration/123/edit-session HTTP/1.1
 Accept: application/vnd.huddle.data+json
 ```
 
 #### Response - Success
+
 ```http
 HTTP/1.1 204 No Content
 Content-Type: application/vnd.huddle.data+json

@@ -1,4 +1,4 @@
-# Introduction #
+# Introduction
 
 Forms provide a way for a client to interact with a server by submitting data to the server. A server uses forms to tell clients how to submit requests for further processing. Through the use of forms, an API can be self-documenting rather than relying on out-of-band information.
 
@@ -6,7 +6,7 @@ A form provides rich controls that clients can use to provide a more satisfying 
 
 In the example below, a form has been constructed that can be used to submit a pizza order. In this example the form is in XML, however forms can be represented in other media types.
 
-```
+```xml
 <form method="post" action="/order" enctype="application/xml">
     <input type="text" name="customer_name" required="true" />
     <input type="email" name="customer_email" required="true" />
@@ -34,7 +34,7 @@ In the example below, a form has been constructed that can be used to submit a p
 </form>
 ```
 
-A person uses a native iPhone client to order from pizza.example.com. The client asks the server for the form above, by GETing the http://pizza.example.com/order URI. The client displays the form to the customer and allows them to make their order.
+A person uses a native iPhone client to order from pizza.example.com. The client asks the server for the form above, by GETing the <http://pizza.example.com/order> URI. The client displays the form to the customer and allows them to make their order.
 
 The customer must first enter their details into the form, their name, email address, telephone number and address. As the customer types into each field, the client validates the input using the metadata provided on the form. For example, the customer email input has a type of 'email'. This tells the client that the customer must enter a valid email address. All of the inputs in this form are required, therefore the client knows that it shouldn't submit the order until the customer has entered something for every input.
 
@@ -44,7 +44,7 @@ The second part of the order is what type of base the customer wants on their pi
 
 Finally the customer selects the type of pizza they want.
 
-With the form fully filled in, and validated by the client, the customer submits their order. The client uses the metadata supplied on the form to submit the following request to http://pizza.example.com/order. The request is made using a HTTP POST because the method attribute of the form was set to post. The server has informed the client that it expects the form to be submitted in XML format by setting the enctype attribute to application/xml.
+With the form fully filled in, and validated by the client, the customer submits their order. The client uses the metadata supplied on the form to submit the following request to <http://pizza.example.com/order>. The request is made using a HTTP POST because the method attribute of the form was set to post. The server has informed the client that it expects the form to be submitted in XML format by setting the enctype attribute to application/xml.
 
 ```
 <request>
@@ -78,7 +78,8 @@ For reference, the same form request in JSON:
 
 At some date in the future, pizza.example.com adds a new Extreme Pizza to its menu. Any requests for the pizza.example.com/order form now include the 'extremepizza' pizza. Crucially, the ordering client does not have to be updated to let people order this pizza, all it has to do is show the new option and let it be ordered.
 
-## Form element ##
+## Form element
+
 _Attributes_
 
 | **Name** | **Description** |
@@ -95,8 +96,8 @@ _Child elements_
 
 _Media type rendering_
 
-  * JSON: An array of objects with the name 'forms'. Each object represents a single form.
-  * XML: Each form is represented by a 'form' tag-pair.
+* JSON: An array of objects with the name 'forms'. Each object represents a single form.
+* XML: Each form is represented by a 'form' tag-pair.
 
 The _action_ attribute must be a valid non-empty URL potentially surrounded by spaces. If the _action_ attribute is not specified or is invalid, the form should not be submitted.
 
@@ -104,18 +105,19 @@ The _method_ attribute is an enumerated attribute with the following keywords an
 
 For HTTP:
 
-  * The keyword post, represents the POST state, and indicates the HTTP POST method.
+* The keyword post, represents the POST state, and indicates the HTTP POST method.
 
 If the state of the _method_ attribute is invalid, empty, or not specified, the POST state should be assumed.
 
 The _enctype_ attribute is an enumerated attribute with the following keywords and states:
 
-  * The "application/xml" keyword and corresponding state.
-  * The "application/json" keyword and corresponding state.
+* The "application/xml" keyword and corresponding state.
+* The "application/json" keyword and corresponding state.
 
 If the state of the _enctype_ attribute is invalid, empty, or the attribute is missing, the "application/xml" state should be used.
 
-## Input element ##
+## Input element
+
 _Attributes_
 
 | **Name** | **Description** |
@@ -135,8 +137,8 @@ _Child elements_
 
 _Media type rendering_
 
-  * JSON: An array of objects with the name 'inputs'. Each object represents a single input.
-  * XML: Each input is represented by an 'input' tag-pair.
+* JSON: An array of objects with the name 'inputs'. Each object represents a single input.
+* XML: Each input is represented by an 'input' tag-pair.
 
 The _name_ attribute gives the name of the input, as used in form submission. Its value must not be an empty string.
 
@@ -158,7 +160,7 @@ The value of the _Multiline_ state is editable. It can include line breaks in th
 
 The value of the _Email_ state is editable. It can contain any text string without line breaks, however a value that is not an email is likely to be rejected by the server. The client is expected to validate the inputted value as a valid email address.
 
-A valid email address is a value that matches the HTML specification's definition of a valid email address. http://www.whatwg.org/specs/web-apps/current-work/multipage/states-of-the-type-attribute.html#valid-e-mail-address.
+A valid email address is a value that matches the HTML specification's definition of a valid email address. <http://www.whatwg.org/specs/web-apps/current-work/multipage/states-of-the-type-attribute.html#valid-e-mail-address>.
 
 The valid email address definition is provided below for practicalities sake.
 
@@ -192,7 +194,7 @@ The association must be one way only, i.e. there should not be any cyclical depe
 
 Below two enumerated inputs have been associated with one another. The relationship instructs the client that when the 'tea' value is selected in the 'typeofdrink' input, only the values in the 'drink' input with a parent equal to 'tea' ('oolong' and 'assam') can be submitted for the 'drink' input. Likewise when 'coffee' is selected, 'flatwhite' and 'longblack' become valid values for the 'drink' input.
 
-```
+```xml
 <input type="enumerated" name="typeofdrink">
     <option value="coffee" />
     <option value="tea" />
@@ -212,7 +214,7 @@ If the value of the _parent_ attribute is missing or invalid, the input element 
 
 If a value in the parent is selected that has no corresponding options in the child input, no value should be submitted for the child input.
 
-## Option element ##
+## Option element
 
 _Attributes_
 
@@ -223,7 +225,7 @@ _Attributes_
 
 The option element represents an option in an enumerated input.
 
-## Submitting a form ##
+## Submitting a form
 
 When a form is submitted, the data in the form is converted into the structure specified by the _enctype_, and then sent to the _action_ destination using the given _method_.
 
@@ -243,8 +245,8 @@ Let _entity body_ be the result of constructing the form data set.
 
 Let _Content-Type_ be determined by the state of _enctype_:
 
-  * If enctype is **application/xml**, let _Content-Type_ be application/xml
-  * If enctype is **application/json**, let _Content-Type_ be application/json
+* If enctype is **application/xml**, let _Content-Type_ be application/xml
+* If enctype is **application/json**, let _Content-Type_ be application/json
 
 Submit the _entity body_, as _Content-Type_, to _action_ using the HTTP method given by _method_.
 

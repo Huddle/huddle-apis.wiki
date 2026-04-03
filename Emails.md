@@ -8,17 +8,18 @@ Currently this endpoint can only be consumed with admin permissions.
 
 ## Operations
 
-| Operation
-|:----------------------------------------------------------------------------------------|
-| [Creating new email address within partner](#creating-new-email-address-within-partner) |
-| [Retrieve email addresses for partner](#retrieve-email-addresses-for-partner)           |
-| [Deleting an email address from partner](#deleting-an-email-address-from-partner)       |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/samlpartners/123/emails` | Creating new email address within partner | [Jump](#creating-new-email-address-within-partner) |
+| `GET` | `/samlpartners/123/emails` | Retrieve email addresses for partner | [Jump](#retrieve-email-addresses-for-partner) |
+| `DELETE` | `/samlpartners/123/emails/1234` | Deleting an email address from partner | [Jump](#deleting-an-email-address-from-partner) |
 
 ## Creating new email address within partner
 
 You can add a new email address to a SAML partner domain with a POST request to the emails endpoint.
 
 ### Request
+
 ```http
 POST /samlpartners/123/emails HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
@@ -48,7 +49,6 @@ Location: /samlpartners/123/emails/1234
 | Actor does not have admin permission                                             | 403 Forbidden    |
 | Requested SAML Partner Id does not exist                                         | 404 Not Found    |
 | Specified email address already exists within the same or different SAML Partner | 409 Conflict     |
-
 
 ---
 

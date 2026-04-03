@@ -1,16 +1,23 @@
 # Summary
 Attachments are a way of associating a [Document](Document) with a [Task](FileRequest) and can be used to fufill a File Request.
 
-# Status #
-| **Operation**                                                   |
-|:----------------------------------------------------------------|
-| [Retrieve an attachment](#retrieve-an-attachment) |
-| [Retrieve all attachments on a task](#retrieve-all-attachments-on-a-task) |
-| [Attach documents to a task](#attach-documents-to-a-task) |
-| [Delete an attachment](#delete-an-attachment) |
+# Status
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve an attachment | [Jump](#retrieve-an-attachment) |
+| `GET` | `-` | Retrieve all attachments on a task | [Jump](#retrieve-all-attachments-on-a-task) |
+| `-` | `-` | Attach documents to a task | [Jump](#attach-documents-to-a-task) |
+| `DELETE` | `-` | Delete an attachment | [Jump](#delete-an-attachment) |
 
 
 # Operations
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/{taskId}/attachments/{attachmentId}` | Retrieve an attachment | [Jump](#retrieve-an-attachment) |
+| `GET` | `/tasks/{taskId}/attachments` | Retrieve all attachments on a task | [Jump](#retrieve-all-attachments-on-a-task) |
+| `POST` | `/tasks/{taskId}/attachments` | Attach documents to a task | [Jump](#attach-documents-to-a-task) |
+| `DELETE` | `/tasks/{taskId}/attachments/{attachmentId}` | Delete an attachment | [Jump](#delete-an-attachment) |
+
 ## Retrieve an attachment
 ### Link relations
 | **Name** | **Description**                                     | **Methods** |
@@ -25,7 +32,7 @@ Attachments are a way of associating a [Document](Document) with a [Task](FileRe
 ```http
 GET /tasks/12345/attachments/23 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 #### JSON Response
 ```http
@@ -72,7 +79,7 @@ Content-Type: application/vnd.huddle.data+xml
     <link rel="document" href="..." />
 </attachment>
 ```
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
@@ -96,7 +103,7 @@ This is limited to your 500 most recent attachments.
 ```http
 GET /tasks/12345/attachments HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 #### JSON Response
 ```http
@@ -151,7 +158,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```http
 POST /tasks/12345/attachments HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 [{
@@ -173,7 +180,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 POST /tasks/12345/attachments HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```xml
 <attachments>
@@ -196,7 +203,7 @@ HTTP/1.1 201 Created
 Location: /tasks/12345/attachments
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|
@@ -213,7 +220,7 @@ Location: /tasks/12345/attachments
 #### Request
 ```http
 DELETE /tasks/12345/attachments/23 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -224,7 +231,7 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 HTTP/1.1 204 No Content
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                **Error Code** |
 |-------------------------------------------------------|-------------------|-------------------------------|

@@ -1,4 +1,4 @@
-# Summary #
+# Summary
 
 Tasks represent work items to be completed by an arbitary set of assignees.
 
@@ -6,24 +6,24 @@ This documentation is around the Classic API See [Classic](Classic) which has be
 
 
 
-# Status #
+# Status
 | **Operation** |
 |:--------------|
 |Get a list of Tasks|Retired     |
 |Update Task    |Retired     |
 
-# Operations #
+# Operations
 
-## Get a list of Tasks ##
+## Get a list of Tasks
 
 Gets a list of tasks. If you do not specify a workspace Id it will return the authenticated users tasks. You can filter this list using the status query string parameter. The possible values are: all|completed|late|upcoming (e.g. status=late), the default is all. If you specify the workspace id, it will return all the tasks for that workspace. You can filter the users returned using the users query string (e.g. users=123,456,789)
 
-### Example Request ###
+### Example Request
 ```
 POST v1/json/tasks?workspaceId={45678}&status={late}&users={123,456,789} HTTP/1.1
 Host: api.huddle.net
 ```
-### Example Response ###
+### Example Response
 ```
 { "Data" : [
     { "AssignedTo" : { "Users" : [ { "Id" : 123, "Name" : "james", "Team" : "Test team", "TeamId" : 123 } ] },
@@ -42,17 +42,17 @@ Host: api.huddle.net
 }
 ```
 
-## Update Task ##
+## Update Task
 
 The method allows the authenticated user to update the properties of the specified task. The only action that can be performed for now is marking a task as complete or not complete. The action can be performed only if the authenticated user has been assigned the task or is a workspace manager.
 
-### URI Format ###
+### URI Format
 https://api.huddle.net/v1/json/tasks/{taskid}
 
 
 {taskId}: The id of the task you are updating.
 
-### Example Request ###
+### Example Request
 ```
 POST v1/json/tasks/12345 HTTP/1.1
 Host: api.huddle.net
@@ -60,12 +60,12 @@ Host: api.huddle.net
 ```
 {"Complete":true}
 ```
-### Example Response ###
+### Example Response
 ```
 {"Error":null,"Success":true}
 ```
 
-## Error Codes ##
+## Error Codes
 400: The id provided could not be recognised
 
 401: Authentication error

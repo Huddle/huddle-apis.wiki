@@ -1,14 +1,23 @@
 # Summary
 
-| **Operation**                           |
-|:----------------------------------------|
-| [Bulk create Tasks](#bulk-create-tasks) |
-| [Bulk edit Tasks](#bulk-edit-tasks)     |
-| [Bulk delete Tasks](#bulk-delete-tasks) |
+Bulk create, edit, and delete for tasks in a workspace. Served by **Huddle.Tasks.Api** under **`/tasks/workspace/{workspaceId}/bulk-create`**, **`.../bulk-edit`**, **`.../bulk-delete`**, with operation status at **`/tasks/bulk-create/{operationId}`** (and corresponding **`bulk-edit`** / **`bulk-delete`** paths).
 
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `-` | Bulk create Tasks | [Jump](#bulk-create-tasks) |
+| `POST` | `-` | Bulk edit Tasks | [Jump](#bulk-edit-tasks) |
+| `POST` | `-` | Bulk delete Tasks | [Jump](#bulk-delete-tasks) |
 
 # Operations
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `POST` | `/tasks/workspace/{workspaceId}/bulk-create` | Bulk create Tasks | [Jump](#bulk-create-tasks) |
+| `POST` | `/tasks/workspace/{workspaceId}/bulk-edit` | Bulk edit Tasks | [Jump](#bulk-edit-tasks) |
+| `POST` | `/tasks/workspace/{workspaceId}/bulk-delete` | Bulk delete Tasks | [Jump](#bulk-delete-tasks) |
+
 ## Bulk create tasks
+
 Limited to 200 Tasks and 50 Assignees at once. If any of the Tasks or Assignees are invalid/have insufficient permission then no Tasks will be created.
 
 This endpoint allows the creation of multiple Tasks at once. Mandatory elements are `title`, `type` (must be `FileRequest`) and `destination-folder` link. Optional elements that are not supplied will have sensible defaults inferred by the server.
@@ -20,12 +29,15 @@ The `assignees` element can be specified in both the 'defaults' and on individua
 The `defaults` can be overridden on a per Task basis. The validation is the same as [creating a file request](FileRequest#create-a-file-request).
 
 ### Example
+
 #### JSON Request
+
 ```http
 POST /tasks/workspace/123/bulk-create HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
+
 ```json
 {
   "message": "Hi please do this task",
@@ -93,12 +105,15 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
   ]
 }
 ```
+
 #### XML Request
+
 ```http
 POST /tasks/workspace/123/bulk-create HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
+
 ```xml
 <bulkCreateTasksOperation>
     <defaults>
@@ -122,6 +137,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Success Response
+
 The server responds with a 202 Accepted, and provides a `Location` header with the URI
 of the progress endpoint for that operation. Values for the `processingStatus` are
 `InProgress` and `Complete`. Once complete the response will also include a list of the tasks created. Only users with workspace permissions can access this endpoint.
@@ -132,6 +148,7 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```
 
 ##### Progress Endpoint JSON Response
+
 ```json
 {
     "processingStatus": "Complete",
@@ -151,6 +168,7 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```
 
 ##### Progress Endpoint XML Response
+
 ```xml
 <bulkCreateTasksOperation>
     <processingStatus>Complete</processingStatus>
@@ -164,12 +182,14 @@ Location: /tasks/bulk-create/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```
 
 ### Error Response (invalid defaults)
+
 If the defaults are invalid, then the errors will be shown as below using the [standard error responses](ErrorHandling) . If there are also invalid tasks, the errors for them will not be shown.
 
 ```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
 ```
+
 ```json
 {
   "errorCode": "BulkOperationDefaultsInvalid",
@@ -180,9 +200,11 @@ Content-Type: application/json
 ```
 
 ### Error Response (invalid tasks)
+
 If there are invalid individual tasks, then the errors will be shown as below. The index in the request collection and the proposed task title are returned to aid identifying the erroneous task(s).
 
 #### JSON Response
+
 ```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
@@ -208,6 +230,7 @@ Content-Type: application/json
 ```
 
 #### XML Response
+
 ```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/xml
@@ -231,7 +254,7 @@ Content-Type: application/xml
 </errorResult>
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                   **Error Code** |
 |-------------------------------------------------------|-------------------|----------------------------------|
@@ -248,6 +271,7 @@ Refer to the error code documentation on the [Create file request endpoint](File
 for individual field error codes.
 
 ## Bulk edit tasks
+
 Limited to 200 tasks at once. If any Tasks are failed to be updated, a status of `CompleteWithErrors` will be returned.
 
 The Tasks to be updated are supplied in the `links` collection.
@@ -255,7 +279,7 @@ The Tasks to be updated are supplied in the `links` collection.
 This endpoint allows updating the details or assignments of all supplied tasks at once, by specifying the
 `updateDetails`, `addAssignees`, `removeAssignees`, `setAssignees`, `addAttachments`, `removeAttachments`, or `setAttachments` element. **Only one operation can be specified per request!**
 
-* `updateDetails`: Update all the specified tasks at once to have the same values supplied in the `updateDetails` element. Values that are not supplied will not be updated. The validation is the same as when [editing a Todo](Tasks-(Todo),-File-Requests-and-Approvals#edit-a-file-request).
+* `updateDetails`: Update all the specified tasks at once to have the same values supplied in the `updateDetails` element. Values that are not supplied will not be updated. The validation is the same as when [editing a Todo](Tasks-(Todo),-File-Requests-and-Approvals#edit-a-todo).
 * `addAssignees`: Add all assignments supplied in the `addAssignees` element to all specified tasks. If a user is already assigned to a task, the assignment remains unchanged. The validation is the same as when [adding assignees to a task](TaskAssignments#add-assignees-to-a-task).
 * `removeAssignees`: Remove the assignments supplied in the `removeAssignees` element from all specified tasks, if they are assigned to the task.
 * `setAssignees`: Setting all specified tasks to have exactly the assignments supplied in the `setAssignees` element. This will add assignments if they don't already exist on the task and remove any assignments that are not contained in the `setAssignees` element. If the `setAssignees` collection is empty, all assignments will be removed. The validation is the same as when [adding assignees to a task](TaskAssignments#add-assignees-to-a-task).
@@ -264,12 +288,15 @@ This endpoint allows updating the details or assignments of all supplied tasks a
 * `setAttachments`: Setting all specified tasks to have exactly the attachments supplied in the `setAttachments` element. This will add attachments if they don't already exist on the task and remove any attachments that are not contained in the `setAttachments` element. If the `setAttachments` collection is empty, all attachments will be removed. The validation is the same as when [attaching documents to a task](TaskAttachments#attach-documents-to-a-task).
 
 ### Example
+
 #### JSON Request
+
 ```http
 POST /tasks/workspace/123/bulk-edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
+
 ```json
 {
   "links": [
@@ -400,6 +427,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```
 
 #### Success Response
+
 The server responds with a 202 Accepted, and provides a `Location` header with the URI
 of the progress endpoint for that operation. Values
 for the `processingStatus` are `InProgress`, `Complete`, and `CompleteWithErrors`.
@@ -408,6 +436,7 @@ for the `processingStatus` are `InProgress`, `Complete`, and `CompleteWithErrors
 HTTP/1.1 202 Accepted
 Location: /tasks/bulk-edit/07ea5eb9-dde7-4e68-8868-3a57dc314b8f
 ```
+
 ```json
 {
     "processingStatus": "Complete"
@@ -443,6 +472,7 @@ If there are errors during the process the response will list the errors:
 | One of the Tasks does not exist            | `TasksNotFound`                  |
 
 ### Error Response (invalid operation element)
+
 ```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
@@ -457,7 +487,7 @@ Content-Type: application/json
 }
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                   **Error Code** |
 |-------------------------------------------------------|-------------------|----------------------------------|
@@ -481,7 +511,7 @@ The Tasks to be updated are supplied in the `links` collection.
 ```http
 POST /tasks/workspace/123/bulk-delete HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -541,6 +571,7 @@ If there are errors during the process the response will list the errors:
 | Any permission errors               | `InsufficientPermissions`        |
 
 ### Error Response
+
 ```http
 HTTP/1.1 400 Bad Request
 Content-Type: application/json
@@ -556,6 +587,7 @@ Content-Type: application/json
 ```
 
 ### Error Responses
+
 | **Case**                              | **Response Code** | **Error Code**                   |
 |:--------------------------------------|:------------------|:---------------------------------|
 | Invalid Task link                     | `400 Bad Request` | `BulkOperationDeleteTaskInvalid` |

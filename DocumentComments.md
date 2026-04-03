@@ -1,334 +1,229 @@
-# Summary #
+# Summary
 
-The DocumentComments resource represents the collection of comments for a specific [document](Document) resource.
+The **DocumentComments** resource is the **full** (unpaged) collection of comments for a [document](Document). It is implemented on the **Files API** at **`/files/documents/{documentId}/comments`**.
 
+For **keyset-paged** comments (default page size, `next`/`prev` links), use **[Paged document comments](PagedDocumentComments)** (`GET /files/documents/{documentId}/pagedcomments`).
 
+---
 
-# Status #
-| **Operation** |
-|:--------------|
-|Retrieving document comments|Live        |
-|Creating a new comment|Live        |
+# Operations
 
-Also see "Mentioning Users and Teams within Comments" below.
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/documents/{documentId}/comments` | Retrieving document comments | [Jump](#retrieving-document-comments) |
+| `POST` | `/files/documents/{documentId}/comments` | Creating a new comment | [Jump](#creating-a-new-comment) |
+| `POST` | `/files/documents/{documentId}/comments` | Mentioning users and teams within comments | [Jump](#mentioning-users-and-teams-within-comments) |
+| `DELETE` | `/files/documents/{documentId}/comments/{commentId}` | Deleting a comment | [Jump](#deleting-a-comment) |
 
-# Operations #
+---
 
-## Retrieving document comments ##
+## Retrieving document comments
 
-The [document](Document) resource will advertise a link with @rel value of _comments_. To retrieve the document comments, GET the _comments_ URI which will return a DocumentComments resource.
+The [document](Document) resource advertises a link with **`rel="comments"`**. **`GET`** that URI returns a **documentComments** representation.
 
-### Example ###
+**Behaviour (Files API):**
 
-#### Request ####
-```
-GET /documents/123/comments HTTP/1.1
+- Comment **`content`** in the response is produced with **`GetContentWithNoMarkDownUserLinks()`** (markdown-style user links in headers are normalised for display; do not expect raw `[Display](url)` text in **`GET`** the same as in **`POST`**).
+- Each comment includes **`actor`** elements for the **owner only** (`rel="owner"`). Mentioned users are **not** listed as extra actors on this collection resource.
+- **`link rel="delete"`** on a comment is present only when the current user may delete that comment.
+
+### Example
+
+#### Request
+
+```http
+GET /files/documents/123/comments HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
 
-```
-<documentComments xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/comments" />
-  <link rel="parent" href="documents/123" />
-  <link rel="create" href="..." />
+Typical XML serialisation order is **`comments`** first, then collection-level **`link`** elements; exact ordering can depend on the codec.
 
+```xml
+<documentComments xmlns="http://schema.huddle.net/2011/02/">
   <comments>
     <comment>
-      <link rel="self" href="documents/123/comments/987" />
-      <link rel="delete" href="documents/123/comments/987" />
+      <link rel="self" href="/files/documents/123/comments/987" />
+      <link rel="delete" href="/files/documents/123/comments/987" />
       <content>This is a comment for the document</content>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
-
       <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
         <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="avatar" href="..." type="image/jpeg" />
         <link rel="alternate" href="..." type="text/html" />
       </actor>
     </comment>
-
     <comment>
-      <link rel="self" href="documents/123/comments/986" />
+      <link rel="self" href="/files/documents/123/comments/986" />
       <content>This is another comment for the document</content>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
-
       <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="owner">
         <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="avatar" href="..." type="image/jpeg" />
         <link rel="alternate" href="..." type="text/html" />
       </actor>
     </comment>
-
   </comments>
-
-</documentComments>
-```
-
-## Creating a new comment ##
-
-It is possible to add comments to a [document](Document) resource. If the authenticated user is authorized to add comments to the document, the [DocumentComments](DocumentComments) resource will advertise a link with a @rel value of _create_. Posting to this URI will create the comment. See the example below.
-
-### Example ###
-
-#### Request ####
-```
-POST /documents/12345/comments HTTP/1.1
-Host: api.huddle.net
-Content-Type: application/vnd.huddle.data+xml
-Content-Length: 102
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-```
-<comment>
-   <content>This is a comment for the document</content>
-   <replytoid>message_id</replytoid>
-</comment>
-
-```
-
-#### Properties ####
-
-| **Name** | **Description** |
-|:---------|:----------------|
-| content  | The content of the comment. Must be less than 2049 characters. |
-| replytoid| Optional : the id of the message you are replying to. |
-
-#### Response ####
-
-If successful, this method will return a 201 Created status code and a representation of the [comments](DocumentComments) resource for the relevant document.
-
-```
-HTTP/1.1 201 Created
-Content-Type: application/vnd.huddle.data+xml
-```
-```
-<documentComments xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/comments" />
-  <link rel="parent" href="documents/123" />
+  <link rel="self" href="/files/documents/123/comments" />
+  <link rel="parent" href="/files/documents/123" />
   <link rel="create" href="..." />
-
-  <comments>
-
-    <comment>
-      <link rel="self" href="documents/123/comments/987" />
-      <link rel="delete" href="documents/123/comments/987" />
-      <content>This is a comment for the document</content>
-      <created>2007-10-10T09:02:17Z</created>
-      <version>12</version>
-
-      <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
-        <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
-        <link rel="alternate" href="..." type="text/html" />
-      </actor>
-    </comment>
-
-    <comment>
-      <link rel="self" href="documents/123/comments/986" />
-      <content>This is another comment for the document</content>
-      <created>2007-10-10T09:02:17Z</created>
-      <version>12</version>
-
-      <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="owner">
-        <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
-        <link rel="alternate" href="..." type="text/html" />
-      </actor>
-    </comment>
-
-  </comments>
-
 </documentComments>
 ```
-
-### Mentioning Users and Teams within Comments ###
-
-It is also possible to mention specific users, teams and everyone within a workspace within the comment. Those that have been mentioned will receive a notification.
-
-Only users that have read access to the document will be notified of the comment.  The mentioned users will only receive be notified about this comment.  They will not be added to the subscribers list from this action.
-
-
-### Example ###
-
-#### Request ####
-```
-POST /documents/12345/comments HTTP/1.1
-Host: api.huddle.net
-Content-Type: application/vnd.huddle.data+xml
-Content-Length: 102
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-```
-<comment>
-   <content>
-     Hey [John Smith](https://my.huddle.net/apigateway/users/111), This is a comment
-     for the document.  This will be owned by [Team A](https://my.huddle.net/apigateway/teams/222).
-  </content>
-</comment>
-
-```
-
-#### Properties ####
-
-| **Name** | **Description** |
-|:---------|:----------------|
-| content  | The content of the comment. Must be less than 2049 characters. |
-
-#### Response ####
-
-If successful, this method will return a 201 Created status code and a representation of the [comments](DocumentComments) resource for the relevant document.
-
-```
-HTTP/1.1 201 Created
-Content-Type: application/vnd.huddle.data+xml
-```
-```
-<documentComments xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/comments" />
-  <link rel="parent" href="documents/123" />
-  <link rel="create" href="..." />
-
-  <comments>
-
-    <comment>
-      <link rel="self" href="documents/123/comments/987" />
-      <link rel="delete" href="documents/123/comments/987" />
-      <content>Hey John Smith, This is a comment for the document.  This will be owned by Team A.</content>
-      <created>2007-10-10T09:02:17Z</created>
-      <version>12</version>
-
-	  <actors>
-		  <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
-			<link rel="self" href="..." />
-			<link rel="avatar" href="..." type="image/jpg" />
-			<link rel="alternate" href="..." type="text/html" />
-		  </actor>
-		<actor name="John Smith" email="john.smith@example.com" rel="mentioned">
-			<link rel="self" href="..." />
-			<link rel="avatar" href="..." type="image/jpg" />
-			<link rel="alternate" href="..." type="text/html" />
-		</actor>
-	  </actors>
-
-    </comment>
-
-    <comment>
-      <link rel="self" href="documents/123/comments/986" />
-      <content>This is another comment for the document</content>
-      <created>2007-10-10T09:02:17Z</created>
-      <version>12</version>
-
-      <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="owner">
-        <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
-        <link rel="alternate" href="..." type="text/html" />
-      </actor>
-    </comment>
-
-  </comments>
-
-</documentComments>
-```
-
-## Deleting a comment ##
-
-It is possible to delete an individual comment via the [document comment](DocumentComment) resource. If the authenticated user is authorized to delete a comment, the [DocumentComments](DocumentComments) resource will advertise a link with a @rel value of _delete_. Deleting to this URI will delete the comment.
-
-### Example ###
-
-#### Request ####
-```
-DELETE /documents/123/comments/987 HTTP/1.1
-Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-
-#### Response ####
-```
-HTTP/1.1 204 NO CONTENT
-Content-Type: application/vnd.huddle.data+xml
-```
-
 
 ---
 
+## Creating a new comment
 
-# Syntax #
+If the user may add comments, the collection includes **`rel="create"`** pointing at the same comments URI. **`POST`** with a **`comment`** body.
 
-## Example ##
+### Example
 
+#### Request
+
+```http
+POST /files/documents/12345/comments HTTP/1.1
+Host: api.huddle.example
+Content-Type: application/vnd.huddle.data+xml
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
+
+```xml
+<comment>
+  <content>This is a comment for the document</content>
+  <replytoid>message_id</replytoid>
+</comment>
+```
+
+#### Properties
+
+| **Name** | **Description** |
+|:---------|:----------------|
+| **`content`** | Required. Length **1–10000** characters (`CreateCommentCommand` validation). |
+| **`replytoid`** | Optional. Id of the message you are replying to. |
+| **`approval`** | Optional. When commenting in an approval context, **`Complete`** or **`Rejected`** (case-insensitive); invalid values yield an error. |
+
+#### Response
+
+**201 Created** with a full **documentComments** representation (same shape as **GET**).
+
+**400 Bad Request** can occur for invalid **`approval`**, validation failures, or **`SameTextUsedForDifferentLinkException`** (ambiguous markdown links) with error code **`Ambiguous Links`**.
+
+---
+
+## Mentioning users and teams within comments
+
+You can mention users, teams, or everyone using markdown-style links in **`content`**, for example:
+
+`[Display name](https://host/.../users/{id})`, `[Team](https://host/.../teams/{id})`, or the product’s “everyone” link pattern the server recognises.
+
+Only users who **can read the document** are notified. Mentions do not add subscribers to the document beyond notification.
+
+### Example request
+
+```http
+POST /files/documents/12345/comments HTTP/1.1
+Host: api.huddle.example
+Content-Type: application/vnd.huddle.data+xml
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+```xml
+<comment>
+  <content>
+    Hey [John Smith](https://my.huddle.example/users/111), this is a comment
+    for the document. Also [Team A](https://my.huddle.example/teams/222).
+  </content>
+</comment>
+```
+
+### Response
+
+**201 Created** with the updated **documentComments** collection. The saved comment’s **`content`** in that response is still passed through the same display pipeline as **GET** (plain display text, not necessarily identical to the submitted markdown). **Mentioned** users are **not** exposed as separate **`actor`** entries on this resource—only the **owner** **`actor`** appears per comment.
+
+---
+
+## Deleting a comment
+
+**`DELETE`** the comment’s **`self`** / **`delete`** URI when **`delete`** is advertised.
+
+### Example
+
+#### Request
+
+```http
+DELETE /files/documents/123/comments/987 HTTP/1.1
+Authorization: Bearer frootymcnooty/vonbootycherooty
+```
+
+#### Response
+
+```http
+HTTP/1.1 204 No Content
+```
+
+---
+
+# Syntax
+
+## Example
+
+```xml
 <documentComments xmlns="http://schema.huddle.net/2011/02/">
-  <link rel="self" href="documents/123/comments" />
-  <link rel="parent" href="documents/123" />
-  <link rel="create" href="..." />
-
   <comments>
-
     <comment>
-      <link rel="self" href="documents/123/comments/987" />
-      <link rel="delete" href="documents/123/comments/987" />
+      <link rel="self" href="/files/documents/123/comments/987" />
+      <link rel="delete" href="/files/documents/123/comments/987" />
       <content>This is a comment for the document</content>
       <created>2007-10-10T09:02:17Z</created>
       <version>12</version>
-
       <actor name="Peter Gibson" email="peter.gibson@example.com" rel="owner">
         <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
+        <link rel="avatar" href="..." type="image/jpeg" />
         <link rel="alternate" href="..." type="text/html" />
       </actor>
     </comment>
-
-    <comment>
-      <link rel="self" href="documents/123/comments/986" />
-      <content>This is another comment for the document</content>
-      <created>2007-10-10T09:02:17Z</created>
-      <version>45</version>
-
-      <actor name="Jimmy Snake" email="jimmy.snake@example.com" rel="owner">
-        <link rel="self" href="..." />
-        <link rel="avatar" href="..." type="image/jpg" />
-        <link rel="alternate" href="..." type="text/html" />
-      </actor>
-
-    </comment>
-
   </comments>
-
+  <link rel="self" href="/files/documents/123/comments" />
+  <link rel="parent" href="/files/documents/123" />
+  <link rel="create" href="..." />
 </documentComments>
 ```
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| self     | The current URI of this DocumentComments resource. | GET         |
-| parent   | Retrieves the [document](Document) that this resource belongs to. | GET         |
-| create   | If the user has permission to create a new comment, they can do so at this URI. | POST        |
+| **self** | This **documentComments** resource. | GET |
+| **parent** | The [document](Document). | GET |
+| **create** | Create a comment (**POST**). | POST |
+| **delete** | Delete this comment (only if permitted). | DELETE |
 
-## Schema ##
+## Schema (informal)
 
 ```
+documentComments = documentComments {
+  comments { comment* },
+  link+
+}
 
-start = documentComments
-
-documentComments= element h:documentComments{
+comment = comment {
   link+,
-  element h:comments{ comment* }
-}
-
-comment= element h:comment{
-  actor,
-  element h:created {xsd:dateTime},
-  element h:content {xsd:string}
-  element h:version {xsd:int}
+  actor+,
+  content,
+  created,
+  version,
+  replytoid?,
+  approval?
 }
 ```
+
+There is **no** **`actors`** wrapper element: multiple actors would be repeated **`<actor>`** siblings (in practice the list endpoint adds the **owner** only).

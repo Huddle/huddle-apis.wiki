@@ -1,26 +1,29 @@
-# Summary #
+# Summary
 
 The Internal Domain List of a Company is used to classify which Members of the Company are considered Internal and External. External Members of a Company have reduced visibility of the Members of the Company when using Member Autocomplete.
 
-# Operations #
+## Retrieving the Internal Domain List
 
-## Retrieving the Internal Domain List ##
 If an Internal Domain List has not been created for a Company then it will have the default Internal Domain List, which is turned off and has no entries in it.
 
-### XML Example ###
-#### Request ####
-```
+### XML Example
+
+#### Request
+
+```http
 GET /people/companies/123/internalDomains
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <internalDomains>
   <links>
     <link href="..." rel="self"/>
@@ -35,20 +38,24 @@ Content-Type: application/vnd.huddle.data+xml
 </internalDomains>
 ```
 
-### JSON Example ###
-#### Request ####
-```
+### JSON Example
+
+#### Request
+
+```http
 GET /people/companies/123/internalDomains
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+
+```json
 {
   "links": [{
     "rel": "self",
@@ -68,14 +75,16 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-### Link relations ###
+### Link relations
+
 |Name|Description|Methods|
 |:---|:-------|:------|
 |self|The current URI of this company internal domain list|GET|
 |parent|The URI of the company|GET|
 |edit|The URI to update the internal domain list|PUT|
 
-### Other Responses ###
+### Other Responses
+
 |Response|Case|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|

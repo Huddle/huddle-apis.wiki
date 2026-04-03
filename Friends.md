@@ -1,50 +1,53 @@
-# Summary #
+# Summary
 
 Friends represent a list of users that are in the same workspace(s) as the specified user.
 
-# Status #
-| **Operation** |
-|:--------------|
-|Retrieving a friends list|
+## Operations
 
-# Operations #
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/users/12345/friends` | Retrieving a friends list | [Jump](#retrieving-a-friends-list) |
 
-## Retrieving a friends list ##
+
+## Retrieving a friends list
 
 When retrieving a user, the response will advertise a friends link, which you can used by the specified user to GET a list of their own friends in all workspaces or in a specified workspace.
 
-### Example ###
+### Example
 
 In this example we are asking for the list of friends for all workspaces.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /users/12345/friends
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-### Example ###
+### Example
 
 You can then also filter your request be selecting a workspace.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /users/12345/friends?workspace=123456
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders) and will return a subset of [User](User)
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
-```
+
+```xml
 <friends xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="..." />
 
@@ -79,15 +82,13 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 </friends>
 ```
 
-
 ---
 
+# Syntax
 
-# Syntax #
+## Example
 
-## Example ##
-
-```
+```xml
 <friends xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="..." />
 
@@ -122,20 +123,19 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 </friends>
 ```
 
-## Properties ##
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | Friends  | The friends element is the base element and will contain a collection of [Users](User) |
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | self     | The current URI of this friends list. | GET         |
 
-
-## Schema ##
+## Schema
 
 ```
 start = friends

@@ -1,31 +1,46 @@
-# Summary #
+# Summary
 
-Members represent a member of a Company within Huddle.
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [CompanyNew](CompanyNew).
 
-# Operations #
+A **member** is one person’s membership in a company. These operations are served by the **People** API. URLs follow the pattern **`/people/companies/{companyId}/members/{memberId}`** (and **`.../edit`** for the editable form). Membership and other services surface the same targets via link relations (for example **`members`** list entries expose **`self`**, **`edit`**, **`delete`**). Discover the member URI from [Members](Members) or from company/workspace flows.
+
+For company-manager permissions, see [CompanyManagers](CompanyManagers).
+
+## Operations
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/people/companies/{companyId}/members/{memberId}` | Get member | [Jump](#get-member) |
+| `GET` | `/people/companies/{companyId}/members/{memberId}/edit` | Get editable member | [Jump](#get-editable-member) |
+| `PUT` | `/people/companies/{companyId}/members/{memberId}/edit` | Update member | [Jump](#update-member) |
+| `DELETE` | `/people/companies/{companyId}/members/{memberId}` | Delete member | [Jump](#delete-member) |
+
+Path segments **`companyId`** and **`memberId`** are numeric identifiers for the company and the member.
 
 ---
 
-## Retrieving a Member ##
+## Get member
 
-When [retrieving Members of a Company](Members#Retrieve_members_of_a_given_company), the response will contain the list of Members within the Company. Each Member will advertise a self link, which you can use to GET the full Member.
+When [retrieving members of a company](Members#retrieve-members-of-a-given-company), each entry includes a **`self`** link. `GET` that URI to load the full member representation.
 
-#### Request ####
-```
-GET /people/companies/123/members/456
+#### Request
+
+```http
+GET /people/companies/123/members/456 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-To retrieve a full list of Timezones, use see [Timezones](Timezones). For language codes, see [Language Codes](LanguageCodes)
+For timezone values see [Timezones](Timezones). For language codes see [Language Codes](LanguageCodes). In XML/JSON the locale field is **`language`** (not **`languageCode`**).
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <member>
   <link rel="self" href="..." />
   <link rel="edit" href="..." />
@@ -48,48 +63,45 @@ Content-Type: application/vnd.huddle.data+xml
   <imAddress>andym</imAddress>
   <professionalWebsite>http://www.linkedin.com/in/andymcloughlin</professionalWebsite>
   <timezone>Europe/London</timezone>
-  <languageCode>en-GB</languageCode>
+  <language>en-GB</language>
   <internal>true</internal>
   <companyManager>true</companyManager>
   <lastLoginDate>2013-04-04T23:50:34</lastLoginDate>
 </member>
 ```
 
-#### Other Responses ####
+Use `Accept: application/vnd.huddle.data+json` for JSON.
 
-|Case|Response|
-|:---|:-------|
-|Invalid authorization token|401 Unauthorized|
-|Member does not exist|404 Not Found|
-|Invalid fields|400 Bad Request|
+#### Other responses
 
+| Case | Response |
+|:-----|:---------|
+| Invalid or missing authorization | `401 Unauthorized` |
+| Company missing, user not in company, or not manager/admin | `404 Not Found` or `403 Forbidden` |
+| Member does not exist | `404 Not Found` |
 
 ---
 
+## Get editable member
 
-## Editing a member ##
+If the actor may edit the member, the member advertises an **`edit`** link. `GET` it to retrieve the editable subset of fields (see [Editing resources](Resources#Editing_Resources)).
 
-If the authenticated user is authorized to edit a Member, it will advertise a link with a @rel value of _edit_. To update the Member submit a PUT request to this URI with the editable fields of the Member. For an overview of editing resource in Huddle see [editing resources](Resources#Editing_Resources).
+#### Request
 
-### Example ###
-
-A GET request on the _edit_ link of a Member will return a resource with the editable fields of the Member.
-
-#### Request ####
-
-```
+```http
 GET /people/companies/123/members/456/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <member>
   <link rel="self" href="..." />
   <link rel="parent" href="..."/>
@@ -109,16 +121,28 @@ Content-Type: application/vnd.huddle.data+xml
 </member>
 ```
 
-The fields can then be updated in the editable Member, which can then be PUT back to the server:
+#### Other responses
 
-#### Request ####
+| Case | Response |
+|:-----|:---------|
+| Member missing or deleted | `404 Not Found` |
+| Not manager/admin | `404` / `403` |
 
-```
+---
+
+## Update member
+
+Change fields on the representation returned from the **`edit`** resource, then **`PUT`** the same **`edit`** URI.
+
+#### Request
+
+```http
 PUT /people/companies/123/members/456/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <member>
   <firstName>Alastair</firstName>
   <lastName>Mitchell</lastName>
@@ -135,47 +159,45 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 </member>
 ```
 
-#### Response ####
+#### Response
 
-If successful, this operation will return a 204 No content, with a [link header](Link#Header) giving the location of the updated document.
+On success the API returns **`204 No Content`**. A [Link header](Link#Header) may include **`rel="parent"`** pointing at the member or list.
 
-This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
+This response uses [standard error codes](ErrorHandling) and [response headers](ResponseHeaders).
 
-```
+```http
 HTTP/1.1 204 No Content
-Link <...>;rel="parent"
+Link: <...>; rel="parent"
 ```
 
+Malformed or invalid body may yield **`400 Bad Request`**. See [ErrorHandling](ErrorHandling) and [ResponseHeaders](ResponseHeaders).
 
 ---
 
-## Deleting a member ##
+## Delete member
 
-If the authenticated user is authorized to delete, there will be a link with a @rel value of _delete_. To delete the Member, send a DELETE request to the _delete_ URI.
+Send **`DELETE`** to the **`delete`** link from the member or list item.
 
-### Example ###
-#### Request ####
-```
+Example shape (use the actual **`href`** from the response):
+
+```http
 DELETE /people/companies/123/members/456 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+The API requires **company manager or administrator**, except for permitted **system identities** in the company.
 
-If the delete is successful, this method will return an empty response with an 204 No Content status code
+#### Response
 
-```
+```http
 HTTP/1.1 204 No Content
 ```
 
-
 ---
 
-## Make member a company manager ##
+## Related
 
-To make a member a manager of a company see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#Assign_Company_Manager_permissions
-
-
-## Remove company manager permission ##
-
-For removing manager permissions for a member see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#Revoke_Company_Manager_permissions
+- [Members](Members) — list, add member, cached search.
+- [Member-Search](Member-Search) — separate quick search (`GET` with `q` / `hits`).
+- [Member-Export](Member-Export) — asynchronous CSV export.
+- [Assign company manager permissions](CompanyManagers#assign-company-manager-permissions) / [Revoke company manager permissions](CompanyManagers#revoke-company-manager-permissions).

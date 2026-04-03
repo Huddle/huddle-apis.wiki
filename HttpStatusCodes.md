@@ -1,4 +1,4 @@
-# Summary #
+# Summary
 
 Huddle use HTTP Status Codes to inform you of the success or failure of an action. Individual resources might overload the meaning of a status code, but unless explicitly stated, these definitions are valid for all operations.
 

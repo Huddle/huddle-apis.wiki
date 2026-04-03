@@ -1,38 +1,36 @@
-# THIS API IS DEPRECATED #
+# THIS API IS DEPRECATED
 
-# Summary #
+# Summary
 
 Changes represent the list of changes made to an object and its children.
 
+# Operations
 
-
-# Status #
 | **Operation** |
 |:--------------|
 |Retrieving a changes list|
 
-# Operations #
-
-## Retrieving a changes list ##
+## Retrieving a changes list
 
 When [retrieving a workspace](Workspace#Retrieving_a_workspace), the response will advertise a _changes_ link, which you can use to GET the changes made to the workspace and its children.
 
 Responses are paged, you can navigate between pages by following the _next_ and _prev_ links. The URI advertised by the workspace will always point to the most recent set of changes.
 The earliest set of changes is advertised by the _last_ link. The most recent changes are available at the _first_ link.
 
-### Example ###
+### Example
 
 In this example we are asking for the list of changes of a folder and its children.
 
-#### Request ####
+#### Request
+
 ```
 GET /workspaces/12345/changes
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
-#### Response ####
+#### Response
 
 This response uses the [standard error codes](ErrorHandling) and returns standard [response headers](ResponseHeaders).
 
@@ -41,6 +39,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
+
 ```
 <changes xmlns="http://schema.huddle.net/2011/02/">
   <link rel="self" href="..." />
@@ -78,13 +77,11 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 </changes>
 ```
 
-
 ---
 
+# Syntax
 
-# Syntax #
-
-## Example ##
+## Example
 
 ```
 <changes xmlns="http://schema.huddle.net/2011/02/">
@@ -124,31 +121,31 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 </changes>
 ```
 
+## Parameters
 
-## Parameters ##
 | **Name** | **Description** | **Methods** | **Optional** |
 |:---------|:----------------|:------------|:-------------|
 | pagesize | Number of elements to return per page, between 50 - 2000. Default: 50 | GET         | Yes          |
 
 Request with parameter
+
 ```
 GET /workspaces/12345/changes?pagesize=200
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
-## Properties ##
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
-| change	  | A change element is a representation of the single change made to a folder or to one of its children, or a user. |
-| type	    | The type of the change made to the resource. The possible types are: ObjectCreated, ObjectUpdated, ObjectDeleted, ObjectArchived, CommentCreated, CommentDeleted, DocumentMoved, DocumentUpdated, DocumentCheckedOut, DocumentUndoCheckOut, FolderMoved,  DocumentCopied, DocumentVersionDeleted, WorkflowUpdated, WorkflowCompleted, WorkflowAssignmentCompleted, WorkflowAssignmentClosed, PermissionChanged, |
-| created	 | The date of the change. |
+| change   | A change element is a representation of the single change made to a folder or to one of its children, or a user. |
+| type     | The type of the change made to the resource. The possible types are: ObjectCreated, ObjectUpdated, ObjectDeleted, ObjectArchived, CommentCreated, CommentDeleted, DocumentMoved, DocumentUpdated, DocumentCheckedOut, DocumentUndoCheckOut, FolderMoved,  DocumentCopied, DocumentVersionDeleted, WorkflowUpdated, WorkflowCompleted, WorkflowAssignmentCompleted, WorkflowAssignmentClosed, PermissionChanged, |
+| created  | The date of the change. |
 | correlationId | If a set of change elements are related, they will all include a correlationId . This Id is a string representation of a Guid and will have the same value for all related change events. |
 
-
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -161,7 +158,7 @@ If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 | first    | The URI of the most recent set of changes. |
 | last     | The URI of the oldest set of changes. |
 
-## Schema ##
+## Schema
 
 ```
 start = changes

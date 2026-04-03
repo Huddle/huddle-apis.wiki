@@ -1,36 +1,38 @@
-# Summary #
+# Summary
 
 Notifications are alerts of changes to content in Huddle that the author chose to make the recipient aware of.
 
+# Status
 
-
-
-# Status #
 | **Operation** |
 |:--------------|
-|Mark a list of notifications as read|Released    |
+|Mark a list of notifications as read|
 
+# Operations
 
-# Operations #
-
-## Mark a list of notifications as read ##
+## Mark a list of notifications as read
 
 Mark a list of notifications as read.
 
-### Example Request ###
-```
+### Example Request
+
+```http
 POST v1/json/notifications/delete HTTP/1.1
 Host: api.huddle.net
 ```
-```
-{"Data":[277777,344444]
-```
-### Example Response ###
-```
-{"Error":null,"Success":true}
+
+```json
+{"Data":[277777, 344444]
 ```
 
-## Error Codes ##
+### Example Response
+
+```json
+{"Error":null, "Success":true}
+```
+
+## Error Codes
+
 400: The id provided could not be recognised
 
 401: Authentication error

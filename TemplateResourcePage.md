@@ -16,7 +16,7 @@ A
 
 
 
-# Operations #
+# Operations
 
 ##
 
@@ -30,11 +30,11 @@ A
 
 
 
-### Example ###
+### Example
 
 <EXAMPLE\_DESCRIPTION (if needed, otherwise omit)>
 
-#### Request ####
+#### Request
 
 <REQUEST\_DESCRIPTION (if needed, otherwise omit)>
 
@@ -45,7 +45,7 @@ A
 <REQUEST_BODY>
 ```
 
-#### Response ####
+#### Response
 
 <RESPONSE\_DESCRIPTION (if needed, otherwise omit)>
 
@@ -56,7 +56,7 @@ A
 <RESPONSE_BODY>
 ```
 
-#### Headers (only use if headers are overloaded, otherwise omit) ####
+#### Headers (only use if headers are overloaded, otherwise omit)
 
 The meanings of headers in this response are overloaded.
 
@@ -94,9 +94,9 @@ The meanings of headers in this response are overloaded.
 ---
 
 
-# Syntax #
+# Syntax
 
-## Examples ##
+## Examples
 
 ####
 
@@ -119,7 +119,7 @@ The meanings of headers in this response are overloaded.
 <RESOURCE_CASE_2_XML>
 ```
 
-## Properties ##
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
@@ -142,7 +142,7 @@ The meanings of headers in this response are overloaded.
 
  |
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -156,7 +156,7 @@ The meanings of headers in this response are overloaded.
 
  | <HTTP\_METHOD(S)> |
 
-## Schema ##
+## Schema
 
 ```
 <RNC_SCHEMA>

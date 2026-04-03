@@ -2,17 +2,15 @@
 
 **(NB: Not yet available)**
 
-# Summary
+## Summary
 
 Password Expiry API is for retrieving the status of password of current user. Including information such as expiry date, days to expire and whether user is within expiry reminder period.
 
-# Contents
+## Operations
 
-| **Operation**                                                         |
-|:----------------------------------------------------------------------|
-|[Retrieve the password expiry information](#retrieve-password-expiry-info)   |
-
-# Operations
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/actions/workspace/123` | Retrieve the password expiry information | [Jump](#retrieve-password-expiry-info) |
 
 ## Retrieve password expiry info
 
@@ -27,7 +25,7 @@ In this example, we request the password expiry endpoint
 ```http
 GET /tasks/actions/workspace/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -37,7 +35,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
 
-```javascript
+```json
 {
     "lastUpdateDate": "2024-05-30T08:00:49.697",
     "expiryDate": "2024-06-29T08:00:49.697",

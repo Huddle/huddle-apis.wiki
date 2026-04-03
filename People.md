@@ -1,28 +1,35 @@
-# Summary #
-The Company API is a representation of Companies within Huddle.
+# Summary
 
-# Operations #
-## Retrieve a given company ##
+The **People API** (`/people`) is the original API for managing companies and their resources within Huddle. It exposes company details, members, workspaces, managers, and related sub-resources under the `/people/companies/{companyId}/...` and `/people/workspaces/{workspaceId}/...` URL patterns.
+
+The **Membership API** (`/membership`) is the newer API covering much of the same functionality with additional capabilities — see [CompanyNew](CompanyNew). Both APIs are valid and supported; the `/membership` API is recommended for new integrations.
+
+# Operations
+
+## Retrieve a given company
 
 You can GET the company for a given ID and it will display the representation for a single Company.
 
-### XML Example ###
+### XML Example
 
 In this example we are asking for the company with id 123
-#### Request ####
-```
+
+#### Request
+
+```http
 GET /people/companies/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 ```
-```
+
+```xml
 <company>
   <link rel="self" href="..." />
   <link rel="members" href="..." />
@@ -43,20 +50,21 @@ Content-Type: application/xml
 </company>
 ```
 
-### JSON Example ###
+### JSON Example
 
 In this example we are asking for a company specifying json in the accept header.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/companies/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```json
 {
   "links" : [
     { "rel": "self", "href": "..."},
@@ -78,7 +86,8 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 }
 ```
 
-### Other Responses ###
+### Other Responses
+
 |Case|Response|
 |:---|:-------|
 |401 Unauthorized|Invalid authorization token|
@@ -86,28 +95,30 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 
 ---
 
-## Retrieve all companies ##
+## Retrieve all companies
 
 You can GET all companies you manage by making a call to the company endpoint and not supplying an ID.
 
-### XML Example ###
+### XML Example
 
 In this example we are asking for all companies.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/companies HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <companies>
 <link rel="self" href="people/companies" />
 <company>
@@ -143,23 +154,21 @@ Content-Type: application/vnd.huddle.data+xml
 </companies>
 ```
 
-
-### JSON Example ###
+### JSON Example
 
 In this example we are asking for all companies specifying json in the accept header.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /people/companies HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-
-```
-
+```json
   {
     "links" : [{
       "rel" : "self",
@@ -243,18 +252,14 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
       "name" : "AnotherCompany"
     }]
   }
-
 ```
-
 
 ---
 
+## Add company manager
 
-## Add company manager ##
+To make a member a manager of a company see <https://github.com/Huddle/huddle-apis/wiki/CompanyManagers>
 
-To make a member a manager of a company see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers
+## Remove company manager
 
-
-## Remove company manager ##
-
-For removing manager permissions for a member see https://github.com/Huddle/huddle-apis/wiki/CompanyManagers
+For removing manager permissions for a member see <https://github.com/Huddle/huddle-apis/wiki/CompanyManagers>

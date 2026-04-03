@@ -1,31 +1,58 @@
-# Summary #
+# Summary
 
-The Members API is a representation of members of a company within Huddle.
+The **members** resource is the **collection** of people in a company. It is implemented by the **People** API at **`/people/companies/{companyId}/members`**. Use it to page and filter members, and (via the **`search`** link) to run a **cached search**: `POST` creates a search job; `GET` the returned URI retrieves results. That flow is distinct from the lightweight **`GET .../members/search?q=...`** behaviour described in [Member-Search](Member-Search).
 
-# Operations #
+For a **single** member (read, edit, delete), see [Member](Member). For **CSV export**, see [Member-Export](Member-Export).
 
-## Retrieve members of a given company ##
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [CompanyNew](CompanyNew).
 
-You can GET the members for a given company and it will display the first page of members for that company.
+# Status
 
-### XML Example ###
+| **Operation** | **Status** |
+|:--------------|:-----------|
+| [List members](#list-members-of-a-given-company) | Live |
+| [Add member to company](#add-member-to-company) | Live |
+| [Create member search](#create-member-search) | Live |
+| [Get member search results](#get-member-search-results) | Live |
+| [Page or sort search results](#page-or-sort-search-results) | Live |
 
-In this example we are asking for the members of a company with id 123
+# Operations
 
-#### Request ####
-```
+| Operation | Method | Path (typical public URL) |
+|:----------|:-------|:----------------|
+| List members (paging, `q`, `sort`) | `GET` | `/people/companies/{companyId}/members` |
+| Add member | `POST` | `/people/companies/{companyId}/members` |
+| Create cached search | `POST` | `/people/companies/{companyId}/members/search` |
+| Get search results (page/sort) | `GET` | `/people/companies/{companyId}/members/search/{searchGuid}` |
+
+On the People service (without the **`people`** prefix), the same paths are **`/companies/{companyId}/members`**, **`.../members/search`**, and **`.../members/search/{searchGuid}`**.
+
+**Deleting** a member: use the **`delete`** link (Membership URI); see [Member](Member#delete-member).
+
+---
+
+## List members of a given company
+
+`GET` the collection to retrieve the first page (or a specific page via query parameters).
+
+### XML example
+
+#### Request
+
+```http
 GET /people/companies/123/members HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <members>
   <link rel="self" href="people/companies/123/members" />
   <link rel="search" href="people/companies/123/members/search"/>
@@ -72,196 +99,201 @@ Content-Type: application/vnd.huddle.data+xml
 </members>
 ```
 
+### JSON example
 
-### JSON Example ###
+#### Request
 
-In this example we are asking for a company specifying json in the accept header.
-
-#### Request ####
-```
+```http
 GET /people/companies/123/members HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
+
+```json
+{
+  "links": [
+    { "rel": "self", "href": "people/companies/123/members" },
+    { "rel": "search", "href": "people/companies/123/members/search" }
+  ],
+  "members": [
+    {
+      "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "edit", "href": "..." },
+        { "rel": "delete", "href": "..." },
+        { "rel": "company", "href": "..." },
+        { "rel": "user", "href": "..." },
+        { "rel": "avatar", "href": "..." },
+        { "rel": "profile", "href": "..." }
+      ],
+      "firstName": "Andy",
+      "lastName": "McLoughlin",
+      "displayName": "Andy",
+      "emailAddress": "andy@huddle.com",
+      "role": "Founder",
+      "internal": true,
+      "companyManager": false,
+      "lastLoginDate": "Tue, 14 Aug 2012 10:59:39 GMT"
+    },
+    {
+      "links": [
+        { "rel": "self", "href": "..." },
+        { "rel": "edit", "href": "..." },
+        { "rel": "delete", "href": "..." },
+        { "rel": "company", "href": "..." },
+        { "rel": "user", "href": "..." },
+        { "rel": "avatar", "href": "..." },
+        { "rel": "profile", "href": "..." },
+        { "rel": "companyManager", "href": "..." }
+      ],
+      "firstName": "Ali",
+      "lastName": "Mitchell",
+      "displayName": "Ali",
+      "emailAddress": "ali@huddle.com",
+      "role": "Founder",
+      "internal": true,
+      "companyManager": true,
+      "lastLoginDate": "Tue, 14 Aug 2012 10:59:39 GMT"
+    }
+  ],
+  "filteredMembers": 2,
+  "totalMembers": 2
+}
 ```
 
-  {
-    "links" : [{
-      "rel" : "self",
-      "href" : "people/companies/123/members"
-    },{
-      "rel": "search",
-      "href": "people/companies/123/members/search"
-    }],
-    "members" : [{
-      "links" : [{
-        "rel" : "self",
-        "href" : "..."
-      }, {
-        "rel" : "edit",
-        "href" : "..."
-      }, {
-        "rel" : "delete",
-        "href" : "..."
-      }, {
-        "rel" : "company",
-        "href" : "..."
-      }, {
-        "rel" : "user",
-        "href" : "..."
-      }, {
-        "rel" : "avatar",
-        "href" : ...
-      }, {
-        "rel" : "profile",
-        "href" : ...
-      }],
-      "firstName" : "Andy",
-      "lastName" : "McLoughlin",
-      "displayName" : "Andy",
-      "emailAddress" : "andy@huddle.com",
-      "role" : "Founder",
-      "internal" : true,
-      "companyManager" : false,
-      "lastLoginDate" : "Tue, 14 Aug 2012 10:59:39 GMT"
-    },{
-      "links" : [{
-        "rel" : "self",
-        "href" : "..."
-      }, {
-        "rel" : "edit",
-        "href" : "..."
-      }, {
-        "rel" : "delete",
-        "href" : "..."
-      }, {
-        "rel" : "company",
-        "href" : "..."
-      }, {
-        "rel" : "user",
-        "href" : "..."
-      }, {
-        "rel" : "avatar",
-        "href" : ...
-      }, {
-        "rel" : "profile",
-        "href" : ...
-      }, {
-        "rel" : "companyManager",
-        "href" : ...
-      }],
-      "firstName" : "Ali",
-      "lastName" : "Mitchell",
-      "displayName" : "Ali",
-      "emailAddress" : "ali@huddle.com",
-      "role" : "Founder",
-      "internal" : true,
-      "companyManager" : true,
-      "lastLoginDate" : "Tue, 14 Aug 2012 10:59:39 GMT",
-    }],
-    "filteredMembers": 2,
-    "totalMembers": 2
-  }
+### Parameters (list)
 
-```
+| **Name** | **Description** | **Optional** | **Default** |
+|:---------|:----------------|:-------------|:------------|
+| `page` | Page number (positive integer). | Yes | `1` |
+| `q` | Comma-separated **phrases**; each phrase is split on spaces into **terms**. Results match those fields using the service’s search rules (name, role, email, display name, email domain, etc.). | Yes | — |
+| `sort` | `fieldName` or `fieldName:asc` / `fieldName:desc` (case-insensitive field name). Supported fields include **`displayname`** and **`lastlogindate`**. | Yes | ascending **`displayname`** |
 
-## Parameters ##
-| **Name** | **Description** | **Methods** | **Optional** | **Default** |
-|:---------|:----------------|:------------|:-------------|:------------|
-| page     | Page that you are requesting | GET         | Yes          | 1           |
-| q        | Query with which to filter results. Space delimited query terms will return results that match all terms across first name, last name, display name, email address, email domain and role. Multiple terms constitute a phrase. Comma delimited phrases will match across any phrases. | GET         | Yes          |             |
-| sort     | Sorting. Can either be in the form of fieldName, or fieldName:asc/fieldName:desc. If direction is omitted, direction will be asc. Can sort on displayname or lastlogindate fields. | GET         | Yes          | displayname:asc |
+Example:
 
-Request with parameter
-```
-GET /people/companies/123/members?page=1&q=ali mitchell,andy&sort=displayname:desc HTTP/1.1
+```http
+GET /people/companies/123/members?page=1&q=ali%20mitchell,andy&sort=displayname:desc HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-## Link relations ##
+### Link relations (list)
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| self     | The current URI of this member list. | GET         |
-| search   | Enpoint used to search members of the company | POST        |
-| next     | The URI of the next page of members, using sort order specified. | GET         |
-| prev     | The URI of the previous page of members, using sort order specified. | GET         |
-| first    | The URI of the first page of members, using sort order specified.  | GET         |
-| last     | The URI of the last page of members, using sort order specified. | GET         |
+| `self` | This page of the member list. | GET |
+| `search` | **`POST`** here to create a cached search. | POST |
+| `next` / `prev` / `first` / `last` | Paging; omitted when not applicable. | GET |
 
-The 'prev' link is not present on the first page of members.
+#### Other responses (list)
 
-The 'next' link is not present on the last page of members.
-
-The 'last' and 'first' links are not present if there is only a single page.
-
-#### Other Responses ####
-
-|Case|Response|
-|:---|:-------|
-|Invalid authorization token|401 Unauthorized|
-|Actor does not have company manager permissions|403 Forbidden|
-|Requested page does not exist (greater than last page)|404 Not Found|
-|Requested page is invalid, less than 1|400 Bad Request|
-|Specified fieldName for sort does not exist or is not available for sorting|400 Bad Request|
-|Sort order is not :asc or :desc|400 Bad Request|
-
+| Case | Response |
+|:-----|:---------|
+| Invalid authorization | `401 Unauthorized` |
+| Company does not exist, user not in company | `404 Not Found` |
+| User in company but not manager/admin | `403 Forbidden` |
+| `page` not a positive integer | `400 Bad Request` (“Page should be a positive integer”) |
+| Page beyond last page | `404 Not Found` |
+| Invalid sort field or direction | `400 Bad Request` |
 
 ---
 
-## Searching members ##
-The members resource can be search by sending a POST to the search endpoint. This will create a cached search resource on the server which can subsequently be used to GET the search results.
+## Add member to company
 
-### Example ###
-#### Request ####
+**`POST`** with a member body containing **`userId`** of an existing user. **Requires company manager or administrator**. Returns **`201 Created`** with **`Location`** set to the new member.
+
+#### Request
+
+```http
+POST /people/companies/123/members HTTP/1.1
+Content-Type: application/vnd.huddle.data+xml
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
+
+```xml
+<member>
+  <userId>999</userId>
+</member>
+```
+
+#### Response
+
+```http
+HTTP/1.1 201 Created
+Location: .../people/companies/123/members/{newMemberId}
+Content-Type: application/vnd.huddle.data+xml
+```
+
+The response body is the created member resource (same shape as [Get member](Member#get-member)).
+
+---
+
+## Create member search
+
+**`POST`** `application/x-www-form-urlencoded` with **`q`** (required, non-empty). **Requires company manager or admin**.
+
+#### Request
+
+```http
 POST /people/companies/123/members/search HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-```
+Authorization: Bearer frootymcnooty/vonbootycherooty
+
 q=Andy
 ```
 
-#### Response ####
+#### Response
 
-If POST is successful, this method will return a 201 Created with the Location header pointing to the created search.
-
-```
+```http
 HTTP/1.1 201 Created
 Location: /people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <memberSearch>
   <link rel="self" href="/people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
   <query>Andy</query>
 </memberSearch>
 ```
-#### Request ####
 
-Following the response from the POST we have the location of the search that we can issue a GET against to retrieve the results.
-```
+#### Other responses (create search)
+
+| Case | Response |
+|:-----|:---------|
+| Missing or empty `q` | `400 Bad Request` with error body (“Need to POST a query string…”) |
+| Not manager/admin / company access | `404` / `403` |
+
+---
+
+## Get member search results
+
+`GET` the URI returned in **`Location`** (or **`self`** on the **`memberSearch`** resource).
+
+#### Request
+
+```http
 GET /people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 Expires: Thu, 04 Dec 2014 10:59:39 GMT
 ```
-```
+
+```xml
 <members>
   <link rel="self" href="/people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
   <link rel="search" href="people/companies/123/members/search"/>
@@ -288,70 +320,33 @@ Expires: Thu, 04 Dec 2014 10:59:39 GMT
 </members>
 ```
 
-### Paging and Sorting a Search Query ###
+#### Other responses (get search)
 
-As with the standard Members response we can sort and page the responses if this is available on the result set it will be exposed on the response in the links section.
+| Case | Response |
+|:-----|:---------|
+| Unknown or expired `searchGuid` | `404 Not Found` (“Query not found”) |
 
-#### Request ####
-```
+---
+
+## Page or sort search results
+
+```http
 GET /people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx?page=2 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Request ####
-```
+```http
 GET /people/companies/123/members/search/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx?sort=lastlogindate:desc HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
-
 
 ---
 
+## Related
 
-## Deleting a member ##
-
-This resource supports deleting individual members. If the authenticated user can delete a member, each member resource will advertise a link with a @rel value of _delete_. To delete a member, send a DELETE request to the _delete_ URI.
-
-
-### Example ###
-#### Request ####
-```
-DELETE /people/companies/123/members/256 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
-```
-
-#### Response ####
-
-If the delete is successful, this method will return an empty response with an 204 No Content status code
-
-```
-HTTP/1.1 204 No Content
-```
-
-
-
----
-
-## Make member a company manager ##
-
-To make a member a manager of a company see [Assign-company-manager-permissions](https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#assign-company-manager-permissions)
-
-
-## Remove company manager permission ##
-
-For removing manager permissions for a member see [Revoke-company-manager-permissions](https://github.com/Huddle/huddle-apis/wiki/CompanyManagers#revoke-company-manager-permissions)
-
-
----
-
-## Link relations ##
-
-| **Name** | **Description** | **Methods** |
-|:---------|:----------------|:------------|
-| self     | The current URI of this members list. | GET         |
-| next     | The URI of the next set of members ordered from ??? | GET         |
-| prev     | The URI of the previous set of members ordered from ??? | GET         |
-| first    | The URI of the first page of members. | GET         |
-| last     | The URI of the last page of members. | GET         |
+- [Member](Member) — single member operations and delete link.
+- [Member-Search](Member-Search) — alternative `GET` search.
+- [Member-Export](Member-Export) — CSV export.
+- [Assign company manager permissions](CompanyManagers#assign-company-manager-permissions) / [Revoke company manager permissions](CompanyManagers#revoke-company-manager-permissions).

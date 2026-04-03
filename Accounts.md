@@ -2,15 +2,13 @@
 
 The Membership Accounts API is a representation of a given Account within Huddle.
 
-# Table of contents
+## Operations
 
-| **Operation**                                                           |
-| :---------------------------------------------------------------------- |
-| [Retrieve an Account](Accounts#Retrieve-an-account)                     |
-| [Remove a user from an account](Accounts#Remove-a-user-from-an-account) |
-| [Retrieving account managers](Accounts#Retrieve-account-managers)       |
-
-# Operations
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/membership/accounts/123` | Retrieve an Account | [Jump](#retrieve-an-account) |
+| `DELETE` | `/membership/accounts/123/users/456` | Remove a user from an account | [Jump](#remove-a-user-from-an-account) |
+| `GET` | `/membership/accounts/123/managers` | Retrieving account managers | [Jump](#retrieve-account-managers) |
 
 ## Retrieve an Account
 
@@ -21,7 +19,7 @@ You can GET a given Account by its ID.
 Example request, asking for the Account with ID 123:
 
 ```http
-GET /accounts/123 HTTP/1.1
+GET /membership/accounts/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -39,12 +37,13 @@ Content-Type: application/vnd.huddle.data+json
     { "rel": "self", "href": "..." },
     { "rel": "parent", "href": "..." },
     { "rel": "owner", "href": "..." },
-    { "rel": "managers", "href": "..."},
-    { "rel": "create-workspace", "href": "..." }
+    { "rel": "managers", "href": "..." }
   ],
   "name": "My Account"
 }
 ```
+
+When the authenticated actor is allowed to create workspaces in the account, a `create-workspace` link is also present (same `links` array).
 
 ## Response Properties
 
@@ -59,7 +58,8 @@ Content-Type: application/vnd.huddle.data+json
 | self             | The URI of this account.                                         | GET         |
 | parent           | The URI to request the company that this account belongs to.     | GET         |
 | owner            | The URI to request the owner of the account.                     | GET         |
-| create-workspace | The URI to [create a workspace in the account](https://github.com/Huddle/huddle-apis/wiki/WorkspaceNew#create-a-workspace) | POST |
+| managers         | The URI of the [account managers](Accounts#Retrieve-account-managers) collection for this account. | GET         |
+| create-workspace | Present only when the actor may create workspaces. The URI to [create a workspace in the account](https://github.com/Huddle/huddle-apis/wiki/WorkspaceNew#create-a-workspace). | POST |
 
 ### Other Responses
 
@@ -78,7 +78,7 @@ You can get the required URL from [Retrieve workspace users](WorkspaceNew#retrie
 Example request, asking to remove a user from an account:
 
 ```http
-DELETE /accounts/123/users/456 HTTP/1.1
+DELETE /membership/accounts/123/users/456 HTTP/1.1
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
@@ -96,7 +96,6 @@ HTTP/1.1 204 No Content
 | Actor is not an authorised user | 403 Forbidden    |
 | Account does not exist          | 404 Not Found    |
 
-
 ## Retrieve Account managers
 
 You can GET all account managers and the metadata of the managers in a account.
@@ -106,8 +105,8 @@ You can GET all account managers and the metadata of the managers in a account.
 Example request, asking for the Account managers from the Account with ID 123:
 
 ```http
-GET /accounts/123/managers HTTP/1.1
-Content-Type: application/vnd.huddle.data+json
+GET /membership/accounts/123/managers HTTP/1.1
+Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
@@ -141,6 +140,8 @@ Content-Type: application/vnd.huddle.data+json
   ]
 }
 ```
+
+Which of `first`, `previous`, and `next` appear depends on the current page and whether more results exist (e.g. on the first page, `first` and `previous` are omitted).
 
 ## Response Properties
 
@@ -176,7 +177,7 @@ Query string parameters are used to filter the managers in a account. Returns em
 Request:
 
 ```http
-GET /accounts/123/managers?q=jon&pagesize=20&skip=0&sort=email&order=asc HTTP/1.1
+GET /membership/accounts/123/managers?q=jon&pagesize=20&skip=0&sort=email&order=asc HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -184,9 +185,9 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 | **Parameter** | **Default value** | **Additional notes**                                                |
 | :------------ | :---------------- | :------------------------------------------------------------------ |
 | `q`           |                   | Match an account manager on `firstname`, `lastname`, `email`        |
-| `pagesize`    | `20`              |                                                                     |
+| `pagesize`    | `20`              | Omitted or `0` is treated as the default page size.                 |
 | `skip`        | `0`               |                                                                     |
-| `sort`        | `email`           | Sort account managers by `email` or by `name`                       |
+| `sort`        | `email`           | Use `email` (case-insensitive) to sort by email; any other value sorts by display `name`. |
 | `order`       | `asc`             | Order the account managers ascending (`asc`) or descending (`desc`) |
 
 Response shape is the same as in [Retrieve Account Managers](Accounts#Retrieve-account-managers)

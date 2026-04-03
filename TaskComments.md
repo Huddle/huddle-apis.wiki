@@ -1,19 +1,29 @@
 # Summary
 
-# Status #
-| **Operation**                                                   |
-|:----------------------------------------------------------------|
-| [Retrieve a comment](#retrieve-a-comment)                       |
-| [Retrieve all comments on a task](#retrieve-all-comments-on-a-task) |
-| [Add a comment to a task](#add-a-comment-to-a-task)             |
-| [Add an approval comment to a task](#add-an-approval-comment-to-a-task)|
-| [Delete a comment](#delete-a-comment)                           |
+Comments on a task. Served by the Tasks API at **`/tasks/{taskId}/comments`** and **`/tasks/{taskId}/comments/{commentId}`**. For task types and main task operations, see [Tasks (Todo), File Requests and Approvals](Tasks-(Todo),-File-Requests-and-Approvals).
+
+# Status
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve a comment | [Jump](#retrieve-a-comment) |
+| `GET` | `-` | Retrieve all comments on a task | [Jump](#retrieve-all-comments-on-a-task) |
+| `-` | `-` | Add a comment to a task | [Jump](#add-a-comment-to-a-task) |
+| `-` | `-` | Add an approval comment to a task | [Jump](#add-an-approval-comment-to-a-task) |
+| `DELETE` | `-` | Delete a comment | [Jump](#delete-a-comment) |
 
 # Operations
 
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/{taskId}/comments/{commentId}` | Retrieve a comment | [Jump](#retrieve-a-comment) |
+| `GET` | `/tasks/{taskId}/comments` | Retrieve all comments on a task | [Jump](#retrieve-all-comments-on-a-task) |
+| `POST` | `/tasks/{taskId}/comments` | Add a comment to a task | [Jump](#add-a-comment-to-a-task) |
+| `POST` | `/tasks/{taskId}/comments` | Add an approval comment to a task | [Jump](#add-an-approval-comment-to-a-task) |
+| `DELETE` | `/tasks/{taskId}/comments/{commentId}` | Delete a comment | [Jump](#delete-a-comment) |
+
 ## Retrieve a comment
 
-### Link relations ###
+### Link relations
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
 | `self`   | The URI of the Comment.                             |       `GET` |
@@ -26,7 +36,7 @@
 ```http
 GET /tasks/12345/comments/456 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### JSON Response
@@ -79,7 +89,7 @@ Content-Type: application/vnd.huddle.data+xml
 </comment>
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
@@ -102,7 +112,7 @@ This is limited to your 500 most recent comments.
 | pagesize      | 500               | Minimum: 1, Maximum: 500 |
 | skipitems     | 0                 |                          |
 
-### Link relations ###
+### Link relations
 
 | **Name** | **Description**                                     | **Methods** |
 |:---------|:----------------------------------------------------|:------------|
@@ -120,7 +130,7 @@ This is limited to your 500 most recent comments.
 ```http
 GET /tasks/12345/comments HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### JSON Response
@@ -168,7 +178,7 @@ Content-Type: application/vnd.huddle.data+xml
 </comments>
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
@@ -188,7 +198,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```http
 POST /tasks/12345/comments HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 {
@@ -200,7 +210,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 POST /tasks/12345/comments HTTP/1.1
 Content-Type: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```xml
 <comment>
@@ -218,7 +228,7 @@ HTTP/1.1 201 Created
 Location: /tasks/12345/comments/456
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|
@@ -245,7 +255,7 @@ Location: /tasks/12345/comments/456
 ```http
 POST /tasks/12345/comments HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 {
@@ -278,7 +288,7 @@ Location: /tasks/12345/comments/456
 #### Request
 ```http
 DELETE /tasks/12345/comments/456 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -289,7 +299,7 @@ This response uses the [standard error codes](ErrorHandling) and returns standar
 HTTP/1.1 204 No Content
 ```
 
-### Error Responses ###
+### Error Responses
 
 | **Case**                                              | **Response Code** |                  **Error Code** |
 |-------------------------------------------------------|-------------------|---------------------------------|

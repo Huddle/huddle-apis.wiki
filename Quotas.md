@@ -1,24 +1,26 @@
-# Summary #
+# Summary
 
 This classic API provides functionality for retrieving the quota for a users.
 
 Quotas is a Classic API See [Classic](Classic)
 
+# Operations
 
+## Get Quotas for User
 
-# Operations #
-
-## Get Quotas for User ##
 Gets the user's quotas
 
-### URL Template ###
-```
+### URL Template
+
+```http
 GET https://api.huddle.net/v1/json/quotas
 ```
 
 This call gets the news for the authenticated user
-### Example Response ###
-```
+
+### Example Response
+
+```json
 {"Data": {
     "FileSpace": {
         "Maximum":2684354560,
@@ -40,7 +42,9 @@ This call gets the news for the authenticated user
 "Error":null,
 "Success":true }
 ```
-# Error Codes #
+
+# Error Codes
+
 400: The id provided could not be recognised
 
 401: Authentication error

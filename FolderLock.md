@@ -1,4 +1,4 @@
-# Summary #
+# Summary
 
 Operations on a [Folder](Folder) or [PagedFolder](PagedFolder) may result in the resource being locked. A client cannot initiate a lock, instead Huddle chooses when to lock the resource, to prevent conflicting updates.
 
@@ -10,24 +10,23 @@ When a client issues a GET request to a [Folder](Folder) or [PagedFolder](PagedF
 
 It is worth noting that this resource extends the [Lock](Lock) resource used for [Document](Document) with additional properties reflecting the operation that the server locked the resource for. By contrast a [Document](Document) [Lock](Lock) is always user initiated.
 
+## Operations
 
-# Status #
-| **Operation** |
-|:--------------|
-|Retrieving a Lock|
-|Unlocking a Folder|
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/folders/{folderId}` | Retrieving a Lock | [Jump](#retrieving-a-lock) |
+| `DELETE` | `/files/locks/{lockId}` | Unlocking a Folder | [Jump](#unlocking-a-folder) |
 
+---
 
-# Operations #
+## Retrieving a Lock
 
-## Retrieving a Lock ##
 When a Folder is locked, the response will contain a representation of the lock in the body of the response.
-
 
 ```http
 GET /files/folders/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
@@ -51,6 +50,7 @@ In addition to the information above, the `<folder>` element will also contain a
 </lock>
 </folder>
 ```
+
 ```json
 {
   "links": [
@@ -101,14 +101,16 @@ We provide three key pieces of information for understanding the lock taken on a
 * Links: self=[uri of this lock]; parent=[uri of root folder]; delete[uri of this lock]
 * Locked At: When did we take this lock
 
-### Lock contention ###
+### Lock contention
+
 If you try to perform an operation on a locked Folder then we will return a [423 Locked](https://tools.ietf.org/html/rfc4918) (WebDAV) and your request will fail.
 
 The body of the response will be the Lock resource, which can be mined to understand who has taken the lock, why, and for how long.
 
 You may choose to retry the operation in the belief that the locking operation will have completed and released the lock. This a valid approach, but be aware that operations that cascade over many folders such as a permissions change or deletion may hold the lock long enough that a retry will still fail, and your code should be prepared to eventually accept failure under those circumstances.
 
-## Unlocking a Folder ##
+## Unlocking a Folder
+
 You should not need to remove a lock, it will be automatically deleted when the operation completes.
 
 In case of error, we provide a mechanism to force an unlock.
@@ -117,7 +119,7 @@ The lock element will contain a link with a @rel value of _delete_, which can be
 
 By sending a DEL request to the Lock's self uri you can delete a lock, provided that the user making the request is the lock owner or a workspace manager.
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -125,7 +127,7 @@ By sending a DEL request to the Lock's self uri you can delete a lock, provided 
 | delete   | The URI to delete the lock. | DELETE      |
 | parent   | The URI of the root Folder for this workspace | GET         |
 
-## Schema ##
+## Schema
 
 ```
 namespace h = "http://schema.huddle.net/2011/02/"
@@ -141,6 +143,3 @@ lock = element h:lock {
   lockedAt
 }
 ```
-
-
-

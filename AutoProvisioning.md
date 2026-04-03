@@ -1,22 +1,23 @@
-## Proposal warning ##
+## Proposal warning
 
 This is a proposed API specification and is not currently implemented.
 
-# Operations #
+# Operations
 
-## Monitoring API ##
+## Monitoring API
 
 API to monitor the state of the auto-provisioning process
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /provision/monitor/e2eecad481ca47fe850ffd230283a069 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 Link: /next-step
@@ -24,19 +25,20 @@ Link: /next-step
 
 The link header will contain the URI the client will have to follow. It will be the same URI as the original request until the user has been provisioned completely, at which point it will be the Authentication endpoint URI.
 
-## Saml Authentication API ##
+## Saml Authentication API
 
 API to authenticate or provision a user via SAML
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /saml/authentication/e2eecad481ca47fe850ffd230283a069 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 302 Found
 Content-Type: application/xml
 Link: </provision/monitor/e2eecad48>; rel=monitor

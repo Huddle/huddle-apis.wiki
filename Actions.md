@@ -2,14 +2,12 @@
 
 Actions API is for retrieving the status, details and assignment status of actions (File Requests, To Do's, and Approvals). e.g. An approval with multiple assignees will return one record with the file name, mime-type, and other details along with status of each assignee.
 
-# Status #
+## Operations
 
-| **Operation**                                                         |
-|:----------------------------------------------------------------------|
-|[Retrieve the actions summary collection](#retrieve-actions-summary)   |
-|[Retrieve the actions stats](#retrieve-actions-stats)                  |
-
-# Operations
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/actions/workspace/123` | Retrieve the actions summary collection | [Jump](#retrieve-actions-summary) |
+| `GET` | `/tasks/actions/workspace/123/stats` | Retrieve the actions stats | [Jump](#retrieve-actions-stats) |
 
 ## Retrieve actions summary
 
@@ -24,7 +22,7 @@ In this example, we request the workspace summary for workspace 123
 ```http
 GET /tasks/actions/workspace/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -34,7 +32,7 @@ HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
 
-```javascript
+```json
 {
     "overview": [
         {
@@ -203,7 +201,7 @@ Content-Type: application/vnd.huddle.data+json
 
 The dueDate field is only returned in the response if it has been set.
 
-### Link relations ###
+### Link relations
 
 |**Type**  | **Name** | **Description**                                                             | **Methods** |
 |:---------|:------------|:-------------------------------------------------------------------------|:------------|
@@ -218,7 +216,7 @@ The dueDate field is only returned in the response if it has been set.
 | assignees| `avatar`    | The URI for the [User's](User) avatar.                                   |        `GET`|
 | assignees| `alternate` | The URI for the web profile of the [User](User)                          |        `GET`|
 
-### Filters ###
+### Filters
 
 Filters are query string parameters that are used to filter the actions that are returned in the summary, e.g.
 
@@ -259,7 +257,7 @@ In this example, we request the action stats for workspace 123
 ```http
 GET /tasks/actions/workspace/123/stats HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -319,14 +317,14 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-### Link relations ###
+### Link relations
 
 | **Name** | **Description**                       | **Methods** |
 |:---------|:--------------------------------------|:------------|
 | `self`   | The current URI of this summary.      |        `GET`|
 | `parent` | The URI of the [Workspace](Workspace).|        `GET`|
 
-### Filters ###
+### Filters
 
 Filters are query string parameters that are used to filter the Tasks that are returned in the summary, e.g.
 

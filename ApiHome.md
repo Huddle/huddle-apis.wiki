@@ -1,16 +1,18 @@
-# Provisional #
+# Provisional
 
-# Introduction #
+## Introduction
 
 This document proposes a "home document" format for Huddle API Entry Points. 
 The API will return links to a number of endpoints for a host of Huddle functionality, described using the [proposed json-home specification](http://tools.ietf.org/html/draft-nottingham-json-home-00)
 
 The current [API Entry point](RootUri) is limited in that only a single link can be returned in the Location hearer. This document is intended to provide an extendable method of specifying Entry points to various Huddle APIs.
 
-## Authorisation ##
+## Authorisation
+
 The Huddle API Home document requires authentication.
 
-## Resource Identifiers ##
+## Resource Identifiers
+
 Following the above spec, the API Home document contains a number of resources with identifiers that detail resource links/templates.
 
 Each identifier is universal (regardless of {TLD} instance) within the Huddle Enterprise, the relative links also do not change but the Host (and therefore full link) will.
@@ -23,7 +25,7 @@ Each identifier is universal (regardless of {TLD} instance) within the Huddle En
 
 More Identifiers are defined on the [Web "Home Document"](WebHome)
 
-## Resource Template Parameters ##
+## Resource Template Parameters
 
 Any Resource Identifier that identifies a "href-template" will also define variables for that template. Each Resource Template Parameter is again defined universally within the Huddle Enterprise and will not change across Huddle instances.
 
@@ -34,12 +36,12 @@ Any Resource Identifier that identifies a "href-template" will also define varia
 
 More Parameters are defined on the [Web "Home Document"](WebHome)
 
-```
+```http
 GET / HTTP/1.1
 Accept: application/json
 ```
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json-home
 Host: https://api.huddle.{TLD}
@@ -65,5 +67,4 @@ Host: https://api.huddle.{TLD}
     }
   }
 }
-
 ```

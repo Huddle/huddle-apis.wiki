@@ -2,26 +2,26 @@
 
 The Membership Companies API is a representation of companies within Huddle.
 
-# Status
+## Operations
 
-| **Operation**                                                                       |
-| :-----------------------------------------------------------------------------------|
-| [Retrieve a company](CompanyNew#Retrieve-a-Company)                                 |
-| [Retrieve all companies](CompanyNew#Retrieve-all-Companies)                         |
-| [Create a company](CompanyNew#Create-a-Company)                                     |
-| [Retrieving company managers](CompanyNew#Retrieve-Company-managers)                 |
-| [Add company managers](CompanyNew#Add-Company-managers)                             |
-| [Remove company managers](CompanyNew#Remove-Company-managers)                       |
-| [Bulk remove members](CompanyNew#Bulk-Remove-Members)                               |
-| [Retrieve all workspaces in a Company](CompanyNew#Retrieve-company-workspaces)      |
-| [Retrieve Company Settings](CompanyNew#Retrieve-Company-Settings)                   |
-| [Retrieve Editable Company Settings](CompanyNew#Retrieve-Editable-Company-Settings) |
-| [Update Company Settings](CompanyNew#Update-Company-Settings)                       |
-| [Get Company Members](CompanyNew#Get-Company-Members)                               |
-| [Remove a member from a company](CompanyNew#Remove-a-member-from-a-company)         |
-| [Merge Companies](CompanyNew#Merge-Companies)                                       |
+| Method   | Path                                          | Purpose                              | Details                                     |
+| -------- | --------------------------------------------- | ------------------------------------ | ------------------------------------------- |
+| `GET`    | `/membership/companies/123`                   | Retrieve a company                   | [Jump](#retrieve-a-company)                 |
+| `GET`    | `/membership/companies`                       | Retrieve all companies               | [Jump](#retrieve-all-companies)             |
+| `POST`   | `/membership/companies`                       | Create a company                     | [Jump](#create-a-company)                   |
+| `GET`    | `/membership/companies/123/managers`          | Retrieving company managers          | [Jump](#retrieve-company-managers)          |
+| `POST`   | `/membership/companies/123/managers/add`      | Add company managers                 | [Jump](#add-company-managers)               |
+| `POST`   | `/membership/companies/123/managers/remove`   | Remove company managers              | [Jump](#remove-company-managers)            |
+| `POST`   | `/membership/companies/123/bulkdelete`        | Bulk remove members                  | [Jump](#bulk-remove-members)                |
+| `GET`    | `/membership/companies/123/workspaces`        | Retrieve all workspaces in a Company | [Jump](#retrieve-company-workspaces)        |
+| `GET`    | `/membership/companies/123/settings`          | Retrieve Company Settings            | [Jump](#retrieve-company-settings)          |
+| `GET`    | `/membership/companies/123/settings/editable` | Retrieve Editable Company Settings   | [Jump](#retrieve-editable-company-settings) |
+| `PUT`    | `/membership/companies/123/settings/editable` | Update Company Settings              | [Jump](#update-company-settings)            |
+| `GET`    | `/membership/companies/123/members`           | Get Company Members                  | [Jump](#get-company-members)                |
+| `DELETE` | `/membership/companies/123/members/456`       | Remove a member from a company       | [Jump](#remove-a-member-from-a-company)     |
+| `PUT`    | `/membership/companies/123/merge`             | Merge Companies                      | [Jump](#merge-companies)                    |
 
-# Operations
+---
 
 ## Retrieve a company
 
@@ -32,7 +32,7 @@ You can GET a given company by its ID.
 Example request, asking for the company with ID 123:
 
 ```http
-GET /companies/123 HTTP/1.1
+GET /membership/companies/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -63,25 +63,25 @@ Content-Type: application/vnd.huddle.data+json
 ### Response Properties
 
 | **Name** | **Description**         |
-| :------- | :---------------------- |
+| -------- | ----------------------- |
 | name     | The name of the company |
 
 ### Response Link relations
 
-| **Name**         | **Description**                                                  | **Methods** |
-| :----------------| :--------------------------------------------------------------- | :---------- |
-| self             | The URI of this company.                                         | GET         |
-| managers         | The URI to request the list of Managers for the Company.         | GET         |
-| bulk-delete      | The URI to request the remove multiple members from the Company. | POST        |
-| add-managers     | The URI to request adding company managers                       | POST        |
-| remove-managers  | The URI to request removing company managers                     | POST        |
-| settings         | The URI to request retrieving company settings                   | GET         |
-| create           | The URI to request creating a company                            | POST        |
+| **Name**        | **Description**                                                  | **Methods** |
+| --------------- | ---------------------------------------------------------------- | ----------- |
+| self            | The URI of this company.                                         | GET         |
+| managers        | The URI to request the list of Managers for the Company.         | GET         |
+| bulk-delete     | The URI to request the remove multiple members from the Company. | POST        |
+| add-managers    | The URI to request adding company managers                       | POST        |
+| remove-managers | The URI to request removing company managers from the Company    | POST        |
+| settings        | The URI to request retrieving company settings                   | GET         |
+| create          | The URI to request creating a company                            | POST        |
 
 ### Other Responses
 
 | Case                            | Response         |
-| :------------------------------ | :--------------- |
+| ------------------------------- | ---------------- |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
@@ -95,7 +95,7 @@ You can GET all companies you manage.
 Example request, asking for the companies that the user manages:
 
 ```http
-GET /companies HTTP/1.1
+GET /membership/companies HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -150,25 +150,23 @@ Content-Type: application/vnd.huddle.data+json
 
 ### Response Properties
 
-| **Name** | **Description**                      |
-| :------- | :----------------------------------- |
-| companies| Set of companies managed by the user |
+| **Name**  | **Description**                      |
+| --------- | ------------------------------------ |
+| companies | Set of companies managed by the user |
 
 ### Response Link relations
 
-| **Name**         | **Description**                                                  | **Methods** |
-| :----------------| :--------------------------------------------------------------- | :---------- |
-| self             | The URI of the set of companies.                                 | GET         |
-|                  | See [Retrieve a company](CompanyNew#Retrieve-a-Company)          |             |
-
+| **Name** | **Description**                               | **Methods** |
+| -------- | --------------------------------------------- | ----------- |
+| self     | The URI of the set of companies.              | GET         |
+|          | See [Retrieve a company](#retrieve-a-company) |             |
 
 ### Other Responses
 
 | Case                            | Response         |
-| :------------------------------ | :--------------- |
+| ------------------------------- | ---------------- |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
-
 
 ## Create a Company
 
@@ -179,7 +177,7 @@ Companies can be created by Huddle admins only.
 #### Request
 
 ```http
-POST /companies HTTP/1.1
+POST /membership/companies HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -195,7 +193,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/vnd.huddle.data+json
-Location: .../companies/123
+Location: .../membership/companies/123
 ```
 
 ```json
@@ -212,7 +210,7 @@ Location: .../companies/123
 ### Request Properties
 
 | **Name** | **Description**         |
-| :------- | :---------------------- |
+| -------- | ----------------------- |
 | name     | The name of the company |
 
 ### Other Responses
@@ -222,7 +220,7 @@ Refer to [General HTTP Status Codes](HttpStatusCodes).
 Below are responses related to this resource
 
 | Case                                         | Response         |
-| :------------------------------------------- | :--------------- |
+| -------------------------------------------- | ---------------- |
 | Invalid authorization token                  | 401 Unauthorized |
 | A non admin user request to create a company | 403 Forbidden    |
 | Admin is sending the request without a name  | 400 Bad Request  |
@@ -238,7 +236,7 @@ You can GET all company managers and the metadata of the managers in a company.
 Example request, asking for the Company managers from the Company with ID 123:
 
 ```http
-GET /companies/123/managers HTTP/1.1
+GET /membership/companies/123/managers HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -279,13 +277,13 @@ Content-Type: application/vnd.huddle.data+json
 ### Response Properties
 
 | **Name** | **Description**                            |
-| :------- | :----------------------------------------- |
+| -------- | ------------------------------------------ |
 | managers | The list of managers for the given company |
 
 ### Response Link relations
 
 | **Property** | **Name**        | **Description**                                      | **Methods** |
-| :----------- | :-------------- | :--------------------------------------------------- | :---------- |
+| ------------ | --------------- | ---------------------------------------------------- | ----------- |
 |              | self            | The URI of the company managers collection.          | GET         |
 |              | parent          | The URI of the Company that the managers belongs to. | GET         |
 |              | add-managers    | The URI to add managers to the Company.              | POST        |
@@ -300,7 +298,7 @@ Content-Type: application/vnd.huddle.data+json
 ### Other Responses
 
 | Case                            | Response         |
-| :------------------------------ | :--------------- |
+| ------------------------------- | ---------------- |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
@@ -314,7 +312,7 @@ You can add managers to a company.
 Example request to add company managers for the Company with ID 123:
 
 ```http
-POST /companies/123/managers/add HTTP/1.1
+POST /membership/companies/123/managers/add HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
@@ -326,14 +324,14 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-### Example response:
+### Example response
 
 If successful, this method will return with a 200 OK status code. The response body will be the updated Company Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /companies/123/managers
+Content-Location: /membership/companies/123/managers
 ```
 
 ```json
@@ -362,17 +360,17 @@ Content-Location: /companies/123/managers
 }
 ```
 
-## Request Properties
+### Request Properties
 
 | **Name** | **Description**                                        |
-| :------- | :----------------------------------------------------- |
+| -------- | ------------------------------------------------------ |
 | rel      | The relationship of the resource for the given context |
 | href     | The URI of the specified resource                      |
 
 ### Other Responses
 
 | Case                            | Response         |
-| :------------------------------ | :--------------- |
+| ------------------------------- | ---------------- |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
@@ -387,7 +385,7 @@ You can remove managers from a company.
 Example request for removing company managers from the company with ID 123:
 
 ```http
-POST /companies/123/managers/remove HTTP/1.1
+POST /membership/companies/123/managers/remove HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
@@ -399,14 +397,14 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-### Example response:
+### Example response
 
 If successful, this method will return with a 200 OK status code. The response body will be the updated Company Manager collection. This response uses the [standard error codes](https://github.com/Huddle/huddle-apis/wiki/ErrorHandling) and returns [standard response headers](https://github.com/Huddle/huddle-apis/wiki/ResponseHeaders).
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /companies/123/managers
+Content-Location: /membership/companies/123/managers
 ```
 
 ```json
@@ -435,17 +433,17 @@ Content-Location: /companies/123/managers
 }
 ```
 
-## Request Properties
+### Request Properties
 
 | **Name** | **Description**                                        |
-| :------- | :----------------------------------------------------- |
+| -------- | ------------------------------------------------------ |
 | rel      | The relationship of the resource for the given context |
 | href     | The URI of the specified resource                      |
 
 ### Other Responses
 
 | Case                            | Response         |
-| :------------------------------ | :--------------- |
+| ------------------------------- | ---------------- |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
@@ -457,13 +455,13 @@ You can remove multiple members from a company in one call.
 
 ### Example
 
-Note that the links provided are for _members_, not _users_.
+Note that the links provided are for *members*, not *users*.
 For more details read about [how to retrieve members of a company](https://github.com/Huddle/huddle-apis/wiki/Members#retrieve-members-of-a-given-company)
 
 Example request for removing members from the company with ID 123:
 
 ```http
-POST /companies/123/bulkdelete HTTP/1.1
+POST /membership/companies/123/bulkdelete HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
@@ -476,7 +474,7 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 }
 ```
 
-### Example response:
+### Example response
 
 If successful, this method will return with a 204 No Content.
 
@@ -487,7 +485,7 @@ HTTP/1.1 204 No Content
 ### Other Responses
 
 | Case                            | Response         |
-| :------------------------------ | :--------------- |
+| ------------------------------- | ---------------- |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
@@ -503,7 +501,7 @@ You can GET the Workspaces for a given Company and it will display the first pag
 Example request for retrieving company workspaces for Company with ID 123:
 
 ```http
-GET /companies/123/workspaces HTTP/1.1
+GET /membership/companies/123/workspaces HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -547,43 +545,44 @@ Content-Type: application/vnd.huddle.data+json
 ```
 
 ### Filters
+
 Query string parameters are used to filter the company workspaces. Returns empty list of workspaces if no workspaces were found that match your query.
 
 Request with parameters:
+
 ```http
-GET /companies/123/workspaces?q=technology&pagesize=20&skip=0&sort=name&order=desc HTTP/1.1
+GET /membership/companies/123/workspaces?q=technology&pagesize=20&skip=0&sort=name&order=desc HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-| **Parameter** | **Description**    | **Default** |
-|:--------------|:-------------------|:------------|
-| `pagesize`    | The maximum number of elements to return, between 1 - 100. | 20           |
-| `skip`        | The number of elements to skip. | 0      |
+| **Parameter** | **Description**                                                                                                                                                                                              | **Default** |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| `pagesize`    | The maximum number of elements to return, between 1 - 100.                                                                                                                                                   | 20          |
+| `skip`        | The number of elements to skip.                                                                                                                                                                              | 0           |
 | `q`           | Query with which to filter results. Space delimited query terms will return results that match all terms on name. Multiple terms constitute a phrase. Comma delimited phrases will match across any phrases. |             |
-| `sort`        | The property you want to sort by. Currently only "name" is available  | `name`    |
-| `order`       | The direction (ascendent/descendent) you want to order by, i.e. `asc` or `desc`. | `asc`       |
+| `sort`        | The property you want to sort by. Currently only "name" is available                                                                                                                                         | `name`      |
+| `order`       | The direction (ascendent/descendent) you want to order by, i.e. `asc` or `desc`.                                                                                                                             | `asc`       |
 
 ### Response Properties
 
-| **Name**                               | **Description**                                                                                      |
-| :--------------------------------------| :--------------------------------------------------------------------------------------------------- |
-| `workspaces`                           | Set of workspaces that belongs to the supplied company.                                              |
-
+| **Name**     | **Description**                                         |
+| ------------ | ------------------------------------------------------- |
+| `workspaces` | Set of workspaces that belongs to the supplied company. |
 
 ### Response Link relations
 
-| **Name**        | **Description**                                      | **Methods** |
-| :-------------- | :--------------------------------------------------- | :---------- |
-| self            | The URI of the Company Workspaces.                   | GET         |
-| first           | The URI to move to the first page.                   | GET         |
-| previous        | The URI to move to the previous page.                | GET         |
-| next            | The URI to move to the next page.                    | GET         |
+| **Name** | **Description**                       | **Methods** |
+| -------- | ------------------------------------- | ----------- |
+| self     | The URI of the Company Workspaces.    | GET         |
+| first    | The URI to move to the first page.    | GET         |
+| previous | The URI to move to the previous page. | GET         |
+| next     | The URI to move to the next page.     | GET         |
 
 ### Other Responses
 
 | Case                                                                        | Response         |
-| :-------------------------------------------------------------------------- | :--------------- |
+| --------------------------------------------------------------------------- | ---------------- |
 | Invalid authorization token                                                 | 401 Unauthorized |
 | Actor does not have company manager permissions                             | 403 Forbidden    |
 | Company does not exist                                                      | 404 Not Found    |
@@ -601,7 +600,7 @@ You can retrieve the status of Company settings.
 Example request for retrieving company settings and their status for Company with ID 123:
 
 ```http
-GET /companies/123/settings HTTP/1.1
+GET /membership/companies/123/settings HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
@@ -616,7 +615,7 @@ Content-Type: application/vnd.huddle.data+json
 ```json
 {
   "loginLogoutReportIsEnabled": false,
-  "mobilePinIsEnabled ": true,
+  "mobilePinIsEnabled": true,
   "workspaceInvitationInternalOnlyEnabled": true,
   "links": [
     { "rel": "self", "href": "..." },
@@ -629,29 +628,28 @@ Content-Type: application/vnd.huddle.data+json
 ### Response Properties
 
 | **Settings**                           | **Description**                                                                                      |
-| :--------------------------------------| :--------------------------------------------------------------------------------------------------- |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | loginLogoutReportIsEnabled             | Enabled or disabled the Login/Logout Report                                                          |
 | mobilePinIsEnabled                     | Enabled or disabled requirement to use a pin in Huddle mobile apps                                   |
 | workspaceInvitationInternalOnlyEnabled | Enabled or disabled whitelist of email addresses or domains that can be invited into your workspaces |
 
 ### Response Link relations
 
-| **Name**        | **Description**                                      | **Methods** |
-| :-------------- | :--------------------------------------------------- | :---------- |
-| self            | The URI of the Company settings.                     | GET         |
-| parent          | The URI of the Company that the settings belongs to. | GET         |
-| update          | The URI to update Company settings.                  | PUT         |
+| **Name** | **Description**                                      | **Methods** |
+| -------- | ---------------------------------------------------- | ----------- |
+| self     | The URI of the Company settings.                     | GET         |
+| parent   | The URI of the Company that the settings belongs to. | GET         |
+| update   | The URI to update Company settings.                  | PUT         |
 
 ### Other Responses
 
 | Case                            | Response         |
-| :------------------------------ | :--------------- |
+| ------------------------------- | ---------------- |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
 
-
-## Retrieve Editable Company Settings ##
+## Retrieve Editable Company Settings
 
 If the company settings has not been created for a company then a default template with settings disabled will be returned.
 
@@ -660,7 +658,7 @@ If the company settings has not been created for a company then a default templa
 Example request asking for editable settings for company with ID 123:
 
 ```http
-GET /companies/123/settings/editable HTTP/1.1
+GET /membership/companies/123/settings/editable HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization:  Bearer frootymcnooty/vonbootycherooty
 ```
@@ -683,32 +681,31 @@ Content-Type: application/vnd.huddle.data+json
     "workspaceInvitationInternalOnly" : {
         "enabled" : true
     },
-     "links": [
+    "links": [
          { "rel": "self", "href": "..." },
          { "rel": "parent", "href": "..." }
   ]
 }
 ```
 
-### Other Responses ###
+### Other Responses
 
 | Case                            | Response         |
-| :------------------------------ | :--------------- |
+| ------------------------------- | ---------------- |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
 
-
 ## Update Company Settings
 
-To update company settings first [get the editable settings](CompanyNew#Retrieve-Editable-Company-Settings) to show which company settings can be updated . Then to update them, make a call to the update company settings endpoint.
+To update company settings first [get the editable settings](#retrieve-editable-company-settings) to show which company settings can be updated . Then to update them, make a call to the update company settings endpoint.
 
 ### Example
 
 Example request for updating Company settings for Company with ID 123
 
 ```http
-PUT /companies/123/settings/editable
+PUT /membership/companies/123/settings/editable HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -731,12 +728,13 @@ Example response:
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
-Content-Location: /companies/123/settings
+Content-Location: /membership/companies/123/settings
 ```
+
 ```json
 {
   "loginLogoutReportIsEnabled": true,
-  "mobilePinIsEnabled ": true,
+  "mobilePinIsEnabled": true,
   "workspaceInvitationInternalOnlyEnabled": true,
   "links": [
     { "rel": "self", "href": "..." },
@@ -748,42 +746,45 @@ Content-Location: /companies/123/settings
 
 ### Response Properties
 
-| **Settings**                           | **Description**                                                                                      |
-| :--------------------------------------| :--------------------------------------------------------------------------------------------------- |
-| loginLogoutReportIsEnabled             | Enable or disable the Login/Logout Report                                                          |
-| mobilePinIsEnabled                     | Enable or disable requirement to use a pin in Huddle mobile apps                                   |
+| **Settings**                           | **Description**                                                                                       |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| loginLogoutReportIsEnabled             | Enable or disable the Login/Logout Report                                                             |
+| mobilePinIsEnabled                     | Enable or disable requirement to use a pin in Huddle mobile apps                                      |
 | workspaceInvitationInternalOnlyEnabled | Enable or disable list of allowed email addresses or domains that can be invited into your workspaces |
 
 ### Response Link relations
 
-| **Name**                   | **Description**                                      | **Methods** |
-| :------------------------- | :--------------------------------------------------- | :---------- |
-| self                       | The URI of the company settings                      | GET         |
-| parent                     | The URI of the company that the settings belong to  | GET         |
-| editable                   | The URI of the company settings that can be updated  | GET         |
+| **Name** | **Description**                                     | **Methods** |
+| -------- | --------------------------------------------------- | ----------- |
+| self     | The URI of the company settings                     | GET         |
+| parent   | The URI of the company that the settings belong to  | GET         |
+| editable | The URI of the company settings that can be updated | GET         |
 
 ### Other Responses
 
 | Case                            | Response         |
-| :------------------------------ | :--------------- |
+| ------------------------------- | ---------------- |
 | Invalid company settings        | 400 Bad Request  |
 | Invalid authorization token     | 401 Unauthorized |
 | Actor is not an authorised user | 403 Forbidden    |
 | Company does not exist          | 404 Not Found    |
 
 ## Get Company Members
+
 Gets members that belong to a company.
 
 ### Example
+
 Example request for getting members that belong to company with ID 123:
 
 ```http
-GET /companies/123/members HTTP/1.1
+GET /membership/companies/123/members HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 Example response:
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
@@ -816,10 +817,10 @@ Content-Type: application/vnd.huddle.data+json
         "href" : "..."
       }, {
         "rel" : "avatar",
-        "href" : ...
+        "href" : "..."
       }, {
         "rel" : "profile",
-        "href" : ...
+        "href" : "..."
       }],
       "firstName" : "Andy",
       "lastName" : "McLoughlin",
@@ -847,13 +848,13 @@ Content-Type: application/vnd.huddle.data+json
         "href" : "..."
       }, {
         "rel" : "avatar",
-        "href" : ...
+        "href" : "..."
       }, {
         "rel" : "profile",
-        "href" : ...
+        "href" : "..."
       }, {
         "rel" : "companyManager",
-        "href" : ...
+        "href" : "..."
       }],
       "firstName" : "Ali",
       "lastName" : "Mitchell",
@@ -862,7 +863,7 @@ Content-Type: application/vnd.huddle.data+json
       "role" : "Founder",
       "internal" : true,
       "companyManager" : true,
-      "lastLoginDate" : "Tue, 14 Aug 2012 10:59:39 GMT",
+      "lastLoginDate" : "Tue, 14 Aug 2012 10:59:39 GMT"
     }],
     "filteredMembers": 2,
     "totalMembers": 2
@@ -870,49 +871,50 @@ Content-Type: application/vnd.huddle.data+json
 
 ```
 
-## Parameters ##
-| **Name** | **Description** | **Methods** | **Optional** | **Default** |
-|:---------|:----------------|:------------|:-------------|:------------|
-| page     | Page that you are requesting. | GET         | Yes          | 1           |
-| pagesize | Can be used in conjuction with ```page``` or with ```skip```. It can also be used on its own. However, specifying ```page```, ```pagesize``` and ```skip``` is not allowed.| GET | Yes | If ```page``` present as a query parameter then default is 50. Otherwise, when no ```pagesize``` specified, it is 20. |
-| skip |Can be used in conjunction with ```pagesize``` or on its own. If used with ```page```, it will be ignored i.e. ```page``` will be used as the query parameter.| GET | Yes | 0 |
-| q        | Query with which to filter results. Space delimited query terms will return results that match all terms across the following field names: ```first name```, ```last name```, ```display name```, ```email address```, ```email domain``` and ```role```. | GET         | Yes          |             |
-| sort     | Can either be in the form of ```fieldName```, or ```fieldName:asc/fieldName:desc```. If direction is omitted, then direction will use default. Can sort on ```displayname``` or ```lastlogindate``` fields. <br><br>If the order field is included in the query parameters then sort should just specify the fieldname that should be used for ordering.  | GET         | Yes          | ```displayname``` |
-|order | Can specify if want to order in ascending (```asc```) or descending (```desc```) order.  |GET |Yes | ```asc```|
+## Parameters
+
+| **Name** | **Description**                                                                                                                                                                                                                                                                                                                  | **Methods** | **Optional** | **Default**                                                                                                   |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------------ | ------------------------------------------------------------------------------------------------------------- |
+| page     | Page that you are requesting.                                                                                                                                                                                                                                                                                                    | GET         | Yes          | 1                                                                                                             |
+| pagesize | Can be used in conjuction with `page` or with `skip`. It can also be used on its own. However, specifying `page`, `pagesize` and `skip` is not allowed.                                                                                                                                                                          | GET         | Yes          | If `page` present as a query parameter then default is 50. Otherwise, when no `pagesize` specified, it is 20. |
+| skip     | Can be used in conjunction with `pagesize` or on its own. If used with `page`, it will be ignored i.e. `page` will be used as the query parameter.                                                                                                                                                                               | GET         | Yes          | 0                                                                                                             |
+| q        | Query with which to filter results. Space delimited query terms will return results that match all terms across the following field names: `first name`, `last name`, `display name`, `email address`, `email domain` and `role`.                                                                                                | GET         | Yes          |                                                                                                               |
+| sort     | Can either be in the form of `fieldName`, or `fieldName:asc/fieldName:desc`. If direction is omitted, then direction will use default. Can sort on `displayname` or `lastlogindate` fields. If the order field is included in the query parameters then sort should just specify the fieldname that should be used for ordering. | GET         | Yes          | `displayname`                                                                                                 |
+| order    | Can specify if want to order in ascending (`asc`) or descending (`desc`) order.                                                                                                                                                                                                                                                  | GET         | Yes          | `asc`                                                                                                         |
 
 Request with parameter
+
 ```
-GET /companies/123/members?page=1&q=ali mitchell,andy&sort=displayname:desc HTTP/1.1
+GET /membership/companies/123/members?page=1&q=ali mitchell,andy&sort=displayname:desc HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-## Link relations ##
+## Link relations
 
-| **Name** | **Description** | **Methods** |
-|:---------|:----------------|:------------|
-| self     | The current URI of this member list. | GET         |
-| search   | Enpoint used to search members of the company | POST        |
-| next     | The URI of the next page of members, using sort order specified. | GET         |
+| **Name** | **Description**                                                      | **Methods** |
+| -------- | -------------------------------------------------------------------- | ----------- |
+| self     | The current URI of this member list.                                 | GET         |
+| search   | Enpoint used to search members of the company                        | POST        |
+| next     | The URI of the next page of members, using sort order specified.     | GET         |
 | prev     | The URI of the previous page of members, using sort order specified. | GET         |
-| first    | The URI of the first page of members, using sort order specified.  | GET         |
+| first    | The URI of the first page of members, using sort order specified.    | GET         |
 
+The `prev` link is not present on the first page of members.
 
-The ```prev``` link is not present on the first page of members.
+The `next` link is not present on the last page of members.
 
-The ```next``` link is not present on the last page of members.
+#### Other Responses
 
-#### Other Responses ####
-
-|Case|Response|
-|:---|:-------|
-|Invalid authorization token|401 Unauthorized|
-|Actor does not have company manager permissions|403 Forbidden|
-|Requested page does not exist (greater than last page)|404 Not Found|
-|Requested page is invalid, less than 1|400 Bad Request|
-|Specified fieldName for sort does not exist or is not available for sorting|400 Bad Request|
-|Sort order is not ```asc``` or ```desc```|400 Bad Request|
-|page, pagesize and skip have all been specified | 400 Bad Request |
+| Case                                                                        | Response         |
+| --------------------------------------------------------------------------- | ---------------- |
+| Invalid authorization token                                                 | 401 Unauthorized |
+| Actor does not have company manager permissions                             | 403 Forbidden    |
+| Requested page does not exist (greater than last page)                      | 404 Not Found    |
+| Requested page is invalid, less than 1                                      | 400 Bad Request  |
+| Specified fieldName for sort does not exist or is not available for sorting | 400 Bad Request  |
+| Sort order is not `asc` or `desc`                                           | 400 Bad Request  |
+| page, pagesize and skip have all been specified                             | 400 Bad Request  |
 
 ## Remove a member from a company
 
@@ -921,7 +923,7 @@ The ```next``` link is not present on the last page of members.
 Example request, asking to remove a member from a company:
 
 ```http
-DELETE /companies/123/members/456 HTTP/1.1
+DELETE /membership/companies/123/members/456 HTTP/1.1
 Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
@@ -933,11 +935,11 @@ HTTP/1.1 204 No Content
 
 ### Other Responses
 
-| Case                                    | Response         |
-| :-------------------------------------- | :--------------- |
-| Invalid authorization token             | 401 Unauthorized |
-| Actor is not an authorised user         | 403 Forbidden    |
-| Company does not exist                  | 404 Not Found    |
+| Case                            | Response         |
+| ------------------------------- | ---------------- |
+| Invalid authorization token     | 401 Unauthorized |
+| Actor is not an authorised user | 403 Forbidden    |
+| Company does not exist          | 404 Not Found    |
 
 ## Merge Companies
 
@@ -948,7 +950,7 @@ This endpoint is used for merging one or more source Companies, into a target Co
 The following request will merge Companies `456` and `789` into Company `123`.
 
 ```http
-PUT /123/merge
+PUT /membership/companies/123/merge HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer frootymcnooty/vonbootycherooty
 
@@ -968,11 +970,11 @@ HTTP/1.1 200 OK
 
 ### Other Responses
 
-| Case                            | Response         |
-| :-------------------------------| :--------------- |
-| Invalid Company IDs supplied    | 400 Bad Request  |
-| Duplicate Company IDs supplied  | 400 Bad Request  |
-| Source Company does not exist   | 400 Bad Request  |
-| Invalid authorization token     | 401 Unauthorized |
-| User is not a Huddle Admin      | 403 Forbidden    |
-| Target Company does not exist   | 404 Not Found    |
+| Case                           | Response         |
+| ------------------------------ | ---------------- |
+| Invalid Company IDs supplied   | 400 Bad Request  |
+| Duplicate Company IDs supplied | 400 Bad Request  |
+| Source Company does not exist  | 400 Bad Request  |
+| Invalid authorization token    | 401 Unauthorized |
+| User is not a Huddle Admin     | 403 Forbidden    |
+| Target Company does not exist  | 404 Not Found    |

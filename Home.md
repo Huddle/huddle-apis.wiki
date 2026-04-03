@@ -1,4 +1,4 @@
-# Huddle APIs #
+# Huddle APIs
 
 Huddle provide access to their services via a set of RESTful HTTP services. This project is a public repository for documentation and examples.
 

@@ -1,5 +1,5 @@
-# Summary #
-# These apis are now deprecated #
+# Summary
+# These apis are now deprecated
 **We are creating a new REST api for [tasks](tasks)**
 
 Task collections represent groups of tasks. The create task collection operation provides a convenient means by which a number of tasks each with start dates differing by a specified interval can be created at the same time. The delete task collection operation provides a convenient way to delete all the tasks that were created as part of a collection.
@@ -12,22 +12,22 @@ Apart from the convenient creation and deletion of the tasks within a collection
 
 Please note that when creating task collection, it's not possible to specify a due date: tasks created as part of a collection necessarily have no due date at the time of creation (though due dates may be added to tasks individually once they've been created).
 
-# Operations #
+# Operations
 
-## Create a task collection ##
+## Create a task collection
 
 This resource supports creating a new [TaskCollection](TaskCollection).
 
 When [retrieving a workspace calendar](WorkspaceCalendar#Retrieving_a_calendar) the resource representation in the response will include a Uri attribute. To create a task collection a POST request should be made to the URI of the workspace calendar with a representation of the [task collection](TaskCollection) resource to be created.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 ```
 POST /v2/calendar/workspaces/123 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```
@@ -46,7 +46,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 </TaskCollection>
 ```
 
-#### Response ####
+#### Response
 
 If successful, this operation will return a [201 Created](HttpStatusCodes) with a [Location header](ResponseHeaders) pointing to the first-occurring of the new tasks, and a representation of all newly-created tasks in the response body.
 
@@ -157,20 +157,20 @@ If successful, this operation will return a [201 Created](HttpStatusCodes) with 
 </TaskCollection>
 ```
 
-## Delete a task collection ##
+## Delete a task collection
 
 You can delete a task collection by issuing a DELETE request to a task collection URI. The task collection URI is indicated by the _uri_ attribute of the _TaskCollection_ element that is returned upon successful creation of a task collection (see above response for an example).
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 ```
 DELETE /v2/calendar/eventcollection/987 HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 If successful, this operation will return a [200 OK](HttpStatusCodes).
 
@@ -180,7 +180,7 @@ Content-Type: application/xml
 ```
 
 
-## Properties ##
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|

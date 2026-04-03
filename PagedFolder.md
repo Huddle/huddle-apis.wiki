@@ -1,4 +1,4 @@
-# Summary #
+# Summary
 
 Folders are used to organise, group, and protect [documents](Document) that are stored in Huddle.
 
@@ -10,38 +10,45 @@ A paged folder is designed to handle a large set of items by breaking them into 
 
 The link for a paged folder is included in the [Folder](Folder) response with a rel value of `collection`. The parent folder's collection is also included in the [Folder](Folder) and [Document](Document) responses with a rel value of `parent-collection`.
 
-# Operations #
-| **Operation**                                                                 |
-|:------------------------------------------------------------------------------|
-| [General Operations on a Paged Folder](#general-operations-on-a-paged-folder) |
-| [Retrieving a Paged Folder](#retrieving-a-paged-folder)                       |
-| [Controlling Paging in a Paged Folder](#controlling-paging-in-a-paged-folder) |
+# Operations
 
-## General operations on a paged folder ##
-A Paged Folder resource supports most of the operations available for a [Folder](Folder) resource, such as Creating a Document. For detailed information on these operations, please refer to the documentation for the [Folder](Folder) resource. 
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/pagedfolders/{folderId}` | General Operations on a Paged Folder | [Jump](#general-operations-on-a-paged-folder) |
+| `GET` | `/files/pagedfolders/{folderId}` | Retrieving a Paged Folder | [Jump](#retrieving-a-paged-folder) |
+| `GET` | `/files/pagedfolders/{folderId}?pagesize={n}&skip={n}` | Controlling Paging in a Paged Folder | [Jump](#controlling-paging-in-a-paged-folder) |
 
-## Retrieving a paged folder ##
+## General operations on a paged folder
+
+A Paged Folder resource supports most of the operations available for a [Folder](Folder) resource, such as Creating a Document. For detailed information on these operations, please refer to the documentation for the [Folder](Folder) resource.
+
+## Retrieving a paged folder
+
 The top-level folder in any workspace is returned as part of a [Workspace](Workspace). If a workspace manager has restricted download and print permissions, the response with a rel value of `bulk-download` will not be returned.
 
 The root folder element contains a displayName attribute, as well as a title. In most cases, these will be the same; however, if the folder being retrieved is the document library (i.e. root) folder in the workspace, the displayName attribute's value will match the name of the workspace, which is generally more appropriate than `DocumentLibrary` for display purposes. Please note that this is a read-only property, and including a displayName attribute in any `PUT` or `POST` requests will have no effect.
 
-### Example (XML) ###
+### Example (XML)
 
-#### Request ####
+#### Request
+
 ```http
 GET /files/pagedfolders/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
-#### Response ####
+#### Response
+
 This response uses the standard error codes and returns standard response headers.
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
+
 ```xml
 <folder xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     title="DocumentLibrary"
@@ -141,22 +148,27 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 </folder>
 ```
 
-### Example (JSON) ###
+### Example (JSON)
 
-#### Request ####
+#### Request
+
 ```http
 GET /files/pagedfolders/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
-#### Response ####
+
+#### Response
+
 This response uses the standard error codes and returns standard response headers.
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```
+
 ```json
 {
     "title": "DocumentLibrary",
@@ -270,12 +282,14 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 }
 ```
 
-### Checking For Modifications ###
+### Checking For Modifications
+
 With a paged folder we recommend using a `HEAD` request with an `If-Modified-Since` header to the resource without a query string to determine if the underlying resource has changed.
 
 An `If-Modified-Since` header can be specified in the Request header to indicate that only if there are changes to the Folder resource since the specified time should they be sent. Additionally, `Last-Modified` is included in the response to indicate the last time the Folder resource was generated.
 
-### Included projections ###
+### Included projections
+
 When retrieving a Folder, a `projection` query string can be added to the request URL in order to retrieve additional information about the Folder. Currently supported are `permissions` and `ancestry`.
 
 With a Paged Folder resource, we fold the projections into the resource; it is not possible at the time to request a representation of the resource that omits them.
@@ -340,7 +354,7 @@ This means, the `<folder>` element will contain a `<permissionsSummary>` element
 </folder>
 ```
 
-The information returned includes a list of the teams that consist of its team members (actors) and the type of permissions granted on a folder. 
+The information returned includes a list of the teams that consist of its team members (actors) and the type of permissions granted on a folder.
 The `permissionsSummary` attribute `restricted` is deprecated and should be ignored.
 
 A `self` link is also included as a link to the full [Permissions](Permissions) entity for the folder, which _does_ include the member list for each team.
@@ -380,7 +394,8 @@ Each folder includes the title (as an attribute) and a link to itself and its pa
 
 Finally, the root `<ancestry>` element includes a UNIX-style path from the root folder to the current folder.
 
-## Controlling Paging in a Paged Folder ##
+## Controlling Paging in a Paged Folder
+
 The default paging for a Paged Folder is to return the first 50 items, sorted by title. You can adjust this by varying the query string used to provide the previous and next links. The queries element describes the syntax used when composing a query. Well-designed clients should use the queries element when building query strings as it is possible we will add new parameters, or retire them.
 
 We pre-generate links for a default and expose them on the resource. If you create your own query string to replace the default, then links generated from that request will respect the choices made in that request.
@@ -408,9 +423,10 @@ Normally you would only want to change the orderBy and size parameters on a requ
 </queries>
 ```
 
-### Parameters ###
+### Parameters
+
 | **Name**               | **Description**                                                                                    | **Methods** | **Optional** | **Default**                 | **Notes**                                     |
-|:-----------------------|:---------------------------------------------------------------------------------------------------|:------------|:-------------|:----------------------------|:----------------------------------------------| 
+|:-----------------------|:---------------------------------------------------------------------------------------------------|:------------|:-------------|:----------------------------|:----------------------------------------------|
 | `sortByFolderIndex`    | The index of the sort-by expression of the folder we want to page from in this set                 | GET         | Yes          | Return the first page       | Must be used with `groupByFolderIndex`        |
 | `groupByFolderIndex`   | The id of the folder we want to page from (to handle the case where sort-by values are the same)   | GET         | Yes          | 0                           | Must be used with `sortByFolderIndex`         |
 | `sortByDocumentIndex`  | The index of the sort-by expression of the document we want to page from in this set               | GET         | Yes          | Return the first page       | Must be used with `groupByDocumentIndex`      |
@@ -423,20 +439,20 @@ Normally you would only want to change the orderBy and size parameters on a requ
 | `grouping`             | Group by item type                                                                                 | GET         | Yes          | folders;documents           | Only folders;documents is currently supported |
 
 Request with parameter
+
 ```http
 GET /files/pagedfolders/12345?orderBy=title&size=10 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
+### Link relations
 
-### Link relations ###
 | **Name** | **Description**                                                           | **Methods** |
 |:---------|:----------------                                                          |:------------|
 | next     | The URI of the next page of folder items, using sort order specified.     | GET         |
 | prev     | The URI of the previous page of folder items, using sort order specified. | GET         |
 | first    | The URI of the first page of folder items, using sort order specified.    | GET         |
-
 
 The 'prev' link is not present on the first page of published documents.
 
@@ -444,30 +460,33 @@ The 'next' link is not present on the last page of published documents.
 
 The 'last' and 'first' links are not present if there is only a single page.
 
-### Error Responses ###
+### Error Responses
+
 |Case                                    |Response       |
 |:---------------------------------------|:--------------|
 |Folder does not exist                   | 404 Not Found |
 |Folder is deleted                       | 410 Gone      |
 |User does not have permission to folder | 403 Forbidden |
 
+## Viewing as a particular team
 
-## Viewing as a particular team ##
 Workspace Managers have the ability to request a view of the current folder with a particular team's permissions set applied.
 
 This returns a lightweight response, similar to the page folder get, but in a 'read-only' mode (i.e. write operation links are not returned), and without document data (as permissions apply to folders).  It is posible to navigate the folders in a similar view by using the 'as-team' links.
 
 The endpoint also follows the same paging mechanisms as the regular paged folder request.
 
-#### Request ####
+#### Request
+
 ```http
 GET /files/team/2345/folder/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
-#### Response ####
+#### Response
+
 ```json
 {   
     "title": "DocumentLibrary",

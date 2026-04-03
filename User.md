@@ -1,33 +1,37 @@
-# Summary #
+# Summary
+
+> **Note:** This document uses the `/user` API prefix. A newer `/membership` equivalent is also available — see [Membership user](UsersNew).
 
 User resources describe registered users of the Huddle applications. A user resource contains profile and contact information, and details of the user's relationship to [workspaces](Workspace), [accounts](Account), and [providers](Provider). From the User resource, you can navigate to active or archived [workspaces](Workspace) of which the user is a member, and perform operations against resources they contain.
 
-# Status #
-| **Operation** |
-|:--------------|
-|Retrieving a user|
+## Operations
 
-# Operations #
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/users/{userId}` | Retrieving a user | [Jump](#retrieving-a-user) |
 
-## Retrieving a user ##
+## Retrieving a user
 
 Every [Actor](Actor) will advertise a _self_ link, which you can use to GET the user.
 
-### Example ###
+### Example
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /users/17654 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <user xmlns="http://schema.huddle.net/2011/02/">
   <link rel="alternate" type="text/html" href="..." />
   <link rel="avatar" type="image/jpg" href="..." />
@@ -42,66 +46,64 @@ Content-Type: application/vnd.huddle.data+xml
   <link rel="assignee-approvals" href="..."/>
   <link rel="locks-owned" href="..."/>
   <link rel="hub" href="..."/>
+  <link rel="offline-items" href="..." />
   <link rel="recent-items" href="..."/>
-  <link rel="home" href="..."/>
-  <link rel="sessions" href="..." />
-
+  <!-- Additional link -->
   <membership>
     <workspaces>
-      <workspace title="My workspace" type="shared">
-        <link rel="self" href="..." />
-        <link rel="documentLibrary" href="..." />
-        <link rel="assignee-approvals" href="..." />
-
-        <settings>
-          <setting name="CanSync" value="true" />
-          <setting name="IsManager" value="true" />
-          <setting name="Status" value="Active" />
-          ...
-          <setting name="SomethingElse" value="foofoofoo" />
-        </settings>
-
+      <workspace type="shared" title="for member 1.33.1" accountid="920337" accountname="Account 920337" subdomain="my">
+        <link rel="self" href="https://api.huddle.test/workspaces/923119" />
+        <link rel="documentLibrary" href="https://api.huddle.test/files/workspaces/923119/folders/root" />
+        <link rel="workspaceMembers" href="https://api.huddle.test/v2/workspaces/923119/members" />
       </workspace>
+      <!-- Additional workspaces omitted for brevity -->
     </workspaces>
   </membership>
-
   <profile>
     <personal>
       <firstname>Bob</firstname>
       <lastname>Gregory</lastname>
       <displayname>Bob The Mighty</displayname>
     </personal>
-
     <company name="Huddle" role="Senior developer">
       <link rel="www" href="http://www.huddle.com" />
     </company>
-
     <contacts>
       <contact rel="mail" href="..." />
     </contacts>
   </profile>
-
   <internationalisation>
     <timezone>Europe/London</timezone>
-    <utcOffset>60</utfOffset>
+    <utcOffset>60</utcOffset>
     <languageCode>en-gb</languageCode>
   </internationalisation>
-
   <client>
     <IsMobilePinEnabled>False</IsMobilePinEnabled>
   </client>
+  <settings>
+    <hasSeenNewUserWebOnBoarding>true</hasSeenNewUserWebOnBoarding>
+    <isTwoFactorAuthEnabled>false</isTwoFactorAuthEnabled>
+    <hasViewedWorkspaceOverviewGuidance>true</hasViewedWorkspaceOverviewGuidance>
+    <hasViewedFolderGuidance>true</hasViewedFolderGuidance>
+    <hasViewedFilesDetailsGuidance>true</hasViewedFilesDetailsGuidance>
+    <hasPerformedNewUserAction>true</hasPerformedNewUserAction>
+    <hasViewedTaskGuidance>false</hasViewedTaskGuidance>
+    <hasViewedFileRequestGuidance>true</hasViewedFileRequestGuidance>
+    <hasViewedCompanyManagerGuidance>false</hasViewedCompanyManagerGuidance>
+    <hasViewedOfficeOnlineGuidance>true</hasViewedOfficeOnlineGuidance>
+    <hasViewedGlobalNavigationGuidance>false</hasViewedGlobalNavigationGuidance>
+    <isNotificationsCenterEnabled>false</isNotificationsCenterEnabled>
+    </settings>
 </user>
 ```
 
-
 ---
 
+# Syntax
 
-# Syntax #
+## Example
 
-## Example ##
-
-```
+```xml
 <user xmlns="http://schema.huddle.net/2011/02/">
   <link rel="alternate" type="text/html" href="..." />
   <link rel="avatar" type="image/jpg" href="..." />
@@ -181,11 +183,11 @@ Content-Type: application/vnd.huddle.data+xml
 
   <client>
     <isMobilePinEnabled>False</isMobilePinEnabled>
-  <client>
+  </client>
 </user>
 ```
 
-## Schema ##
+## Schema
 
 ```
 start = user
@@ -236,17 +238,17 @@ client = element h:client {
 
 ```
 
-### Properties ###
+### Properties
 
 User is a complex resource.
 
-#### Membership ####
+#### Membership
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | workspaces | A set of [workspaces](Workspace) of which the user is a member and that workspace is active or archived. Only displayed to requests authenticated as the user |
 
-#### Personal ####
+#### Personal
 
 | **Name** | **Description** |
 |:---------|:----------------|
@@ -254,14 +256,14 @@ User is a complex resource.
 | lastname | The last name of the user. |
 | displayname | The name of the user as it appears in the application. This is the @name value used by the [actor](Actor) element. |
 
-#### Company ####
+#### Company
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | @name    | The name of the company |
 | @role    | The user's position within the company |
 
-#### Internationalisation ####
+#### Internationalisation
 
 | **Name** | **Description** |
 |:---------|:----------------|
@@ -269,14 +271,13 @@ User is a complex resource.
 | @utcOffset| The offset in minutes |
 | @languageCode | The user's language preference, in ISO 639-1 standard format |
 
-#### Client ####
+#### Client
 
 | **Name** | **Description** |
 |:---------|:----------------|
 | @isMobilePinEnabled | True if the user is in a company that uses Mobile Pin, this will be consumed by mobile clients. |
 
-
-#### Contacts ####
+#### Contacts
 
 The contacts section comprises many contact whose @rel values are described below
 
@@ -287,8 +288,7 @@ The contacts section comprises many contact whose @rel values are described belo
 | skype | The Skype identifier of the user. |
 | www  | An external website related to the containing resource. |
 
-
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** |
 |:---------|:----------------|

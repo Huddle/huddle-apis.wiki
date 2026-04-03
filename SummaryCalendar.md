@@ -1,25 +1,28 @@
-# Summary #
+# Summary
 
 A user's summary calendar represents a collection of all the [tasks](Task) a user has access to across all their [workspaces](Workspace).
 
 Documentation about how to use the calendar APIs can be found at the [CalendarApi](CalendarApi) page.
 
-# Operations #
+# Operations
 
-## Retrieving the summary calendar for a user ##
+## Retrieving the summary calendar for a user
+
 All query string params must be lowercase.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
+
 ```http
 GET /v2/calendar/workspaces/all HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
@@ -33,8 +36,8 @@ Content-Type: application/xml
 </SummaryCalendar>
 ```
 
+## Retrieving the summary calendar for a user (paged)
 
-## Retrieving the summary calendar for a user (paged) ##
 The paged calendar endpoint is the preferred way of retrieving tasks. It returns the same data as the non-paged endpoint.
 In addition to URI parameters controlling paging and sort order, all filters from the non-paged endpoint are available.
 
@@ -48,13 +51,15 @@ If there are more tasks than the current page size, the link collection will con
 If there is a previous page, the link collection will return a `prev` link.
 Use these links to navigate between pages.
 
-### Link relations ###
+### Link relations
+
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | next     | The URI of the next page, using sort order specified. | GET |
 | prev     | The URI of the previous page, using sort order specified. | GET |
 
-### Supported Filters ###
+### Supported Filters
+
 All filters are off by default.
 
 | **Parameter**     | **Example**  |**Additional notes** |
@@ -65,17 +70,19 @@ All filters are off by default.
 | `latestduedate`   | `2016-08-13` | Date format should be `YYYY-MM-DD` |
 | `statuses`        | `InProgress` | Available statuses: `NotStarted`, `InProgress`, `Complete` |
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
+
 ```http
 GET /v2/calendar/workspaces/all/paged?pagesize=10&skipitems=100 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
@@ -94,12 +101,11 @@ Content-Type: application/xml
 </SummaryCalendar>
 ```
 
+# Syntax
 
-# Syntax #
+## Example
 
-## Example ##
-
-```
+```xml
 <SummaryCalendar Uri="..." AltUri="...">
   <Events>
     <Task ... />
@@ -107,7 +113,7 @@ Content-Type: application/xml
 </SummaryCalendar>
 ```
 
-## Properties ##
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|

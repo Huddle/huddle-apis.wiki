@@ -1,12 +1,11 @@
 
-
-# Summary #
+# Summary
 
 Document previews are supported for many file types, including Word, Excel, PDF, image, and video. If previews are supported for a document's file type, its GET Document response will advertise a link with a @rel of _previews_. The Previews URI can be used to get information about the previews that have been generated for the document. If no previews have been generated for a document, then the Previews URI can be used to generate one.
 
-# Operations #
+# Operations
 
-## Getting document preview details ##
+## Getting document preview details
 
 The Previews URI can be used to get information about a document's previews. If previews are supported for the document's file type, the Previews URI is advertised in the GET Document response as a link with a @rel of _previews_.
 
@@ -14,49 +13,53 @@ Please note that video preview is an account capability, and as such, is not ava
 
 A GET request to a document's Previews resource will return a 200 OK if a preview exists for the document. The body of the response will contain preview details, including available preview types and associated content links.
 
-If a document does not have any previews, the Previews resource will return a 404 Not Found (but see [note on preview generation failure](#Preview_Generation_Failure) below).
+If a document does not have any previews, the Previews resource will return a 404 Not Found (but see [note on preview generation failure](#preview-generation-failure) below).
 
-### Example ###
+### Example
 
 The following example shows the steps required to get information about the preview(s) available for a document.
 
 1. Obtain a document's Previews URI by [retrieving the document](Document#Retrieving_a_document).
 
-#### Get Document Request ####
-```
+#### Get Document Request
+
+```http
 GET /files/documents/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Get Document Response ####
-```
+#### Get Document Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <document>
   <link rel="previews" href="/files/documents/versions/123/previews" />
   [other document elements]
 </document>
 ```
 
-2. Get information about a document's previews by issuing a GET request to the Previews URI.
+1. Get information about a document's previews by issuing a GET request to the Previews URI.
 
-#### Get Previews Request ####
+#### Get Previews Request
 
-```
+```http
 GET /files/documents/versions/123/previews HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Get Previews Response ####
+#### Get Previews Response
 
 The response contains details about the preview(s) available for the document. The types of previews available for a document vary according to the document type. Possible preview types include "flexpaper", "pdf", "image", "note", "video" and "audio".
 
-#### Template response for "flexpaper", "pdf", "image" and "note" ####
-```
+#### Template response for "flexpaper", "pdf", "image" and "note"
+
+```xml
 <previews>
   <preview type="[preview-type]">
     <link rel="preview" href="/files/documents/versions/417/previews/[fileName]" />
@@ -64,9 +67,9 @@ The response contains details about the preview(s) available for the document. T
 </previews>
 ```
 
-#### Template response for "video" and "audio" ####
+#### Template response for "video" and "audio"
 
-```
+```xml
 <previews>
   <preview type="[preview-type]">
     <link rel="preview" href="/content/documents/versions/417/previews/[preview-type]/content" />
@@ -78,7 +81,7 @@ Example responses for different preview types are provided below.
 
 Response body for a flexpaper preview:
 
-```
+```xml
 <previews>
   <preview type="flexpaper">
     <link rel="preview" href="/files/documents/versions/417/previews/data.swf" />
@@ -88,7 +91,7 @@ Response body for a flexpaper preview:
 
 Response body for a pdf preview:
 
-```
+```xml
 <previews>
   <preview type="pdf">
     <link rel="preview" ref="/files/documents/versions/417/previews/preview.pdf" />
@@ -98,7 +101,7 @@ Response body for a pdf preview:
 
 Response body for an image preview:
 
-```
+```xml
 <previews>
   <preview type="image">
     <link rel="preview" ref="/files/documents/versions/417/previews/scaled.jpg" />
@@ -108,7 +111,7 @@ Response body for an image preview:
 
 Response body for a video preview:
 
-```
+```xml
 <previews>
   <preview type="video">
     <link rel="content" href="/content/documents/versions/123/previews/video/content" />
@@ -116,11 +119,11 @@ Response body for a video preview:
 </previews>
 ```
 
-#### Restricted preview ####
+#### Restricted preview
 
 If the requesting user only has restricted permissions on a document, then the preview resource will indicate this to clients in the response body.
 
-```
+```xml
 <previews isRestricted="true">
   <preview type="flexpaper">
     <link rel="preview" href="/files/documents/versions/417/previews/data.swf" />
@@ -130,34 +133,37 @@ If the requesting user only has restricted permissions on a document, then the p
 
 If the attribute is present and set to true, clients should want to limit functionality on say PDF controls for examples disallow selecting text.
 
-## Downloading a document preview ##
+## Downloading a document preview
 
-Preview content can be downloaded by issuing a GET request to the Preview Content link (or template) advertised in the Get Previews response. See the [example responses](#Get_Previews_Response) above.
+Preview content can be downloaded by issuing a GET request to the Preview Content link (or template) advertised in the Get Previews response. See the [example responses](#get-previews-response) above.
 
 The Get Preview Content endpoint supports byte range requests. See [Byte Range Requests](ByteRangeRequests) for further information.
 
-### Example ###
+### Example
 
 The following example shows how to get binary content for a document preview.
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /files/documents/versions/123/previews/video/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 ​Content-Length: 123456
 Content-Type: video/mp4
 Accept-Ranges: bytes
 ```
+
 ```
 binary content
 ```
 
-## Creating a document preview ##
+## Creating a document preview
 
 For most file types, previews are generated on demand, and a preview can be generated by issuing a POST request to the document's Previews URI. Because it could take some time to generate a preview for the document, this process occurs asynchronously.
 
@@ -165,42 +171,43 @@ Upon receiving a valid request to generate a preview, the endpoint will return a
 
 Please note that video previews are generated automatically when a video is uploaded, and therefore the on-demand preview generation process does not apply to videos. If a client attempts to generate a preview for a video by issuing a POST request to the Previews URI, the endpoint will respond with 405 Method Not Allowed response.
 
-### Example ###
+### Example
 
 The following example shows a client issuing a POST request to create a preview, and subsequently polling the URI provided in the Location header to determine if preview generation has completed.
 
-#### Create Preview Request ####
+#### Create Preview Request
 
-```
+```http
 POST /files/documents/versions/123/previews  HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Content-Length: 0
 ```
 
-#### Create Preview Response ####
+#### Create Preview Response
 
-```
+```http
 HTTP/1.1 202 Accepted
 Location: /files/documents/versions/123/previews
 Content-Length: 0
 ```
 
-#### Get Location ####
+#### Get Location
 
-```
+```http
 GET /files/documents/versions/123/previews HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Get Location Response ####
+#### Get Location Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <previews>
   <preview type="image">
     <template property="IMGfile" href="/files/documents/versions/2/previews/scaled.jpg" />
@@ -208,11 +215,11 @@ Content-Type: application/vnd.huddle.data+xml
 </previews>
 ```
 
-#### Preview Generation Failure ####
+#### Preview Generation Failure
 
 Preview generation can sometimes fail, particularly in cases where the document is large or complicated. If preview generation has previously failed, subsequently issuing a GET request to the Previews endpoint will result in a 200 OK response, and the body of the response will contain the date that the failure occurred:
 
-```
+```xml
 <previews>
   <lastfailedon>2013-04-24 11:20:00 AM</lastfailedon>
 </previews>

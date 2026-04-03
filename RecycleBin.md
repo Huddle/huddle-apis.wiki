@@ -1,130 +1,146 @@
-# Summary #
+# Summary
 
-The Recycle Bin resource allows workspace managers to view the recently-deleted items in a workspace
+The recycle bin lists recently deleted **documents** and **folders** in a workspace. It is served by the **Files API**; use the **`/files/`** prefix on the public API host (for example `GET /files/workspaces/{workspaceId}/deletedItems`).
 
+Workspace managers (or whoever your account’s **view recycle bin** policy allows) can call this resource. Up to **50** deleted items are returned, newest first.
 
+# Operations
 
-# Status #
-| **Operation** |
-|:--------------|
-| GET deleted items |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/workspaces/{workspaceId}/deletedItems` | List deleted items | [Jump](#get-workspace-recycle-bin) |
 
-# Operations #
+## GET workspace recycle bin
 
-## GET workspace recycle bin ##
+### Request
 
-This resource lists the deleted items in a workspace. A maximum of 50 items are returned.
+| Method | Path |
+|:-------|:-----|
+| `GET` | `/files/workspaces/{workspaceId}/deletedItems` |
 
-If successful, this method will return a 200 OK status code, and a list of the deleted documents and folders in this workspace. The list is arranged in reverse-chronological order by the deleted date of the item.
+The [folder](Folder) representation for the workspace document library can advertise this URL with link relation **`recycleBin`** (when the recycle bin is available for that context).
 
-The location of this resource is advertised as a link on the [Folder](Folder) resource, with a rel value of _recycle-bin_.
+### Example (XML)
 
-### Example ###
+#### Request
 
-#### Request (XML) ####
-```
-GET ... HTTP/1.1
+```http
+GET /files/workspaces/42/deletedItems HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response (XML) ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <recycleBin>
-  <link rel="self" href="..." />
-  <link rel="documentLibrary" href="..." />
+  <link rel="self" href="https://api.example.com/files/workspaces/42/deletedItems" />
+  <link rel="documentLibrary" href="https://api.example.com/files/workspaces/42/folders/root" />
 
   <deletedItems>
     <deletedItem type="folder">
-      <link rel="self" href="..."/>
-      <link rel="restore" href="..." />
-
-      <title>...</title>
-      <description>...</description>
+      <link rel="self" href="https://api.example.com/files/folders/201" />
+      <link rel="restore" href="https://api.example.com/files/folders/201/restore" />
+      <title>Old project</title>
+      <description>Archived tree</description>
       <deletedDate>2014-12-17T11:32:06Z</deletedDate>
-
-      <actor rel="deleter" name="..." email="...">
-      ... other actor elements ...
+      <actor rel="deleter" name="Alex Example" email="alex@example.com">
+        <link rel="self" href="https://api.example.com/users/99" />
+        <link rel="avatar" href="https://api.example.com/files/users/99/avatar?h=..." type="image/jpeg" />
+        <link rel="alternate" href="https://my.huddle.example/user/alex" type="text/html" />
       </actor>
     </deletedItem>
 
     <deletedItem type="document">
-      <link rel="self" href="..."/>
-      <link rel="restore" href="..." />
-
-      <title>...</title>
-      <description>...</description>
-      <mimeType>...</mimeType>
-      <extension>...</extension>
+      <link rel="self" href="https://api.example.com/files/documents/305" />
+      <link rel="restore" href="https://api.example.com/files/documents/305/restore" />
+      <title>Notes</title>
+      <description>Draft</description>
+      <mimeType>application/pdf</mimeType>
+      <extension>.pdf</extension>
       <deletedDate>2014-12-17T10:17:34Z</deletedDate>
-
-      <actor rel="deleter" name="..." email="...">
-      ... other actor elements ...
+      <actor rel="deleter" name="Alex Example" email="alex@example.com">
+        <link rel="self" href="https://api.example.com/users/99" />
+        <link rel="avatar" href="https://api.example.com/files/users/99/avatar?h=..." type="image/jpeg" />
+        <link rel="alternate" href="https://my.huddle.example/user/alex" type="text/html" />
       </actor>
     </deletedItem>
   </deletedItems>
 </recycleBin>
 ```
 
-#### Request (JSON) ####
-```
-GET ... HTTP/1.1
+### Example (JSON)
+
+#### Request
+
+```http
+GET /files/workspaces/42/deletedItems HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response (JSON) ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+json
 ```
-```
+
+```json
 {
   "links": [
-    {"rel": "self", "href": "..."},
-    {"rel": "documentLibrary", "href": "..."}
+    { "rel": "self", "href": "https://api.example.com/files/workspaces/42/deletedItems" },
+    { "rel": "documentLibrary", "href": "https://api.example.com/files/workspaces/42/folders/root" }
   ],
-
   "deletedItems": [
     {
       "type": "folder",
       "links": [
-        {"rel": "self", "href": "..."},
-        {"rel": "restore", "href": "..."}
+        { "rel": "self", "href": "https://api.example.com/files/folders/201" },
+        { "rel": "restore", "href": "https://api.example.com/files/folders/201/restore" }
       ],
-      "title": "...",
-      "description": "...",
-      "deletedDate": "..."
+      "title": "Old project",
+      "description": "Archived tree",
+      "deletedDate": "2014-12-17T11:32:06Z",
       "actors": [
         {
           "rel": "deleter",
-          "name": "...",
-          "email": "...",
-          ... other actor elements ...
+          "name": "Alex Example",
+          "email": "alex@example.com",
+          "links": [
+            { "rel": "self", "href": "https://api.example.com/users/99" },
+            { "rel": "avatar", "href": "https://api.example.com/files/users/99/avatar?h=...", "type": "image/jpeg" },
+            { "rel": "alternate", "href": "https://my.huddle.example/user/alex", "type": "text/html" }
+          ]
         }
       ]
     },
     {
       "type": "document",
       "links": [
-        {"rel": "self", "href": "..."},
-        {"rel": "restore", "href": "..."}
+        { "rel": "self", "href": "https://api.example.com/files/documents/305" },
+        { "rel": "restore", "href": "https://api.example.com/files/documents/305/restore" }
       ],
-      "title": "...",
-      "description": "...",
-      "mimeType": "...",
-      "extension": "...",
-      "deletedDate": "...",
+      "title": "Notes",
+      "description": "Draft",
+      "mimeType": "application/pdf",
+      "extension": ".pdf",
+      "deletedDate": "2014-12-17T10:17:34Z",
       "actors": [
         {
           "rel": "deleter",
-          "name": "...",
-          "email": "...",
-          ... other actor elements ...
+          "name": "Alex Example",
+          "email": "alex@example.com",
+          "links": [
+            { "rel": "self", "href": "https://api.example.com/users/99" },
+            { "rel": "avatar", "href": "https://api.example.com/files/users/99/avatar?h=...", "type": "image/jpeg" },
+            { "rel": "alternate", "href": "https://my.huddle.example/user/alex", "type": "text/html" }
+          ]
         }
       ]
     }
@@ -132,11 +148,25 @@ Content-Type: application/vnd.huddle.data+json
 }
 ```
 
-### Status codes ###
+### Payload notes
+
+- **`documentLibrary`** — link to the workspace **root folder** (document library).
+- **`deletedItem`** — `type` is **`folder`** or **`document`** (lowercase). Documents include **`mimeType`** and **`extension`**; folders omit or null them depending on serializer settings.
+- **`restore`** — URI to restore that item (see Files API restore routes for documents and folders).
+- **`actors`** — JSON array; XML uses one **`actor`** element per item for the deleter.
+
+### Status codes
 
 | **Status code** | **Meaning** |
 |:----------------|:------------|
-| 200 OK          | The operation was successful; the list of deleted items will be included in the response body |
-| 401 Not Authorised | You failed to include a valid OAuth token in your request, or the token has expired |
-| 403 Forbidden   | You are not a workspace manager of the workspace |
-| 404 Not Found   | The workspace does not exist |
+| `200 OK` | Success; response contains the recycle bin representation |
+| `401 Unauthorized` | Missing or invalid access token |
+| `403 Forbidden` | Caller is not allowed to view the recycle bin for this workspace (e.g. not a workspace manager where policy requires it) |
+| `404 Not Found` | Workspace not found or not accessible |
+
+---
+
+## See also
+
+- [Folder](Folder) — `recycleBin` link on the document library folder
+- [Document](Document) / [Folder](Folder) — delete and restore flows

@@ -6,13 +6,13 @@ APIs for creating, retrieving and updating Custom Fields
 
 ## Operations
 
-| **Operation**
-|:---------------------------------------------------------------------------------|
-|[Retrieve Custom Field by ID](#retrieve-custom-field-by-id)                       |
-|[Retrieve Custom Fields for a Workspace](#retrieve-custom-fields-for-a-workspace) |
-|[Create a Custom Field for a Workspace](#create-a-custom-field-for-a-workspace)   |
-|[Update a Custom Field](#update-a-custom-field)                                   |
-|[Retrieve Custom Fields for a Task](#retrieve-custom-fields-for-a-task)           |
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/workspace/123/customfields/456` | Retrieve Custom Field by ID | [Jump](#retrieve-custom-field-by-id) |
+| `GET` | `/tasks/workspace/123/customfields` | Retrieve Custom Fields for a Workspace | [Jump](#retrieve-custom-fields-for-a-workspace) |
+| `POST` | `/tasks/workspace/123/customfields` | Create a Custom Field for a Workspace | [Jump](#create-a-custom-field-for-a-workspace) |
+| `PUT` | `/tasks/workspace/123/customfields/789` | Update a Custom Field | [Jump](#update-a-custom-field) |
+| `GET` | `/tasks/123/customfields` | Retrieve Custom Fields for a Task | [Jump](#retrieve-custom-fields-for-a-task) |
 
 ### Retrieve Custom Field by ID
 

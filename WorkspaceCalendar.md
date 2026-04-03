@@ -1,26 +1,28 @@
-# Summary #
+# Summary
 
 Workspace calendars represent a collection of [tasks](Task) for a [workspace](Workspace).
 
 Documentation about how to use the calendar APIs can be found at the [CalendarApi](CalendarApi) page.
 
-# Operations #
+# Operations
 
-## Retrieving a calendar ##
+## Retrieving a calendar
 
 Each workspace includes a calendar that contains all the [Task](Task)s for that workspace. Query string params should be lowercase.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
+
 ```http
 GET /v2/calendar/workspaces/123 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
@@ -39,7 +41,8 @@ Content-Type: application/xml
 </WorkspaceCalendar>
 ```
 
-## Retrieving a calendar (paged) ##
+## Retrieving a calendar (paged)
+
 The paged calendar endpoint is the preferred way of retrieving tasks. It returns the same data as the non-paged endpoint.
 In addition to URI parameters controlling paging and sort order, all filters from the non-paged endpoint are available.
 
@@ -49,7 +52,8 @@ In addition to URI parameters controlling paging and sort order, all filters fro
 | `skipitems`   | `0`               |                      |
 | `sort`        | `duedate,desc`    | Available fields: `title`, `startdate`, `duedate`, `status`; Available directions: `asc`, `desc` |
 
-### Link relations ###
+### Link relations
+
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
 | next     | The URI of the next page, using sort order specified. | GET |
@@ -59,7 +63,8 @@ If there are more tasks than the current page size, the link collection will con
 If there is a previous page, the link collection will return a `prev` link.
 Use these links to navigate between pages.
 
-### Supported Filters ###
+### Supported Filters
+
 All filters are off by default.
 
 | **Parameter**     | **Example**  |**Additional notes** |
@@ -71,17 +76,19 @@ All filters are off by default.
 | `statuses`        | `InProgress` | Available statuses: `NotStarted`, `InProgress`, `Complete` |
 | `customField`     | `123,A`      | A comma separated pair of `customFieldId,customFieldValue`. Can only filter based on one id,value pair. Custom field must belong to the workspace and be active. |
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
+
 ```http
 GET /tasks/workspaces/123/paged?pagesize=10&skipitems=100 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
+
 ```xml
 HTTP/1.1 200 OK
 Content-Type: application/xml
@@ -105,20 +112,21 @@ Content-Type: application/xml
 </WorkspaceCalendar>
 ```
 
-## Creating a task ##
+## Creating a task
 
 This resource supports creating a new [Task](Task).
 
 When [retrieving a workspace calendar](WorkspaceCalendar#Retrieving_a_calendar) the resource representation in the response will include a Uri attribute. To create a task a POST request should be made to the URI of the workspace calendar with a representation of the [task](Task) resource to be created.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
+
 ```http
 POST /v2/calendar/workspaces/123 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -136,25 +144,23 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 </Task>
 ```
 
-#### Response ####
+#### Response
 
 If successful, this operation will return a [201 Created](HttpStatusCodes) with a [Location header](ResponseHeaders) pointing to your new [task](Task), and a representation of your new task in the response body.
 
-
 ---
 
+# Syntax
 
-# Syntax #
+## Examples
 
-## Examples ##
-
-#### A workspace calendar ####
+#### A workspace calendar
 
 ```
 IN PROGRESS
 ```
 
-## Properties ##
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|

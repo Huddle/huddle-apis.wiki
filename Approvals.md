@@ -1,38 +1,39 @@
 
+# Summary
 
-# Summary #
 It is possible to assign a document to one or more users ("assignees") for approval. The Approvals resource represents a read-only collection of approval information.
 
-| **Operation** |
-|:--------------|
-|Retrieving approvals by assignee |
-|Retrieving approvals by document owner|
+## Operations
 
-# Operations #
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/files/assignees/999/approvals` | Retrieving approvals by assignee | [Jump](#retrieving-approvals-by-assignee) |
+| `GET` | `/files/documentowner/888/approvals` | Retrieving approvals by document owner | [Jump](#retrieving-approvals-by-document-owner) |
 
-## Retrieving approvals by assignee ##
+## Retrieving approvals by assignee
 
 An "assignee" is a user to which an approval has been assigned. It is possible for a user to request a list approvals that have been assigned to them. This endpoint only returnes Open approvals, and is useful for answering the question: "What documents are awaiting my approval?".
 
-### Example ###
+### Example
 
 In this example, we request approvals for assignee 999.
 
-#### Request ####
+#### Request
 
-```
+```http
 GET /files/assignees/999/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <approvals>
    <link rel="self" href="/files/assignees/999/approvals" />
    <approval>
@@ -56,7 +57,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/peteg" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/444" />
+     <link rel="self" href="/workspace/444" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/444" />
          </workspace>
       </document>
@@ -82,7 +83,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/theprincemeister" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/555" />
+     <link rel="self" href="/workspace/555" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
          </workspace>
       </document>
@@ -90,29 +91,30 @@ Content-Type: application/vnd.huddle.data+xml
 </approvals>
 ```
 
-## Retrieving approvals by document owner ##
+## Retrieving approvals by document owner
 
 It is possible for a user to request a list of approvals for documents they own. This endpoint returns approvals that contain at least one open assignment, and is useful for answering the question: "What documents that I own are awaiting approval by other users?".
 
-### Example ###
+### Example
 
 In this example, we request approvals for documents owned by user 888.
 
-#### Request ####
+#### Request
 
-```
+```http
 GET /files/documentowner/888/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <approvals>
    <link rel="self" href="/files/documentowner/888/approvals" />
    <approval>
@@ -143,7 +145,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/peteg" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/444" />
+     <link rel="self" href="/workspace/444" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/444" />
          </workspace>
       </document>
@@ -169,7 +171,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/theprincemeister" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/555" />
+     <link rel="self" href="/workspace/555" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/555" />
          </workspace>
       </document>
@@ -177,29 +179,30 @@ Content-Type: application/vnd.huddle.data+xml
 </approvals>
 ```
 
-## Retrieving approvals by workspace ##
+## Retrieving approvals by workspace
 
 It is possible for a user to request a list of approvals for a given workspace. This endpoint returns approvals that contain at least one open assignment, and is useful for getting an overview of approvals in a workspace. Please note that the authenticated user must be a workspace manager of the workspace to use this endpoint.
 
-### Example ###
+### Example
 
 In this example, we request approvals for documents in workspace 123.
 
-#### Request ####
+#### Request
 
-```
+```http
 GET /files/workspaces/123/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
+
+```xml
 <approvals>
    <link rel="self" href="/files/workspaces/123/approvals" />
    <approval>
@@ -230,7 +233,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/peteg" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/123" />
+     <link rel="self" href="/workspace/123" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/123" />
          </workspace>
       </document>
@@ -256,7 +259,7 @@ Content-Type: application/vnd.huddle.data+xml
             <link rel="alternate" type="text/html" href="https://my.huddle.net/user/theprincemeister" />
          </actor>
          <workspace title="My Workspace">
-	    <link rel="self" href="/workspace/123" />
+     <link rel="self" href="/workspace/123" />
             <link rel="alternate" type="text/html" href="http://my.huddle.net/workspaces/123" />
          </workspace>
       </document>
@@ -264,9 +267,9 @@ Content-Type: application/vnd.huddle.data+xml
 </approvals>
 ```
 
-# Syntax #
+# Syntax
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
@@ -278,7 +281,7 @@ Content-Type: application/vnd.huddle.data+xml
 | workspace:self | The URI of the workspace resource | GET         |
 | workspace:alternate | A website URL for the workspace | GET         |
 
-## Schema ##
+## Schema
 
 ```
 start = approvals

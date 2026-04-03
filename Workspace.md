@@ -1,80 +1,45 @@
-# Summary #
+# Summary
+
+> **Note:** This document uses the `/workspace` API prefix. A newer `/membership` equivalent is also available — see [Membership workspace](WorkspaceNew).
 
 Workspaces always contains a DocumentLibrary [folder](Folder) that is the root folder from which you can create new [documents](Document) or [folders](Folder).
 
-# Operations #
+## Operations
 
-## Retrieving a Workspace ##
+## Retrieving a Workspace
 
 When accessing the [User resource](User), the response will contain the list of workspaces of which the user is member of. Each workspace will advertise a _self_ link, which you can use to GET the workspace. The workspace resource also contains links to the document library, workspace changes and workspace members (see [membership](Membership)).
 
-### Example ###
+### Example
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /workspaces/27 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
-```
+#### Response
+
+```http
 HTTP/1.1 200 OK
 Content-Type: application/vnd.huddle.data+xml
 ```
-```
-<workspace xmlns="http://schema.huddle.net/2011/02/" 
-           title="Infinite improbability drive" 
-           description="Projects for stealing the infinite improbability drive" 
-           type="shared">
 
-  <link rel="self"
-    href="..." />
-  <link
-    rel="documentLibrary"
-    href="..." />
-  <link
-    rel="changes"
-    href="..." />
-  <link
-    rel="workspaceMembers"
-    href="..." />
-  <link
-    rel="permissions"
-    href="..." />
-  <link
-    rel="assignee-approvals"
-    href="..." />
-  
-  <settings>
-    <setting name="CanSync" value="true" />
-    <setting name="IsManager" value="true" />
-    <setting name="Status" value="Active" />
-  </settings>
-
-</workspace>
-```
-
-## Retrieving a workspace calendar ##
-
-IN PROGRESS
-
-
----
-
-# Syntax #
-
-## Example ##
-
-```
-<workspace xmlns="http://schema.huddle.net/2011/02/" 
-           title="Title is mandatory" 
-           description="Description is optional" 
+```xml
+<workspace xmlns="http://schema.huddle.net/2011/02/"
+           title="Infinite improbability drive"
+           description="Projects for stealing the infinite improbability drive"
            type="shared">
 
   <link rel="self" href="..." />
-  <link rel="documentLibrary" hef="..." />
- 
+  <link rel="documentLibrary" href="..." />
+  <link rel="changes" href="..." />
+  <link rel="workspaceMembers" href="..." />
+  <link rel="permissions" href="..." />
+  <link rel="assignee-approvals" href="..." />
+
   <settings>
     <setting name="CanSync" value="true" />
     <setting name="IsManager" value="true" />
@@ -84,32 +49,61 @@ IN PROGRESS
 </workspace>
 ```
 
-## Properties ##
+## Retrieving a workspace calendar
+
+IN PROGRESS
+
+---
+
+# Syntax
+
+## Example
+
+```xml
+<workspace xmlns="http://schema.huddle.net/2011/02/"
+           title="Title is mandatory"
+           description="Description is optional"
+           type="shared">
+
+  <link rel="self" href="..." />
+  <link rel="documentLibrary" href="..." />
+
+  <settings>
+    <setting name="CanSync" value="true" />
+    <setting name="IsManager" value="true" />
+    <setting name="Status" value="Active" />
+  </settings>
+
+</workspace>
+```
+
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|
-| title    | The title of the workspace |
-| description | A more complete description of what the workspace is for |
-| type     | 'Shared' is the only valid value |
-| settings | A list settings that indicate how the workspace has been configured. |
+| title | Workspace title |
+| description | Longer description |
+| type | **`shared`** is the documented value |
+| settings | Workspace configuration settings |
 
-## Workspace settings ##
+## Workspace settings
 
 | **Name** | **Type** | **Description** |
 |:---------|:---------|:----------------|
-| CanSync  | boolean  | Indicates whether the contents of the workspace should be synced locally in its entirety |
-| IsManager | boolean  | Indicates whether the user is a manager of the given workspace |
-| Status   | string   | Indicates the current status of the workspace. Possible values are 'Active', 'Locked', 'Deleted' and 'Archived' |
+| CanSync | boolean | Sync workspace content locally |
+| IsManager | boolean | Current user is a workspace manager |
+| Status | string | e.g. **Active**, **Locked**, **Deleted**, **Archived** |
 
-## Link relations ##
+## Link relations
 
 | **Name** | **Description** | **Methods** |
 |:---------|:----------------|:------------|
-| self     | The current URI of this workspace. | GET         |
-| documentLibrary | The URI of the root document [folder](Folder) for this workspace. | GET         |
-| permissions | Returns a list of workspace teams | GET         |
-| assignee-approvals | Returns a list of an assignee's approvals in the workspace. See [Approvals by Workspace](Approvals#Retrieving_approvals_by_workspace) | GET         |
-## Schema ##
+| self | This workspace | GET |
+| documentLibrary | Root document [folder](Folder) | GET |
+| permissions | Workspace teams / permissions | GET |
+| assignee-approvals | Assignee approvals in the workspace — [Approvals by workspace](Approvals#Retrieving_approvals_by_workspace) | GET |
+
+## Schema
 
 ```
 start = workspace
@@ -130,3 +124,10 @@ setting = element h:setting {
   attribute value { xsd:string }
 }
 ```
+
+---
+
+## Related
+
+- [Workspaces](Workspaces) — People **`WorkspaceView`**
+- [WorkspaceNew](WorkspaceNew) — Membership workspace lifecycle

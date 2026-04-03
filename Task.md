@@ -1,35 +1,39 @@
-# Summary #
-# These apis are now deprecated #
+# Summary
+
+# These apis are now deprecated
+
 **We are creating a new REST api for [tasks](tasks)**
 
 Tasks represent work items to be completed by an arbitary set of assignees.
 
-# Operations #
+# Operations
 
-## Create a task ##
+## Create a task
 
 See [the workspace calendar](WorkspaceCalendar#Create_a_task) for information on creating tasks.
 
-## Retrieve a task ##
+## Retrieve a task
 
 When [retrieving a calendar](Calendar) the response will contain a list of tasks. Each task advertises a URI attribute that can be used to GET the details for that task.
 
-### Example ###
+### Example
 
-#### Request ####
-```
+#### Request
+
+```http
 GET /v2/calendar/events/123 HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 ```
-```
+
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Task xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Id="..." Uri="...">
   <Title>A new test task</Title>
@@ -57,22 +61,23 @@ Content-Type: application/xml
 </Task>
 ```
 
-## Edit a task ##
+## Edit a task
 
 To edit a task, first obtain the [URI for the task](Task#Properties) from a representation of the task. A PUT request can then be made to the task's URI with the new representation of the task in the body.
 
 Workspace managers or task creators have full access to edit a task. An assignee can only change the status of a task.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 
-```
+```http
 PUT /v2/calendar/events/123 HTTP/1.1
 Content-Type: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
-```
+
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Task xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Id="..." Uri="...">
   <Title>A new test task</Title>
@@ -87,11 +92,11 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 </Task>
 ```
 
-#### Response ####
+#### Response
 
 If successful, this operation will return a [200 OK](HttpStatusCodes), and a representation of the edited task in the response body.
 
-## Add a Comment to a Task ##
+## Add a Comment to a Task
 
 **Note:** In time this method of adding a comment might move from a templated to a hypermedia approach, though for the time being the below will apply.
 
@@ -99,19 +104,20 @@ To add a comment to a task, first obtain the [URI for the task](Task#Properties)
 
 Any member of the workspace is allowed to add comments to the task.
 
-### Example ###
+### Example
 
-#### Request ####
+#### Request
 
-```
+```http
 POST /v2/calendar/events/11368352/comments HTTP/1.1
 Content-Type: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Host: api.huddle.dev
 Content-Length: 4902
 Expect: 100-continue
 ```
-```
+
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Comment xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Id="0">
   <CreatedDate xsi:nil="true" />
@@ -119,43 +125,42 @@ Expect: 100-continue
 </Comment>
 ```
 
-#### Response ####
+#### Response
 
 If successful, this operation will return a [201 CREATED](HttpStatusCodes), and a representation of the new comment in the response body.
 
-## Delete a task ##
+## Delete a task
 
 You can delete a task by issuing a DELETE request to the task URI
 
-### Example ###
+### Example
 
-#### Request ####
-```
+#### Request
+
+```http
 DELETE /v2/calendar/events/123 HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
-#### Response ####
+#### Response
 
 If successful, this operation will return a [200 OK](HttpStatusCodes).
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/xml
 ```
 
-
 ---
 
+# Syntax
 
-# Syntax #
+## Examples
 
-## Examples ##
+#### A task
 
-#### A task ####
-
-```
+```xml
 <Task Id="..." Uri="...">
   <Title>My Task</Title>
   <Description>My Description</Description>
@@ -208,13 +213,13 @@ Content-Type: application/xml
 </Task>
 ```
 
-#### A completed task ####
+#### A completed task
 
 ```
 TO BE ADDED
 ```
 
-## Properties ##
+## Properties
 
 | **Name** | **Description** |
 |:---------|:----------------|

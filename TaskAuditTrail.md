@@ -1,10 +1,17 @@
 # Tasks Audit Trail APIs
 
-| **Operation**                                                                                 |
-|:----------------------------------------------------------------------------------------------|
-| [Retrieve the Audits for Tasks in a Workspace](#retrieve-the-audits-for-tasks-in-a-workspace) |
+Workspace task audit trail. Served by the Tasks API at **`GET /tasks/workspace/{workspaceId}/audits`** (JSON or CSV via `Accept`).
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `-` | Retrieve the Audits for Tasks in a Workspace | [Jump](#retrieve-the-audits-for-tasks-in-a-workspace) |
 
 ## Operations
+
+| Method | Path | Purpose | Details |
+| :-- | :-- | :-- | :-- |
+| `GET` | `/tasks/workspace/{workspaceId}/audits` | Retrieve the Audits for Tasks in a Workspace | [Jump](#retrieve-the-audits-for-tasks-in-a-workspace) |
+| `GET` | `/tasks/workspace/123/audits` | Retrieve the Audits in a CSV file | [Jump](#retrieve-the-audits-in-a-csv-file) |
 
 ### Retrieve the Audits for Tasks in a Workspace
 
@@ -31,12 +38,12 @@ Authorization: Bearer frootymcnooty/vonbootycherooty
 Filters are query string parameters that are used to filter the tasks in your workspace, e.g.
 
 ```http
-GET /tasks/workspace/123/audits?daysBack=5&pagesize=50&skipitems=0
+GET /tasks/workspace/123/audits?daysback=5&pagesize=50&skipitems=0
 ```
 
 | **Parameter**         | **Default value** | **Additional notes**                         |
 | :-------------------- | :---------------- | :--------------------------------------------|
-| `daysBack`            | `30`              | Number of days worth of Audits to bring back |
+| `daysback`            | `30`              | Number of days worth of audits to return (query name is lowercase) |
 | `pagesize`            | `50`              | Minimum value: 1; Maximum value: 500.        |
 | `skipitems`           | `0`               |                                              |
 
