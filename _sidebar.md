@@ -41,6 +41,7 @@
   - [Workspaces](WorkspaceNew)
   - [Teams](TeamsNew)
   - [Users](UsersNew)
+  - [SCIM](Integrating-with-SCIM-new)
   - [Entry](Entry)
 - [People](People)
   - [Bulk Email Validation](Bulk-Email-Validation)

@@ -6,7 +6,7 @@ Bulk create, edit, and delete for tasks in a workspace. Served by **Huddle.Tasks
 | :-- | :-- | :-- | :-- |
 | `POST` | `-` | Bulk create Tasks | [Jump](#bulk-create-tasks) |
 | `POST` | `-` | Bulk edit Tasks | [Jump](#bulk-edit-tasks) |
-| `DELETE` | `-` | Bulk delete Tasks | [Jump](#bulk-delete-tasks) |
+| `POST` | `-` | Bulk delete Tasks | [Jump](#bulk-delete-tasks) |
 
 # Operations
 
@@ -14,7 +14,7 @@ Bulk create, edit, and delete for tasks in a workspace. Served by **Huddle.Tasks
 | :-- | :-- | :-- | :-- |
 | `POST` | `/tasks/workspace/{workspaceId}/bulk-create` | Bulk create Tasks | [Jump](#bulk-create-tasks) |
 | `POST` | `/tasks/workspace/{workspaceId}/bulk-edit` | Bulk edit Tasks | [Jump](#bulk-edit-tasks) |
-| `DELETE` | `/tasks/workspace/{workspaceId}/bulk-delete` | Bulk delete Tasks | [Jump](#bulk-delete-tasks) |
+| `POST` | `/tasks/workspace/{workspaceId}/bulk-delete` | Bulk delete Tasks | [Jump](#bulk-delete-tasks) |
 
 ## Bulk create tasks
 

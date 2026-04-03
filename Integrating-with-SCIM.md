@@ -1,20 +1,20 @@
-To provision users into Huddle, there's a number of APIs that support the [SCIM](http://www.simplecloud.info/) specification.
-
-> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available — see [Users](UsersNew).
-
 # Authentication
 
-To authenticate to the SCIM APIs, use the [client credentials flow](https://github.com/Huddle/huddle-apis/wiki/OAuth%20Integration#client-credentials-flow) to obtain an access token
+> **Note:** This document uses the `/people` API prefix. A newer `/membership` equivalent is also available, see [Integrating with SCIM (Membership)](Integrating-with-SCIM-new).
+
+To provision users into Huddle, there's a number of APIs that support the [SCIM](http://www.simplecloud.info/) specification.
+
+To authenticate to the SCIM APIs, use the [client credentials flow](OAuth-Integration#client-credentials-flow) to obtain an access token
 
 ## Operations
 
-| Method | Path | Purpose | Details |
-| :-- | :-- | :-- | :-- |
-| `POST` | `/people/companies/123/users` | Create a new user | [Jump](#create-a-new-user) |
-| `GET` | `/people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce` | Retrieve a user | [Jump](#retrieve-a-user) |
-| `PUT` | `/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645` | Update a user | [Jump](#update-a-user) |
-| `GET` | `/people/companies/{companyId}/users?filter=username eq \"...\"` | Query for SCIM User | [Jump](#query-for-scim-user) |
-| `DELETE` | `/people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645` | Delete SCIM User | [Jump](#delete-scim-user) |
+| Method   | Path                                   | Purpose             | Details                    |
+| -------- | -------------------------------------- | ------------------- | -------------------------- |
+| `POST`   | `/people/companies/123/users`          | Create a new user   | [Jump](#create-a-new-user) |
+| `GET`    | `/people/companies/123/users/{scimId}` | Retrieve a user     | [Jump](#retrieve-a-user)   |
+| `PUT`    | `/people/companies/123/users/{scimId}` | Update a user       | [Jump](#update-a-user)     |
+| `GET`    | `/people/companies/{companyId}/users?filter=username eq "user@domain"` | Query for SCIM User | [Jump](#query-for-scim-user) |
+| `DELETE` | `/people/companies/123/users/{scimId}` | Delete SCIM User    | [Jump](#delete-scim-user)  |
 
 ## Users
 
@@ -52,7 +52,7 @@ Host: api.huddle.net
 
 ##### Response
 
-If successful the method returns a 201 Created response with the created resource. The response includes _id_ and _meta_ data as well as a location header
+If successful the method returns a 201 Created response with the created resource. The response includes *id* and *meta* data as well as a location header
 
 ```http
 HTTP/1.1 201 Created
@@ -144,14 +144,14 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 
 ##### Other Responses
 
-|Case|Response|
-|:---|:-------|
-|400 Bad Request|Request is invalid|
-|401 Unauthorized|Invalid authorization token|
-|403 Forbidden|Actor does not have provisioning permissions|
-|403 Forbidden|Actor is not in company|
-|403 Forbidden|Email domain of provisioned user is not authorized for company|
-|409 Conflict|Provisioned user already exists|
+| Case             | Response                                                       |
+| ---------------- | -------------------------------------------------------------- |
+| 400 Bad Request  | Request is invalid                                             |
+| 401 Unauthorized | Invalid authorization token                                    |
+| 403 Forbidden    | Actor does not have provisioning permissions                   |
+| 403 Forbidden    | Actor is not in company                                        |
+| 403 Forbidden    | Email domain of provisioned user is not authorized for company |
+| 409 Conflict     | Provisioned user already exists                                |
 
 ---
 
@@ -163,7 +163,7 @@ To retrieve a user by their unique id, you can issue a GET request
 
 ##### Request
 
-```
+```http
 GET /people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce
 Accept: application/scim+json
 Authorization: Bearer frootymcnooty/vonbootycherooty
@@ -236,13 +236,13 @@ Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-9
 
 ##### Other Responses
 
-|Case|Response|
-|:---|:-------|
-|400 Bad Request|Request is invalid|
-|401 Unauthorized|Invalid authorization token|
-|403 Forbidden|Actor does not have provisioning permissions|
-|403 Forbidden|Actor is not in company|
-|404 Not found|SCIM user not found|
+| Case             | Response                                     |
+| ---------------- | -------------------------------------------- |
+| 400 Bad Request  | Request is invalid                           |
+| 401 Unauthorized | Invalid authorization token                  |
+| 403 Forbidden    | Actor does not have provisioning permissions |
+| 403 Forbidden    | Actor is not in company                      |
+| 404 Not found    | SCIM user not found                          |
 
 ---
 
@@ -281,7 +281,7 @@ Host: api.huddle.net
 
 ##### Response
 
-If successful the method returns a 200 OK response with the updated resource. The response includes _id_ and _meta_ data as well as a location header
+If successful the method returns a 200 OK response with the updated resource. The response includes *id* and *meta* data as well as a location header
 
 ```http
 HTTP/1.1 200 OK
@@ -374,23 +374,25 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 
 ##### Other Responses
 
-|Case|Response|
-|:---|:-------|
-|400 Bad Request|Request is invalid|
-|400 Bad request|SCIM id in url does not match id in request|
-|401 Unauthorized|Invalid authorization token|
-|403 Forbidden|Actor does not have provisioning permissions|
-|403 Forbidden|Actor is not in company|
-|403 Forbidden|Email domain of provisioned user is not authorized for company|
-|404 Not found|SCIM user not found|
-|404 Not found|User does not have a member for the company|
-|409 Conflict|The new requested username (email) is already in use|
+| Case             | Response                                                       |
+| ---------------- | -------------------------------------------------------------- |
+| 400 Bad Request  | Request is invalid                                             |
+| 400 Bad request  | SCIM id in url does not match id in request                    |
+| 401 Unauthorized | Invalid authorization token                                    |
+| 403 Forbidden    | Actor does not have provisioning permissions                   |
+| 403 Forbidden    | Actor is not in company                                        |
+| 403 Forbidden    | Email domain of provisioned user is not authorized for company |
+| 404 Not found    | SCIM user not found                                            |
+| 404 Not found    | User does not have a member for the company                    |
+| 409 Conflict     | The new requested username (email) is already in use           |
 
 ---
 
 ### Query for SCIM User
 
 To query for a SCIM user you can issue a GET request. Only the username attribute and the eq operator are supported.
+
+In real clients, **URL-encode** the entire `filter` query value (spaces and `"` characters are not valid unencoded in query strings). For example, `username eq "bjensen@huddle.net"` becomes `filter=username%20eq%20%22bjensen@huddle.net%22` in the query string.
 
 #### JSON example
 
@@ -486,13 +488,13 @@ Content-Type: application/xml
 
 ##### Other Responses
 
-|Case|Response|
-|:---|:-------|
-|400 Bad Request|Request is invalid|
-|401 Unauthorized|Invalid authorization token|
-|403 Forbidden|Actor does not have provisioning permissions|
-|403 Forbidden|Actor is not in company|
-|403 Forbidden|Email domain of provisioned user is not authorized for company|
+| Case             | Response                                                       |
+| ---------------- | -------------------------------------------------------------- |
+| 400 Bad Request  | Request is invalid                                             |
+| 401 Unauthorized | Invalid authorization token                                    |
+| 403 Forbidden    | Actor does not have provisioning permissions                   |
+| 403 Forbidden    | Actor is not in company                                        |
+| 403 Forbidden    | Email domain of provisioned user is not authorized for company |
 
 ---
 
@@ -520,10 +522,10 @@ HTTP/1.1 204 No Content
 
 ##### Other Responses
 
-|Case|Response|
-|:---|:-------|
-|401 Unauthorized|Invalid authorization token|
-|403 Forbidden|Actor does not have provisioning permissions|
-|403 Forbidden|Actor is not in company|
-|403 Forbidden|Email domain of provisioned user is not authorized for company|
-|404 Not found|SCIM user not found|
+| Case             | Response                                                       |
+| ---------------- | -------------------------------------------------------------- |
+| 401 Unauthorized | Invalid authorization token                                    |
+| 403 Forbidden    | Actor does not have provisioning permissions                   |
+| 403 Forbidden    | Actor is not in company                                        |
+| 403 Forbidden    | Email domain of provisioned user is not authorized for company |
+| 404 Not found    | SCIM user not found                                            |

@@ -3,4 +3,5 @@
 - [Workspaces](https://github.com/Huddle/huddle-apis/wiki/WorkspaceNew)
 - [Teams](https://github.com/Huddle/huddle-apis/wiki/TeamsNew)
 - [Users](https://github.com/Huddle/huddle-apis/wiki/UsersNew)
+- [SCIM](https://github.com/Huddle/huddle-apis/wiki/Integrating-with-SCIM-new)
 - [Entry](https://github.com/Huddle/huddle-apis/wiki/Entry)

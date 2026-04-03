@@ -77,9 +77,9 @@ The Actor must be a Company Manager to update the company settings.
 
 # Operations
 
-## Retrieve the editable settings
+## Update the editable settings
 
-If the company settings has not been created for a Company then a default template, which has the settings as disabled, will be returned.
+Updates the company settings. If settings have not been created for a Company, they will be created with the supplied values.
 
 ### XML Example
 
