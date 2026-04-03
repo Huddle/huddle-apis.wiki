@@ -27,7 +27,7 @@ When [retrieving a workspace calendar](WorkspaceCalendar#Retrieving_a_calendar) 
 POST /v2/calendar/workspaces/123 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```
@@ -167,7 +167,7 @@ You can delete a task collection by issuing a DELETE request to a task collectio
 ```
 DELETE /v2/calendar/eventcollection/987 HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

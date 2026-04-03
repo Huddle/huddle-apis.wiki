@@ -11,7 +11,7 @@ Company managers and admins are able to view and export security audits related 
 ```http
 GET identity/companies/{companyId}/securityaudits?page={page}
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -71,7 +71,7 @@ A successful POST will initiate this process and return a 202 Accepted response 
 ```http
 POST identity/companies/{companyId}/securityaudits
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -109,7 +109,7 @@ This resource returns the progress of the action. Clients are expected to poll t
 ```http
 GET identity/companies/{companyId}/securityaudits/{securityauditsGUID}
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response - In Progress
@@ -172,7 +172,7 @@ The endpoint to download the CSV file once it has been created.
 ```http
 GET identity/companies/10584/securityaudits/50484e65-8f1b-47ee-84fa-d433e073e532/content HTTP/1.1
 Accept: text/html
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

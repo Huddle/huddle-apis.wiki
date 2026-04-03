@@ -58,7 +58,7 @@ To add or remove assignees after a task exists, see [TaskAssignments](TaskAssign
 ```http
 GET /tasks/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Request JSON
@@ -502,7 +502,7 @@ Content-Type: application/vnd.huddle.data+json
 ```http
 POST /tasks/workspace/123 HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -659,7 +659,7 @@ To add or remove attachments, once a task is created, see [TaskAttachments](Task
 ```http
 PUT /tasks/12345 HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -959,7 +959,7 @@ Allows assignments, attachments, custom fields, and selected task fields to be c
 ```http
 POST /tasks/12345/update HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 {

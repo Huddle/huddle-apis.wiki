@@ -1,7 +1,7 @@
 
 # Using Password Profile
 
-All of Huddle's APIs require that you authenticate as a Huddle user to use them. We use OAuth2 as our authentication mechanism. If you're interested in the OAuth2 profiles we support please review the documentation at [Integrating Using OAuth](OAuth Integration)
+All of Huddle's APIs require that you authenticate as a Huddle user to use them. We use Bearer to obtain access tokens; send them on API requests as `Authorization: Bearer <token>`. If you're interested in the OAuth 2.0 profiles we support please review the documentation at [Integrating Using OAuth](OAuth Integration)
 
 The steps for password profile are as follows:
 
@@ -30,7 +30,8 @@ The response is in JSON format and is of the following form
 { 
     "access_token" : {accesstoken},
     "expires_in" : {timetoexpiry},
-    "refresh_token" : {refreshtoken}
+    "refresh_token" : {refreshtoken},
+    "token_type" : "Bearer"
 }
 ```
 
@@ -66,6 +67,7 @@ Date: Wed, 03 Aug 2011 11:02:51 GMT
     "access_token" : "eyJhbGciOiJFUzI1NiIsIjprdSI6Imh0dHBzOi8vbG9naW4uaHVkZGxl",
     "expires_in" : 1200,
     "refresh_token" : "d831520f-4929-40b1-8fd9-8ac408815170"
+    "token_type" : "Bearer"
 }
 ```
 
@@ -79,7 +81,7 @@ Huddle requires you to add the Authorization header to any request to use its AP
 
 ```http
 GET /v2/entry HTTP/1.1 
-Authorization: OAuth2 eyJhbGciOiJFUzI1NiIsIjprdSI6Imh0dHBzOi8vbG9naW4uaHVkZGxl
+Authorization: Bearer eyJhbGciOiJFUzI1NiIsIjprdSI6Imh0dHBzOi8vbG9naW4uaHVkZGxl
 Host: api.huddle.net 
 ```
 

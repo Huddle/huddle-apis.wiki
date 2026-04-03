@@ -31,7 +31,7 @@ Bulk delete members 123 and 456 from company 42
 ```http
 POST .../people/companies/42/bulkdelete HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -56,7 +56,7 @@ HTTP/1.1 204 No Content
 ```http
 POST .../people/companies/42/bulkdelete HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json

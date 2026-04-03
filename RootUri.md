@@ -17,7 +17,7 @@ https://api.huddle.net/entry
 ```http
 GET /entry HTTP/1.1
 Host: api.huddle.net
-Authorization: OAuth2 dingdongmerrily
+Authorization: Bearer dingdongmerrily
 ```
 
 ### Response

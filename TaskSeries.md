@@ -23,7 +23,7 @@ When [retrieving a workspace calendar](WorkspaceCalendar#Retrieving_a_calendar) 
 POST /v2/calendar/workspaces/123 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```
@@ -163,7 +163,7 @@ You can delete a task series by issuing a DELETE request to a task series URI. T
 ```
 DELETE /v2/calendar/eventseries/987 HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

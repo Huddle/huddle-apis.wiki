@@ -18,7 +18,7 @@ Each workspace includes a calendar that contains all the [Task](Task)s for that 
 GET /v2/calendar/workspaces/123 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -84,7 +84,7 @@ All filters are off by default.
 GET /tasks/workspaces/123/paged?pagesize=10&skipitems=100 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -126,7 +126,7 @@ When [retrieving a workspace calendar](WorkspaceCalendar#Retrieving_a_calendar) 
 POST /v2/calendar/workspaces/123 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml

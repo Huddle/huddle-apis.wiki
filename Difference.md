@@ -26,7 +26,7 @@ You can create a difference between a version and its previous version within a 
 >```http
 >GET /files/documents/123 HTTP/1.1
 >Accept: application/vnd.huddle.data+json
->Authorization: OAuth2 frootymcnooty/vonbootycherooty
+>Authorization: Bearer frootymcnooty/vonbootycherooty
 >```
 >
 >#### Response
@@ -59,7 +59,7 @@ In order to create it, issue a POST at the link.
 >
 >```http
 >POST /files/documents/123/versions/1000/difference/previous HTTP/1.1
->Authorization: OAuth2 frootymcnooty/vonbootycherooty
+>Authorization: Bearer frootymcnooty/vonbootycherooty
 >```
 >
 >#### Response
@@ -88,7 +88,7 @@ Where version 900 is the previous version of 1000.
 >```http
 >GET /files/documents/123/versions/1000/difference/previous HTTP/1.1
 >Accept: application/vnd.huddle.data+json
->Authorization: OAuth2 frootymcnooty/vonbootycherooty
+>Authorization: Bearer frootymcnooty/vonbootycherooty
 >```
 >
 >#### Response
@@ -132,7 +132,7 @@ See [API "Home Document"](Home)
 >```
 >GET /files/documents/123 HTTP/1.1
 >Accept: application/vnd.huddle.data+json
->Authorization: OAuth2 frootymcnooty/vonbootycherooty
+>Authorization: Bearer frootymcnooty/vonbootycherooty
 >```
 
 >#### Response
@@ -204,7 +204,7 @@ In order to create it, issue a POST at the link.
 >
 >```http
 >POST /files/documents/123/versions/900/difference/1000 HTTP/1.1
->Authorization: OAuth2 frootymcnooty/vonbootycherooty
+>Authorization: Bearer frootymcnooty/vonbootycherooty
 >```
 >
 >#### Response
@@ -227,7 +227,7 @@ If the difference exists, you will be returned a response detailing the differen
 >```http
 >GET /files/documents/123/versions/900/difference/1000 HTTP/1.1
 >Accept: application/vnd.huddle.data+json
->Authorization: OAuth2 frootymcnooty/vonbootycherooty
+>Authorization: Bearer frootymcnooty/vonbootycherooty
 >```
 >
 >#### Response

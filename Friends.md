@@ -22,7 +22,7 @@ In this example we are asking for the list of friends for all workspaces.
 ```http
 GET /users/12345/friends
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ### Example
@@ -34,7 +34,7 @@ You can then also filter your request be selecting a workspace.
 ```http
 GET /users/12345/friends?workspace=123456
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

@@ -31,7 +31,7 @@ In this example we are asking for the list of offline items for user with id 123
 ```http
 GET /files/users/123/offlineitems HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -146,7 +146,7 @@ In this example we are asking for the list of offline items for user with id 123
 ```http
 GET /files/users/123/offlineitems HTTP/1.1
 Accept: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -308,7 +308,7 @@ In this example we successfully add the document with id 456 to the offline item
 POST /files/users/123/offlineitems HTTP/1.1
 Accept: application/xml
 Content-Type: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -335,7 +335,7 @@ In this example we successfully add the document with id 456 to the offline item
 POST /files/users/123/offlineitems HTTP/1.1
 Accept: application/json
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -359,7 +359,7 @@ In this example we attempt to add the document with id 456 to the offline items 
 ```http
 POST /files/users/123/offlineitems HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -396,7 +396,7 @@ In this example we are deleting the offline item with id 456 from the list of th
 ```http
 DELETE /files/users/123/offlineitems/456 HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

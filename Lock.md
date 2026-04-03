@@ -30,7 +30,7 @@ When locking a document, the caller may optionally include a `lockType` in the r
 ```http
 POST /files/documents/123/lock HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 peter.gibson-asdasdasdasdasdasdasd
+Authorization: Bearer peter.gibson-asdasdasdasdasdasdasd
 ```
 
 ##### JSON
@@ -150,7 +150,7 @@ If a `CoAuthoring` lock already exists on a document, a user can join the lock b
 ```http
 POST /files/documents/123/lock HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 john.smith-asdasdasdasdasdasdasd
+Authorization: Bearer john.smith-asdasdasdasdasdasdasd
 ```
 
 ##### JSON
@@ -295,7 +295,7 @@ If the document has an `Exclusive` lock, this removes the lock entirely. If the 
 
 ```http
 DELETE /files/documents/123/lock HTTP/1.1
-Authorization: OAuth2 peter.gibson-asdasdasdasdasdasdasd
+Authorization: Bearer peter.gibson-asdasdasdasdasdasdasd
 ```
 
 #### Response
@@ -310,7 +310,7 @@ HTTP/1.1 200 OK
 
 ```http
 DELETE /files/documents/123/lock HTTP/1.1
-Authorization: OAuth2 john.smith-asdasdasdasdasdasdasd
+Authorization: Bearer john.smith-asdasdasdasdasdasdasd
 ```
 
 #### Response
@@ -419,7 +419,7 @@ In this example, we will get the lock for document 123.
 ```http
 GET /files/documents/123/lock HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -544,7 +544,7 @@ In this example, we request locks owned by user 789.
 ```http
 GET /files/lockowners/789/locks HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

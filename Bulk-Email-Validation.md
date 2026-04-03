@@ -9,7 +9,7 @@ The Bulk Email Validation API validates a given list of emails for a given works
 ```http
 POST /people/companies/{id}/bulkemailvalidation HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -40,7 +40,7 @@ Content-Type: application/xml
 ```http
 POST /people/companies/{id}/bulkemailvalidation HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json

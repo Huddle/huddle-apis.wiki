@@ -13,7 +13,7 @@ The endpoint has no permission restrictions but should only return the invitatio
 ```http
 GET .../people/invitations/4a866af9-cfa9-4de2-9fd3-d4412f3bb021/status HTTP/1.1
 Accept: application/vnd.huddle.data+xml (or +json)
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

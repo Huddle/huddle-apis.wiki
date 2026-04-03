@@ -35,7 +35,7 @@ The root folder element contains a displayName attribute, as well as a title. In
 ```http
 GET /files/pagedfolders/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
@@ -155,7 +155,7 @@ Last-Modified: Tue, 1 Feb 2011 13:18:42 GMT
 ```http
 GET /files/pagedfolders/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
@@ -443,7 +443,7 @@ Request with parameter
 ```http
 GET /files/pagedfolders/12345?orderBy=title&size=10 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ### Link relations
@@ -481,7 +481,7 @@ The endpoint also follows the same paging mechanisms as the regular paged folder
 ```http
 GET /files/team/2345/folder/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 

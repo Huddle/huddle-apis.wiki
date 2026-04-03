@@ -18,4 +18,4 @@ HTTP Header Example:
         Authorization: Basic dXNlcjpwYXNz
 ```
 
-You can also use OAuth2 [Authentication](Authentication) with the Classic API, which is more secure, and easier if you are also using newer APIs
+You can also use OAuth 2.0 [Authentication](Authentication) with the Classic API, but we encourage using Bearer instead of OAuth 2.0.

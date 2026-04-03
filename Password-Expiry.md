@@ -25,7 +25,7 @@ In this example, we request the password expiry endpoint
 ```http
 GET /tasks/actions/workspace/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

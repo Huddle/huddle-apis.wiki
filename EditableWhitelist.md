@@ -15,7 +15,7 @@ If a Whitelist has not been created for a Company then a default EditableWhiteli
 ```http
 GET /people/companies/123/whitelist/edit
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -45,7 +45,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```http
 GET /people/companies/123/whitelist/edit
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -95,7 +95,7 @@ The Actor must be a Company Manager to update the Whitelist.
 ```http
 PUT /people/companies/123/whitelist/edit
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -138,7 +138,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```http
 PUT /people/companies/123/whitelist/edit
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json

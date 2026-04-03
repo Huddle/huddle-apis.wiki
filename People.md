@@ -19,7 +19,7 @@ In this example we are asking for the company with id 123
 ```http
 GET /people/companies/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -59,7 +59,7 @@ In this example we are asking for a company specifying json in the accept header
 ```http
 GET /people/companies/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -108,7 +108,7 @@ In this example we are asking for all companies.
 ```http
 GET /people/companies HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -163,7 +163,7 @@ In this example we are asking for all companies specifying json in the accept he
 ```http
 GET /people/companies HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

@@ -21,7 +21,7 @@ The API will return a 200 if it successfully retrieves the AccessToken or if no 
 ```http
 POST /logout
 Accept: application/vnd.huddle.data+xml (or+json)
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

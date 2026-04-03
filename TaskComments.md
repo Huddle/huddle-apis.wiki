@@ -36,7 +36,7 @@ Comments on a task. Served by the Tasks API at **`/tasks/{taskId}/comments`** an
 ```http
 GET /tasks/12345/comments/456 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### JSON Response
@@ -130,7 +130,7 @@ This is limited to your 500 most recent comments.
 ```http
 GET /tasks/12345/comments HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### JSON Response
@@ -198,7 +198,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```http
 POST /tasks/12345/comments HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 {
@@ -210,7 +210,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 POST /tasks/12345/comments HTTP/1.1
 Content-Type: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```xml
 <comment>
@@ -255,7 +255,7 @@ Location: /tasks/12345/comments/456
 ```http
 POST /tasks/12345/comments HTTP/1.1
 Content-Type: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 {
@@ -288,7 +288,7 @@ Location: /tasks/12345/comments/456
 #### Request
 ```http
 DELETE /tasks/12345/comments/456 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

@@ -13,7 +13,7 @@ If an Internal Domain List has not been created for a Company then it will have 
 ```http
 GET /people/companies/123/internalDomains
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -45,7 +45,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```http
 GET /people/companies/123/internalDomains
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

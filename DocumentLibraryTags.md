@@ -15,7 +15,7 @@ Issue a GET request to the `workspace-tags` URI from the workspace element of a 
 ```http
 GET /files/workspaces/1234/folders/root/tags HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -42,7 +42,7 @@ Content-Type: application/vnd.huddle.data+json
 ```http
 GET /files/workspaces/1234/folders/root/tags HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -83,7 +83,7 @@ Issue a GET request to the `workspace-tags` URI from the workspace element of a 
 ```http
 GET /files/workspaces/1234/folders/root/tags?q=my HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -113,7 +113,7 @@ Content-Type: application/vnd.huddle.data+json
 ```http
 GET /files/workspaces/1234/folders/root/tags?q=my HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

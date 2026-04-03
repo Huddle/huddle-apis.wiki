@@ -17,7 +17,7 @@ In this example we are asking for the Business Units of a Company with id 123
 ```http
 GET /people/companies/123/businessunits HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -59,7 +59,7 @@ In this example we are asking for a company specifying json in the accept header
 ```http
 GET /people/companies/123/businessunits HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -115,7 +115,7 @@ Issuing a GET request will return a representation of the resource data that we 
 ```http
 GET /people/companies/123/businessunits/456/edit
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -133,7 +133,7 @@ To update the resource, we can issue a PUT request using the representation we r
 ```http
 PUT /people/companies/123/businessunits/456/edit
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -160,7 +160,7 @@ Issuing a GET request will return a representation of the resource data that we 
 ```http
 GET /people/companies/123/businessunits/456/edit
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -178,7 +178,7 @@ To update the resource, we can issue a PUT request using the representation we r
 ```http
 PUT /people/companies/123/businessunits/456/edit
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json

@@ -26,7 +26,7 @@ When a Folder is locked, the response will contain a representation of the lock 
 ```http
 GET /files/folders/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 

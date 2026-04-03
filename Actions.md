@@ -22,7 +22,7 @@ In this example, we request the workspace summary for workspace 123
 ```http
 GET /tasks/actions/workspace/123 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -257,7 +257,7 @@ In this example, we request the action stats for workspace 123
 ```http
 GET /tasks/actions/workspace/123/stats HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

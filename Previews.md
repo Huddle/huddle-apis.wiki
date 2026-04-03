@@ -26,7 +26,7 @@ The following example shows the steps required to get information about the prev
 ```http
 GET /files/documents/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Get Document Response
@@ -50,7 +50,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```http
 GET /files/documents/versions/123/previews HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Get Previews Response
@@ -147,7 +147,7 @@ The following example shows how to get binary content for a document preview.
 
 ```http
 GET /files/documents/versions/123/previews/video/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -180,7 +180,7 @@ The following example shows a client issuing a POST request to create a preview,
 ```http
 POST /files/documents/versions/123/previews  HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Content-Length: 0
 ```
 
@@ -197,7 +197,7 @@ Content-Length: 0
 ```http
 GET /files/documents/versions/123/previews HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Get Location Response

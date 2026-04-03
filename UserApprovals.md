@@ -20,7 +20,7 @@ The [User](User) resource will advertise a link with @rel value of _approvals_. 
 ```http
 GET /files/users/123/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

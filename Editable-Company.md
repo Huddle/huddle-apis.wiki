@@ -13,7 +13,7 @@ A GET to this endpoint shows which properties are editable and provides a templa
 ```
 GET /people/companies/123/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -36,7 +36,7 @@ Content-Type: application/xml
 ```http
 GET /people/companies/123/edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -75,7 +75,7 @@ In this example we are updating the name of Company 123 to Huddle.
 ```http
 PUT /people/companies/123/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -105,7 +105,7 @@ Content-Type: application/xml
 PUT /people/companies/123/edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json

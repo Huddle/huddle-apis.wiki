@@ -27,7 +27,7 @@ If the document is deleted, they will receive the standard document 410 GONE res
 ```http
 GET /files/documents/15538/versions/last-viewed HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -91,7 +91,7 @@ Content-Type: application/vnd.huddle.data+json
 ```http
 GET /files/documents/15538/versions/last-viewed HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

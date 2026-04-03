@@ -35,7 +35,7 @@ The `defaults` can be overridden on a per Task basis. The validation is the same
 ```http
 POST /tasks/workspace/123/bulk-create HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -111,7 +111,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 POST /tasks/workspace/123/bulk-create HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -294,7 +294,7 @@ This endpoint allows updating the details or assignments of all supplied tasks a
 ```http
 POST /tasks/workspace/123/bulk-edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -511,7 +511,7 @@ The Tasks to be updated are supplied in the `links` collection.
 ```http
 POST /tasks/workspace/123/bulk-delete HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json

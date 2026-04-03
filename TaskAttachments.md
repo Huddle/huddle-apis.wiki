@@ -32,7 +32,7 @@ Attachments are a way of associating a [Document](Document) with a [Task](FileRe
 ```http
 GET /tasks/12345/attachments/23 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 #### JSON Response
 ```http
@@ -103,7 +103,7 @@ This is limited to your 500 most recent attachments.
 ```http
 GET /tasks/12345/attachments HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 #### JSON Response
 ```http
@@ -158,7 +158,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```http
 POST /tasks/12345/attachments HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 [{
@@ -180,7 +180,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 POST /tasks/12345/attachments HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```xml
 <attachments>
@@ -220,7 +220,7 @@ Location: /tasks/12345/attachments
 #### Request
 ```http
 DELETE /tasks/12345/attachments/23 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

@@ -29,7 +29,7 @@ To retrieve a specific version of a document, issue a `GET` request to the versi
 
 ```http
 GET /files/documents/123/version/456 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -87,7 +87,7 @@ To create a new version of a document, issue a `POST` request to the document's 
 
 ```http
 POST /files/documents/123/version HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Content-Type: application/xml
 
 <documentVersion 
@@ -126,7 +126,7 @@ Some clients create auto-save versions of documents. To promote the latest auto-
 
 ```http
 POST /files/documents/123/promote/latest HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response (success)
@@ -163,7 +163,7 @@ If the authenticated user can delete a document version, the [DocumentVersion](D
 
 ```http
 DELETE /files/documents/123/version/456 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

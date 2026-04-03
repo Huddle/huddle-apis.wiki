@@ -22,7 +22,7 @@ You can add a new email host to a SAML partner domain with a POST request to the
 ```http
 POST /samlpartners/123/emailhosts HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -61,7 +61,7 @@ This resource supports deleting individual email hosts. To delete an email host,
 
 ```http
 DELETE /samlpartners/123/emailhosts/1234 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

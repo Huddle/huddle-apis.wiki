@@ -30,7 +30,7 @@ To create a new user, you can issue a POST request
 POST /people/companies/123/users HTTP/1.1
 Content-Type: application/scim+json
 Accept: application/scim+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 {
   "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
@@ -88,7 +88,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 POST /people/companies/123/users HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 <?xml version="1.0" encoding="utf-8"?>
 <User xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
@@ -166,7 +166,7 @@ To retrieve a user by their unique id, you can issue a GET request
 ```
 GET /people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce
 Accept: application/scim+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ##### Response
@@ -200,7 +200,7 @@ Location: https://api.huddle.net/people/companies/123/users/0c094b2f-953a-457c-9
 ```http
 GET /people/companies/123/users/0c094b2f-953a-457c-96d1-603a7d3e02ce
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ##### Response
@@ -258,7 +258,7 @@ To update a user, you can issue a PUT request
 PUT /people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645 HTTP/1.1
 Content-Type: application/scim+json
 Accept: application/scim+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 {
   "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
@@ -317,7 +317,7 @@ Location: https://api.huddle.net/people/companies/123/users/78579b5f-39c2-4932-b
 PUT /people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 <?xml version="1.0" encoding="utf-8"?>
 <User xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
@@ -399,7 +399,7 @@ To query for a SCIM user you can issue a GET request. Only the username attribut
 ```http
 GET /people/companies/123/users?filter=username eq "bjensen@huddle.net" HTTP/1.1
 Accept: application/scim+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 ```
 
@@ -442,7 +442,7 @@ Content-Type: application/scim+json
 ```http
 GET /people/companies/123/users?filter=username eq "bjensen@huddle.net" HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 ```
 
@@ -506,7 +506,7 @@ To delete a SCIM user you can issue a DELETE request.
 
 ```http
 DELETE /people/companies/123/users/78579b5f-39c2-4932-b72a-2485ae233645 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Host: api.huddle.net
 ```
 

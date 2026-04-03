@@ -23,7 +23,7 @@ When [retrieving a calendar](Calendar) the response will contain a list of tasks
 ```http
 GET /v2/calendar/events/123 HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -74,7 +74,7 @@ Workspace managers or task creators have full access to edit a task. An assignee
 ```http
 PUT /v2/calendar/events/123 HTTP/1.1
 Content-Type: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -111,7 +111,7 @@ Any member of the workspace is allowed to add comments to the task.
 ```http
 POST /v2/calendar/events/11368352/comments HTTP/1.1
 Content-Type: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Host: api.huddle.dev
 Content-Length: 4902
 Expect: 100-continue
@@ -140,7 +140,7 @@ You can delete a task by issuing a DELETE request to the task URI
 ```http
 DELETE /v2/calendar/events/123 HTTP/1.1
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

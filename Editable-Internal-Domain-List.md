@@ -13,7 +13,7 @@ This represents the fields of the Internal Domain List that can be updated.
 ```http
 GET /people/companies/123/internalDomains/edit
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -40,7 +40,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```http
 GET /people/companies/123/internalDomains/edit
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -79,7 +79,7 @@ A PUT will create or update the Internal Domain List replacing what was previous
 PUT /people/companies/123/internalDomains/edit
 Accept: application/vnd.huddle.data+xml
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -117,7 +117,7 @@ Content-Type: application/vnd.huddle.data+xml
 PUT /people/companies/123/internalDomains/edit
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json

@@ -22,7 +22,7 @@ In this example, we request the document-library-settings for workspace 12345.
 ```http
 GET /files/workspaces/12345/folders/root/settings HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -64,7 +64,7 @@ Content-Type: application/vnd.huddle.data+json
 ```http
 GET /files/workspaces/12345/folders/root/settings HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -127,7 +127,7 @@ In this example, we modify the value of document library settings for workspace 
 GET /files/workspaces/12345/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -154,7 +154,7 @@ Content-Type: application/vnd.huddle.data+json
 PUT /files/workspaces/12345/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -183,7 +183,7 @@ Link: </files/workspaces/12345/folders/root/settings/>;rel="parent"
 GET /files/workspaces/12345/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -210,7 +210,7 @@ Content-Type: application/vnd.huddle.data+xml
 PUT /files/workspaces/12345/folders/root/settings/edit HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml

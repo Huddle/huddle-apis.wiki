@@ -131,7 +131,7 @@ So for example if you create a document with
 ```http
 POST /files/folders/12345/documents HTTP/1.1
 Host: api.huddle.net
-Authorization: OAuth2 fooglybooglynooglybeep
+Authorization: Bearer fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
 X-Upload-Content-Type: application/msword
 X-Upload-Content-Length: 54126
@@ -182,7 +182,7 @@ A common mistake is to supply us the extension as well and the base filename in 
 ```http
 POST /files/folders/12345/documents HTTP/1.1
 Host: api.huddle.net
-Authorization: OAuth2 fooglybooglynooglybeep
+Authorization: Bearer fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
 X-Upload-Content-Type: application/msword
 X-Upload-Content-Length: 54126

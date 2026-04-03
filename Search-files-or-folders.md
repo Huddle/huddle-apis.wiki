@@ -39,7 +39,7 @@ GET /search/documents
 ```http
 GET /files/search/documents?query=huddle&workspaceids=1,2,3&updatedfrom=2017-01-01&updatedto=2017-01-02&createdfrom=2017-01-01&createdto=2017-01-02&includecontent=true&includetitle=true HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 <access_token>
+Authorization: Bearer <access_token>
 ```
 
 ### Document Response Example
@@ -158,7 +158,7 @@ The `workspaceids` parameter is optional. When omitted, the search returns resul
 ```http
 GET /files/search/documents?query=something&workspaceids=1,3 HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ---
@@ -178,7 +178,7 @@ GET /search/folders
 ```http
 GET /files/search/folders?query=something&workspaceids=1&updatedfrom=2017-01-01T12%3A02%3A02Z&updatedto=2017-01-02T12%3A02%3A02Z&createdfrom=2017-01-01T12%3A02%3A02Z&createdto=2017-01-02T12%3A02%3A02Z HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 <access_token>
+Authorization: Bearer <access_token>
 ```
 
 ### Folder Response Example

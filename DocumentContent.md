@@ -71,7 +71,7 @@ To retrieve the original binary content, issue a `GET` to the `content` link wit
 
 ```http
 GET /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -108,7 +108,7 @@ Notes:
 
 ```http
 GET /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Range: bytes=0-1023
 ```
 
@@ -133,7 +133,7 @@ Expires: Thu, 01 Jan 1970 00:00:00 GMT
 
 ```http
 GET /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Range: bytes=9999-10000
 ```
 
@@ -152,7 +152,7 @@ If the client already has a cached copy with a matching ETag, the server returns
 
 ```http
 GET /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-None-Match: "a1b2c3d4"
 ```
 
@@ -172,7 +172,7 @@ Expires: Thu, 01 Jan 1970 00:00:00 GMT
 
 ```http
 GET /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Match: "outdated-etag"
 ```
 
@@ -217,7 +217,7 @@ Client                            Server
 
 ```http
 GET /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Accept: application/pdf
 ```
 
@@ -225,7 +225,7 @@ Accept: application/pdf
 
 ```http
 GET /files/documents/456/versions/latest/content?mimetype=application%2Fpdf HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -297,7 +297,7 @@ Client                            Server
 
 ```http
 GET /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Accept: application/pdf
 ```
 
@@ -305,7 +305,7 @@ Accept: application/pdf
 
 ```http
 GET /files/documents/456/versions/latest/content?mimetype=application%2Fpdf HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response (202 Accepted — conversion queued)
@@ -323,7 +323,7 @@ Now poll the `Location` URI. While conversion is in progress:
 
 ```http
 GET /files/documents/456/versions/235253235/conversion/application/pdf HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Accept: application/json
 ```
 
@@ -365,7 +365,7 @@ Follow the `content` link with the desired `Accept` header to download the conve
 
 ```http
 GET /files/documents/versions/235253235/content?mimetype=application%2Fpdf HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Accept: application/pdf
 ```
 
@@ -395,7 +395,7 @@ If the requested MIME type is not listed in `Supported-Accept`, the server retur
 
 ```http
 GET /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Accept: video/mp4
 ```
 
@@ -415,7 +415,7 @@ If a previous conversion attempt failed, the server returns 500.
 
 ```http
 GET /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Accept: application/pdf
 ```
 
@@ -439,7 +439,7 @@ Use a `HEAD` request to determine whether converted content is available without
 
 ```http
 HEAD /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -459,14 +459,14 @@ Vary: Accept
 
 ```http
 HEAD /files/documents/456/versions/latest/content?mimetype=application%2Fmsword HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Request (via Accept header)
 
 ```http
 HEAD /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Accept: application/msword
 ```
 
@@ -487,7 +487,7 @@ Vary: Accept
 
 ```http
 HEAD /files/documents/456/versions/latest/content HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Accept: application/pdf
 ```
 

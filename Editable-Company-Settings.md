@@ -24,7 +24,7 @@ In this example we are asking for the setting from the company with id 123
 ```http
 GET /people/companies/123/settings/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -51,7 +51,7 @@ Content-Type: application/xml
 GET /people/companies/123/settings/edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -93,7 +93,7 @@ If the company settings has not been created for a Company then a default templa
 ```http
 PUT /people/companies/123/settings/edit HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -122,7 +122,7 @@ Content-Type: application/xml
 PUT /people/companies/123/settings/edit HTTP/1.1
 Accept: application/vnd.huddle.data+json
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

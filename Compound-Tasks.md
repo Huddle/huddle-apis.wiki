@@ -19,7 +19,7 @@ A compound task represents a collection of tasks may be grouped together have an
 ```http
 GET /compoundtask/12345 HTTP/1.1
 Accept: application/json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ### Response

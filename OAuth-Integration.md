@@ -1,113 +1,123 @@
-
 # Introduction
 
-Huddle uses the OAuth 2.0 protocol (proposed) for authorisation of requests to our public APIs. OAuth is a mature standard which is widely discussed and implemented. The protocol specification can be retrieved at: <http://oauth.net/documentation/spec/>. This page represents an abbreviated summary of the spec as implemented by Huddle. Unless otherwise indicated on this page, our implementation conforms to the standard specification.
+Huddle uses **OAuth 2.0** ([RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749)) for authorisation when calling Huddle APIs. The authorisation server is implemented by the **Identity** service (`Huddle.Login.Api` in the Identity repository): it exposes the interactive login and consent UI, the **token** endpoint, and related routes.
 
-# Feature Support
+The OAuth 2.0 framework is summarised at [oauth.net](https://oauth.net/2/). This page describes how Huddle’s login host behaves. Unless stated otherwise, behaviour matches the standard.
 
-|Client Profiles|Huddle actively supports both "Web Server" and "User Agent" client profiles|
-|:--------------|:--------------------------------------------------------------------------|
-|Access Grant Expiration|By default, Access Grants expire after one year. This may be varied by client or application.|
-|Token expiration|The standard token expiration period is twenty minutes.                    |
+## OAuth 2.0 and Bearer are not alternatives
+
+| | **OAuth 2.0** | **Bearer** |
+|:--|:--|:--|
+| **What it is** | The **authorization framework**: how your app gets an **access token** (authorize → `/token`, refresh, grants, etc.). | The **HTTP scheme** for **sending** that access token on API requests. Defined in [RFC 6750](https://datatracker.ietf.org/doc/html/rfc6750) (“OAuth 2.0 Bearer Token Usage”). |
+| **Typical use** | Call the login host (`/request`, `/token`, …) using OAuth 2.0 flows. | Call Huddle APIs with `Authorization: Bearer <access_token>`. |
+
+The access token you obtain through **OAuth 2.0** is the same string you present as a **Bearer** token. Older examples sometimes used a non-standard `Authorization: OAuth2 …` header; **Bearer** is the standard form and what this documentation uses.
+
+**Base URL:** the login server hostname is **environment-specific** (for example `https://login.huddle.net` in production). Local development commonly uses `https://login.huddle.local`. All paths below are relative to that base URL.
+
+# Implementation reference (Identity)
+
+These routes are registered on the login API (see `ServiceConfiguration` in `Huddle.Login.Api`):
+
+| Path | Role |
+|:-----|:-----|
+| `GET /request` | Authorisation endpoint (start authorisation code flow). Query: `response_type`, `client_id`, `redirect_uri`, optional `state`, optional `idp`. |
+| `GET /request/{requestId}` | Continue or error paths for an access request. |
+| `POST /token` | Token endpoint: `authorization_code`, `refresh_token`, `client_credentials`, `password`, and other supported grant types (see [Password grant](#resource-owner-password-grant-password)). |
+| `POST /refresh` | Same token issuance pipeline as `/token` (registered alias). |
+| `POST /grant/{clientAuthorizationRequestGuid}` | User approves an access grant (after login/consent). |
+| `POST /deny/{clientAuthorizationRequestGuid}` | User denies an access grant. |
+| `POST /impersonation` | Impersonation token (requires [signed requests](#request-signing) where documented). |
+| `GET /.well-known/openid-configuration` | Metadata for JWT/OIDC-style configuration. |
+| `GET /.well-known/jwks.json` | Public keys (JWKS) for validating tokens where applicable. |
+| `GET /saml/browser-sso` | SAML SSO entry (enterprise single sign-on). |
+
+Interactive login and my.huddle-specific flows also use `/login`, `/login/entry`, etc., as described later in this page.
+
+# Feature support
+
+| Topic | Behaviour |
+|:------|:----------|
+| Client profiles | **Web server** and **user-agent** style public clients are supported; exact registration depends on your app. |
+| Access grant (authorisation code) lifetime | Configurable per client; often long-lived (for example up to one year). |
+| Access token lifetime | **Configurable** (`TokenExpirySeconds` / deployment-specific identity settings). Typical values are on the order of **minutes** (for example **20 minutes** in many configurations)—always rely on the `expires_in` value returned with the token. |
+| Refresh tokens | Issued for appropriate grants so clients can obtain new access tokens without re-prompting the user. |
+| DPoP | The token endpoint accepts an optional **DPoP** proof for clients where DPoP is enabled (see token request handling in `TokenIssueHandler`). |
 
 # Registering your client
 
-Taken from [OAuth 2.0 Framework](https://tools.ietf.org/html/rfc6749#section-1.1)
+Taken from [OAuth 2.0 Framework](https://datatracker.ietf.org/doc/html/rfc6749#section-1.1):
 
-   _**client**_
+_**client**_
 
->An application making protected resource requests on behalf of the
->resource owner and with its authorization.  The term "client" does
->not imply any particular implementation characteristics (e.g.,
->whether the application executes on a server, a desktop, or other
->devices).
+> An application making protected resource requests on behalf of the resource owner and with its authorization. The term "client" does not imply any particular implementation characteristics (e.g., whether the application executes on a server, a desktop, or other devices).
 
-How to identify your application to Huddle's authorization server.
+Before calling Huddle APIs you register an OAuth client with Huddle.
 
-Before accessing Huddle APIs, you need to register your application.
+Please supply the following to <help@huddle.com>:
 
-Please supply the following information to <help@huddle.com>:
+* Application name  
+* Company (if appropriate)  
+* Contact name, phone and address  
+* Contact email  
+* Redirect URI (see OAuth spec. “redirect\_uri”; must match later requests exactly)  
+* Whether this is a web app, desktop app, or device app  
+* Short description of your application  
 
-* Application name
-* Company (if appropriate)
-* Contact name, phone and address
-* Contact email
-* Redirect URI (see discussion below, or OAuth Spec., Section 3, “redirect\_uri”)
-* Is this a web application, a desktop application, or an application running on a device?
-* Short description of your application
+You should receive acknowledgement within one business day; processing is typically within three business days.
 
-You should receive a confirmation of receipt of your request within one business day. We aim to process all requests within three business days.
+After registration is approved, Huddle provisions your OAuth client and provides your **`client_id`**. If your application is registered as a **confidential** client (can store a secret securely), you will also receive a **`client_secret`**.
 
-# Obtaining End-User Authorization
+# Obtaining end-user authorization
 
-When a user first uses your application, you will need to request authorisation to access Huddle data on their behalf. This process requires the user to authenticate with Huddle's authorisation server, and to agree to authorise access to their data from your application. Once this process is complete, the authorisation server will redirect the user back to your registered Redirect URI, including an Authorization Code.
+When a user first uses your application, send them to the authorisation server so they can sign in and approve access. After approval, the user is redirected to your **redirect URI** with an **authorization code**.
 
-<sub>Reference: OAuth 2.0 Specification, Sections: 3 , 3.1</sub>
+Reference: OAuth 2.0, Sections 3 and 3.1.
 
-## Initial Request
+## Initial request
 
-Your code should issue a request to the authorize endpoint of Huddle's Authorisation Server, as shown below:
+Issue a **GET** to the **authorize** endpoint:
 
 ```http
-GET /request?response_type=code&client_id=s6BhdRkqt&redirect_uri=MyAppUri%3A%2F%2FMyAppServer.com/receiveAuthCode
-HTTP/1.1
+GET /request?response_type=code&client_id=s6BhdRkqt&redirect_uri=MyAppUri%3A%2F%2FMyAppServer.com%2FreceiveAuthCode&state=xyz HTTP/1.1
 Host: login.huddle.net
 ```
 
-The querystring values should be replaced with values specific to your application, with the exception of the response\_type value:
+| Key | Value |
+|:----|:------|
+| `response_type` | Must be `code`. Other values are not supported. |
+| `client_id` | Your registered client id. |
+| `redirect_uri` | Your registered redirect URI (URL-encoded). |
+| `state` | **Recommended**: opaque value to prevent CSRF; returned on redirect. |
+| `idp` | Optional: identity provider hint where applicable. |
 
-|**Key**|**Value**|
-|:------|:--------|
-|response\_type|Should be code. Other values are not supported.|
-|client\_id|This should be your registered Client ID|
-|redirect\_uri|This should be your registered Redirect URI<sup>1</sup>|
+For web apps the redirect often uses `https://`. Custom URL schemes are supported for native apps.
 
-<sub>1 If you are developing a web application, this URI will probably use the https:// scheme. However, custom schemes are also supported in order to enable other types of applications.</sub>
+## Typical response
 
-## Typical Response
+The response is usually **200** HTML: login and consent. After the user signs in and approves, the browser is sent to the consent step; approving issues a redirect to your `redirect_uri` with `code=…` (and `state` if you sent one).
 
-The initial response to this request will be an authentication and authorisation screen which the end-user must complete.
+Legacy documentation sometimes showed a form posting to `/authoriseGrantRequest`. The **Identity** UI posts approval to **`POST /grant/{accessGrantId}`** (the exact grant id is in the rendered page). Denial uses **`POST /deny/{accessGrantId}`**.
 
-```http
-HTTP/1.1 200 OK
-Content-Type: text/html; charset=utf-8
-. . .
-
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-
-<html id="api" xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
-   <head>
-      <title>Log in to authorise this request<title>
-   </head>
-   <body>
-      . . .
-      <form action="https://login.huddle.net/authoriseGrantRequest" method="POST">
-         . . .
-      </form>
-   </body>
-</html>
-```
-
-If the user successfully authorises the request, the server will redirect the user back to your registered Redirect URI, including the Authorisation Code
+### Successful redirect
 
 ```http
 HTTP/1.1 302 Found
-Location: MyAppUri://MyAppServer.com/receiveAuthCode?code=ilWsRn1uB1
+Location: MyAppUri://MyAppServer.com/receiveAuthCode?code=ilWsRn1uB1&state=xyz
 ```
 
-This will typically cause the user-agent (e.g. browser) to issue a GET to your registered Redirect URI.
+The user agent then loads your redirect URI:
 
 ```http
-GET /receiveAuthCode?code=ilWsRn1uB1 
-HTTP/1.1
+GET /receiveAuthCode?code=ilWsRn1uB1&state=xyz HTTP/1.1
 Host: MyAppServer.com
 ```
 
-Your application should save the Authentication Code from the querystring code variable.
+Persist the `code` (one-time use) and validate `state` if you used it.
 
-### Handling Errors
+### Handling errors
 
-If an error occurred during the process (e.g. the user choses not to authorise the request), your application will receive a querystring containing an error variable instead.
+If the user denies access or an error occurs, you receive query parameters such as `error` and `error_uri` instead of `code`.
 
 #### Example
 
@@ -116,104 +126,52 @@ GET /receiveAuthCode?error=access_denied&error_uri=https%3A%2F%2Flogin.huddle.ne
 Host: MyAppServer.com
 ```
 
-The error\_uri variable contains the address of a document which explains the error in more detail. The possible values of the error variable are defined in the OAuth specification, and are summarised as follows:
+| Error code | Meaning |
+|:-----------|:--------|
+| `invalid_request` | Missing or invalid parameters. |
+| `unauthorized_client` | Client is not allowed to use Huddle (e.g. disabled app—see `error_description`). |
+| `access_denied` | User or server denied the request. |
+| `unsupported_response_type` | `response_type` not supported. |
+| `invalid_client` | Unknown `client_id`. |
+| `redirect_uri_mismatch` | `redirect_uri` does not match registration. |
 
-|Error Code|Meaning|
-|:---------|:------|
-|invalid\_request|The request is missing a required parameter, includes an unsupported parameter or parameter value, or is otherwise malformed.|
-|unauthorized\_client|The client is not authorized to access Huddle. Examine the error_description for details of why the client is not authorized. This description will be one of the following;
-||1. _`This app has been disabled. Contact Huddle support for help.` - the client has been permanently disabled for all customers._|
-||2. _`This app has been disabled by your company. Contact your Huddle admin for help.` - the client is not permitted by a specific customer._|
-|access\_denied|The end-user or authorization server denied the request.|
-|unsupported\_response\_type|The requested response type is not supported by the authorization server.|
-|invalid\_client|The client identifier provided is invalid.|
-|redirect\_uri\_mismatch|The redirection URI provided does not match a pre-registered value<sup>1</sup>|
+`invalid_scope` is not used by Huddle for external clients as described previously.
 
-<sub>1 Your registered Redirect URI must match the URI included in the original authorisation request. This URI is used to ensure that only your application can successfully complete an authorisation request using its assigned client id.</sub>
+# Obtaining access and refresh tokens
 
-Note that the error code invalid\_scope is not used by Huddle.
+Exchange the authorization code for tokens by **POST**ing to **`/token`** with `Content-Type: application/x-www-form-urlencoded`.
 
-### Sample code (C#)
+Reference: OAuth 2.0, Sections 4, 4.1, 4.1.1, 4.2, 4.3, 4.3.1.
 
-In this sample we have created a class named HuddleAuthServiceAgent which is responsible for interactions with the Huddle OAuth server defined by the OAuth protocol
+## Initial request
 
-```csharp
-public class HuddleAuthServiceAgent
-{
-    public HuddleAuthServiceAgent(IHuddleAuthConfiguration huddleAuthConfiguration)
-    {
-         HuddleAuthConfiguration = huddleAuthConfiguration;
-    }
-
-    private IHuddleAuthConfiguration HuddleAuthConfiguration { get; set; }
-
-public void BeginRequestEndUserAuthorisation(HttpContextBase httpContext)
-   {
-       var registeredRedirectUri = HuddleAuthConfiguration.RegisteredRedirectUri;
-       var huddleAuthServer = HuddleAuthConfiguration.HuddleAuthServer;
-       var registeredClientId = HuddleAuthConfiguration.RegisteredClientId;
-
-       var path = String.Format(
-"{0}request?response_type=code&client_id={1}&redirect_uri={2}", 
-huddleAuthServer, 
-registeredClientId, 
-registeredRedirectUri
-); 
-      httpContext.Response.Redirect(path);
-   } 
-
-. . .
-
-}
-```
-
-This can be called to initialise the access token request. For example, the following snippet could be executed from within an ASP.NET page code-behind file:
-
-```csharp
-private void RequestEndUserAuthorisation()
-{ 
-   // The user's browser will be redirected to Huddle's Authorisation server which will
-   // then redirect the user back to the registered redirect URI (from web.config) with
-   // an authorisation code
-   var authAgent = new HuddleAuthServiceAgent(new HuddleAuthConfiguration());
-   authAgent.BeginRequestEndUserAuthorisation(new HttpContextWrapper(Context));
-}
-```
-
-# Obtaining Access and Refresh Tokens
-
-Once you receive an authorisation code, you should request an Access token (and its accompanying Refresh token) from the server. The Access token is the piece of data which proves your authorisation to access data on behalf of the user. This Access token expires after a set period of time (typically five minutes) and must be refreshed by calling back to the authorisation server using the Refresh token.
-
-<sub>Reference: OAuth 2.0 Specification, Sections: 4 , 4.1 , 4.1.1 , 4.2 , 4.3 , 4.3.1</sub>
-
-## Initial Request
-
-Requests to this endpoint can be [secured](#Securing_requests).
-
-Once your application has a valid authorisation code, it can obtain an Access token (and associated Refresh token) by POSTing to the token endpoint, as follows:
+Requests to this endpoint can be [secured](#securing-requests) (client secret or signing) where your client is configured for it.
 
 ```http
 POST /token HTTP/1.1
 Host: login.huddle.net
 Content-Type: application/x-www-form-urlencoded
 
-grant_type=authorization_code&client_id=s6BhdRkqt&redirect_uri=MyAppUri%3A%2F%2FMyAppServer.com/receiveAuthCode&code=i1WsRn1uB1
+grant_type=authorization_code&client_id=s6BhdRkqt&redirect_uri=MyAppUri%3A%2F%2FMyAppServer.com%2FreceiveAuthCode&code=i1WsRn1uB1
 ```
 
-The variables in the body should be replaced with values specific to your application, with the exception of grant\_type (and of course code, which the server has supplied):
+| Key | Value |
+|:----|:------|
+| `grant_type` | `authorization_code` |
+| `client_id` | Your registered client id |
+| `redirect_uri` | Same redirect URI as in the authorize request |
+| `code` | The authorization code from the redirect |
 
-|Key|Value|
-|:--|:----|
-|grant\_type|Should be authorization\_code. Other values are not supported.|
-|client\_id|This should be your registered Client ID|
-|redirect\_uri|This should be your registered Redirect URI <sup>1</sup>|
-|code|The Authorization Code received from the server|
+The body parameter name must be **`code`** (not `authorization_code`).
 
-<sub>1 Note that although you MUST include the redirect_uri value, the Access token will be returned in the body of the server's immediate response - not by using your redirect_uri. The redirect_uri value will be verified against your registered Redirect URI to help verify that the client application still corresponds to the details originally registered for the specificed client_id.</sub>
+## Token response (authorization code)
 
-## Typical response
+A successful **`POST /token`** response uses `application/json` and matches the OAuth 2.0 token response ([RFC 6749 §5.1](https://datatracker.ietf.org/doc/html/rfc6749#section-5.1)). In production you will typically see:
 
-If the Authentication code is determined to be valid by the server, a standard HTTP 200 response will be received, including the token data as the entity body of the response using the application/json media type:
+* **`token_type`**: always **`Bearer`** for use with `Authorization: Bearer <access_token>`.
+* **`access_token`**: often a **JWT** (three dot-separated segments; value starts with `eyJ…` when base64-decoded header is JSON).
+* **`refresh_token`**: opaque string; often a **GUID** form like `04176de6-0c9b-4a3d-8cd4-c9ac71110d8a`.
+* **`expires_in`**: access token lifetime in **seconds** (for example **1200** = 20 minutes).
 
 ```http
 HTTP/1.1 200 OK
@@ -221,17 +179,18 @@ Content-Type: application/json
 Cache-Control: no-store
 
 {
-   "access_token":"S1AV32hkKG",
-   "expires_in":300,
-   "refresh_token":"8xLOxBtZp8"
+    "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.sig",
+    "token_type": "Bearer",
+    "expires_in": 1200,
+    "refresh_token": "04176de6-0c9b-4a3d-8cd4-c9ac71110d8a"
 }
 ```
 
-Details of these parameters (including scope - which Huddle does not currently use for external access). Note that the expires\_in variable expresses the "time-to-live" of the access token, expressed in seconds. After the token expires, it must be refreshed (see "5. Refreshing your Access token" below)
+The `access_token` value above is truncated for readability; real JWTs are longer. Use `expires_in` to schedule refresh; send the access token on API calls as documented in [Calling the Huddle APIs](#calling-the-huddle-apis).
 
 ### Handling errors
 
-If the token request is invalid or unauthorized, an HTTP 400 response will be received. This response also contains data encoded using the application/json media type.
+Invalid or unauthorized token requests return **400** (or **403** in some client-disabled cases) with JSON error details.
 
 #### Example
 
@@ -247,182 +206,22 @@ Cache-Control: no-store
 }
 ```
 
-If the client has been disabled during an active session, an HTTP 403 response will be received for refreshing the token. This response also contains data encoded using the application/json media type.
+| Error code | Meaning |
+|:-----------|:--------|
+| `invalid_request` | Malformed request. |
+| `invalid_client` | Invalid `client_id` or credentials. |
+| `unauthorized_client` | Client cannot use this grant (e.g. disabled). |
+| `invalid_grant` | Code wrong, expired, or redirect mismatch. |
+| `unsupported_grant_type` | Grant type not supported. |
+| `invalid_scope` | Documented in RFC; Huddle usage is limited for external access. |
 
-#### Example
-
-```http
-HTTP/1.1 403 Forbidden
-Content-Type: application/json
-Cache-Control: no-store
-
-{ 
- "error":"unauthorized_client",
- "error_description":"This app has been disabled by your company. Contact your Huddle admin for help.",
- "error_uri":"https://login.huddle.dev/docs/errors#ClientForbidden"
-}
-```
-
-The error value supplied is a single error code as described in section 4.3.1 of the OAuth 2.0 specification. A summary of the possible error codes is included:
-
-|Error Code|Meaning|
-|:---------|:------|
-|invalid\_request|The request is missing a required parameter, includes an unsupported parameter or parameter value, repeats a parameter, or is otherwise malformed.|
-|invalid\_client|The client identifier provided is invalid, or attempted to use an unsupported credentials type.|
-|unauthorized\_client|The client is not authorized to use the access grant type provided.|
-|invalid\_grant|The provided access grant is invalid, expired, or revoked (e.g. expired authorization token, or mismatching authorization code and redirection URI).|
-|unsupported\_grant\_type|The access grant included - its type or another attribute - is not supported by the authorization server.|
-|invalid\_scope|The requested scope is invalid, unknown, or malformed.|
-
-### Sample code (C#)
-
-In this first piece of code, we process an incoming request to our registered Redirect URI.
-
-```csharp
-var huddleAuthServiceAgent = new HuddleAuthServiceAgent(new HuddleAuthConfiguration());
-HuddleAuthCode code;
-
-try
-{
-   code = huddleAuthServiceAgent.EndRequestEndUserAuthorisation(new HttpContextWrapper(Context));
-}
-catch (HuddleAuthException hex)
-{
-   Log.Error(hex.PrettyPrint());
-   throw;
-}
-```
-
-The huddleAuthServiceAgent.EndRequestEndUserAuthorisation call simply passes the httpContextBase to the constructor of a class called HuddleAuthCode was created to parse the return message from the server:
-
-```csharp
-public class HuddleAuthCode
-{
-    private const int MAX_NETWORK_LATENCY_IN_SECONDS = 10;
-
-    public HuddleAuthCode(HttpContextBase context)
-    {
-        Received = context.Timestamp;
-
-        CatchErrorResponse(context, "Processing the authorisation code return message from the server");
-
-        this.Value = context.Request["code"];
-        var expiresIn = context.Request["expires_in"];
-        int expiresInSeconds;
-        if (int.TryParse(expiresIn, out expiresInSeconds))
-        {
-            ExpiresOn = Received.AddSeconds(expiresInSeconds - MAX_NETWORK_LATENCY_IN_SECONDS);
-        }
-    }
-
-    public string Value { get; set; }
-
-    public DateTime Received { get; set; }
-
-    public DateTime? ExpiresOn { get; set; }
-
-    private static void CatchErrorResponse(HttpContextBase context, string protocolStage)
-    {
-       var errorCode = context.Request["error"];
-       if (string.IsNullOrEmpty(errorCode))
-       {
-           return;
-       }
-
-       var errorDescription = context.Request["error_description"];
-       var errorUri = context.Request["error_uri"];
-       throw new HuddleAuthException()
-       {
-           ProtocolStage = protocolStage, 
-           ErrorCode = errorCode, 
-           ErrorDescription = errorDescription, 
-           ErrorUri = errorUri
-       };
-   }
-}
-```
-
-Once the authorisation code is successfully received, we use another method on the HuddleAuthServiceAgent to call back to the auth server for the access token:
-
-```csharp
-public HuddleAccessToken ObtainAccessToken(WebClient client, HuddleAuthCode authCode)
-{
-   var data = string.Format(
-      "client_id={0}&grant_type=authorization_code&authorization_code={1}&redirect_uri={2}",
-      HuddleAuthConfiguration.RegisteredClientId,
-      authCode.Value,
-      HuddleAuthConfiguration.RegisteredRedirectUri
-);
-
-   var url = string.Format("{0}token", HuddleAuthConfiguration.HuddleAuthServer);
-
-   client.Headers.Add("Accept", "application/json");
-   client.Headers.Add("Content-Type", "application/x-www-form-urlencoded");
-
-   var tokenResponse = client.UploadString(url, data);
-
-   var ret = HuddleAccessToken.Parse(tokenResponse, DateTime.Now);
-
-   return ret;
-}
-```
-
-The HuddleAccessToken.Parse factory method handles the parsing of the access token response:
-
-```csharp
-public static HuddleAccessToken Parse(string accessTokenRequestResponse, DateTime received)
-{
-   var responseDictionary = (IDictionary)JsonConvert.Import(accessTokenRequestResponse);
-
-   var ret = new HuddleAccessToken() { Received = received };
-   var exception = new HuddleAuthException() { ProtocolStage = "Parsing json token response from server" };
-
-   if (!TryConvertResponse(responseDictionary, ret, exception))
-   {
-       throw exception;
-   }
-
-   return ret;
-}
-
-private static bool TryConvertResponse(IDictionary responseDictionary, HuddleAccessToken token, HuddleAuthException exception)
-{
-   var setters = new Dictionary<string, Action<object>>
-   {
-      { "error", v => exception.ErrorCode = (string)v },
-      { "error_description", v => exception.ErrorDescription = (string)v },
-      { "error_uri", v => exception.ErrorUri = (string)v },
-      { "access_token", v => token.Value = (string)v },
-      { "refresh_token", v => token.RefreshToken = (string)v },
-      { "expires_in", v =>
-         {
-            int expiresInSeconds;
-            if (int.TryParse(v.ToString(), out expiresInSeconds))
-            {
-                 token.ExpiresOn = token.Received.AddSeconds(expiresInSeconds - MAX_NETWORK_LATENCY_IN_SECONDS);
-            }
-         }
-     }
-   };
-
-   foreach (var entry in setters.Where(entry => responseDictionary.Contains(entry.Key)))
-   {
-      entry.Value(responseDictionary[entry.Key]);
-   }
-
-   return string.IsNullOrEmpty(exception.ErrorCode);
-}
-```
+Use the parameter name **`code`** (not `authorization_code`) in the `POST /token` form body, as in the example under **Initial request** in this section. Parse the JSON response: read `access_token`, `token_type`, `refresh_token`, and `expires_in`, and handle OAuth error JSON on failure.
 
 # Client credentials flow
 
-Confidential clients can request an access token using their client credentials. In this flow there is no resource owner granting the client access to protected resources. The level of access that a client has must be agreed out-of-band. Also, in this flow there is no refresh token so the client needs to ask for a new access token on expiry.
+Confidential clients can obtain an access token with **client credentials** (no end-user consent). There is typically **no refresh token**; request a new access token when expired. Access level is agreed out-of-band.
 
-## Initial Request
-
-Requests to this endpoint can be [secured](#Securing_requests).
-
-To obtain an Access token issue a POST to the token endpoint, as follows:
+## Request
 
 ```http
 POST /token HTTP/1.1
@@ -432,17 +231,13 @@ Content-Type: application/x-www-form-urlencoded
 grant_type=client_credentials&client_id=YQZisfkc7sVPAcX&client_secret=4FAE59C35C6B8
 ```
 
-The variables in the body should be replaced with values specific to your client, with the exception of grant\_type:
+| Key | Value |
+|:----|:------|
+| `grant_type` | `client_credentials` |
+| `client_id` | Your client id |
+| `client_secret` | Your client secret |
 
-|Key|Value|
-|:--|:----|
-|grant\_type|Should be client_credentials. Other values are not supported.|
-|client\_id|This should be your registered Client ID|
-|client\_secret|This should be your registered Client Secret|
-
-## Typical response
-
-If the Client ID and Client Secret are determined to be valid by the server, a standard HTTP 200 response will be received, including the token data as the entity body of the response using the application/json media type:
+## Client credentials response
 
 ```http
 HTTP/1.1 200 OK
@@ -450,31 +245,71 @@ Content-Type: application/json
 Cache-Control: no-store
 
 {
-   "access_token":"S1AV32hkKG",
-   "expires_in":86400,
+    "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "token_type": "Bearer",
+    "expires_in": 86400
 }
 ```
 
-# Calling The Huddle APIs
+There is usually **no** `refresh_token` in this flow; request a new access token when `expires_in` elapses.
 
-How to use your Access token when calling the API
+# Resource owner password grant (`password`)
 
-On every call to Huddle APIs, your should include your access token as prove of your authorisation to access data on the end-user's behalf. Your application should be able to respond to error messages resulting from problems with the token.
+Some **confidential** clients (for example internal tools and automation) may exchange a user’s **username** and **password** for tokens by posting to **`POST /token`** with `grant_type=password`. This is the OAuth 2.0 _resource owner password credentials_ grant ([RFC 6749 §4.3](https://datatracker.ietf.org/doc/html/rfc6749#section-4.3)).
 
-<sub>Reference: OAuth 2.0 Specification, Sections: 5 , 5.1 , 5.1.1 , 5.2 , 5.2.1</sub>
+**Security:** Only use this from **trusted server-side** code. Do **not** put `client_secret` or the user’s password in browser apps, mobile apps, or public repositories. Huddle may restrict which `client_id` values are allowed to use this grant.
 
-## Including your token in the request
+## Request
 
-While you hold an un-expired access token, you can gain access to data through the Huddle APIs by including the token in the Authorization header field of HTTP requests.
+```http
+POST /token HTTP/1.1
+Host: login.huddle.test
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=your-client-id&client_secret=your-client-secret&username=user.name&password=your-password
+```
+
+| Key | Value |
+|:----|:------|
+| `grant_type` | `password` |
+| `client_id` | Registered client id |
+| `client_secret` | Client secret (when the client is confidential) |
+| `username` | User’s username (format as agreed for your environment, e.g. email or short name) |
+| `password` | User’s password |
+
+The **`Host`** must match your environment’s login server (for example `login.huddle.test`, `login.huddle.local`, or `login.huddle.net`).
+
+## Response
+
+On success, the JSON matches other grants: **`access_token`** (JWT), **`token_type`**: `"Bearer"`, **`expires_in`** (seconds), and typically **`refresh_token`** (opaque string, often GUID-shaped)—same shape as [Token response (authorization code)](#token-response-authorization-code).
+
+```json
+{
+    "access_token": "eyJhbGciOiJSUzUxMiIsInR5cCI6IkpXVCIs...",
+    "expires_in": 1200,
+    "refresh_token": "04176de6-0c9b-4a3d-8cd4-c9ac71110d8a",
+    "token_type": "Bearer"
+}
+```
+
+Use the access token on API calls as `Authorization: Bearer <access_token>`. Refresh using `grant_type=refresh_token` when supported for your client.
+
+# Calling the Huddle APIs
+
+Include the access token on every API request. Prefer the **`Authorization`** header with the **Bearer** scheme ([RFC 6750](https://datatracker.ietf.org/doc/html/rfc6750)).
+
+Reference: OAuth 2.0, Sections 5, 5.1, 5.1.1, 5.2, 5.2.1.
+
+## Including your token
 
 ```http
 GET https://api.huddle.net/v2/calendar/workspaces/all HTTP/1.1
-Authorization: OAuth2 vF9dft4qmT
+Authorization: Bearer vF9dft4qmT
 Accept: application/xml
 Host: api.huddle.net
 ```
 
-Alternatively, the token may be passed as a querystring parameter:
+Alternatively, some endpoints accept the token as a query parameter (legacy):
 
 ```http
 GET https://api.huddle.net/v2/calendar/workspaces/all?oauth_token=vF9dft4qmT HTTP/1.1
@@ -484,59 +319,27 @@ Host: api.huddle.net
 
 ### Handling errors
 
-As required by the OAuth specification, if the request contains an invalid access token, or is malformed, the response from the server will be a 400 Bad Request, 401 Unauthorized or 403 Forbidden response, including a WWW-Authenticate header.
-
-#### Example
+Invalid or expired tokens may yield **400**, **401**, or **403** with a **`WWW-Authenticate`** header, for example:
 
 ```http
 HTTP/1.1 401 Unauthorized
-WWW-Authenticate: OAuth2 realm='huddle', error_uri="https://login.huddle.net/docs/client-error#TokenExpired", error="invalid_token"
+WWW-Authenticate: Bearer realm='huddle', error_uri="https://login.huddle.net/docs/client-error#TokenExpired", error="invalid_token"
 ```
 
-The error\_uri variable contains the address of a document which explains the error in more detail. The possible values of the error variable are defined in the OAuth specification, and are summarised as follows:
+| Error code | Meaning | Typical status |
+|:-----------|:--------|:---------------|
+| `invalid_request` | Malformed request / token presentation | 400 |
+| `invalid_token` | Expired or invalid token | 401 |
 
-|Error Code|Maning|HTTP Status Code|
-|:---------|:-----|:---------------|
-|invalid\_request|The request is missing a required parameter, includes an unsupported parameter or parameter value, repeats the same parameter, uses more than one method for including an access token, or is otherwise malformed.|400             |
-|invalid\_token |The access token provided has expired.|401             |
+`insufficient_scope` is defined in the OAuth 2.0 spec but is **not** returned by Huddle’s APIs.
 
-N.B. Although the OAuth2 specification also defines the error code 'insufficient\_scope', this code is never returned by Huddle's APIs.
+# Refreshing your access token
 
-### Sample code (C#)
+Use the **refresh token** with `grant_type=refresh_token` before `expires_in` elapses. If you call an API with an expired access token, you may receive `invalid_token` (see above).
 
-Once the token has been retrieved, we call the Huddle API using a method named CallAPIEndpoint:
+Reference: OAuth 2.0, Sections 4.1.4, 4.2, 4.3, 4.3.1.
 
-```csharp
-private static string CallAPIEndpoint(HuddleAccessToken token, string apiEndpointUrl)
-{
-   var webClient = new WebClient();
-   token.SetAuthorizationHeader(webClient);
-   return webClient.DownloadString(apiEndpointUrl);
-}
-```
-
-This code uses a method on the HuddleAuthToken class named SetAuthorizationHeader:
-
-```csharp
-public void SetAuthorizationHeader(WebClient client)
-{
-   client.Headers.Add("Authorization", "OAuth " + Value); 
-}
-```
-
-# Refreshing Your Access Token
-
-By calling the Authorisation and providing your Refresh token, you can obtain new tokens. You will need to do this periodically as the access tokens expire after a short period of time (typically twenty minutes). Your application should account for the possibility that the end-user has deauthorised your application in the period since you last called the authorisation server.
-
-<sub>Reference: OAuth 2.0 Specification, Sections: 4.1.4 , 4.2 , 4.3 , 4.3.1</sub>
-
-## Requesting fresh tokens
-
-Requests to this endpoint can be [secured](#Securing_requests).
-
-Developers are encouraged to monitor the "time-to-live" of their access tokens and to refresh their tokens before they expire. However, if an expired token is issued with an API call, the API will reject the access request with the expired\_token code (see "4. Calling the Huddle APIs, Handling errors").
-
-Expired tokens can be refreshed using a request which is similar to the original access token request:
+## Request
 
 ```http
 POST /token HTTP/1.1
@@ -546,15 +349,13 @@ Content-Type: application/x-www-form-urlencoded
 grant_type=refresh_token&client_id=s6BhdRkqt&refresh_token=n4E9O119d
 ```
 
-The typical response and error handling for a refresh\_token access grant request is identical to that of the original authorization\_code request (see "3. Obtaining Access and Refresh tokens, Typical response" and "3. Obtaining Access and Refresh tokens, Handling errors")
+Add `client_secret` (or signing) when your client is configured for [secured requests](#securing-requests).
+
+Success and error JSON shapes match the [token response (authorization code)](#token-response-authorization-code) section.
 
 # Impersonation
 
-This section describes how to obtain an access token to impersonate another user.
-
-Requests to this endpoint must be [signed](#Securing_requests_with_signing).
-
-## Requesting impersonation
+For supported admin scenarios, **POST `/impersonation`** can exchange a refresh token for a short-lived access token for another user. Requests must follow [signing requirements](#request-signing) where enforced.
 
 ```http
 POST /impersonation HTTP/1.1
@@ -565,19 +366,17 @@ Accept: application/json
 client_id=s6BhdRkqt&key_uri=a_key&refresh_token=a_refresh_token&user=https://api.huddle.net/users/100&target_user=https://api.huddle.net/users/200&cipher=cipher&sig=a_signature
 ```
 
-|**Key**|**Value**|
-|:------|:--------|
-|client\_id|This should be your registered client identifier|
-|key\_uri|This should be a URI for your publicly accessible public key pair to your private key. The key must be in X509 as a .PEM file. |
-|refresh\_token|This is the refresh token that was issued for the impersonating user related to his access token. |
-|user   |This uri of the impersonator user|
-|target\_user|This uri of the user you want to impersonate|
-|cipher |This algorithm used to sign the request. Only ES512 is supported|
-|sig    |The signature of the other parameters hashed using the cipher format and the client’s private key|
+| Key | Value |
+|:----|:------|
+| `client_id` | Registered client id |
+| `key_uri` | HTTPS URI of your public key (.pem) |
+| `refresh_token` | Refresh token for the impersonating user |
+| `user` | Impersonator user URI |
+| `target_user` | Target user URI |
+| `cipher` | Signing algorithm (e.g. **ES512**) |
+| `sig` | Signature over the parameters |
 
-## Typical response for impersonation
-
-If the user has the security permission to obtain impersonation a standard HTTP 200 response will be received, including the token data as the entity body of the response using the application/json media type:
+## Typical response
 
 ```http
 HTTP/1.1 200 OK
@@ -585,54 +384,47 @@ Content-Type: application/json
 Cache-Control: no-cache
 
 {
-   "access_token":"8xLOxBtZp8",
-   "expires_in":300
-   
+    "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "token_type": "Bearer",
+    "expires_in": 300
 }
 ```
 
-Note that the response doesn't contain a refresh token as this is a one-time use access token.
+No refresh token is returned for this one-time impersonation access token.
 
-# Login Initiation for my.huddle only
+# Login initiation for my.huddle only
 
-This is the first api call to initiate the login process for my.huddle client
+First step for the my.huddle client to start login.
 
-## Asking for an Access Request
+## Access request (GET)
 
 ```http
 GET /login HTTP/1.1
 Host: login.huddle.net
 ```
 
-## Typical response for Access Request
+## Typical response
 
-The response includes an HTML form that the client has to submit in order to create an Access Request.
-Sectok will be pre-populated by the login server.
+HTML form; `sectok` is issued as a cookie/hidden field.
 
 ```http
 HTTP/1.1 200 OK
 Set-Cookie: sectok="44cfe678-7902-fdfe-6548-ad2d4a30f938"; Domain=login.huddle.net; Path=/; Secure; HttpOnly
 Content-Type: text/html; charset=utf-8
 Cache-Control: no-cache, no-store
-
-<form action="/login" method="POST">
-    <input name="client_state" type="text" />
-    <input name="sectok" value="44cfe678-7902-fdfe-6548-ad2d4a30f938" type="hidden" />
-    <input type="submit" />
-</form>
 ```
 
-## Creating an Access Request
+## Create access request (POST)
 
 ```http
-POST /login
-client_state=/&sectok=44cfe678-7902-fdfe-6548-ad2d4a30f938
+POST /login HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
 Cookie: sectok=44cfe678-7902-fdfe-6548-ad2d4a30f938
+
+client_state=/&sectok=44cfe678-7902-fdfe-6548-ad2d4a30f938
 ```
 
-## Typical Response for Creating the Access Request
-
-The login server will generate an Access Request and redirect the client to login entry endpoint with the Access Request Id.
+## Redirect to login entry
 
 ```http
 HTTP/1.1 302 Found
@@ -640,43 +432,29 @@ Location: /login/entry?access_request=88f611e2-7902-4c24-915e-ad2d4a30f938
 Cache-Control: no-cache, no-store
 ```
 
-# OAuth2 and SSO
+# OAuth 2.0 and SSO
 
-## Authenticate using username or email
-
-The following request is made to obtain an html form which the user can use to authenticate using his username or email via SSO
+## Username or email
 
 ```http
 GET /login/entry/?access_request=requestid HTTP/1.1
 Host: login.huddle.net
 ```
 
-## Typical Response
+## Typical response
+
+HTML form posting back to `/login/entry` with `access_request` and `user_identifier`.
+
+## POST
 
 ```http
-HTTP/1.1 200 OK
-Cache-Control: no-cache, no-store
-
-<form action="/login/entry" method="POST">
-    <input type="hidden" name="access_request" value="88f611e2-7902-4c24-915e-ad2d4a30f938" />
-    <input type="text" name="user_identifier" value="" required />
-    <input type="submit" />
-</form>
-```
-
-## Executing the post
-
-When the form is submitted an HTTP 204 will be returned with a link header pointing to endpoint which handles SSO authentication requests
-
-## POST request
-
-```http
-POST /login/entry
-access_request=88f611e2-7902-4c24-915e-ad2d4a30f938&user_identifier=tom@sso.com
+POST /login/entry HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
+
+access_request=88f611e2-7902-4c24-915e-ad2d4a30f938&user_identifier=tom@sso.com
 ```
 
-## Typical response for POST
+## Continue to SAML SSO
 
 ```http
 HTTP/1.1 204 No Content
@@ -686,34 +464,22 @@ Location: /saml/browser-sso?idp=huddle&access_request=88f611e2-7902-4c24-915e-ad
 
 # Securing requests
 
-Requests made to Huddle's authorisation server can be secured through the use of a Client Secret or by signing the request.
+Some token and impersonation calls can require a **client secret** or **request signing** so Huddle can verify the caller.
 
-The documentation for each endpoint details whether secure requests are supported.
+## Client secret
 
-## Securing requests with a client secret
+If your client has a secret, include `client_secret` in the form body for endpoints that support it (for example refresh or client credentials), as documented for that endpoint.
 
-When [registering your client](#Registering_your_client) you may supply us with a Client Secret, which is a password for your client. When a client has a Client Secret specified, for certain calls, we will enforce that the Client Secret is included in the request and matches the Client Secret you registered your client with.
-
-The documentation for each endpoint details whether requests can be secured using Client Secrets.
-
-To make a secure request to an endpoint that supports Client Secret, append your Client Secret to the request as a value to the key `client_secret`.
-
-For example:
+Example:
 
 `/token?grant_type=refresh_token&client_id=your-client-id&client_secret=your-client-secret&refresh_token=a-refresh-token`
 
-## Securing requests with signing
+## Request signing
 
-Certain endpoints support request signing using a public/private key pair. This allows us to verify that a request came from your client without us having to store your, potentially sensitive, Client Secret.
+For supported clients, supply `key_uri` (public key PEM), `cipher` (e.g. **ES512**), and `sig` (signature). Register a **Client Key URI template** so `key_uri` is under your allowed pattern.
 
-To make use of request signing you should specify in your request; the URI of the public key that can be used to verify the request; the cipher format used; and the signature for the request. When [registering your client](#Registering_your_client) you must also have supplied us with a Client Key URI template. The template represents a publicly accessible location where your public keys reside. This template is used to verify that the `key_uri` specified in the request represents a URI that you own. For example, if your public key resides at `https://example.com/public-key.pem`, your Client Key URI Template would be `https://example.com/*`.
-
-The value of the parameter `key_uri` must be a publicly accessible key that is the public key pair to your private key. The key must be in X509 as a .PEM file.
-
-The value of the parameter `cipher` must match the encryption algorithm used to sign the request. Currently the only value we support here is ES512, which represents the ECDSA algorithm using P-521 curve and SHA-512 hash algorithm.
-
-The value of the parameter `sig` must be the hash of the other parameters in the request, signed with your private key. Your key must be in the ES512 format. This must be the last parameter for the request.
-
-An example for the client `example-client`, registered with the Client Key URI template of `https://example.com/*`
+Example:
 
 `/token?grant_type=authorization_code&client_id=example-client&key_uri=https://example.com/public-key.pem&cipher=es512&sig=the-hash-of-the-request`
+
+`sig` must be the last parameter.

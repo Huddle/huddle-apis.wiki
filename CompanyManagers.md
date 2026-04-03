@@ -19,7 +19,7 @@ This end point will only add one Manager - to create multiple Managers, use mult
 ```http
 POST .../people/companies/123/managers HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -41,7 +41,7 @@ HTTP/1.1 201 Created
 ```http
 POST /people/companies/123/managers HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -82,7 +82,7 @@ If the authenticated user has permissions to remove a member as a company manage
 
 ```http
 DELETE /people/companies/123/managers/256 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

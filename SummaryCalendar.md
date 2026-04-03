@@ -18,7 +18,7 @@ All query string params must be lowercase.
 GET /v2/calendar/workspaces/all HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -78,7 +78,7 @@ All filters are off by default.
 GET /v2/calendar/workspaces/all/paged?pagesize=10&skipitems=100 HTTP/1.1
 Content-Type: application/xml
 Accept: application/xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

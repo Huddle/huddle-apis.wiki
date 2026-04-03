@@ -42,7 +42,7 @@ The root folder element contains a displayName attribute, as well as a title. In
 ```http
 GET /files/folders/12345 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
@@ -127,7 +127,7 @@ You can retrieve a summary of the folder's permissions by adding the `permission
 ```http
 GET /files/folders/12345?projection=permissions HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
@@ -181,7 +181,7 @@ You can retrieve the folder's ancestry by adding the `ancestry` projection optio
 ```http
 GET /files/folders/12345?projection=ancestry HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
@@ -226,7 +226,7 @@ In the example below, we get the root folder for workspace 123.
 ```http
 GET /files/workspaces/123/folders/root HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -308,7 +308,7 @@ For more information on uploading files, see [UploadingDocuments](UploadingDocum
 ```http
 POST /files/folders/12345/documents HTTP/1.1
 Host: api.huddle.net
-Authorization: OAuth2 fooglybooglynooglybeep
+Authorization: Bearer fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
 X-Upload-Content-Type: application/msword
 X-Upload-Content-Length: 54126
@@ -403,7 +403,7 @@ This API is mainly used by [Integrations](Integrations).
 ```http
 POST /files/folders/12345/documents?template=empty-docx HTTP/1.1
 Host: api.huddle.net
-Authorization: OAuth2 fooglybooglynooglybeep
+Authorization: Bearer fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
 ```
 
@@ -424,7 +424,7 @@ This resource supports deleting a folder. If the authenticated user has permissi
 ```http
 DELETE /files/folders/123432 HTTP/1.1
 Host: api.huddle.net
-Authorization: OAuth2 howsaboutacookie
+Authorization: Bearer howsaboutacookie
 ```
 
 ### Response
@@ -460,7 +460,7 @@ All documents that were deleted with the folder are also restored.
 
 ```http
 PUT /files/folders/123/restore HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -491,7 +491,7 @@ PUT /files/folders/123/edit HTTP/1.1
 Host: api.huddle.net
 Content-Type: application/vnd.huddle.data+xml
 Content-Length: 102
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -526,7 +526,7 @@ This resource supports creating a new sub folder. To create a new sub-folder, PO
 ```http
 POST /files/folders/12345 HTTP/1.1
 Host: api.huddle.net
-Authorization: OAuth2 fooglybooglynooglybeep
+Authorization: Bearer fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
 ```
 
@@ -653,7 +653,7 @@ In this example, we will copy folder 123 to folder 456.
 ```http
 GET .../files/folders/123 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ##### Response
@@ -678,7 +678,7 @@ Content-Type: application/vnd.huddle.data+xml
 ```http
 POST .../folders/123/copy HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -756,7 +756,7 @@ an email and a dashboard notification with the results of the extraction.
 ```http
 POST /files/folders/12345/archives HTTP/1.1
 Host: api.huddle.net
-Authorization: OAuth2 fooglybooglynooglybeep
+Authorization: Bearer fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
 X-Upload-Content-Type: application/zip
 X-Upload-Content-Length: 54126
@@ -816,7 +816,7 @@ The body of the POST allows specifying if subfolders, comments for each document
 ```http
 POST /files/folders/12345/export HTTP/1.1
 Host: api.huddle.net
-Authorization: OAuth2 fooglybooglynooglybeep
+Authorization: Bearer fooglybooglynooglybeep
 Content-Type: application/vnd.huddle.data+xml
 ```
 
@@ -861,7 +861,7 @@ Authorized API clients can use the link returned by the POST to get the progress
 ```http
 GET .../files/exports/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response (in progress)
@@ -986,7 +986,7 @@ An export operation can be cancelled by issuing a DELETE request to the progress
 ```http
 DELETE .../files/exports/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

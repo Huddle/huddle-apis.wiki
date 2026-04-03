@@ -15,7 +15,7 @@ The following example illustrates how to make byte range requests to an endpoint
 
 ```http
 HEAD /files/documents/versions/123/previews/video/content/ HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -33,7 +33,7 @@ Content-Type: video/mp4
 
 ```http
 GET /files/documents/versions/123/previews/video/content/ HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Range: bytes=500-999
 ```
 
@@ -61,7 +61,7 @@ If the client sends a syntactically invalid _Range_ header, the endpoint will ig
 
 ```http
 GET /files/documents/versions/123/previews/video/content/ HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Range: bytes=999-500
 ```
 
@@ -86,7 +86,7 @@ If the client requests a range that is not satisfiable, the endpoint will return
 
 ```http
 GET /files/documents/versions/123/previews/video/content/ HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 Range: bytes=10001-10500
 ```
 

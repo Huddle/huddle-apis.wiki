@@ -21,7 +21,7 @@ Returns a list of clients; `isPermitted` indicates that the company allows the c
 ```http
 GET /people/companies/:id/clients HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -76,7 +76,7 @@ Content-Type: application/vnd.huddle.data+json
 ```http
 GET /people/companies/:id/clients HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -133,7 +133,7 @@ Get the clients permitted by a company to access data belonging to that company 
 ```http
 GET /people/companies/:id/clients/permitted HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -162,7 +162,7 @@ Content-Type: application/vnd.huddle.data+json
 ```http
 GET /people/companies/:id/clients/permitted HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -198,7 +198,7 @@ Replaces the current permitted client list with the clients specified in the req
 ```http
 PUT /people/companies/:id/clients/permitted HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -226,7 +226,7 @@ HTTP/1.1 204 OK
 ```http
 PUT /people/companies/:id/clients/permitted HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -266,7 +266,7 @@ Makes a client available to a company with `IsPermitted` set to the default valu
 ```http
 POST /people/companies/:id/clients HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -289,7 +289,7 @@ HTTP/1.1 200 OK
 ```http
 POST /people/companies/:id/clients HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -321,7 +321,7 @@ Removes a client from the list of clients available to a company, deleting any e
 ```http
 DELETE /people/companies/:id/clients/:clientid HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -337,7 +337,7 @@ HTTP/1.1 200 OK
 ```http
 DELETE /people/companies/:id/clients/:clientid HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -367,7 +367,7 @@ A progress link is returned as both a Link header and within the body of the res
 ```http
 POST /people/bulk-process/clients HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -403,7 +403,7 @@ Link: <...>;rel="progress"
 ```http
 POST /people/bulk-process/clients HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -447,7 +447,7 @@ A progress link is returned as both a Link header and within the body of the res
 ```http
 POST /people/bulk-process/clients HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -483,7 +483,7 @@ Link: <...>;rel="progress"
 ```http
 POST /people/bulk-process/clients HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -527,7 +527,7 @@ A progress link is returned as both a Link header and within the body of the res
 ```http
 POST /people/bulk-process/clients HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -563,7 +563,7 @@ Link: <...>;rel="progress"
 ```http
 POST /people/bulk-process/clients HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -603,7 +603,7 @@ Link: <...>;rel="progress"
 ```http
 GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -631,7 +631,7 @@ Link: <...>;rel="progress"
 ```http
 GET /people/bulk-process/clients/progress/:requestId  HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

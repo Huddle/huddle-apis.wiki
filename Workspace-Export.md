@@ -19,7 +19,7 @@ The link to this API can be found on the [People](People) resource with the rel 
 ```http
 POST /people/companies/123/workspaces/export HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 **XML**
@@ -27,7 +27,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 POST /people/companies/123/workspaces/export HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response - Accepted
@@ -102,7 +102,7 @@ This resource returns the progress of the action. Clients are expected to poll t
 ```http
 GET /people/companies/123/workspaces/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 **XML**
@@ -110,7 +110,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 GET /people/companies/123/workspaces/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response - In Progress
@@ -218,7 +218,7 @@ The endpoint to download the CSV file once it has been created.
 ```http
 GET /people/companies/123/workspaces/export/d8a3d254-9b2a-40c0-b4f5-dbd94c13430a/content HTTP/1.1
 Accept: text/csv
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

@@ -35,7 +35,7 @@ Assignment of [Users](User) to [tasks](Tasks-(Todo),-File-Requests-and-Approvals
 ```http
 GET /tasks/12345/assignments/23 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 #### JSON Response
 ```http
@@ -121,7 +121,7 @@ This is limited to your 500 most recent assignments.
 ```http
 GET /tasks/12345/assignments HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 #### JSON Response
 ```http
@@ -182,7 +182,7 @@ Adds one or more assignees to the  task, you can also add all the members of a t
 ```http
 POST /tasks/12345/assignments HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 [{
@@ -212,7 +212,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 POST /tasks/12345/assignments HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```xml
 <assignments>
@@ -271,7 +271,7 @@ Replaces the current assignees with the new list of assignees which adds and rem
 ```http
 POST /tasks/12345/assignments/replace HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```json
 [{
@@ -301,7 +301,7 @@ Authorization: OAuth2 frootymcnooty/vonbootycherooty
 ```http
 POST /tasks/12345/assignments/replace HTTP/1.1
 Content-Type: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 ```xml
 <assignments>
@@ -351,7 +351,7 @@ Location: /tasks/12345/assignments
 #### Request
 ```http
 DELETE /tasks/12345/assignments/23 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

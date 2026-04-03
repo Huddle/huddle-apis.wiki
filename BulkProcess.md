@@ -32,7 +32,7 @@ Bulk delete documents 12345, 54321 and folder 67890.
 
 ```http
 POST /files/bulkprocess/delete/ HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -72,7 +72,7 @@ The GET call will return a 404 response if there was a problem finding the progr
 ```http
 GET /files/bulkprocess/delete/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response (in progress)
@@ -171,7 +171,7 @@ Bulk move documents 12345, 54321 and folder 67890 to folder 82453.
 
 ```http
 POST /files/bulkprocess/move/ HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -254,7 +254,7 @@ The GET call will return a 404 response if there was a problem finding the progr
 ```http
 GET /files/bulkprocess/move/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response (in progress)
@@ -359,7 +359,7 @@ Generate a zip file containing every document at the top-level of folder 6738.
 
 ```http
 POST /files/bulkprocess/download/ HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -376,7 +376,7 @@ Generate a zip file containing only documents 3512 and 4955, from folder 6738.
 
 ```http
 POST /files/bulkprocess/download/ HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -414,7 +414,7 @@ The GET call will return a 404 response if there was a problem finding the progr
 ```http
 GET /files/bulkprocess/download/7654abcd-ffgg-1234-xy89
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response (in progress)
@@ -500,7 +500,7 @@ Bulk publish folder 67890.
 
 ```http
 POST /files/bulkprocess/publish HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```xml
@@ -539,7 +539,7 @@ Generate a zip containing versions for document 6738 (no body; document must hav
 
 ```http
 POST .../files/documents/6738/versions/download/ HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -562,7 +562,7 @@ The GET call returns **404** if progress cannot be found.
 ```http
 GET .../files/documents/6738/versions/download/1234 HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response (in progress)
@@ -607,7 +607,7 @@ Once complete, use the **`content`** link from the progress payload. **`Accept: 
 ```http
 GET .../files/documents/6738/versions/download/1234/content HTTP/1.1
 Accept: application/zip
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

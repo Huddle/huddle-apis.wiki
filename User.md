@@ -21,7 +21,7 @@ Every [Actor](Actor) will advertise a _self_ link, which you can use to GET the 
 ```http
 GET /users/17654 HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

@@ -17,7 +17,7 @@ In this example we are asking for the settings from the company with id 123
 ```http
 GET /identity/companies/123/settings HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -49,7 +49,7 @@ In this example we are asking for a company's settings whilst specifying json in
 ```http
 GET /identity/companies/123/settings HTTP/1.1
 Accept: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

@@ -30,7 +30,7 @@ All connections with the Huddle Push Protocol follow a negotiate/subscribe/publi
 
 ```http
 GET https://push.huddle.env/objectUpdated/negotiate?clientProtocol=1.3 HTTP/1.1
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 or

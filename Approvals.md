@@ -23,7 +23,7 @@ In this example, we request approvals for assignee 999.
 ```http
 GET /files/assignees/999/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -104,7 +104,7 @@ In this example, we request approvals for documents owned by user 888.
 ```http
 GET /files/documentowner/888/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response
@@ -192,7 +192,7 @@ In this example, we request approvals for documents in workspace 123.
 ```http
 GET /files/workspaces/123/approvals HTTP/1.1
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 #### Response

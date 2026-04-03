@@ -26,7 +26,7 @@ In this example we are asking for the list of changes of a folder and its childr
 ```
 GET /workspaces/12345/changes
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 
@@ -132,7 +132,7 @@ Request with parameter
 ```
 GET /workspaces/12345/changes?pagesize=200
 Accept: application/vnd.huddle.data+xml
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT
 ```
 

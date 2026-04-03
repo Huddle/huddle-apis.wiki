@@ -17,7 +17,7 @@ You can add a new SAML partner with a POST request to the saml partners endpoint
 ```http
 POST /samlpartners HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
@@ -61,7 +61,7 @@ You can edit a SAML partner with a PUT request to the saml partners endpoint.
 ```http
 PUT /samlpartners/123 HTTP/1.1
 Content-Type: application/vnd.huddle.data+json
-Authorization: OAuth2 frootymcnooty/vonbootycherooty
+Authorization: Bearer frootymcnooty/vonbootycherooty
 ```
 
 ```json
