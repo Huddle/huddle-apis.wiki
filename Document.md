@@ -749,6 +749,10 @@ A stream that makes up the image...
 
 The document resource supports pinning a document to a workspace. If the authenticated user has permission to pin a document, the document resource will advertise a link with a @rel value of `pin`. A pinned document is displayed at the top of the workspace's pinned files and folders, making it easier to reach. When a document is pinned, the document resource will not return a @rel value of `pin`; instead, it returns the `pin` element containing the pin details.
 
+## Tags
+
+If the authenticated user has permission to tag a document, the document resource will advertise a link with a @rel value of `tags`. Tags are account-scoped labels used to classify documents. If a document has tags, the document resource returns a `tags` element listing each `tag`. For more information on assigning, retrieving, and removing a document's tags, as well as managing the account tag library, see [Document Tags](DocumentTags).
+
 ## Comments
 
 For more information on retrieving a collection of comments, creating a comment, or deleting a comment from a document, see [Document Comments](DocumentComments).
@@ -874,7 +878,7 @@ When a user views a document, the action is recorded in the document's activity 
 | `shortlink`                   | A shortened link to the document on the Huddle website.                                                                                                                                | N/A                     |
 | `recipients`                  | To retrieve the details of document's notification recipients.                                                                                                                         | `GET`                   |
 | `make-offline`                | The link is returned if the user has enabled the Office offline feature.                                                                                                               | `GET`, `POST`, `DELETE` |
-| `tags`                        | To add or remove a document's tag.                                                                                                                                                     | `POST`, `DELETE`        |
+| `tags`                        | To retrieve, add, or remove a document's tags. See [Document Tags](DocumentTags).                                                                                                       | `GET`, `POST`, `DELETE` |
 | `pin`                         | To pin a document to the workspace pins view or unpin it from the workspace pins view.                                                                                                 | `POST`, `DELETE`        |
 | `difference-previous-version` | To compare between current version and previous version of a document.                                                                                                                 | `POST`                  |
 

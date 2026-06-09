@@ -136,15 +136,16 @@ Authorization: Bearer <access_token>
 
 | Parameter | Type | Mandatory | Description |
 |:----------|:-----|:---------|:------------|
-| `query`          | string  | ✅ Yes | The search term. |
+| `query`          | string  | ⚠️ One of `query` or `tags` | The free-text search term. Tag values are also matched when `includecontent=true`. |
+| `tags`           | string  | ⚠️ One of `query` or `tags` | Filter by an assigned [tag](DocumentTags). Tags may contain only letters, numbers, hyphens, underscores, and single spaces between words. |
 | `pagesize`       | integer | ❌ No  | Maximum number of results to return (1-100). Default: 100 |
 | `workspaceids`   | string  | ❌ No  | Comma-separated list of workspace IDs to search within. (Ex: 1,2,3) |
 | `updatedfrom`    | date    | ❌ No  | Start date for last modified filter (ISO 8601 format). Ignored when `updatedto` is not provided. |
 | `updatedto`      | date    | ❌ No  | End date for last modified filter (ISO 8601 format). Ignored when `updatedfrom` is not provided. |
 | `createdfrom`    | date    | ❌ No  | Start date for creation date filter (ISO 8601 format). Ignored when `createdTo` is not provided. |
 | `createdto`      | date    | ❌ No  | End date for creation date filter (ISO 8601 format). Ignored when `createdFrom` is not provided. |
-| `includetitle`   | boolean | ✅ Yes | Include document title in search scope. |
-| `includecontent` | boolean | ✅ Yes | Include document content, description and tag in search scope. |
+| `includetitle`   | boolean | ⚠️ One of `includetitle` or `includecontent` | Include document title in search scope. |
+| `includecontent` | boolean | ⚠️ One of `includetitle` or `includecontent` | Include document content, description and tags in search scope. |
 | `nocache`        | boolean | ❌ No  | Bypasses cache for a fresh response. Default to false |
 
 ### Workspace Filtering

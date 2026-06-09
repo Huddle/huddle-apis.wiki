@@ -85,6 +85,7 @@
   - [Comments](DocumentComments)
   - [Paged comments](PagedDocumentComments)
   - [Content](DocumentContent)
+  - [Tags](DocumentTags)
   - [Previews](Previews)
   - [Locks](Lock)
   - [Publishing](PublishDocument)
@@ -149,6 +150,7 @@
 
 - [Integrations](Integrations)
   - [Office Online](Integrations-OfficeOnline)
+- [Gainsight](Gainsight)
 - [Calendar](Calendar)
 - [Localisation](Localisation)
 - [WebHooks](WebHooks)
